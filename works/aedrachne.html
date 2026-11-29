@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AEDラクネ | porkgorilla://</title>
+<meta name="description" content="倒れた人のもとへクモのようにカサカサ駆けつけて蘇生する、自律型フィジカルAI搭載AEDを眺めるシミュレーター">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="AEDラクネ">
+<meta property="og:description" content="倒れた人のもとへクモのようにカサカサ駆けつけて蘇生する、自律型フィジカルAI搭載AEDを眺めるシミュレーター">
+<meta property="og:url" content="https://porkgorilla.com/works/aedrachne.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-aedrachne.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AEDラクネ">
+<meta name="twitter:description" content="倒れた人のもとへクモのようにカサカサ駆けつけて蘇生する、自律型フィジカルAI搭載AEDを眺めるシミュレーター">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-aedrachne.jpg">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#0c1013;--ink:#eaf3ef;--sub:#8fa39b;--acc:#ff7a1a;--ok:#41e08a;--line:rgba(255,255,255,.14)}
+html{height:100%;box-sizing:border-box}
+body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#stage{position:absolute;inset:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#top{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;align-items:center;gap:6px;
+  padding:calc(env(safe-area-inset-top,0px) + 6px) 8px 6px;pointer-events:none}
+#top>*{pointer-events:auto}
+.home{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap;
+  background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
+.home:hover{color:var(--ink)}
+.pill{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;font-weight:700;
+  background:rgba(0,0,0,.55);border-radius:999px;padding:7px 12px;pointer-events:none}
+.pill .dot{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--ok);margin-right:.45em;vertical-align:.05em}
+.pill.alert .dot{background:#ff3b3b;animation:bl .5s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+.ib{min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(0,0,0,.55);color:var(--ink);
+  font:700 14px/1 ui-monospace,Menlo,Consolas,monospace;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 10px}
+.ib svg{width:20px;height:20px;display:block}
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top,0px) + 60px) 14px calc(env(safe-area-inset-bottom,0px) + 14px);
+  background:linear-gradient(180deg,rgba(8,12,14,0) 0%,rgba(8,12,14,.25) 40%,rgba(8,12,14,.82) 100%)}
+.card{margin-top:auto;flex-shrink:0;width:100%;max-width:460px;background:rgba(14,20,22,.92);border:1px solid var(--line);
+  border-radius:18px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.card h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:.02em;color:var(--acc);font-weight:900}
+.card h1 small{display:block;font-size:13px;color:var(--sub);letter-spacing:.12em;font-weight:700;margin-bottom:6px}
+.card p{margin:10px 0 0;font-size:14px;line-height:1.65;color:#cfdcd6}
+.card .note{font-size:11.5px;color:var(--sub);border-left:3px solid var(--acc);padding-left:9px;margin-top:12px;line-height:1.6}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.btns>*{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-align:center}
+.btns>.wide{grid-column:1 / -1}
+.go{min-height:48px;border:0;border-radius:12px;background:var(--acc);color:#1a0d02;font:800 16px/1 inherit;font-family:inherit;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 12px}
+.go.ghost{background:transparent;color:var(--acc);border:2px solid rgba(255,122,26,.55)}
+.go.ghost:hover{background:rgba(255,122,26,.12)}
+.go.danger,.go.ghost.danger{background:#d23b3b;color:#fff;border-color:#d23b3b}
+.credit{font-size:11px;color:#6f7f78;margin-top:14px;letter-spacing:.05em;text-align:center}
+#pauseOv{z-index:9;background:rgba(6,9,11,.72)}
+#pauseOv .card{margin-block:auto}
+#pauseOv h2{margin:0;font-size:22px}
+@media (max-width:400px){ #spdBtn{display:none} }
+@media (max-height:560px) and (orientation:portrait){
+  #titleOv .desc{display:none}
+  .btns{gap:8px} .go{min-height:44px;font-size:15px}
+  #pauseOv .btns{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #pauseOv #pauseInfo{display:none}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .card{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:center;padding:14px 16px}
+  .card>h1,.card>h2,.card>p,.card>.note{grid-column:1}
+  .card>.btns{grid-column:2;grid-row:1 / span 4;margin-top:0;gap:8px}
+  .card>.credit{grid-column:2;margin-top:6px}
+  #pauseOv .btns>.wide:not(#resumeBtn){grid-column:auto}
+  .card h1{font-size:28px} .card p{font-size:12.5px;margin-top:6px;line-height:1.5} .card .note{font-size:11px;margin-top:8px}
+  .go{min-height:44px;font-size:15px}
+  .ov{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+}
+@media (max-height:600px){ .card{padding:14px 16px 12px} .card h1{font-size:30px} .card p{font-size:13px;margin-top:6px} .btns{margin-top:10px} }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+
+<div id="top">
+  <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+  <div class="pill" id="pill"><span class="dot"></span><span id="pillTxt">待機中</span></div>
+  <button class="ib" id="spdBtn" aria-label="速さ" style="visibility:hidden">×1</button>
+  <button class="ib" id="sndBtn" aria-label="音"></button>
+  <button class="ib" id="pauseBtn" aria-label="一時停止" style="visibility:hidden">
+    <svg viewBox="0 0 20 20"><rect x="4" y="3" width="4" height="14" rx="1" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1" fill="currentColor"/></svg>
+  </button>
+</div>
+
+<div class="ov" id="titleOv">
+  <div class="card">
+    <h1><small>AUTONOMOUS PHYSICAL-AI AED</small>AEDラクネ</h1>
+    <p class="desc">人が倒れると、壁のAEDが勝手に起動。8本の脚でカサカサ駆けつけて、呼びかけ・パッド装着・電気ショック・胸骨圧迫までやってくれます。あなたは見守るだけ。</p>
+    <div class="note">フィクションです。本物のAEDは歩きません。人が倒れたら、119番・AEDを持ってくる・胸骨圧迫を、まわりの人と手分けして。</div>
+    <div class="btns">
+      <button class="go wide" id="startBtn">見守る</button>
+      <button class="go ghost wide" id="tTimeBtn">時間：自動</button>
+      <a class="go ghost wide" id="shareTitle" href="#" target="_blank" rel="noopener">Xでシェア</a>
+    </div>
+    <div class="credit">porkgorilla — 2026</div>
+  </div>
+</div>
+
+<div class="ov" id="pauseOv" hidden>
+  <div class="card">
+    <h2>一時停止</h2>
+    <p id="pauseInfo"></p>
+    <div class="btns">
+      <button class="go wide" id="resumeBtn">つづける</button>
+      <button class="go ghost" id="pSndBtn">音：ON</button>
+      <button class="go ghost" id="pSpdBtn">速さ：×1</button>
+      <button class="go ghost wide" id="pTimeBtn">時間：自動</button>
+      <a class="go ghost wide" id="sharePause" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <button class="go ghost" id="titleBtn">タイトルへ</button>
+      <button class="go ghost" id="topBtn">サイトのトップへ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage');
+const GAME_NAME = 'AEDラクネ';
+const GAME_URL = 'https://porkgorilla.com/works/aedrachne.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#AEDラクネ';
+const KEY = 'aedrachne-';
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- utils ---------- */
+const TAU = Math.PI * 2;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const angDiff = (a, b) => { let d = (b - a) % TAU; if (d > Math.PI) d -= TAU; if (d < -Math.PI) d += TAU; return d; };
+const gauss = (x, m, s) => Math.exp(-((x - m) * (x - m)) / (2 * s * s));
+function rr(c, x, y, w, h, r){ r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function fitFont(weight, size, txt, maxW, fam){
+  fam = fam || 'sans-serif';
+  ctx.font = `${weight} ${size}px ${fam}`;
+  const w = ctx.measureText(txt).width;
+  if (w > maxW && w > 0){ size = Math.max(6, size * maxW / w); ctx.font = `${weight} ${size}px ${fam}`; }
+  return size;
+}
+const MONO = 'ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace';
+const JP = '"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif';
+
+/* ---------- screen ---------- */
+let CW = 0, CH = 0, DPR = 1;
+function resize(){
+  const w = stage.clientWidth || 0, h = stage.clientHeight || 0;
+  if (w < 1 || h < 1) return false;
+  DPR = Math.min(2.5, window.devicePixelRatio || 1);
+  CW = w; CH = h;
+  cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  fitHUD();
+  return true;
+}
+addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+/* ---------- world ---------- */
+const W = 1500, H = 1000;
+const SCENES = [
+  { name:'駅前広場', ground:'#4b5057', tile:'rgba(255,255,255,.05)', tileSize:56, wall:'#2a2e33', kinds:['bench','planter','pillar','bench'], tactile:true },
+  { name:'オフィスのロビー', ground:'#a99f8f', tile:'rgba(0,0,0,.07)', tileSize:90, wall:'#5b544b', kinds:['sofa','planter','pillar','sofa'] },
+  { name:'公園', ground:'#4f7a46', tile:null, wall:'#6b5a46', kinds:['tree','bench','tree','planter'], path:'#a8916a' },
+  { name:'屋上ビアガーデン', ground:'#5d5148', tile:'rgba(0,0,0,.18)', tileSize:24, deck:true, wall:'#38312c', kinds:['table','table','planter','table'] }
+];
+const SHIRTS = ['#3d6fb6','#c94f4f','#4a9a6a','#d9a441','#7b5fb0','#e2e2e2','#2b2b2b','#d97a9b','#5aa7b8','#8a6a4a'];
+const HAIRS = ['#1d1612','#3b2a1e','#6b4a2e','#b98a4f','#555','#ddd','#2b2b38'];
+const SKINS = ['#f1c9a5','#e0ac85','#c58c64','#8d5b3c','#f6d7bc'];
+
+let mode = 'title', paused = false, speed = 1, soundOn = store.get('sound', true);
+let total = store.get('count', 0);
+let timeSet = store.get('time', 'auto');
+if (!['auto', 'day', 'night'].includes(timeSet)) timeSet = 'auto';
+function deviceDark(){
+  const t = document.documentElement.getAttribute('data-theme');
+  if (t === 'dark') return true; if (t === 'light') return false;
+  try{ return matchMedia('(prefers-color-scheme: dark)').matches; }catch(e){ return false; }
+}
+const isNight = () => timeSet === 'night' || (timeSet === 'auto' && deviceDark());
+let epi = Math.floor(Math.random() * SCENES.length);
+let S = null;
+
+function L2W(o, lx, ly, a){ a = a === undefined ? o.a : a; const c = Math.cos(a), s = Math.sin(a); return { x:o.x + lx * c - ly * s, y:o.y + lx * s + ly * c }; }
+
+function makeSpider(x, y, a){
+  const sp = { x, y, a, vx:0, vy:0, z:.6, fold:0, press:0, face:null, bs:.65, legs:[], over:false, wave:0 };
+  const HX = [15, 6, -4, -14], RX = [52, 24, -10, -44], RY = [38, 54, 54, 40];
+  for (let k = 0; k < 4; k++) for (const s of [-1, 1]){
+    sp.legs.push({ k, s, g:(k + (s > 0 ? 1 : 0)) % 2, hx:HX[k], hy:s * 12, rx:RX[k], ry:s * RY[k], fx:x, fy:y, step:null, lift:0, ov:null });
+  }
+  return sp;
+}
+
+function newEpisode(){
+  const sc = SCENES[epi % SCENES.length]; epi++;
+  const st = { x:70, y:rand(300, 700), door:0, blink:0 };
+  const spot = { x:rand(930, 1260), y:rand(260, 740) };
+  const props = [];
+  let guard = 0;
+  while (props.length < 9 && guard++ < 400){
+    const kind = pick(sc.kinds);
+    const p = { kind, x:rand(180, W - 120), y:rand(120, H - 120), a:pick([0, Math.PI / 2, rand(-.3, .3)]),
+      r:{ bench:34, planter:26, pillar:24, sofa:38, tree:42, table:30 }[kind], seed:Math.random() * 1000 };
+    if (Math.hypot(p.x - spot.x, p.y - spot.y) < 210) continue;
+    if (Math.hypot(p.x - st.x, p.y - st.y) < 190) continue;
+    if (props.some(q => Math.hypot(p.x - q.x, p.y - q.y) < p.r + q.r + 60)) continue;
+    props.push(p);
+  }
+  // make sure at least one prop lies across the route (so the spider climbs over it)
+  {
+    const t = rand(.4, .6), kind = sc.kinds.includes('bench') ? 'bench' : sc.kinds[0];
+    const px = lerp(st.x + 60, spot.x, t), py = lerp(st.y, spot.y, t) + rand(-20, 20);
+    const ang = Math.atan2(spot.y - st.y, spot.x - st.x) + Math.PI / 2;
+    for (let i = props.length - 1; i >= 0; i--) if (Math.hypot(props[i].x - px, props[i].y - py) < 130) props.splice(i, 1);
+    props.push({ kind, x:px, y:py, a:ang, r:{ bench:34, planter:26, pillar:24, sofa:38, tree:42, table:30 }[kind], seed:Math.random() * 1000, onRoute:true });
+  }
+  const walkDir = rand(0, TAU);
+  const vic = { x:spot.x - Math.cos(walkDir) * 125, y:spot.y - Math.sin(walkDir) * 125, a:walkDir, la:walkDir + rand(-.6, .6),
+    fall:0, jolt:0, breath:0, alive:true, awake:0, walk:0, shirt:pick(SHIRTS), pants:pick(['#2c3550','#3a3a3a','#5b4a3a','#6b7280']),
+    hair:pick(HAIRS), skin:pick(SKINS), opened:0, spotX:spot.x, spotY:spot.y };
+  const peds = [];
+  for (let i = 0; i < 15; i++){
+    const p = mkPed(rand(160, W - 60), rand(80, H - 80));
+    if (Math.hypot(p.x - spot.x, p.y - spot.y) < 150 || Math.hypot(p.x - st.x, p.y - st.y) < 160){ i--; continue; }
+    peds.push(p);
+  }
+  S = {
+    sc, st, props, peds, vic, ph:'walk', pt:0, t:0, clock:0, clockOn:false,
+    sp:makeSpider(st.x + 22, st.y, 0),
+    bubbles:[], log:[], pads:[], ring:120, cam:null, flash:0, fade:1, fadeDir:-1,
+    ecg:'sinus', hr:rand(68, 82), spike:0, buf:new Float32Array(420), bufI:0, ecgT:0, ecgAcc:0,
+    comp:0, cprT:0, shocks:0, amb:null, medics:[], siren:false, said:{}, side:null
+  };
+  S.cam = camTarget(true);
+  log('巡回モード ── ' + sc.name + ' 異常なし');
+}
+function mkPed(x, y, medic){
+  const p = { x, y, vx:0, vy:0, a:rand(0, TAU), sp:rand(38, 60), shirt:medic ? '#f2f2f2' : pick(SHIRTS), hair:pick(HAIRS), skin:pick(SKINS),
+    walk:rand(0, 10), mode:'walk', tx:0, ty:0, scared:0, ringA:0, medic:!!medic, clap:0 };
+  pickTarget(p); return p;
+}
+function pickTarget(p){
+  for (let i = 0; i < 20; i++){
+    p.tx = rand(160, W - 60); p.ty = rand(70, H - 70);
+    if (!S || !S.vic) return;
+    if (Math.hypot(p.tx - S.vic.spotX, p.ty - S.vic.spotY) > S.ring + 60) return;
+  }
+}
+
+/* ---------- log & bubbles ---------- */
+function log(txt){
+  if (!S) return;
+  const m = Math.floor(S.t / 60), s = (S.t % 60);
+  S.log.push({ txt, ts:`${String(m).padStart(2, '0')}:${s.toFixed(1).padStart(4, '0')}`, age:0 });
+  if (S.log.length > 7) S.log.shift();
+}
+function bubble(o, txt, dur, style){ S.bubbles.push({ o, txt, t:0, dur:dur || 1.6, style:style || 'ped' }); }
+
+/* ---------- audio ---------- */
+let AC = null, master = null, noiseBuf = null, lastTick = 0, siren = null;
+function initAudio(force){
+  const Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) return;
+  if (AC && force){ try{ AC.close().catch(() => {}); }catch(e){} AC = null; siren = null; }
+  else if (AC){ if (AC.state === 'closed'){ AC = null; siren = null; } else { if (AC.state === 'suspended') AC.resume(); return; } }
+  try{
+    AC = new Ctor();
+    master = AC.createGain(); master.gain.value = .55; master.connect(AC.destination);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * .5, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }catch(e){ AC = null; }
+}
+const can = () => AC && soundOn && mode === 'play' && !paused;
+function noise(dur, f, q, vol, when){
+  if (!can()) return;
+  const t = AC.currentTime + (when || 0);
+  const s = AC.createBufferSource(); s.buffer = noiseBuf;
+  const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q;
+  const g = AC.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(bp); bp.connect(g); g.connect(master); s.start(t, Math.random() * .4); s.stop(t + dur + .02);
+}
+function sfxTick(){
+  if (!can()) return;
+  const now = AC.currentTime; if (now - lastTick < .028) return; lastTick = now;
+  noise(.028, rand(2600, 5200), 2.2, rand(.05, .11));
+}
+function beep(f, d, vol, type, when){
+  if (!can()) return;
+  const t = AC.currentTime + (when || 0);
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .07, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .02);
+}
+function whine(d){
+  if (!can()) return;
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter();
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(2900, t + d);
+  lp.type = 'lowpass'; lp.frequency.value = 3200;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.035, t + .2); g.gain.setValueAtTime(.035, t + d - .05); g.gain.linearRampToValueAtTime(0, t + d);
+  o.connect(lp); lp.connect(g); g.connect(master); o.start(t); o.stop(t + d + .05);
+}
+function thump(){
+  if (!can()) return;
+  const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+  o.type = 'sine'; o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(32, t + .35);
+  g.gain.setValueAtTime(.6, t); g.gain.exponentialRampToValueAtTime(.0001, t + .45);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + .5);
+  noise(.18, 1800, .7, .35);
+}
+function pressSnd(){ if (!can()) return; beep(150, .07, .06, 'triangle'); noise(.04, 900, 1.5, .04); }
+function sirenUpdate(){
+  if (!AC) return;
+  const want = can() && S && S.siren;
+  if (want && !siren){
+    try{
+      const o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter();
+      o.type = 'square'; lp.type = 'lowpass'; lp.frequency.value = 1400; g.gain.value = 0;
+      o.connect(lp); lp.connect(g); g.connect(master); o.start();
+      siren = { o, g };
+    }catch(e){}
+  }
+  if (siren){
+    const t = AC.currentTime;
+    siren.o.frequency.setTargetAtTime((Math.floor(t / .65) % 2) ? 770 : 960, t, .01);
+    siren.g.gain.setTargetAtTime(want ? .022 : 0, t, .15);
+  }
+}
+/* voice */
+let jaVoice = null;
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices();
+    jaVoice = vs.find(v => /ja/i.test(v.lang) && /Kyoko|Nanami|Haruka|O-ren|Google/i.test(v.name)) || vs.find(v => /ja/i.test(v.lang)) || null;
+  }catch(e){}
+}
+if ('speechSynthesis' in window){ pickVoice(); try{ speechSynthesis.addEventListener('voiceschanged', pickVoice); }catch(e){} }
+function say(txt){
+  if (!can() || !('speechSynthesis' in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice;
+    u.rate = speed > 1 ? 1.6 : 1.15; u.pitch = 1.05; u.volume = .9;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hush(){ try{ if ('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} }
+/* AI speaks: bubble + voice */
+function aiSay(txt, voice, dur){ bubble(S.sp, txt, dur || 2.2, 'ai'); say(voice || txt); }
+
+/* ---------- geometry helpers for the victim ---------- */
+const vChest = () => L2W({ x:S.vic.x, y:S.vic.y }, 24, 0, S.vic.la);
+function sidePoint(off){
+  const v = S.vic, c = vChest();
+  if (S.side === null){
+    const nx = -Math.sin(v.la), ny = Math.cos(v.la);
+    S.side = ((S.st.x - c.x) * nx + (S.st.y - c.y) * ny) > 0 ? 1 : -1;
+  }
+  return { x:c.x - Math.sin(v.la) * off * S.side, y:c.y + Math.cos(v.la) * off * S.side };
+}
+function steer(tx, ty, maxSp, dt, stopDist){
+  const sp = S.sp, dx = tx - sp.x, dy = ty - sp.y, d = Math.hypot(dx, dy);
+  let want = d < (stopDist || 1.5) ? 0 : Math.min(maxSp, d * 3.2);
+  const vx = d > 0 ? dx / d * want : 0, vy = d > 0 ? dy / d * want : 0;
+  const k = Math.min(1, dt * 7);
+  sp.vx += (vx - sp.vx) * k; sp.vy += (vy - sp.vy) * k;
+  return d;
+}
+
+/* ---------- phases ---------- */
+const LABEL = { walk:'巡回中', collapse:'異常を検知', wake:'起動', run:'出動中', check:'意識の確認', pads:'パッド装着', analyze:'心電図解析', charge:'充電中',
+  shock:'電気ショック', cpr:'胸骨圧迫', lapse:'胸骨圧迫', reanalyze:'再解析', recover:'自己心拍再開', handoff:'救急隊へ引き継ぎ', ret:'帰還中', dock:'待機へ', fade:'待機中' };
+function go(ph){
+  S.ph = ph; S.pt = 0; S.said = {};
+  const v = S.vic, sp = S.sp;
+  switch (ph){
+    case 'collapse':
+      log('⚠ 転倒を検知 ── 天井カメラ#3'); S.clockOn = true; S.clock = 0;
+      bubble(v, 'う…', 1.0);
+      break;
+    case 'wake':
+      log('心停止の可能性 92% ── 出動判断'); log('AEDラクネ 起動 / 脚8本 キャリブレーションOK');
+      beep(880, .12, .08, 'square'); beep(880, .12, .08, 'square', .2); beep(1320, .2, .08, 'square', .4);
+      gather(); break;
+    case 'run': log('最短経路を算出 ── 障害物は乗り越えます'); S.spRun = true; aiSay('出動します', 'しゅつどうします', 1.2); break;
+    case 'check': S.spRun = false; log('到着 ── 肩をたたいて呼びかけ'); break;
+    case 'pads':
+      log('電極パッドを装着'); v.opened = 0;
+      S.pads = [{ lx:33, ly:9, t:0 }, { lx:12, ly:-15, t:0 }].map(p => ({ ...p, x:sp.x, y:sp.y, placed:false }));
+      aiSay('パッドを貼ります', 'でんきょくパッドを、むねに貼ります'); break;
+    case 'analyze': log('心電図を解析中… 体に触れないでください'); aiSay('解析中。触れないで', 'しんでんずを調べています。からだに触れないでください', 2.6); break;
+    case 'charge':
+      log('心室細動(VF)を検出 ── ショックが必要'); log('充電中… 周囲の安全を確認');
+      S.ring = 185; aiSay('離れてください！', '電気ショックが必要です。じゅうでんしています。からだから離れてください', 3); whine(3.2);
+      S.peds.forEach(p => { if (p.mode === 'gather' && Math.random() < .5) bubble(p, pick(['は、はい', 'ひぇっ', '離れます']), 1.4); });
+      break;
+    case 'shock':
+      S.flash = 1; v.jolt = 1; S.spike = 1; S.shocks++; thump(); log('電気ショック実行 150J');
+      break;
+    case 'cpr': S.ring = 150; S.cprT = 0; S.comp = 0; S.ecg = 'cpr'; log('ただちに胸骨圧迫 ── 100〜120回/分'); aiSay('胸骨圧迫を開始', 'ただちに、きょうこつあっぱくを開始します', 2); break;
+    case 'lapse': log('2分間 圧迫を継続中 (深さ約5cm)'); break;
+    case 'reanalyze': S.ecg = 'flat'; log('再解析中…'); break;
+    case 'recover':
+      S.ecg = 'sinus'; S.hr = 96; v.alive = true; log('自己心拍の再開を確認'); log('救急隊 到着まで残り0:10');
+      startAmbulance(); break;
+    case 'handoff': log('救急隊へデータを引き継ぎました'); aiSay('あとは頼みました', 'あとは、お願いします', 2); S.siren = false; break;
+    case 'ret': log('帰還します ── パッドは装着したまま残置'); break;
+    case 'dock': log('予備パッド 残り1組 / 待機モード'); break;
+    case 'fade': S.fadeDir = 1;
+      if (mode === 'play'){ total++; store.set('count', total); }
+      break;
+  }
+  setPill();
+}
+function gather(){
+  const c = { x:S.vic.x, y:S.vic.y };
+  const away = Math.atan2(S.st.y - c.y, S.st.x - c.x);
+  const list = S.peds.slice().sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y)).slice(0, 6);
+  list.forEach((p, i) => {
+    p.mode = 'gather';
+    p.ringA = away + Math.PI * .38 + (i / 5) * Math.PI * 1.24 + rand(-.08, .08);
+    if (i < 3) setTimeout(() => S && bubble(p, pick(['えっ!?', '大丈夫ですか!?', 'だれか!', 'AED…!']), 1.4), i * 250);
+  });
+}
+function startAmbulance(){
+  const v = S.vic;
+  let py = v.y + 250, best = 1e9;
+  for (const off of [250, -250, 210, -210, 290, -290]){
+    const y = v.y + off; if (y < 40 || y > H - 40) continue;
+    let bad = 0; S.props.forEach(o => { for (let x = v.x - 40; x < W + 200; x += 40){ if (Math.hypot(o.x - x, o.y - y) < o.r + 40){ bad += x < v.x + 120 ? 5 : 1; break; } } });
+    if (bad < best){ best = bad; py = y; }
+  }
+  S.amb = { x:W + 220, y:py, a:Math.PI, tx:v.x + 40, light:0, parked:false };
+  S.siren = true;
+}
+
+function update(dt){
+  S.t += dt; S.pt += dt;
+  if (S.clockOn) S.clock += dt;
+  const v = S.vic, sp = S.sp, P = S.pt;
+  // reset per-frame leg overrides
+  sp.legs.forEach(l => { l.ov = null; });
+  sp.face = null;
+
+  switch (S.ph){
+    case 'walk': {
+      const d = Math.hypot(v.spotX - v.x, v.spotY - v.y);
+      if (d > 2){ v.x += (v.spotX - v.x) / d * 48 * dt; v.y += (v.spotY - v.y) / d * 48 * dt; v.walk += dt * 7; }
+      if (P > 2.8) go('collapse');
+      break;
+    }
+    case 'collapse':
+      v.fall = Math.min(1, P / .55);
+      if (P > .55) S.ecg = 'vf';
+      if (P > 1.6) go('wake');
+      break;
+    case 'wake':
+      S.st.door = Math.min(1, P / .45);
+      if (P > .45) sp.fold = Math.min(1, (P - .45) / .9);
+      if (P > 1.0){ steer(S.st.x + 70, S.st.y, 60, dt); }
+      if (P > 1.9) go('run');
+      break;
+    case 'run': {
+      const t = sidePoint(60);
+      const d = steer(t.x, t.y, 300, dt, 2);
+      if (!S.said.over && sp.over){ S.said.over = 1; log('ベンチ類を乗り越え中'); }
+      if (d < 4 && Math.hypot(sp.vx, sp.vy) < 30) go('check');
+      break;
+    }
+    case 'check': {
+      const t = sidePoint(60); steer(t.x, t.y, 80, dt);
+      const c = vChest(); sp.face = Math.atan2(c.y - sp.y, c.x - sp.x);
+      const sh = L2W({ x:v.x, y:v.y }, 34, 15 * S.side, v.la);
+      const front = sp.legs.find(l => l.k === 0 && l.s === (angDiff(sp.a, Math.atan2(sh.y - sp.y, sh.x - sp.x)) > 0 ? 1 : -1));
+      if (P < 2.2 && front){ const tap = Math.max(0, Math.sin(P * 14)); front.ov = { x:sh.x, y:sh.y, lift:tap * .9 }; if (tap > .95) sfxTick(); }
+      if (P > .1 && !S.said.a){ S.said.a = 1; aiSay('大丈夫ですか！？', '大丈夫ですか！', 1.1); }
+      if (P > 1.2 && !S.said.b){ S.said.b = 1; aiSay('大丈夫ですか！！', '大丈夫ですか！', 1.1); }
+      if (P > 2.3 && !S.said.c){ S.said.c = 1; log('反応なし / 普段どおりの呼吸なし'); }
+      if (P > 2.9 && !S.said.d){ S.said.d = 1; log('119番に自動通報しました(位置情報つき)'); beep(660, .1, .05); beep(990, .14, .05, 'sine', .12); }
+      if (P > 3.5) go('pads');
+      break;
+    }
+    case 'pads': {
+      const t = sidePoint(60); steer(t.x, t.y, 80, dt);
+      const c = vChest(); sp.face = Math.atan2(c.y - sp.y, c.x - sp.x);
+      v.opened = Math.min(1, P / .4);
+      S.pads.forEach((p, i) => {
+        const t0 = .35 + i * .9, k = clamp((P - t0) / .75, 0, 1);
+        const home = L2W(sp, 20, (i ? 1 : -1) * 8);
+        const dst = L2W({ x:v.x, y:v.y }, p.lx, p.ly, v.la);
+        const e = ease(k);
+        p.x = lerp(home.x, dst.x, e); p.y = lerp(home.y, dst.y, e);
+        if (k > 0 && k < 1){
+          const leg = sp.legs.find(l => l.k === 0 && l.s === (i ? 1 : -1));
+          leg.ov = { x:p.x, y:p.y, lift:Math.sin(Math.PI * k) * 1.1 + .2 };
+        }
+        if (k >= 1 && !p.placed){ p.placed = true; noise(.06, 600, 1, .08); beep(520, .06, .04); }
+      });
+      if (P > 2.6) go('analyze');
+      break;
+    }
+    case 'analyze': {
+      const t = sidePoint(86); steer(t.x, t.y, 90, dt);
+      const c = vChest(); sp.face = Math.atan2(c.y - sp.y, c.x - sp.x);
+      if (Math.floor(P * 3) !== Math.floor((P - dt) * 3)) beep(1040, .06, .04);
+      if (P > 3.4) go('charge');
+      break;
+    }
+    case 'charge': {
+      const t = sidePoint(92); steer(t.x, t.y, 90, dt);
+      const c = vChest(); sp.face = Math.atan2(c.y - sp.y, c.x - sp.x);
+      if (P > 3.5) go('shock');
+      break;
+    }
+    case 'shock':
+      if (P > 1.1) go('cpr');
+      break;
+    case 'cpr': {
+      const c = vChest(); const d = steer(c.x, c.y, 110, dt, 1);
+      sp.face = v.la + Math.PI / 2 * -S.side;
+      if (d < 6){
+        S.cprT += dt;
+        const T = 60 / 110, n = Math.floor(S.cprT / T);
+        sp.press = Math.pow(Math.max(0, Math.sin(Math.PI * ((S.cprT / T) % 1))), 1.5);
+        if (n > S.comp){ S.comp = n; pressSnd(); bubble({ x:sp.x, y:sp.y - 30 }, String(n), .5, 'count'); }
+        if (S.comp >= 30) go('lapse');
+      }
+      break;
+    }
+    case 'lapse': {
+      const c = vChest(); steer(c.x, c.y, 110, dt, 1);
+      sp.face = v.la + Math.PI / 2 * -S.side;
+      S.cprT += dt * 3.2;
+      const T = 60 / 110;
+      sp.press = Math.pow(Math.max(0, Math.sin(Math.PI * ((S.cprT / T) % 1))), 1.5);
+      S.clock += dt * (120 / 2.8 - 1);
+      if (P > 2.8){ sp.press = 0; go('reanalyze'); }
+      break;
+    }
+    case 'reanalyze': {
+      sp.press = Math.max(0, sp.press - dt * 5);
+      const t = sidePoint(86); steer(t.x, t.y, 120, dt);
+      const c = vChest(); sp.face = Math.atan2(c.y - sp.y, c.x - sp.x);
+      if (P > .5 && !S.said.a){ S.said.a = 1; aiSay('解析中…', 'しんでんずを調べています', 1.6); }
+      if (P > 2.2 && !S.said.b){ S.said.b = 1; log('ショック不要 ── 心拍あり'); aiSay('ショック不要です', '電気ショックは不要です', 1.6); }
+      if (P > 3.6) go('recover');
+      break;
+    }
+    case 'recover': {
+      const t = sidePoint(86); steer(t.x, t.y, 120, dt);
+      const c = vChest(); sp.face = Math.atan2(c.y - sp.y, c.x - sp.x);
+      v.breath += dt; v.awake = Math.min(1, P / 2.4);
+      if (P > 1.2 && !S.said.a){ S.said.a = 1; bubble(v, '…う…', 1.6); }
+      if (P > 2.0 && !S.said.b){ S.said.b = 1; S.peds.forEach(p => { if (p.mode === 'gather'){ p.clap = 2.5; if (Math.random() < .6) bubble(p, pick(['おお…！', 'よかった…', 'すげえ…', '動いた！', '拍手']), 1.6); } }); }
+      if (P > 4.2) go('handoff');
+      break;
+    }
+    case 'handoff': {
+      v.breath += dt;
+      const t = sidePoint(130); steer(t.x, t.y, 120, dt);
+      sp.face = Math.atan2(S.vic.y - sp.y, S.vic.x - sp.x);
+      const fl = sp.legs.find(l => l.k === 0 && l.s === 1);
+      const up = L2W(sp, 40 + Math.sin(P * 9) * 6, 34 + Math.cos(P * 9) * 14);
+      fl.ov = { x:up.x, y:up.y, lift:1.4 };
+      if (P > 3.2) go('ret');
+      break;
+    }
+    case 'ret': {
+      v.breath += dt;
+      const d = steer(S.st.x + 70, S.st.y, 240, dt, 2);
+      if (d < 5 && Math.hypot(sp.vx, sp.vy) < 30) go('dock');
+      break;
+    }
+    case 'dock': {
+      v.breath += dt;
+      sp.face = 0;
+      steer(S.st.x + 22, S.st.y, 50, dt, .5);
+      if (P > .6) sp.fold = Math.max(0, 1 - (P - .6) / .8);
+      if (P > 1.4) S.st.door = Math.max(0, 1 - (P - 1.4) / .4);
+      if (P > 1.9){ S.clockOn = false; go('fade'); }
+      break;
+    }
+    case 'fade':
+      v.breath += dt;
+      if (P > 1.3){ newEpisode(); return; }
+      break;
+  }
+
+  if (v.jolt > 0) v.jolt = Math.max(0, v.jolt - dt * 2.2);
+  if (S.flash > 0) S.flash = Math.max(0, S.flash - dt * 3);
+  if (S.spike > 0) S.spike = Math.max(0, S.spike - dt * 4);
+  if (S.fadeDir < 0) S.fade = Math.max(0, S.fade - dt * 1.6); else S.fade = Math.min(1, S.fade + dt * 1.2);
+
+  updSpider(dt);
+  updPeds(dt);
+  updAmb(dt);
+  updECG(dt);
+  S.bubbles.forEach(b => b.t += dt);
+  S.bubbles = S.bubbles.filter(b => b.t < b.dur);
+  S.log.forEach(l => l.age += dt);
+  S.st.blink += dt;
+}
+
+function updSpider(dt){
+  const sp = S.sp, spd = Math.hypot(sp.vx, sp.vy);
+  sp.x += sp.vx * dt; sp.y += sp.vy * dt;
+  let want = null;
+  if (spd > 25) want = Math.atan2(sp.vy, sp.vx);
+  if (sp.face !== null && spd < 60) want = sp.face;
+  if (want !== null) sp.a += angDiff(sp.a, want) * Math.min(1, dt * (spd > 25 ? 9 : 5));
+  sp.bs = .62 + .38 * sp.fold;
+  sp.over = S.props.some(p => Math.hypot(p.x - sp.x, p.y - sp.y) < p.r + 6);
+  let zt = .55 + .45 * sp.fold;
+  if (sp.over) zt += .45;
+  if (S.ph === 'charge') zt = 1.3;
+  if (S.ph === 'cpr' || S.ph === 'lapse') zt = 1.05;
+  sp.z += (zt - sp.z) * Math.min(1, dt * 8);
+  if (S.ph !== 'cpr' && S.ph !== 'lapse' && S.ph !== 'reanalyze') sp.press = 0;
+
+  const busy = g => sp.legs.some(l => l.step && l.g !== g);
+  const dur = clamp(.12 - spd * .00018, .065, .12);
+  for (const l of sp.legs){
+    const bs = sp.bs;
+    if (sp.fold < 1){
+      const tk = L2W(sp, l.hx * 1.3 * bs, l.hy * 1.45 * bs), r = L2W(sp, l.rx * bs, l.ry * bs);
+      const f = ease(sp.fold);
+      l.fx = lerp(tk.x, r.x, f); l.fy = lerp(tk.y, r.y, f); l.lift = .35 * (1 - f) + (f > 0 && f < 1 ? .4 * Math.sin(Math.PI * f) : 0); l.step = null;
+      continue;
+    }
+    if (l.ov){
+      const k = Math.min(1, dt * 16);
+      l.fx += (l.ov.x - l.fx) * k; l.fy += (l.ov.y - l.fy) * k; l.lift += (l.ov.lift - l.lift) * Math.min(1, dt * 14);
+      l.step = null; continue;
+    }
+    const lead = spd > 5 ? dur + .05 : 0;
+    const r = L2W(sp, l.rx * bs, l.ry * bs);
+    const tx = r.x + sp.vx * lead, ty = r.y + sp.vy * lead;
+    if (l.step){
+      l.step.t += dt / l.step.d;
+      const t = Math.min(1, l.step.t), e = ease(t);
+      l.fx = lerp(l.step.x0, tx, e); l.fy = lerp(l.step.y0, ty, e);
+      l.lift = Math.sin(Math.PI * t) * .9;
+      if (t >= 1){ l.step = null; l.lift = 0; sfxTick(); }
+    } else {
+      l.lift *= Math.pow(.001, dt);
+      const d = Math.hypot(l.fx - tx, l.fy - ty);
+      const th = spd > 8 ? 24 : 6;
+      if (d > th && !busy(l.g)) l.step = { t:0, d:dur, x0:l.fx, y0:l.fy };
+    }
+  }
+}
+
+function updPeds(dt){
+  const v = S.vic, sp = S.sp, collapsed = S.ph !== 'walk';
+  const all = S.peds.concat(S.medics);
+  for (const p of all){
+    let tx = p.tx, ty = p.ty, vx = 0, vy = 0;
+    if (p.mode === 'walk'){
+      if (Math.hypot(p.x - tx, p.y - ty) < 20) pickTarget(p);
+      const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1;
+      vx = dx / d * p.sp; vy = dy / d * p.sp;
+    } else {
+      if (p.mode === 'gather'){ tx = v.x + Math.cos(p.ringA) * S.ring; ty = v.y + Math.sin(p.ringA) * S.ring; }
+      const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy) || 1;
+      const s = d > 6 ? Math.min(p.sp * 1.8, d * 3) : 0;
+      vx = dx / d * s; vy = dy / d * s;
+      if (d <= 6 || p.mode === 'kneel'){ p.face = Math.atan2(v.y - p.y, v.x - p.x); }
+    }
+    for (const o of S.props){
+      const ex = p.x - o.x, ey = p.y - o.y, e = Math.hypot(ex, ey), R = o.r + 14;
+      if (e < R + 24 && e > 0){ const f = (R + 24 - e) / 24 * 70; vx += ex / e * f; vy += ey / e * f; }
+    }
+    if (collapsed && p.mode === 'walk'){
+      const ex = p.x - v.x, ey = p.y - v.y, e = Math.hypot(ex, ey) || 1, R = S.ring + 40;
+      if (e < R){ const f = (R - e) / 40 * 90; vx += ex / e * f; vy += ey / e * f; }
+    }
+    if (S.spRun || S.ph === 'ret'){
+      const ex = p.x - sp.x, ey = p.y - sp.y, e = Math.hypot(ex, ey) || 1;
+      if (e < 90){ const f = (90 - e) / 90 * 320; vx += ex / e * f; vy += ey / e * f;
+        if (!p.scared && S.spRun){ p.scared = 1; bubble(p, pick(['ひっ!', 'うわっ', 'クモ!?', 'AED!?']), 1.1); } }
+    }
+    const k = Math.min(1, dt * 6);
+    p.vx += (vx - p.vx) * k; p.vy += (vy - p.vy) * k;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    const s = Math.hypot(p.vx, p.vy);
+    if (s > 6){ p.a += angDiff(p.a, Math.atan2(p.vy, p.vx)) * Math.min(1, dt * 8); p.walk += s * dt * .14; }
+    else if (p.face !== undefined) p.a += angDiff(p.a, p.face) * Math.min(1, dt * 4);
+    if (p.clap > 0) p.clap -= dt;
+  }
+}
+function updAmb(dt){
+  const a = S.amb; if (!a) return;
+  a.light += dt;
+  if (!a.parked){
+    const d = a.x - a.tx;
+    a.x -= Math.min(d, Math.max(40, d * 2.2)) * dt;
+    if (d < 2){ a.parked = true;
+      const v = S.vic;
+      [[76, 0], [10, 1]].forEach(([lx, ly], i) => {
+        const m = mkPed(a.x - 20 + i * 30, a.y + (a.y > v.y ? -30 : 30), true);
+        m.mode = 'go'; const t = L2W({ x:v.x, y:v.y }, lx, ly * 46 * -S.side, v.la); m.tx = t.x; m.ty = t.y; m.sp = 70;
+        S.medics.push(m);
+      });
+    }
+  }
+}
+
+/* ---------- ECG ---------- */
+function beatAt(ph){ return .12 * gauss(ph, .1, .025) - .12 * gauss(ph, .2, .008) + 1 * gauss(ph, .225, .009) - .28 * gauss(ph, .25, .01) + .25 * gauss(ph, .45, .045); }
+function ecgSample(t){
+  let v = 0;
+  switch (S.ecg){
+    case 'sinus': { const per = 60 / S.hr; v = beatAt((t % per) / per); break; }
+    case 'vf': v = .42 * Math.sin(t * 31) + .28 * Math.sin(t * 47 + 1) + .2 * Math.sin(t * 19 + 2) * Math.sin(t * 1.7); break;
+    case 'cpr': { const T = S.ph === 'lapse' ? 60 / 110 / 3.2 : 60 / 110; v = .75 * Math.pow(Math.max(0, Math.sin(TAU * t / T)), 2) - .2; break; }
+    case 'flat': v = 0; break;
+  }
+  return v + (Math.random() - .5) * .05 + S.spike * 1.6 * Math.sin(t * 90);
+}
+function updECG(dt){
+  S.ecgAcc += dt * 160;
+  while (S.ecgAcc >= 1){
+    S.ecgAcc -= 1; S.ecgT += 1 / 160;
+    S.buf[S.bufI] = ecgSample(S.ecgT); S.bufI = (S.bufI + 1) % S.buf.length;
+    if (S.ecg === 'sinus'){ const per = 60 / S.hr; const ph = (S.ecgT % per) / per, pv = ((S.ecgT - 1 / 160) % per) / per; if (pv < .225 && ph >= .225 && S.ph !== 'walk') beep(1180, .05, .025); }
+  }
+}
+
+/* ---------- camera ---------- */
+function camTarget(snap){
+  const v = S.vic, sp = S.sp, st = S.st;
+  let x = v.x, y = v.y, view = 640;
+  switch (S.ph){
+    case 'walk': case 'collapse': view = 620; break;
+    case 'wake': x = st.x + 120; y = st.y; view = 360; break;
+    case 'run': { x = (sp.x + v.x) / 2; y = (sp.y + v.y) / 2; view = Math.max(420, Math.hypot(sp.x - v.x, sp.y - v.y) * .9 + 220); break; }
+    case 'check': case 'pads': case 'shock': case 'cpr': case 'lapse': { const c = vChest(); x = c.x; y = c.y; view = 300; break; }
+    case 'analyze': case 'charge': case 'reanalyze': { const c = vChest(); x = c.x; y = c.y; view = 400; break; }
+    case 'recover': case 'handoff': { view = 600; if (S.amb){ y = (v.y * 2 + S.amb.y) / 3; } break; }
+    case 'ret': x = sp.x; y = sp.y; view = 520; break;
+    case 'dock': case 'fade': x = st.x + 120; y = st.y; view = 380; break;
+  }
+  return { x, y, view };
+}
+
+/* ---------- drawing ---------- */
+function drawGround(x0, y0, x1, y1){
+  const sc = S.sc;
+  ctx.fillStyle = sc.ground; ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+  if (sc.path){
+    ctx.strokeStyle = sc.path; ctx.lineWidth = 120; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-200, H * .5); ctx.bezierCurveTo(W * .3, H * .1, W * .6, H * .95, W + 200, H * .4); ctx.stroke();
+    ctx.globalAlpha = .25; ctx.fillStyle = '#6fa560';
+    for (let i = 0; i < 120; i++){ const gx = (i * 137.5) % W, gy = (i * 89.3 * 7) % H; ctx.beginPath(); ctx.arc(gx, gy, 6 + (i % 5) * 3, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  if (sc.tile){
+    const s = sc.tileSize;
+    ctx.strokeStyle = sc.tile; ctx.lineWidth = sc.deck ? 2 : 1.5;
+    ctx.beginPath();
+    if (!sc.deck) for (let x = Math.floor(x0 / s) * s; x < x1; x += s){ ctx.moveTo(x, y0); ctx.lineTo(x, y1); }
+    for (let y = Math.floor(y0 / s) * s; y < y1; y += s){ ctx.moveTo(x0, y); ctx.lineTo(x1, y); }
+    ctx.stroke();
+  }
+  if (sc.tactile){
+    ctx.fillStyle = '#d9b43a';
+    for (let x = Math.floor(x0 / 30) * 30; x < x1; x += 30){ rr(ctx, x + 2, H * .5 - 14, 26, 28, 3); ctx.fill(); }
+    ctx.fillStyle = 'rgba(0,0,0,.18)';
+    for (let x = Math.floor(x0 / 30) * 30; x < x1; x += 30) for (let k = 0; k < 4; k++){ ctx.fillRect(x + 6 + k * 5, H * .5 - 11, 2, 22); }
+  }
+  // wall
+  ctx.fillStyle = sc.wall; ctx.fillRect(Math.min(x0, -400), y0, 400 + 52, y1 - y0);
+  ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(46, y0, 6, y1 - y0);
+}
+function drawProp(p){
+  ctx.save(); ctx.translate(p.x, p.y);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(6, 9, p.r * 1.05, p.r * .8, 0, 0, TAU); ctx.fill();
+  ctx.rotate(p.a);
+  switch (p.kind){
+    case 'bench':
+      ctx.fillStyle = '#3b3b3b'; ctx.fillRect(-30, -13, 4, 26); ctx.fillRect(26, -13, 4, 26);
+      ctx.fillStyle = '#9a6a3c'; for (let i = 0; i < 4; i++){ rr(ctx, -36, -12 + i * 6.4, 72, 5, 1.5); ctx.fill(); }
+      break;
+    case 'planter':
+      ctx.fillStyle = '#8b8b86'; ctx.beginPath(); ctx.arc(0, 0, 26, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#5b4632'; ctx.beginPath(); ctx.arc(0, 0, 21, 0, TAU); ctx.fill();
+      for (let i = 0; i < 7; i++){ const a = i / 7 * TAU + p.seed; ctx.fillStyle = i % 2 ? '#3f7a3a' : '#57964a'; ctx.beginPath(); ctx.arc(Math.cos(a) * 9, Math.sin(a) * 9, 11, 0, TAU); ctx.fill(); }
+      break;
+    case 'pillar':
+      ctx.fillStyle = '#c9c4ba'; rr(ctx, -24, -24, 48, 48, 4); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(-24, 12, 48, 12);
+      break;
+    case 'sofa':
+      ctx.fillStyle = '#4a5d7a'; rr(ctx, -40, -18, 80, 36, 9); ctx.fill();
+      ctx.fillStyle = '#5c7397'; rr(ctx, -32, -8, 30, 22, 6); ctx.fill(); rr(ctx, 2, -8, 30, 22, 6); ctx.fill();
+      break;
+    case 'tree':
+      ctx.fillStyle = '#2f5a2b'; ctx.beginPath(); ctx.arc(0, 0, 42, 0, TAU); ctx.fill();
+      for (let i = 0; i < 6; i++){ const a = i / 6 * TAU + p.seed; ctx.fillStyle = i % 2 ? '#3d7236' : '#46823d'; ctx.beginPath(); ctx.arc(Math.cos(a) * 18, Math.sin(a) * 18, 20, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#5a9a4c'; ctx.beginPath(); ctx.arc(-6, -6, 14, 0, TAU); ctx.fill();
+      break;
+    case 'table':
+      ctx.fillStyle = '#6a5a4c'; for (let i = 0; i < 4; i++){ const a = i / 4 * TAU + .4; ctx.beginPath(); ctx.arc(Math.cos(a) * 26, Math.sin(a) * 26, 8, 0, TAU); ctx.fill(); }
+      ctx.fillStyle = '#d8d0c0'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#e9b83c'; ctx.beginPath(); ctx.arc(-5, -3, 4, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(6, 4, 4, 0, TAU); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-5, -3, 2, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(6, 4, 2, 0, TAU); ctx.fill();
+      break;
+  }
+  ctx.restore();
+}
+function drawWalker(p, alpha){
+  ctx.save(); ctx.globalAlpha = alpha === undefined ? 1 : alpha;
+  ctx.translate(p.x, p.y);
+  ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.beginPath(); ctx.ellipse(4, 6, 12, 14, 0, 0, TAU); ctx.fill();
+  ctx.rotate(p.a);
+  const sw = Math.sin(p.walk) * 6, clap = p.clap > 0 ? Math.abs(Math.sin(p.clap * 18)) : -1;
+  ctx.fillStyle = p.skin;
+  if (clap >= 0){ ctx.beginPath(); ctx.arc(9, -3 - clap * 3, 3.2, 0, TAU); ctx.arc(9, 3 + clap * 3, 3.2, 0, TAU); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(sw, -12, 3.2, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(-sw, 12, 3.2, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = p.shirt; ctx.beginPath(); ctx.ellipse(0, 0, 7, 12.5, 0, 0, TAU); ctx.fill();
+  if (p.medic){ ctx.fillStyle = '#e8641e'; ctx.fillRect(-2, -12, 4, 24); }
+  ctx.fillStyle = p.skin; ctx.beginPath(); ctx.arc(1.5, 0, 6.6, 0, TAU); ctx.fill();
+  ctx.fillStyle = p.medic ? '#1f2d55' : p.hair; ctx.beginPath(); ctx.arc(-.6, 0, 6.7, Math.PI * .45, Math.PI * 1.55); ctx.fill();
+  if (p.medic){ ctx.beginPath(); ctx.arc(.5, 0, 6.6, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+function drawLying(v){
+  ctx.save(); ctx.translate(v.x, v.y);
+  if (v.jolt > 0){ ctx.translate((Math.random() - .5) * 6 * v.jolt, (Math.random() - .5) * 6 * v.jolt); }
+  ctx.rotate(v.la);
+  const sc = .9 + .1 * v.fall;
+  ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; rr(ctx, -54, -24, 112, 50, 22); ctx.fill();
+  const press = S.sp.press * (Math.hypot(S.sp.x - vChest().x, S.sp.y - vChest().y) < 12 ? 1 : 0);
+  const br = v.breath > 0 ? Math.sin(v.breath * 2.4) * .5 + .5 : 0;
+  // legs
+  ctx.lineCap = 'round'; ctx.strokeStyle = v.pants; ctx.lineWidth = 11;
+  const lf = v.jolt * 4;
+  ctx.beginPath(); ctx.moveTo(-6, 7); ctx.lineTo(-50, 11 + lf); ctx.moveTo(-6, -7); ctx.lineTo(-50, -12 - lf); ctx.stroke();
+  ctx.fillStyle = '#222'; ctx.beginPath(); ctx.ellipse(-54, 12 + lf, 5, 4, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.ellipse(-54, -13 - lf, 5, 4, 0, 0, TAU); ctx.fill();
+  // arms
+  const ja = v.jolt * 8, wake = v.awake;
+  ctx.strokeStyle = v.shirt; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(30, 16); ctx.lineTo(6 + ja, 28 + ja); ctx.moveTo(30, -16); ctx.lineTo(lerp(6, 22, wake) - ja, lerp(-28, -30, wake) - ja); ctx.stroke();
+  ctx.fillStyle = v.skin; ctx.beginPath(); ctx.arc(4 + ja, 30 + ja, 4, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(lerp(4, 22, wake) - ja, lerp(-30, -34, wake) - ja, 4, 0, TAU); ctx.fill();
+  // torso
+  ctx.save(); ctx.translate(24, 0); ctx.scale(1 - press * .05, 1 + press * .07 + br * .03); ctx.translate(-24, 0);
+  ctx.fillStyle = v.shirt; rr(ctx, -10, -16, 46, 32, 10); ctx.fill();
+  if (v.opened > 0){ ctx.globalAlpha = v.opened; ctx.fillStyle = v.skin; rr(ctx, 8, -12, 28, 24, 7); ctx.fill(); ctx.globalAlpha = 1; }
+  ctx.restore();
+  // head
+  const ht = wake * .35 * Math.sin(v.breath * .8);
+  ctx.save(); ctx.translate(46, 0); ctx.rotate(ht);
+  ctx.fillStyle = v.skin; ctx.beginPath(); ctx.arc(0, 0, 10.5, 0, TAU); ctx.fill();
+  ctx.fillStyle = v.hair; ctx.beginPath(); ctx.arc(2.5, 0, 10.8, -Math.PI / 2, Math.PI / 2); ctx.fill();
+  ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  for (const s of [-1, 1]){
+    if (wake > .6){ ctx.fillStyle = '#2a1e18'; ctx.beginPath(); ctx.arc(-3, s * 4, 1.4, 0, TAU); ctx.fill(); }
+    else { ctx.beginPath(); ctx.moveTo(-2, s * 2.5); ctx.lineTo(-2, s * 6); ctx.stroke(); }
+  }
+  ctx.beginPath(); ctx.moveTo(-7, -2); ctx.lineTo(-7, 2); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+}
+function drawPads(){
+  const v = S.vic, sp = S.sp;
+  if (!S.pads.length) return;
+  const showCable = !['ret', 'dock', 'fade'].includes(S.ph);
+  S.pads.forEach((p, i) => {
+    let x = p.x, y = p.y;
+    if (p.placed){ const w = L2W({ x:v.x, y:v.y }, p.lx, p.ly, v.la); x = w.x; y = w.y; }
+    if (showCable){
+      const a = L2W(sp, -14 * sp.bs, (i ? 1 : -1) * 7 * sp.bs);
+      ctx.strokeStyle = i ? '#e04545' : '#2a2a2a'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+      const mx = (a.x + x) / 2 + (i ? 14 : -14), my = (a.y + y) / 2 + 16;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, x, y); ctx.stroke();
+    }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(v.la + (i ? -.5 : .3));
+    ctx.fillStyle = '#fff'; rr(ctx, -9, -7, 18, 14, 3); ctx.fill();
+    ctx.strokeStyle = '#ff7a1a'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#e33'; ctx.beginPath(); ctx.arc(0, 0, 2.2, 0, TAU); ctx.fill();
+    ctx.restore();
+  });
+}
+function heartPath(c, s){ c.beginPath(); c.moveTo(0, s * .42); c.bezierCurveTo(-s * 1.15, -s * .3, -s * .5, -s * 1.1, 0, -s * .45); c.bezierCurveTo(s * .5, -s * 1.1, s * 1.15, -s * .3, 0, s * .42); c.closePath(); }
+function legGeom(sp, l){
+  const bs = sp.bs, L1 = 34 * bs, L2 = 38 * bs;
+  const hip = L2W(sp, l.hx * bs, l.hy * bs);
+  const dx = l.fx - hip.x, dy = l.fy - hip.y, d = Math.hypot(dx, dy) || .001;
+  const D = clamp(d, Math.abs(L1 - L2) + .1, L1 + L2 - .1);
+  const th = Math.atan2(dy, dx), A = Math.acos(clamp((L1 * L1 + D * D - L2 * L2) / (2 * L1 * D), -1, 1));
+  const k1 = { x:hip.x + Math.cos(th + A) * L1, y:hip.y + Math.sin(th + A) * L1 };
+  const k2 = { x:hip.x + Math.cos(th - A) * L1, y:hip.y + Math.sin(th - A) * L1 };
+  const d1 = Math.hypot(k1.x - sp.x, k1.y - sp.y), d2 = Math.hypot(k2.x - sp.x, k2.y - sp.y);
+  const knee = d1 > d2 ? k1 : k2;
+  const kh = sp.z * .8 + l.lift * .9 + sp.press * .6;
+  // raise knee outward slightly to read as 3D
+  const ox = (knee.x - sp.x), oy = (knee.y - sp.y), od = Math.hypot(ox, oy) || 1;
+  knee.x += ox / od * kh * 4; knee.y += oy / od * kh * 4;
+  return { hip, knee, foot:{ x:l.fx, y:l.fy }, kh, lift:l.lift };
+}
+function drawSpider(){
+  const sp = S.sp, bs = sp.bs;
+  const G = sp.legs.map(l => legGeom(sp, l));
+  const sh = (h) => ({ x:7 * h, y:10 * h });
+  // shadows
+  ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  G.forEach(g => {
+    const a = sh(sp.z), b = sh(g.kh + .3), c = sh(g.lift * .9);
+    ctx.lineWidth = 5 * bs; ctx.beginPath(); ctx.moveTo(g.hip.x + a.x, g.hip.y + a.y); ctx.lineTo(g.knee.x + b.x, g.knee.y + b.y); ctx.lineTo(g.foot.x + c.x, g.foot.y + c.y); ctx.stroke();
+  });
+  { const a = sh(sp.z); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.save(); ctx.translate(sp.x + a.x, sp.y + a.y); ctx.rotate(sp.a); ctx.beginPath(); ctx.ellipse(-2, 0, 30 * bs, 22 * bs, 0, 0, TAU); ctx.fill(); ctx.restore(); }
+  // legs
+  G.forEach(g => {
+    ctx.strokeStyle = '#15191c'; ctx.lineWidth = 7.5 * bs;
+    ctx.beginPath(); ctx.moveTo(g.hip.x, g.hip.y); ctx.lineTo(g.knee.x, g.knee.y); ctx.lineTo(g.foot.x, g.foot.y); ctx.stroke();
+    ctx.strokeStyle = '#5a646b'; ctx.lineWidth = 5 * bs;
+    ctx.beginPath(); ctx.moveTo(g.hip.x, g.hip.y); ctx.lineTo(g.knee.x, g.knee.y); ctx.stroke();
+    ctx.strokeStyle = '#3f474d'; ctx.lineWidth = 4 * bs;
+    ctx.beginPath(); ctx.moveTo(g.knee.x, g.knee.y); ctx.lineTo(g.foot.x, g.foot.y); ctx.stroke();
+    ctx.fillStyle = '#ff7a1a'; ctx.beginPath(); ctx.arc(g.knee.x, g.knee.y, (3.4 + g.kh * .8) * bs, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(g.knee.x - 1, g.knee.y - 1, 1.2 * bs, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffb27a'; ctx.beginPath(); ctx.arc(g.foot.x, g.foot.y, (2.4 + g.lift * 1.4) * bs, 0, TAU); ctx.fill();
+  });
+  // body
+  ctx.save(); ctx.translate(sp.x, sp.y); ctx.rotate(sp.a);
+  const zs = (.92 + sp.z * .08) * (1 - sp.press * .08);
+  ctx.scale(bs * zs, bs * zs);
+  ctx.fillStyle = '#c9560c'; ctx.beginPath(); ctx.ellipse(-20, 0, 18, 17, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#2b2f33'; rr(ctx, -40, -6, 10, 12, 4); ctx.fill();
+  ctx.fillStyle = '#ff7a1a'; rr(ctx, -24, -20, 52, 40, 12); ctx.fill();
+  ctx.strokeStyle = '#a8460a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#fbf6ef'; rr(ctx, -14, -13, 30, 26, 7); ctx.fill();
+  ctx.save(); ctx.translate(1, 0); ctx.rotate(Math.PI / 2);
+  ctx.fillStyle = '#e02b2b'; heartPath(ctx, 9.5); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(1.5, -8); ctx.lineTo(-3, .5); ctx.lineTo(.5, .5); ctx.lineTo(-1.5, 7); ctx.lineTo(3.5, -1.5); ctx.lineTo(0, -1.5); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  ctx.fillStyle = '#20262a'; rr(ctx, 22, -13, 10, 26, 4); ctx.fill();
+  const alert = !['walk', 'fade'].includes(S.ph) && !(S.ph === 'dock' && S.pt > 1.2);
+  const eye = alert ? (S.ph === 'charge' ? (Math.sin(S.t * 30) > 0 ? '#ffd23a' : '#ff5a2a') : '#4ff3ff') : '#2a6a70';
+  ctx.fillStyle = eye; ctx.shadowColor = eye; ctx.shadowBlur = alert ? 10 : 0;
+  ctx.beginPath(); ctx.arc(28, -6, 2.8, 0, TAU); ctx.arc(28, 6, 2.8, 0, TAU); ctx.fill();
+  ctx.beginPath(); ctx.arc(30, 0, 1.8, 0, TAU); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; rr(ctx, -20, -18, 40, 4, 2); ctx.fill();
+  if (S.ph === 'charge'){
+    const k = S.pt / 3.5;
+    ctx.strokeStyle = `rgba(255,220,60,${.3 + .5 * Math.abs(Math.sin(S.t * 20))})`; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(2, 0, 30 + k * 6, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawStation(after){
+  const st = S.st;
+  ctx.save(); ctx.translate(st.x - 18, st.y);
+  if (!after){
+    ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(-2, -44, 58, 92);
+    ctx.fillStyle = '#e8e3da'; rr(ctx, -4, -46, 60, 92, 5); ctx.fill();
+    ctx.fillStyle = '#2b2f33'; rr(ctx, 2, -40, 50, 80, 4); ctx.fill();
+    // sign on the wall
+    ctx.fillStyle = '#ff7a1a'; rr(ctx, -10, -78, 52, 26, 5); ctx.fill();
+    ctx.fillStyle = '#fff'; fitFont(900, 15, 'AED', 44, JP); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AED', 16, -64);
+  } else {
+    const d = ease(S.st.door);
+    const lightOn = S.ph === 'walk' || S.ph === 'fade' ? (Math.sin(S.st.blink * 3) > .6) : (Math.sin(S.st.blink * 14) > 0);
+    // door hinged at (56,-46), closed = along y; opens outward (+x)
+    ctx.save(); ctx.translate(56, -46); ctx.rotate(-d * Math.PI / 2 * .95);
+    ctx.fillStyle = 'rgba(230,240,245,.72)'; rr(ctx, -6, 0, 8, 92, 3); ctx.fill();
+    if (d < .5){ ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(-60, 6, 60, 80); }
+    ctx.restore();
+    ctx.fillStyle = lightOn ? (S.ph === 'walk' || S.ph === 'fade' ? '#41e08a' : '#ff3b3b') : '#333';
+    ctx.beginPath(); ctx.arc(26, -86, 5, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawAmb(){
+  const a = S.amb; if (!a) return;
+  ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.a);
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; rr(ctx, -60, -24, 132, 58, 10); ctx.fill();
+  ctx.fillStyle = '#f4f4f2'; rr(ctx, -66, -28, 132, 56, 9); ctx.fill();
+  ctx.fillStyle = '#e8641e'; ctx.fillRect(-66, -4, 132, 8);
+  ctx.fillStyle = '#9ec3d8'; rr(ctx, 34, -22, 22, 44, 5); ctx.fill();
+  ctx.fillStyle = '#e33'; ctx.fillRect(-8, -12, 6, 24); ctx.fillRect(-17, -3, 24, 6);
+  const on = Math.sin(a.light * 12) > 0;
+  ctx.fillStyle = on ? '#ff2a2a' : '#661010'; ctx.shadowColor = '#ff2a2a'; ctx.shadowBlur = on ? 18 : 0;
+  rr(ctx, 26, -26, 8, 20, 3); ctx.fill(); ctx.fillStyle = !on ? '#ff2a2a' : '#661010'; rr(ctx, 26, 6, 8, 20, 3); ctx.fill();
+  ctx.restore();
+}
+function drawBubbles(scale, vx0, vx1, vy0, vy1){
+  S.bubbles.forEach(b => {
+    const o = b.o, k = b.t / b.dur;
+    const a = k < .1 ? k / .1 : k > .85 ? (1 - k) / .15 : 1;
+    const fs = (b.style === 'count' ? 15 : b.style === 'ai' ? 13 : 11.5) / Math.max(.6, Math.min(1.4, scale)) * 1.1;
+    let x = o.x, y = o.y - (b.style === 'count' ? 0 : 30) - (b.style === 'count' ? k * 16 : 0);
+    ctx.save(); ctx.globalAlpha = Math.max(0, a);
+    const fam = b.style === 'count' ? MONO : JP;
+    const sz = fitFont(800, fs, b.txt, 260, fam);
+    const w = ctx.measureText(b.txt).width, pad = sz * .5, h = sz * 1.6;
+    if (vx0 !== undefined){
+      const hw = w / 2 + pad + 6;
+      if (hw * 2 < vx1 - vx0) x = clamp(x, vx0 + 10 + hw, vx1 - 10 - hw);
+      y = clamp(y, vy0 + 10 + 64 / scale + h, vy1 - 10 - 120 / scale);
+    }
+    if (b.style === 'count'){
+      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.strokeText(b.txt, x, y); ctx.fillText(b.txt, x, y);
+    } else {
+      ctx.fillStyle = b.style === 'ai' ? 'rgba(10,30,34,.92)' : 'rgba(255,255,255,.95)';
+      rr(ctx, x - w / 2 - pad, y - h / 2, w + pad * 2, h, h / 2); ctx.fill();
+      if (b.style === 'ai'){ ctx.strokeStyle = '#4ff3ff'; ctx.lineWidth = 1.2; ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(x - 4, y + h / 2 - .5); ctx.lineTo(x + 4, y + h / 2 - .5); ctx.lineTo(x, y + h / 2 + 6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = b.style === 'ai' ? '#bffaff' : '#222'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(b.txt, x, y + .5);
+    }
+    ctx.restore();
+  });
+}
+
+let camS = { x:W / 2, y:H / 2, view:600 };
+function render(dt){
+  const hudTop = 58, monH = Math.round(clamp(CH * .15, 78, 112));
+  const cxs = CW / 2, cys = (hudTop + (CH - monH)) / 2;
+  const tgt = camTarget();
+  const k = Math.min(1, dt * 2.6);
+  camS.x += (tgt.x - camS.x) * k; camS.y += (tgt.y - camS.y) * k; camS.view += (tgt.view - camS.view) * Math.min(1, dt * 1.8);
+  if (!isFinite(camS.x) || !isFinite(camS.y) || !isFinite(camS.view)) camS = { ...tgt };
+  const avail = Math.min(CW, CH - monH - hudTop);
+  const scale = Math.max(.2, avail / camS.view);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, CW, CH);
+  ctx.setTransform(DPR * scale, 0, 0, DPR * scale, DPR * (cxs - camS.x * scale), DPR * (cys - camS.y * scale));
+  const x0 = camS.x - cxs / scale - 10, x1 = camS.x + (CW - cxs) / scale + 10, y0 = camS.y - cys / scale - 10, y1 = camS.y + (CH - cys) / scale + 10;
+  drawGround(x0, y0, x1, y1);
+  drawStation(false);
+  S.props.forEach(drawProp);
+  if (S.amb) drawAmb();
+  const v = S.vic;
+  if (v.fall < 1){
+    drawWalker({ x:v.x, y:v.y, a:v.a, walk:v.walk, shirt:v.shirt, hair:v.hair, skin:v.skin, clap:0 }, 1 - v.fall);
+  }
+  if (v.fall > 0){ ctx.save(); ctx.globalAlpha = v.fall; drawLying(v); ctx.restore(); }
+  drawPads();
+  S.peds.forEach(p => drawWalker(p));
+  S.medics.forEach(p => drawWalker(p));
+  // analysis ring
+  if (S.ph === 'analyze' || S.ph === 'charge' || (S.ph === 'reanalyze' && S.pt < 2.2)){
+    const c = vChest(), r = S.ph === 'charge' ? 150 : 70 + (S.pt * 60) % 50;
+    ctx.strokeStyle = S.ph === 'charge' ? 'rgba(255,210,60,.55)' : 'rgba(79,243,255,.45)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  }
+  drawSpider();
+  drawStation(true);
+  if (isNight()) drawNight(scale);
+  drawBubbles(scale, x0, x1, y0, y1);
+
+  // screen space
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (S.flash > 0){ ctx.fillStyle = `rgba(255,255,240,${S.flash * .85})`; ctx.fillRect(0, 0, CW, CH); }
+  drawLog(hudTop);
+  drawMonitor(monH);
+  if (S.ph === 'lapse'){
+    const s = fitFont(900, 26, '── 2分後 ──', CW - 40, JP);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = 'rgba(0,0,0,.5)';
+    const w = ctx.measureText('── 2分後 ──').width;
+    const ly = CH - (Math.round(clamp(CH * .15, 78, 112))) - 40;
+    rr(ctx, CW / 2 - w / 2 - 14, ly - s * .9, w + 28, s * 1.8, s * .9); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText('── 2分後 ──', CW / 2, ly);
+  }
+  if (S.fade > 0){ ctx.fillStyle = `rgba(8,12,14,${S.fade})`; ctx.fillRect(0, 0, CW, CH); }
+}
+function drawNight(scale){
+  ctx.save();
+  const m = ctx.getTransform();
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.fillStyle = 'rgba(6,10,30,.66)'; ctx.fillRect(0, 0, CW, CH);
+  ctx.setTransform(m);
+  ctx.globalCompositeOperation = 'lighter';
+  const glow = (x, y, r, rgb, a) => {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+  };
+  // street lights
+  S.props.forEach((p, i) => { if (i % 2 === 0) glow(p.x, p.y, 150, '255,190,110', .16); });
+  // station
+  const alert = S.ph !== 'walk' && S.ph !== 'fade';
+  glow(S.st.x + 10, S.st.y, 120, alert ? '255,80,60' : '90,255,160', alert ? .22 : .12);
+  // spider headlight + eyes
+  const sp = S.sp;
+  if (sp.fold > .3){
+    const h = L2W(sp, 70 * sp.bs, 0);
+    glow(h.x, h.y, 110, '200,245,255', .2 * sp.fold);
+    const e = L2W(sp, 28 * sp.bs, 0);
+    glow(e.x, e.y, 34, S.ph === 'charge' ? '255,220,80' : '80,240,255', .5 * sp.fold);
+  }
+  if (S.flash > 0) glow(sp.x, sp.y, 260, '255,255,230', S.flash * .8);
+  if (S.amb){ const on = Math.sin(S.amb.light * 12) > 0; glow(S.amb.x + 30, S.amb.y + (on ? -16 : 16), 180, '255,40,40', .35); glow(S.amb.x - 80, S.amb.y, 120, '255,240,220', .12); }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+}
+function drawLog(top){
+  const maxW = Math.min(CW - 20, 380);
+  const lines = S.log.slice(-5);
+  const lh = 17, x = 10, y = top + 4;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  lines.forEach((l, i) => {
+    const full = `[${l.ts}] ${l.txt}`;
+    const n = Math.min(full.length, Math.floor(l.age * 60));
+    const txt = full.slice(0, n) + (n < full.length ? '▍' : '');
+    const fade = i < lines.length - 3 ? .55 : 1;
+    const sz = fitFont(600, 11.5, full, maxW - 12, MONO);
+    ctx.fillStyle = `rgba(0,0,0,${.5 * fade})`; ctx.fillRect(x, y + i * lh, Math.min(maxW, ctx.measureText(txt).width + 12), lh - 2);
+    ctx.fillStyle = l.txt.startsWith('⚠') ? `rgba(255,120,110,${fade})` : `rgba(140,255,200,${fade})`;
+    ctx.fillText(txt, x + 6, y + i * lh + (lh - 2 - sz) / 2);
+  });
+}
+function drawMonitor(h){
+  const y = CH - h, pad = 10;
+  ctx.fillStyle = 'rgba(5,9,10,.88)'; ctx.fillRect(0, y, CW, h);
+  ctx.fillStyle = 'rgba(79,243,255,.25)'; ctx.fillRect(0, y, CW, 1);
+  const infoW = Math.min(170, CW * .38);
+  const gx = pad, gw = CW - infoW - pad * 2, gy = y + 10, gh = h - 20;
+  // grid
+  ctx.strokeStyle = 'rgba(65,224,138,.10)'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let i = 0; i <= gw; i += 20){ ctx.moveTo(gx + i, gy); ctx.lineTo(gx + i, gy + gh); }
+  for (let i = 0; i <= gh; i += 20){ ctx.moveTo(gx, gy + i); ctx.lineTo(gx + gw, gy + i); }
+  ctx.stroke();
+  const col = S.ecg === 'vf' ? '#ffd23a' : S.ecg === 'cpr' ? '#7fd7ff' : '#41e08a';
+  ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.shadowColor = col; ctx.shadowBlur = 6;
+  ctx.beginPath();
+  const N = S.buf.length;
+  for (let i = 0; i < N; i++){
+    const val = S.buf[(S.bufI + i) % N];
+    const px = gx + i / (N - 1) * gw, py = gy + gh * .62 - val * gh * .48;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke(); ctx.shadowBlur = 0;
+  // info
+  const ix = CW - infoW - pad + 6;
+  let rhythm, big;
+  if (S.ph === 'walk'){ rhythm = '心拍 正常'; big = Math.round(S.hr) + ''; }
+  else if (S.ecg === 'vf'){ rhythm = 'VF 心室細動'; big = '---'; }
+  else if (S.ecg === 'cpr'){ rhythm = '胸骨圧迫中'; big = S.ph === 'lapse' ? '110' : String(S.comp).padStart(2, '0') + '/30'; }
+  else if (S.ecg === 'flat'){ rhythm = '解析中'; big = '...'; }
+  else { rhythm = '自己心拍 再開'; big = Math.round(S.hr) + ''; }
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = col; fitFont(700, 11, rhythm, infoW - 10, JP); ctx.fillText(rhythm, ix, y + 20);
+  ctx.fillStyle = '#fff'; fitFont(800, Math.min(30, h * .32), big, infoW - 10, MONO); ctx.fillText(big, ix, y + 20 + Math.min(30, h * .32) + 4);
+  const mm = Math.floor(S.clock / 60), ss = Math.floor(S.clock % 60);
+  const info = `経過 ${mm}:${String(ss).padStart(2, '0')}  ⚡${S.shocks}`;
+  ctx.fillStyle = '#9fb7ad'; fitFont(600, 11, info, infoW - 10, MONO); ctx.fillText(info, ix, y + h - 24);
+  const tot = `出動 ${total + (mode === 'play' && S.ph !== 'fade' ? 1 : 0)} 回目`;
+  ctx.fillStyle = '#6f857c'; fitFont(600, 10.5, tot, infoW - 10, JP); ctx.fillText(tot, ix, y + h - 9);
+}
+
+/* ---------- HUD ---------- */
+const pill = $('pill'), pillTxt = $('pillTxt');
+function setPill(){
+  if (!S) return;
+  pillTxt.textContent = CW < 420 ? (LABEL[S.ph] || '') : `${S.sc.name}｜${LABEL[S.ph] || ''}`;
+  pill.classList.toggle('alert', !['walk', 'fade', 'dock', 'ret'].includes(S.ph));
+  fitHUD();
+}
+function fitHUD(){
+  pill.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(pill).fontSize) || 13, n = 0;
+  while (n++ < 8 && fs > 9 && pill.scrollWidth > pill.clientWidth + 1){ fs -= 1; pill.style.fontSize = fs + 'px'; }
+}
+const SND_ON = '<svg viewBox="0 0 20 20"><path d="M3 7h3l4-3v12l-4-3H3z" fill="currentColor"/><path d="M13 7a4 4 0 0 1 0 6M15 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+const SND_OFF = '<svg viewBox="0 0 20 20"><path d="M3 7h3l4-3v12l-4-3H3z" fill="currentColor"/><path d="M13 8l4 4M17 8l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function refreshSound(){ $('sndBtn').innerHTML = soundOn ? SND_ON : SND_OFF; $('pSndBtn').textContent = '音：' + (soundOn ? 'ON' : 'OFF'); }
+function refreshSpeed(){ $('spdBtn').textContent = '×' + speed; $('pSpdBtn').textContent = '速さ：×' + speed; }
+function toggleSound(){ soundOn = !soundOn; store.set('sound', soundOn); if (soundOn) initAudio(true); else hush(); refreshSound(); }
+const TIME_LABEL = { auto:'自動', day:'昼', night:'夜' };
+function refreshTime(){ const t = '時間：' + TIME_LABEL[timeSet] + (timeSet === 'auto' ? (isNight() ? '(夜)' : '(昼)') : ''); $('tTimeBtn').textContent = t; $('pTimeBtn').textContent = t; }
+function cycleTime(){ timeSet = { auto:'day', day:'night', night:'auto' }[timeSet]; store.set('time', timeSet); refreshTime(); }
+function toggleSpeed(){ speed = speed === 1 ? 2 : 1; refreshSpeed(); }
+function refreshHome(){
+  const on = mode === 'title' && !paused, a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden'; a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+  const play = mode === 'play';
+  $('pauseBtn').style.visibility = play ? '' : 'hidden';
+  $('spdBtn').style.visibility = play ? '' : 'hidden';
+}
+function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text){
+  el.href = shareHref(text);
+  if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+setShare($('shareTitle'), '倒れた人のもとへ、8本脚でカサカサ駆けつけて蘇生する自律型AEDを眺めるシミュレーター「AEDラクネ」');
+
+$('startBtn').addEventListener('click', () => {
+  mode = 'play';
+  initAudio(true);
+  $('titleOv').hidden = true;
+  refreshHome();
+  newEpisode();
+  camS = { ...camTarget() };
+  say('エーイーディーラクネ、見守りを開始します');
+});
+$('sndBtn').addEventListener('click', toggleSound);
+$('pSndBtn').addEventListener('click', toggleSound);
+$('spdBtn').addEventListener('click', toggleSpeed);
+$('pSpdBtn').addEventListener('click', toggleSpeed);
+$('tTimeBtn').addEventListener('click', cycleTime);
+$('pTimeBtn').addEventListener('click', cycleTime);
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshTime); }catch(e){}
+new MutationObserver(refreshTime).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+function openPause(){
+  paused = true; hush();
+  $('pauseInfo').textContent = `${S.sc.name}で${LABEL[S.ph] || ''}。これまでの出動 ${total} 回。`;
+  setShare($('sharePause'), `AEDラクネを見守り中。${S.sc.name}で${LABEL[S.ph] || ''}…(これまでの出動 ${total} 回)`);
+  $('pauseOv').hidden = false; refreshHome(); fitBtns();
+}
+function closePause(){ paused = false; $('pauseOv').hidden = true; disarm(); initAudio(); refreshHome(); }
+$('pauseBtn').addEventListener('click', openPause);
+$('resumeBtn').addEventListener('click', closePause);
+const TWO = [
+  { el:$('titleBtn'), label:'タイトルへ', run:backToTitle },
+  { el:$('topBtn'), label:'サイトのトップへ', run:() => { location.href = '/'; } }
+];
+let armed = null, armTimer = null;
+function fitBtns(){
+  document.querySelectorAll('.btns>*').forEach(b => {
+    b.style.fontSize = '';
+    if (!b.clientWidth) return;
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 15, k = 0;
+    while (k++ < 8 && fs > 10 && b.scrollWidth > b.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+addEventListener('resize', () => requestAnimationFrame(fitBtns));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitBtns));
+function disarm(){ armed = null; clearTimeout(armTimer); TWO.forEach(b => { b.el.textContent = b.label; b.el.classList.remove('danger'); }); fitBtns(); }
+TWO.forEach(b => b.el.addEventListener('click', () => {
+  if (armed !== b){ disarm(); armed = b; b.el.textContent = 'もう一度押す'; b.el.classList.add('danger'); fitBtns(); armTimer = setTimeout(disarm, 3000); return; }
+  disarm(); b.run();
+}));
+function backToTitle(){
+  paused = false; mode = 'title'; hush();
+  $('pauseOv').hidden = true; $('titleOv').hidden = false;
+  refreshHome();
+}
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'range'].includes(t.type))) return;
+  if (mode !== 'play') return;
+  if (e.key === 'p' || e.key === 'P' || e.key === 'Escape'){ paused ? closePause() : openPause(); }
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) initAudio(); });
+window.addEventListener('load', () => requestAnimationFrame(fitHUD));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitHUD));
+
+/* ---------- loop ---------- */
+let last = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (CW < 1 || CH < 1){ resize(); return; }
+  try{
+    if (!S) newEpisode();
+    if (!paused){
+      let rem = dt * speed;
+      while (rem > 1e-6){ const h = Math.min(1 / 60, rem); update(h); rem -= h; }
+    }
+    sirenUpdate();
+    render(paused ? 0 : dt * speed);
+  }catch(e){ console.error(e); }
+}
+refreshSound(); refreshSpeed(); refreshTime(); refreshHome(); requestAnimationFrame(fitBtns);
+resize();
+newEpisode(); camS = { ...camTarget() };
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
