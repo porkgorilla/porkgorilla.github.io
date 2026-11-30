@@ -114,6 +114,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [花だけ撮らせろ！](https://porkgorilla.com/works/hanadake.html) | GAME | 花を撮りたいのに人が群がってくる、おしおきビームつき3D撮影ゲーム |
 | [アンゴラスイッチ](https://porkgorilla.com/works/angolaswitch.html) | APP | スイッチを押すと、アフリカ大陸のアンゴラだけが光るアプリ |
 | [AEDラクネ](https://porkgorilla.com/works/aedrachne.html) | APP | 倒れた人のもとへ8本脚でカサカサ駆けつけて蘇生する、自律型AEDを眺めるシミュレーター |
+| [スリタウン](https://porkgorilla.com/works/suritown.html) | GAME | 猫たちにスリスリされながら、混ざっているスリを見破る3Dゲーム |
 
 ## 構成
 
@@ -231,7 +232,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── quickdraw.html
     ├── hanadake.html
     ├── angolaswitch.html
-    └── aedrachne.html
+    ├── aedrachne.html
+    └── suritown.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、各作品ページからは絶対パス(`/theme.css` など)で読み込みます。404.html も GitHub Pages の仕様上ルート直下が必須です。

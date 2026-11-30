@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スリタウン | porkgorilla://</title>
+<meta name="description" content="かわいい猫ちゃん達が二足歩行で寄ってきてスリスリしてくれる癒しの町。でも中にはスリが混ざっているから要注意。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="スリタウン">
+<meta property="og:description" content="かわいい猫ちゃん達がスリスリしてくれる癒しの町。でもスリも混ざってる。">
+<meta property="og:url" content="https://porkgorilla.com/works/suritown.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-suritown.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スリタウン">
+<meta name="twitter:description" content="かわいい猫ちゃん達がスリスリしてくれる癒しの町。でもスリも混ざってる。">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-suritown.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#fff7ec;--card:#fffaf3;--ink:#4a3426;--sub:#9b8571;--line:#ecd9c3;--acc:#ff8a5c;--acc2:#e9604a;--good:#e5568a;--bad:#c9473a;--wanted:#2e7d43;
+  --f:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+html{height:100%;box-sizing:border-box}
+body{height:100%;margin:0;position:relative;overflow:hidden;background:#bfe6ff;color:var(--ink);font-family:var(--f);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+button{font-family:inherit}
+#stage{position:absolute;inset:0;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font-weight:800;font-size:15px;color:#fff;
+  text-shadow:0 2px 0 rgba(74,52,38,.55),0 0 6px rgba(74,52,38,.4);will-change:transform,opacity}
+.lb.heart{color:#ff6f9f;font-size:20px;text-shadow:0 1px 0 #fff,0 0 4px rgba(255,255,255,.8)}
+.lb.good{color:#fff;background:#e5568a;padding:2px 9px;border-radius:999px;text-shadow:none;font-size:14px}
+.lb.bad{color:#fff;background:#c9473a;padding:2px 9px;border-radius:999px;text-shadow:none;font-size:14px}
+.lb.catch{color:#fff;background:#2e7d43;padding:2px 9px;border-radius:999px;text-shadow:none;font-size:14px}
+.lb.say{color:var(--ink);background:#fff;padding:3px 10px;border-radius:12px;text-shadow:none;font-size:15px;border:2px solid var(--ink)}
+.lb.meh{color:#fff;background:#8a7f76;padding:2px 9px;border-radius:999px;text-shadow:none;font-size:13px}
+
+/* 上部バー */
+#top{position:absolute;left:0;right:0;top:0;z-index:7;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 8px) 10px 8px;pointer-events:none}
+#top>*{pointer-events:auto}
+.home{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap;
+  background:rgba(255,250,243,.82);padding:6px 10px;border-radius:999px;font-weight:800}
+.home:hover{color:var(--acc2)}
+#pill{flex:1;min-width:0;display:flex;justify-content:center;pointer-events:none}
+#pillIn{display:flex;gap:.7em;align-items:center;white-space:nowrap;overflow:hidden;background:rgba(74,52,38,.78);color:#fff;
+  font-weight:800;font-size:15px;padding:7px 14px;border-radius:999px;max-width:100%}
+#pillIn .w.hit{animation:hit .5s}
+@keyframes hit{0%,100%{color:#fff}30%{color:#ff8f80}}
+.ib{min-width:44px;min-height:44px;border:0;border-radius:999px;background:rgba(255,250,243,.88);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.ib svg{width:22px;height:22px;display:block}
+#spacer{flex:1}
+
+#toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 50px);transform:translateX(-50%);z-index:6;
+  background:#fffaf3;border:2px solid var(--wanted);color:var(--ink);font-weight:800;font-size:14px;padding:8px 14px;border-radius:14px;
+  max-width:calc(100% - 24px);text-align:center;box-shadow:0 6px 18px rgba(74,52,38,.2);pointer-events:none;opacity:0;transition:opacity .25s}
+#toast.on{opacity:1}
+#toast b{color:var(--wanted)}
+#wanted{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;justify-content:center;pointer-events:none;
+  padding:0 8px calc(env(safe-area-inset-bottom,0px) + 10px)}
+#wantedIn{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:560px;align-items:center}
+#wantedIn .h{font-size:11px;font-weight:800;color:#fff;background:var(--wanted);border-radius:6px;padding:3px 7px}
+#wantedIn .c{font-size:11px;font-weight:800;color:var(--ink);background:rgba(255,250,243,.9);border-radius:999px;padding:3px 9px;border:1.5px solid var(--wanted)}
+#wantedIn .c.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+#combo{position:absolute;right:12px;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:4;font-weight:800;color:#fff;
+  background:var(--good);border-radius:999px;padding:4px 11px;font-size:14px;pointer-events:none;visibility:hidden}
+
+/* ポップアップ */
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(env(safe-area-inset-top,0px) + 64px) 14px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.ov.dim{background:rgba(74,52,38,.35)}
+.card{margin-top:auto;flex-shrink:0;width:100%;max-width:440px;background:var(--card);border-radius:22px;padding:20px 20px 16px;
+  box-shadow:0 12px 40px rgba(74,52,38,.28);border:2px solid var(--line)}
+.card.mid{margin-block:auto}
+.card h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:.04em;color:var(--acc2);text-shadow:0 3px 0 #ffd9c4}
+.card h1 small{display:block;font-size:13px;color:var(--sub);letter-spacing:.06em;text-shadow:none;margin-top:6px}
+.card h2{margin:0 0 6px;font-size:24px;color:var(--acc2)}
+.how{margin:12px 0 0;padding:0;list-style:none;font-size:13.5px;line-height:1.55}
+.how li{padding-left:1.35em;text-indent:-1.35em;margin:3px 0}
+.how b{color:var(--acc2)}
+.how .w{color:var(--wanted)}
+.go{appearance:none;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:800;font-size:18px;min-height:50px;padding:0 20px;
+  cursor:pointer;box-shadow:0 4px 0 var(--acc2);white-space:nowrap;overflow:hidden}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 var(--acc2)}
+.go.ghost{background:transparent;color:var(--acc2);box-shadow:none;border:2px solid rgba(233,96,74,.55)}
+.go.ghost:hover{background:rgba(255,138,92,.1)}
+.go.x{background:#1f1a17;box-shadow:0 4px 0 #000;font-size:15px;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.go.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.rgrid>*{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-align:center}
+.rgrid>.wide{grid-column:1 / -1}
+.credit{font-size:11px;color:#b8a796;margin-top:12px;letter-spacing:.05em;text-align:center}
+.best{font-size:13px;color:var(--sub);margin-top:8px;text-align:center}
+.big{font-size:52px;font-weight:800;color:var(--acc2);line-height:1;margin:4px 0}
+.big small{font-size:16px;color:var(--sub);margin-left:4px}
+.rank{display:inline-block;background:var(--good);color:#fff;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
+.rows{margin-top:10px;font-size:13.5px;border-top:1px dashed var(--line)}
+.rows div{display:flex;justify-content:space-between;gap:10px;padding:5px 2px;border-bottom:1px dashed var(--line)}
+.rows b{white-space:nowrap}
+.newbest{color:var(--good);font-weight:800;font-size:13px;margin-left:6px}
+.sub{font-size:13px;color:var(--sub);margin-top:2px}
+.ptells{margin-top:10px;font-size:13px;line-height:1.6}
+.ptells span{display:inline-block;margin:2px 4px 2px 0;border:1.5px solid var(--wanted);border-radius:999px;padding:1px 9px;font-weight:800;color:var(--wanted);background:#fff}
+#pauseOv{z-index:9}
+.acts{display:block}
+@media (max-height:600px){ .card{padding:14px 16px 12px} .card h1{font-size:30px} .card h1 small{margin-top:3px} .how{font-size:12px;line-height:1.45;margin-top:8px} .how li{margin:2px 0} .big{font-size:40px} .go{min-height:44px;font-size:16px} .rgrid{gap:8px;margin-top:10px} .credit{margin-top:8px} .rows{font-size:12px} .rows div{padding:3px 2px} .card.result .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:10px} .card.result .big{font-size:34px} .card.result h2{font-size:20px} .card h1{font-size:28px} .how{font-size:11px;line-height:1.38} .how li{margin:1px 0} .card.title .rgrid>.wide{grid-column:auto} .card.result .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .card.result .rgrid>.wide{grid-column:auto} .rgrid>.go{padding:0 6px} }
+@media (max-height:560px) and (orientation:landscape){
+  .card.pause{max-width:680px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:center}
+  .card.pause>.phead{grid-column:1}
+  .card.pause>.rgrid{grid-column:2;margin-top:0}
+  .card.pause .go{min-height:42px;font-size:15px}
+  .card.result .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;font-size:12px}
+  .card.result .rows div{padding:3px 2px}
+  .card.result .big{font-size:34px}
+  .card.result h2{font-size:20px}
+  .card.result{max-width:680px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-content:center;align-items:center}
+  .card.result>.rhead,.card.result>.rows{grid-column:1}
+  .card.result>.acts{grid-column:2;grid-row:1 / span 2}
+  .card.title{max-width:680px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:center}
+  .card.title>.thead{grid-column:1}
+  .card.title>.how{grid-column:2;grid-row:1 / span 2;margin-top:0}
+  .card.title>.acts{grid-column:1}
+  #wanted{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)}
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas><div id="fx"></div></div>
+
+<div id="top">
+  <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+  <div id="pill" style="visibility:hidden"><div id="pillIn"><span id="hT">🕐90</span><span id="hH">♥0</span><span class="w" id="hW">👛¥10,000</span></div></div>
+  <button class="ib" id="sndBtn" aria-label="音のオン・オフ"></button>
+  <button class="ib" id="pauseBtn" aria-label="一時停止" style="visibility:hidden"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg></button>
+</div>
+<div id="toast"></div>
+<div id="combo"></div>
+<div id="wanted" style="visibility:hidden"><div id="wantedIn"></div></div>
+
+<div class="ov" id="titleOv">
+  <div class="card title">
+    <div class="thead">
+      <h1>スリタウン<small>SURI TOWN ─ 猫と、スリと、ときどき財布。</small></h1>
+    </div>
+    <ul class="how">
+      <li>🐈 二足歩行の猫ちゃん達が寄ってきて<b>スリスリ</b>してくれる癒しの町。そのまま待てば<b>癒し♥</b>がたまる。</li>
+      <li>⚠️ でも<b>スリ</b>が混ざっている。スリにスリスリされると<b>財布から¥2,500</b>抜かれる。</li>
+      <li>👆 怪しい猫は<b>タップで「シッ！」</b>と追い払う。スリスリ中のスリもタップで現行犯。</li>
+      <li>🖐 スリスリ中の猫を<b>指でなぞると、なでなで</b>。いい子をタップすると、しょんぼり。</li>
+      <li class="w">📢 スリの見分け方は<b>町内放送</b>で教えてもらえる。</li>
+      <li>🌇 夕方(90秒)まで。財布が空になったらおしまい。</li>
+    </ul>
+    <div class="acts">
+      <div class="rgrid">
+        <button class="go wide" id="startBtn">町へ行く</button>
+        <a class="go x wide" id="shareTitle" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      </div>
+      <div class="best" id="bestLine"></div>
+      <div class="credit">porkgorilla — 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov dim" id="resultOv" hidden>
+  <div class="card result">
+    <div class="rhead">
+      <h2 id="rTitle">夕方になった</h2>
+      <div class="sub" id="rSub"></div>
+      <div class="big"><span id="rScore">0</span><small>点</small><span class="newbest" id="rNew" hidden>自己ベスト！</span></div>
+      <span class="rank" id="rRank">-</span>
+    </div>
+    <div class="rows" id="rRows"></div>
+    <div class="acts">
+      <div class="rgrid">
+        <button class="go" id="againBtn">もう一度</button>
+        <button class="go ghost" id="toTitleBtn">タイトルへ</button>
+        <a class="go x wide" id="shareResult" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ov dim" id="pauseOv" hidden>
+  <div class="card mid pause">
+    <div class="phead">
+      <h2>ひとやすみ</h2>
+      <div class="sub" id="pStat"></div>
+      <div class="ptells" id="pTells"></div>
+    </div>
+    <div class="rgrid">
+      <button class="go wide" id="resumeBtn">つづける</button>
+      <button class="go ghost" id="pSndBtn">音:ON</button>
+      <a class="go x" id="sharePause" href="#" target="_blank" rel="noopener">Xでシェア</a>
+      <button class="go ghost wide" id="pTitleBtn">タイトルへ</button>
+      <button class="go ghost wide" id="pHomeBtn">サイトのトップへ</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const GAME_NAME = 'スリタウン';
+const GAME_URL = 'https://porkgorilla.com/works/suritown.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#スリタウン';
+const LS = { best:'suritown-best', snd:'suritown-sound' };
+function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+const DAY = 90;
+const STEAL = 2500;
+const START_MONEY = 10000;
+const rand = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const yen = n => '¥' + Math.max(0, Math.round(n)).toLocaleString('ja-JP');
+
+/* ---------- 状態 ---------- */
+let mode = 'title';     // title / play / result
+let paused = false;
+let soundOn = lsGet(LS.snd, '1') === '1';
+let best = parseInt(lsGet(LS.best, '0'), 10) || 0;
+const S = {
+  t:0, heal:0, money:START_MONEY, combo:0, maxCombo:0,
+  rubs:0, caught:0, stolen:0, shooedNice:0, pets:0,
+  spawnT:0, spawnN:0, unlocked:[], broke:false, endT:-1, hinted:false
+};
+
+/* ---------- スリの見分け方 ---------- */
+const TELLS = {
+  furoshiki:{ at:0,  short:'唐草のほっかむり', long:'<b>唐草模様のほっかむり</b>をした猫はスリ！' },
+  gloves:   { at:15, short:'黒い革手袋',       long:'<b>黒い革手袋</b>をはめた猫はスリ！' },
+  tail:     { at:32, short:'しっぽが下がってる', long:'<b>しっぽが下がっている</b>猫はスリ！(いい子はピンと立ててる)' },
+  shifty:   { at:50, short:'キョロキョロ',     long:'<b>キョロキョロ</b>あたりを見回す猫はスリ！' },
+  sneak:    { at:66, short:'抜き足差し足',     long:'<b>抜き足差し足</b>で近づく猫はスリ！' }
+};
+const TELL_ORDER = ['furoshiki','gloves','tail','shifty','sneak'];
+
+/* ---------- Three.js ---------- */
+const stageEl = $('stage'), cv = $('cv'), fx = $('fx');
+const renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+const scene = new THREE.Scene();
+const SKY_NOON = new THREE.Color(0xbfe6ff), SKY_EVE = new THREE.Color(0xffb995);
+scene.background = SKY_NOON.clone();
+scene.fog = new THREE.Fog(SKY_NOON.clone(), 26, 60);
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
+const hemi = new THREE.HemisphereLight(0xfff6e8, 0x9a8a6a, 0.78);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, 0.62);
+sun.position.set(6, 12, 8);
+scene.add(sun);
+const SUN_NOON = new THREE.Color(0xffffff), SUN_EVE = new THREE.Color(0xffb27a);
+
+function canvasTex(w, h, draw, rep){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (rep){ t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); }
+  t.anisotropy = 4;
+  return t;
+}
+const matCache = {};
+function lam(c){ return matCache[c] || (matCache[c] = new THREE.MeshLambertMaterial({ color:c })); }
+const G = {
+  sph: new THREE.SphereGeometry(1, 18, 14),
+  sphLo: new THREE.SphereGeometry(1, 10, 8),
+  cyl: new THREE.CylinderGeometry(1, 1, 1, 12),
+  cone: new THREE.ConeGeometry(1, 1, 14),
+  box: new THREE.BoxGeometry(1, 1, 1),
+  torus: new THREE.TorusGeometry(1, 0.13, 8, 20)
+};
+function mesh(geo, mat, sx, sy, sz){
+  const m = new THREE.Mesh(geo, mat);
+  m.scale.set(sx, sy == null ? sx : sy, sz == null ? sx : sz);
+  return m;
+}
+
+/* 地面 */
+const cobbleTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#d9c9b2'; g.fillRect(0, 0, w, h);
+  const n = 8, s = w / n;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++){
+    const off = (j % 2) * s / 2;
+    const x = i * s + off + 3, y = j * s + 3;
+    const l = 74 + Math.random() * 12;
+    g.fillStyle = `hsl(${30 + Math.random() * 14},${18 + Math.random() * 10}%,${l}%)`;
+    const r = 9;
+    g.beginPath();
+    g.moveTo(x + r, y); g.arcTo(x + s - 6, y, x + s - 6, y + s - 6, r); g.arcTo(x + s - 6, y + s - 6, x, y + s - 6, r);
+    g.arcTo(x, y + s - 6, x, y, r); g.arcTo(x, y, x + s - 6, y, r); g.fill();
+    if (x + s > w){ g.save(); g.translate(-w, 0); g.fill(); g.restore(); }
+  }
+}, 22);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(140, 140), new THREE.MeshLambertMaterial({ map:cobbleTex }));
+ground.rotation.x = -Math.PI / 2;
+scene.add(ground);
+const plazaTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#efe2cc'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#d7c2a2'; g.lineWidth = 3;
+  for (let r = 20; r < 128; r += 18){ g.beginPath(); g.arc(128, 128, r, 0, Math.PI * 2); g.stroke(); }
+  for (let a = 0; a < 24; a++){ const t = a / 24 * Math.PI * 2; g.beginPath(); g.moveTo(128 + Math.cos(t) * 20, 128 + Math.sin(t) * 20); g.lineTo(128 + Math.cos(t) * 128, 128 + Math.sin(t) * 128); g.stroke(); }
+  // 肉球の模様
+  g.fillStyle = '#e8a990';
+  const paw = (x, y, s) => { g.beginPath(); g.ellipse(x, y + s * .3, s * .55, s * .45, 0, 0, 7); g.fill();
+    [[-.55,-.35],[-.2,-.65],[.2,-.65],[.55,-.35]].forEach(([dx, dy]) => { g.beginPath(); g.arc(x + dx * s, y + dy * s, s * .2, 0, 7); g.fill(); }); };
+  paw(128, 128, 16);
+});
+const plaza = new THREE.Mesh(new THREE.CircleGeometry(4.2, 48), new THREE.MeshLambertMaterial({ map:plazaTex }));
+plaza.rotation.x = -Math.PI / 2; plaza.position.y = 0.01;
+scene.add(plaza);
+
+const shadowTex = (() => {   // 白＋透明度だけの丸(canvas のグラデーションは iPhone で色の粒が出る)
+  const n = 64, d = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
+    const r = Math.hypot(x + 0.5 - n / 2, y + 0.5 - n / 2) / (n / 2), i = (y * n + x) * 4;
+    d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(255 * Math.pow(Math.max(0, 1 - r), 1.4));
+  }
+  const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.needsUpdate = true; t.magFilter = t.minFilter = THREE.LinearFilter; return t;
+})();
+const shadowMat = new THREE.MeshBasicMaterial({ map:shadowTex, color:0x3c2819, transparent:true, opacity:0.45, depthWrite:false });
+const shadowGeo = new THREE.PlaneGeometry(1, 1);
+function blob(s){ const m = new THREE.Mesh(shadowGeo, shadowMat); m.rotation.x = -Math.PI / 2; m.position.y = 0.015; m.scale.set(s, s, 1); return m; }
+
+/* 町並み */
+const town = new THREE.Group(); scene.add(town);
+const HOUSE_COLORS = [0xffe3c2, 0xfcd0d0, 0xd8ecd0, 0xd5e4f5, 0xfff0b8, 0xf1d9f0, 0xffffff];
+const ROOF_COLORS = [0xd9624f, 0x5a7fb5, 0x6a9a55, 0x8c5a3c, 0xe08a3a];
+const winMat = lam(0x6f8fa8), doorMat = lam(0x8c5a3c), frameMat = lam(0xffffff);
+function house(x, z, w, d, h){
+  const g = new THREE.Group();
+  const wall = mesh(G.box, lam(HOUSE_COLORS[(Math.random() * HOUSE_COLORS.length) | 0]), w, h, d); wall.position.y = h / 2; g.add(wall);
+  const roof = mesh(G.cone, lam(ROOF_COLORS[(Math.random() * ROOF_COLORS.length) | 0]), 1, h * 0.55, 1);
+  roof.geometry = new THREE.ConeGeometry(1, 1, 4); roof.rotation.y = Math.PI / 4;
+  roof.scale.set(w * 0.78, h * 0.55, d * 0.78); roof.position.y = h + h * 0.275; g.add(roof);
+  const door = mesh(G.box, doorMat, 0.6, 1.05, 0.06); door.position.set(0, 0.52, d / 2 + 0.02); g.add(door);
+  for (const s of [-1, 1]){
+    const wf = mesh(G.box, frameMat, 0.62, 0.62, 0.05); wf.position.set(s * w * 0.28, h * 0.62, d / 2 + 0.02); g.add(wf);
+    const wn = mesh(G.box, winMat, 0.48, 0.48, 0.06); wn.position.set(s * w * 0.28, h * 0.62, d / 2 + 0.03); g.add(wn);
+  }
+  g.add(Object.assign(blob(Math.max(w, d) * 1.5), {}));
+  g.position.set(x, 0, z);
+  g.rotation.y = Math.atan2(-x, -z);
+  town.add(g);
+  return g;
+}
+function tree(x, z){
+  const g = new THREE.Group();
+  const trunk = mesh(G.cyl, lam(0x8a6040), 0.12, 0.9, 0.12); trunk.position.y = 0.45; g.add(trunk);
+  const c1 = mesh(G.sph, lam(0x7cb35b), 0.7, 0.62, 0.7); c1.position.y = 1.25; g.add(c1);
+  const c2 = mesh(G.sph, lam(0x8cc46a), 0.48, 0.42, 0.48); c2.position.set(0.18, 1.7, 0.1); g.add(c2);
+  g.add(blob(1.6));
+  g.position.set(x, 0, z); town.add(g);
+}
+function lamp(x, z){
+  const g = new THREE.Group();
+  const p = mesh(G.cyl, lam(0x3e3a44), 0.05, 2.2, 0.05); p.position.y = 1.1; g.add(p);
+  const b = mesh(G.sph, new THREE.MeshLambertMaterial({ color:0xfff3c8, emissive:0x8a7340 }), 0.17); b.position.y = 2.28; g.add(b);
+  const cap = mesh(G.cone, lam(0x3e3a44), 0.2, 0.16, 0.2); cap.position.y = 2.48; g.add(cap);
+  g.position.set(x, 0, z); town.add(g);
+}
+function flowerBox(x, z, ry){
+  const g = new THREE.Group();
+  const b = mesh(G.box, lam(0xa0704a), 1.1, 0.32, 0.38); b.position.y = 0.16; g.add(b);
+  const cols = [0xff6f9f, 0xffd24a, 0xffffff, 0xff8a5c, 0xb48cff];
+  for (let i = 0; i < 6; i++){ const f = mesh(G.sphLo, lam(cols[i % cols.length]), 0.09); f.position.set(-0.42 + i * 0.17, 0.4, rand(-0.08, 0.08)); g.add(f); }
+  g.position.set(x, 0, z); g.rotation.y = ry; town.add(g);
+}
+function signBoard(x, z, lines, color, ry){
+  const g = new THREE.Group();
+  const tex = canvasTex(256, 160, (c, w, h) => {
+    c.fillStyle = '#fffaf0'; c.fillRect(0, 0, w, h);
+    c.strokeStyle = color; c.lineWidth = 10; c.strokeRect(5, 5, w - 10, h - 10);
+    c.fillStyle = color; c.textAlign = 'center'; c.textBaseline = 'middle';
+    lines.forEach((ln, i) => {
+      let fs = i === 0 ? 46 : 26; c.font = `800 ${fs}px sans-serif`;
+      const mw = c.measureText(ln).width; if (mw > w - 30){ fs *= (w - 30) / mw; c.font = `800 ${fs}px sans-serif`; }
+      c.fillText(ln, w / 2, h * (lines.length === 1 ? .5 : (i === 0 ? .4 : .74)));
+    });
+  });
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.94), new THREE.MeshLambertMaterial({ map:tex }));
+  board.position.y = 1.35; g.add(board);
+  const back = mesh(G.box, lam(0x8c5a3c), 1.58, 1.02, 0.05); back.position.set(0, 1.35, -0.04); g.add(back);
+  for (const s of [-1, 1]){ const p = mesh(G.cyl, lam(0x8c5a3c), 0.05, 1.0, 0.05); p.position.set(s * 0.6, 0.5, -0.04); g.add(p); }
+  g.position.set(x, 0, z); g.rotation.y = ry || 0; town.add(g);
+}
+(function buildTown(){
+  // 家の輪
+  const n = 16;
+  for (let i = 0; i < n; i++){
+    const a = i / n * Math.PI * 2 + 0.1;
+    const r = rand(15.5, 17);
+    house(Math.sin(a) * r, Math.cos(a) * r, rand(2.6, 3.6), rand(2.4, 3.2), rand(2.4, 3.4));
+  }
+  for (let i = 0; i < 12; i++){
+    const a = i / 12 * Math.PI * 2 + 0.35;
+    house(Math.sin(a) * 23, Math.cos(a) * 23, rand(3, 4.2), rand(3, 4), rand(3, 4.5));
+  }
+  for (let i = 0; i < 14; i++){ const a = i / 14 * Math.PI * 2 + 0.22; tree(Math.sin(a) * rand(11.5, 13), Math.cos(a) * rand(11.5, 13)); }
+  for (let i = 0; i < 6; i++){ const a = i / 6 * Math.PI * 2 + 0.5; lamp(Math.sin(a) * 5.4, Math.cos(a) * 5.4); }
+  flowerBox(-3.4, -5.6, 0.5); flowerBox(4.2, 4.4, -0.7); flowerBox(-5.2, 3.6, 0.9);
+  signBoard(3.2, -5.4, ['スリに注意！', '猫のふりをしています'], '#c9473a', -0.35);
+  signBoard(-6.6, -8.5, ['ようこそ', 'スリタウンへ'], '#e9604a', 0.4);
+})();
+
+/* プレイヤー */
+const player = new THREE.Group(); scene.add(player);
+const P = {};
+(function buildPlayer(){
+  const skin = lam(0xffd9bd), jeans = lam(0x4f6d9a), shirt = lam(0xffc94f), shoe = lam(0x5a4a40), hair = lam(0x3a2a22);
+  for (const s of [-1, 1]){
+    const sh = mesh(G.sph, shoe, 0.1, 0.07, 0.16); sh.position.set(s * 0.13, 0.06, 0.04); player.add(sh);
+    const lg = mesh(G.cyl, jeans, 0.09, 0.8, 0.09); lg.position.set(s * 0.13, 0.48, 0); player.add(lg);
+  }
+  const hip = mesh(G.sph, jeans, 0.23, 0.14, 0.17); hip.position.y = 0.9; player.add(hip);
+  const tor = mesh(G.cyl, shirt, 0.25, 0.62, 0.18); tor.position.y = 1.18; player.add(tor);
+  const sh2 = mesh(G.sph, shirt, 0.25, 0.12, 0.18); sh2.position.y = 1.48; player.add(sh2);
+  const head = mesh(G.sph, skin, 0.19, 0.21, 0.19); head.position.y = 1.72; player.add(head);
+  const hr = mesh(G.sph, hair, 0.205, 0.17, 0.205); hr.position.set(0, 1.79, -0.02); player.add(hr);
+  for (const s of [-1, 1]){ const e = mesh(G.sphLo, lam(0x2b2b30), 0.025); e.position.set(s * 0.07, 1.73, 0.175); player.add(e); }
+  const arms = [];
+  for (const s of [-1, 1]){
+    const p = new THREE.Group(); p.position.set(s * 0.31, 1.44, 0);
+    const a = mesh(G.cyl, shirt, 0.065, 0.3, 0.065); a.position.y = -0.15; p.add(a);
+    const f = mesh(G.cyl, skin, 0.055, 0.3, 0.055); f.position.y = -0.43; p.add(f);
+    const h = mesh(G.sphLo, skin, 0.07); h.position.y = -0.6; p.add(h);
+    p.rotation.z = s * 0.12; player.add(p); arms.push(p);
+  }
+  // ポシェット
+  const bag = mesh(G.box, lam(0xb5653a), 0.26, 0.2, 0.08); bag.position.set(0.32, 0.92, 0.12); player.add(bag);
+  const strap = mesh(G.box, lam(0x8c4a2a), 0.04, 0.85, 0.03); strap.position.set(0.05, 1.26, 0.19); strap.rotation.z = -0.62; player.add(strap);
+  player.add(blob(1.3));
+  P.armR = arms[1]; P.armL = arms[0]; P.bag = bag; P.yaw = 0; P.yawT = 0; P.shooT = 0; P.lookT = 0;
+})();
+
+/* ---------- 猫 ---------- */
+const COATS = [
+  { k:'chatora', base:0xf2a65a, belly:0xfff1df, stripe:0xd27a35 },
+  { k:'shiro',   base:0xfbfbfb, belly:0xffffff },
+  { k:'kuro',    base:0x2e2e34, belly:0x2e2e34, paw:0xffffff, dark:true },
+  { k:'gray',    base:0x9aa3ad, belly:0xeef0f2 },
+  { k:'mike',    base:0xfbf6ee, belly:0xffffff, patch:[0xea8f3c, 0x3a3330] },
+  { k:'hachi',   base:0x34343a, belly:0xffffff, dark:true, mask:true },
+  { k:'kiji',    base:0x8d7656, belly:0xece0cb, stripe:0x5e4a33 },
+  { k:'saba',    base:0x8f9aa2, belly:0xf4f4f4, stripe:0x5d666d }
+];
+const karakusaTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#2f8a46'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#ffffff'; g.lineWidth = 4.5; g.lineCap = 'round';
+  const sp = (cx, cy, s, dir) => { g.beginPath(); for (let t = 0; t < 9.5; t += 0.2){ const r = s * (1 - t / 11); g.lineTo(cx + Math.cos(t * dir) * r, cy + Math.sin(t * dir) * r); } g.stroke(); };
+  sp(32, 32, 22, 1); sp(96, 96, 22, -1); sp(96, 32, 18, -1); sp(32, 96, 18, 1);
+}, 2);
+const furoMat = new THREE.MeshLambertMaterial({ map:karakusaTex, side:THREE.DoubleSide });
+const gloveMat = new THREE.MeshPhongMaterial({ color:0x141418, shininess:70, specular:0x555566 });
+const eyeWhite = lam(0xffffff), pupilMat = lam(0x1d1a1a), noseMat = lam(0xff8fa6), innerEar = lam(0xffb3c1);
+const whiskerMatD = new THREE.LineBasicMaterial({ color:0x5a4a40 }), whiskerMatL = new THREE.LineBasicMaterial({ color:0xffffff });
+const whiskerGeo = (() => {
+  const v = [];
+  for (const s of [-1, 1]) for (const dy of [0.02, -0.01, -0.04]){ v.push(s * 0.12, -0.07, 0.25, s * 0.36, -0.06 + dy, 0.22); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); return g;
+})();
+const COLLAR_COLS = [0xe2453c, 0x3c7be2, 0xf2b632, 0x46b06a, 0xe25aa0];
+const pouchMat = lam(0xb5653a);
+
+const cats = [];
+
+function buildCat(o){
+  const coat = o.coat, tell = o.thief ? o.tell : null;
+  const base = lam(coat.base), belly = lam(coat.belly), paw = tell === 'gloves' ? gloveMat : lam(coat.paw || coat.belly);
+  const root = new THREE.Group();
+  const body = new THREE.Group(); root.add(body);
+  const c = { g:root, body, coat, thief:o.thief, tell, legs:[], arms:[], tail:[], pupils:[], eyes:[], ears:[] };
+  for (const s of [-1, 1]){
+    const p = new THREE.Group(); p.position.set(0.1 * s, 0.32, 0);
+    const l = mesh(G.cyl, base, 0.066, 0.27, 0.066); l.position.y = -0.135; p.add(l);
+    const f = mesh(G.sphLo, coat.paw ? lam(coat.paw) : belly, 0.085, 0.055, 0.12); f.position.set(0, -0.28, 0.03); p.add(f);
+    body.add(p); c.legs.push(p);
+  }
+  const tor = mesh(G.sph, base, 0.27, 0.31, 0.24); tor.position.y = 0.56; body.add(tor);
+  const bel = mesh(G.sph, belly, 0.19, 0.24, 0.13); bel.position.set(0, 0.54, 0.135); body.add(bel);
+  if (coat.patch){ const pt = mesh(G.sph, lam(coat.patch[1]), 0.16, 0.14, 0.12); pt.position.set(0.12, 0.66, -0.14); body.add(pt); }
+  // しっぽ
+  for (let i = 0; i < 8; i++){
+    const r = 0.062 - i * 0.003;
+    const tm = (coat.stripe && i % 2) ? lam(coat.stripe) : (coat.patch && i > 4 ? lam(coat.patch[0]) : base);
+    const s = mesh(G.sphLo, tm, r); body.add(s); c.tail.push(s);
+  }
+  // 腕
+  for (const s of [-1, 1]){
+    const p = new THREE.Group(); p.position.set(0.25 * s, 0.73, 0.03);
+    const a = mesh(G.cyl, base, 0.056, 0.25, 0.056); a.position.y = -0.125; p.add(a);
+    if (tell === 'gloves'){
+      const pw = mesh(G.sph, paw, 0.088, 0.09, 0.088); pw.position.y = -0.27; p.add(pw);
+      const cuff = mesh(G.torus, paw, 0.07, 0.07, 0.07); cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.19; p.add(cuff);
+    } else {
+      const pw = mesh(G.sphLo, paw, 0.068); pw.position.y = -0.26; p.add(pw);
+    }
+    p.rotation.z = s * 0.28; body.add(p); c.arms.push(p);
+  }
+  // 頭
+  const head = new THREE.Group(); head.position.y = 0.98; body.add(head); c.head = head;
+  head.add(mesh(G.sph, base, 0.31, 0.27, 0.28));
+  if (coat.mask){ const m = mesh(G.sph, belly, 0.24, 0.15, 0.17); m.position.set(0, -0.09, 0.13); head.add(m); }
+  if (coat.patch){ const pt = mesh(G.sph, lam(coat.patch[0]), 0.17, 0.13, 0.15); pt.position.set(-0.14, 0.12, 0.08); head.add(pt);
+    const pt2 = mesh(G.sph, lam(coat.patch[1]), 0.12, 0.1, 0.1); pt2.position.set(0.15, 0.15, -0.02); head.add(pt2); }
+  if (coat.stripe){ for (let i = -1; i <= 1; i++){ const st = mesh(G.box, lam(coat.stripe), 0.025, 0.09, 0.03); st.position.set(i * 0.06, 0.2, 0.17); st.rotation.x = -0.6; st.rotation.z = -i * 0.25; head.add(st); } }
+  const mz = mesh(G.sph, belly, 0.13, 0.08, 0.08); mz.position.set(0, -0.085, 0.215); head.add(mz);
+  const nose = mesh(G.sphLo, noseMat, 0.03, 0.022, 0.02); nose.position.set(0, -0.045, 0.3); head.add(nose);
+  for (const s of [-1, 1]){
+    const ep = new THREE.Group(); ep.position.set(s * 0.17, 0.2, 0); head.add(ep);
+    const e = mesh(G.cone, base, 0.1, 0.19, 0.07); e.position.y = 0.06; ep.add(e);
+    const ie = mesh(G.cone, innerEar, 0.06, 0.13, 0.03); ie.position.set(0, 0.04, 0.045); ep.add(ie);
+    ep.rotation.z = -s * 0.32; c.ears.push(ep);
+    const ew = mesh(G.sph, eyeWhite, 0.075, 0.085, 0.04); ew.position.set(s * 0.11, 0.02, 0.245); head.add(ew); c.eyes.push(ew);
+    const pg = new THREE.Group(); pg.position.set(s * 0.11, 0.02, 0.272); head.add(pg);
+    pg.add(mesh(G.sph, pupilMat, 0.056, 0.068, 0.03));
+    const hl = mesh(G.sphLo, eyeWhite, 0.019); hl.position.set(0.018, 0.026, 0.022); pg.add(hl);
+    c.pupils.push(pg);
+  }
+  const wk = new THREE.LineSegments(whiskerGeo, coat.dark ? whiskerMatL : whiskerMatD); head.add(wk);
+  // 首輪(いい子だけ、たまに)
+  if (!o.thief && Math.random() < 0.45){
+    const col = mesh(G.torus, lam(COLLAR_COLS[(Math.random() * COLLAR_COLS.length) | 0]), 0.2, 0.2, 0.2); col.rotation.x = Math.PI / 2; col.position.y = 0.76; body.add(col);
+    const bell = mesh(G.sphLo, new THREE.MeshPhongMaterial({ color:0xf5c542, shininess:90 }), 0.038); bell.position.set(0, 0.72, 0.205); body.add(bell);
+  }
+  // ほっかむり
+  if (tell === 'furoshiki'){
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), furoMat);
+    cap.scale.set(0.335, 0.3, 0.305); cap.rotation.x = -0.5; cap.position.set(0, 0.02, -0.02); head.add(cap);
+    for (const s of [-1, 1]){ const b = mesh(G.sph, furoMat, 0.035, 0.13, 0.03); b.position.set(s * 0.2, -0.08, 0.17); b.rotation.z = s * 0.75; b.rotation.y = -s * 0.5; head.add(b); }
+    const k = mesh(G.sph, furoMat, 0.05, 0.04, 0.04); k.position.set(0, -0.15, 0.25); head.add(k);
+    for (const s of [-1, 1]){ const k2 = mesh(G.sph, furoMat, 0.05, 0.028, 0.03); k2.position.set(s * 0.06, -0.165, 0.255); k2.rotation.z = s * 0.4; head.add(k2); }
+    c.ears.forEach(e => { e.position.y = 0.23; });
+  }
+  root.add(blob(0.8));
+  c.headMesh = head;
+  return c;
+}
+
+function pickTell(){
+  const list = S.unlocked.slice();
+  if (!list.length) return 'furoshiki';
+  const w = list.map((k, i) => {
+    let v = i === list.length - 1 ? 2.6 : 1;
+    if (k === 'furoshiki' && list.length >= 3) v = 0.45;
+    return v;
+  });
+  let r = Math.random() * w.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < list.length; i++){ r -= w[i]; if (r <= 0) return list[i]; }
+  return list[list.length - 1];
+}
+
+/* 画面の範囲(地面で見える範囲) */
+const VIEW = { rx:6, rzTop:8, rzBot:6 };
+function slotAngle(a0){
+  const used = cats.filter(c => c.state === 'walk' || c.state === 'rub').map(c => c.slotA);
+  for (let k = 0; k < 26; k++){
+    const off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.24;
+    const a = a0 + off;
+    if (used.every(u => Math.abs(Math.atan2(Math.sin(a - u), Math.cos(a - u))) > 0.72)) return a;
+  }
+  return a0;
+}
+function spawnCat(forceThief){
+  const p = mode === 'play' ? clamp(S.t / DAY, 0, 1) : 0;
+  let thief = false;
+  if (mode === 'play'){
+    if (forceThief != null) thief = forceThief;
+    else thief = Math.random() < lerp(0.24, 0.44, p);
+  }
+  const tell = thief ? pickTell() : null;
+  let coat;
+  do { coat = COATS[(Math.random() * COATS.length) | 0]; } while (tell === 'gloves' && coat.dark);
+  const c = buildCat({ coat, thief, tell });
+  // 出てくる場所(画面のすぐ外)
+  let a = rand(-Math.PI, Math.PI);
+  if (Math.abs(a) < 0.55) a = (a < 0 ? -1 : 1) * rand(0.55, 1.2);   // 真下(手前)から来るのは少なめ
+  const zr = Math.cos(a) > 0 ? VIEW.rzBot : VIEW.rzTop;
+  const sx = Math.sin(a) * VIEW.rx, sz = Math.cos(a) * zr;
+  c.g.position.set(sx, 0, sz);
+  scene.add(c.g);
+  c.slotA = slotAngle(Math.atan2(sx, sz));
+  c.tx = Math.sin(c.slotA) * 0.64; c.tz = Math.cos(c.slotA) * 0.64;
+  const dist = Math.hypot(c.tx - sx, c.tz - sz);
+  const T = mode === 'play' ? lerp(5.6, 3.4, p) * rand(0.9, 1.12) : rand(6, 8);
+  c.spd = dist / T;
+  if (tell === 'sneak') c.spd *= 1.0;
+  c.state = 'walk'; c.t = 0; c.phase = Math.random() * 6; c.yaw = Math.atan2(c.tx - sx, c.tz - sz); c.g.rotation.y = c.yaw;
+  c.rubDur = thief ? lerp(1.5, 1.05, p) : 2.1;
+  c.pets = 0; c.heartT = 0; c.look = 0; c.lookT = rand(0.2, 0.5); c.done = false; c.mood = 'normal'; c.hopT = 0;
+  c.seed = Math.random() * 10;
+  cats.push(c);
+  S.spawnN++;
+  return c;
+}
+function removeCat(c){
+  scene.remove(c.g);
+  c.g.traverse(o => { if (o.geometry && o.geometry.type === 'SphereGeometry' && o.geometry !== G.sph && o.geometry !== G.sphLo) o.geometry.dispose(); });
+  const i = cats.indexOf(c); if (i >= 0) cats.splice(i, 1);
+}
+function clearCats(){ while (cats.length) removeCat(cats[0]); }
+
+const tmpV = new THREE.Vector3();
+function catWorld(c, y){ return tmpV.set(c.g.position.x, y, c.g.position.z).clone(); }
+
+function leave(c, kind){
+  c.state = 'leave'; c.mood = kind; c.t = 0;
+  const a = Math.atan2(c.g.position.x, c.g.position.z) + rand(-0.5, 0.5);
+  const R = Math.max(VIEW.rx, VIEW.rzTop) + 4;
+  c.lx = Math.sin(a) * R; c.lz = Math.cos(a) * R;
+  c.spd = kind === 'flee' || kind === 'busted' ? 4.6 : kind === 'sad' ? 1.0 : 1.7;
+}
+
+/* ---------- 点数 ---------- */
+function addHeal(n){ if (mode !== 'play') return; S.heal = Math.max(0, S.heal + n); }
+function comboUp(){ if (mode !== 'play') return 0; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo); return Math.min(10, S.combo - 1); }
+function comboBreak(){ if (mode !== 'play') return; S.combo = 0; }
+
+function rubDone(c){
+  if (c.thief){
+    // 盗まれる
+    c.pouch = mesh(G.sphLo, pouchMat, 0.09, 0.08, 0.09); c.pouch.position.y = -0.33; c.arms[1].add(c.pouch);
+    if (mode === 'play'){
+      S.money = Math.max(0, S.money - STEAL); S.stolen++; comboBreak();
+      addLabel('財布が…！ −' + yen(STEAL), catWorld(c, 1.6), 'bad', { life:1.6, vy:0.5 });
+      flashWallet(); sfx('steal');
+      if (S.money <= 0){ S.broke = true; S.endT = 1.2; }
+    }
+    leave(c, 'flee');
+  } else {
+    const b = comboUp();
+    addHeal(10 + b * 2); if (mode === 'play') S.rubs++;
+    if (mode === 'play') addLabel('スリスリ♥ +' + (10 + b * 2), catWorld(c, 1.55), 'good', { life:1.2, vy:0.6 });
+    sfx('meow', 1.15);
+    leave(c, 'happy');
+  }
+}
+
+function tapCat(c){   // タップはいつでも「シッ！」
+  if (c.state !== 'walk' && c.state !== 'rub') return;
+  const during = c.state === 'rub';
+  shooAt(c);
+  if (c.thief){
+    const b = comboUp(), pts = (during ? 8 : 15) + b * 2; addHeal(pts); if (mode === 'play') S.caught++;
+    addLabel((during ? '現行犯！ +' : 'スリだ！ 見破った +') + pts, catWorld(c, 1.55), 'catch', { life:1.4, vy:0.5 });
+    sfx('busted');
+    c.hopT = 0.35; leave(c, 'busted');
+  } else {
+    comboBreak(); addHeal(-10); if (mode === 'play') S.shooedNice++;
+    addLabel('しょんぼり… −10', catWorld(c, 1.5), 'meh', { life:1.4, vy:0.4 });
+    sfx('sad');
+    c.hopT = 0.3; leave(c, 'sad');
+  }
+}
+function petCat(c){   // スリスリ中の猫を指でなぞると、なでなで
+  if (c.state !== 'rub') return;
+  P.lookT = 0.6; P.yawT = Math.atan2(c.g.position.x, c.g.position.z);
+  if (c.thief){
+    if (!c.smirk){ c.smirk = true; addLabel('ニヤリ…', catWorld(c, 1.45), 'meh', { life:1.0, vy:0.5 }); }
+    return;
+  }
+  if (c.pets >= 4) return;
+  c.pets++; addHeal(3); if (mode === 'play') S.pets++;
+  addLabel('なでなで +3', catWorld(c, 1.45), 'heart', { life:0.9, vy:0.7 });
+  for (let i = 0; i < 2; i++) addLabel('♥', catWorld(c, 1.2).add(new THREE.Vector3(rand(-.3, .3), 0, rand(-.2, .2))), 'heart', { life:1, vy:0.9 });
+  sfx('pet');
+  c.rubT = Math.min(c.rubT, c.rubDur - 0.2); c.rubDur += 0.25;
+}
+function shooAt(c){
+  P.shooT = 0.55; P.lookT = 0.9; P.yawT = Math.atan2(c.g.position.x, c.g.position.z);
+  addLabel('シッ！', new THREE.Vector3(0, 2.15, 0), 'say', { life:0.7, vy:0.4 });
+  sfx('shoo');
+}
+
+/* ---------- 浮かぶ文字 ---------- */
+const labels = [];
+function addLabel(text, wpos, cls, opt){
+  opt = opt || {};
+  if (labels.length > 40){ const o = labels.shift(); o.el.remove(); }
+  const el = document.createElement('div');
+  el.className = 'lb ' + (cls || ''); el.textContent = text;
+  fx.appendChild(el);
+  labels.push({ el, p:wpos.clone(), vy:opt.vy == null ? 0.6 : opt.vy, life:opt.life || 1.2, max:opt.life || 1.2, w:el.offsetWidth, h:el.offsetHeight });
+}
+const projV = new THREE.Vector3();
+function drawLabels(dt){
+  const W = stageEl.clientWidth, H = stageEl.clientHeight;
+  for (let i = labels.length - 1; i >= 0; i--){
+    const L = labels[i];
+    if (dt){ L.life -= dt; L.p.y += L.vy * dt; }
+    if (L.life <= 0){ L.el.remove(); labels.splice(i, 1); continue; }
+    projV.copy(L.p).project(camera);
+    const hw = L.w / 2 + 6;
+    let x = (projV.x * 0.5 + 0.5) * W, y = (-projV.y * 0.5 + 0.5) * H;
+    x = hw * 2 < W ? clamp(x, hw, W - hw) : W / 2;
+    y = clamp(y, 60, H - 40);
+    L.el.style.transform = `translate(${(x - L.w / 2).toFixed(1)}px,${(y - L.h / 2).toFixed(1)}px)`;
+    L.el.style.opacity = Math.min(1, L.life * 3, (L.max - L.life) * 10 + 0.2).toFixed(2);
+  }
+}
+
+/* ---------- 猫の動き ---------- */
+const UP = new THREE.Vector3(0, 1, 0);
+function turnTo(c, yaw, dt, k){
+  const d = Math.atan2(Math.sin(yaw - c.yaw), Math.cos(yaw - c.yaw));
+  c.yaw += d * Math.min(1, dt * (k || 10));
+  c.g.rotation.y = c.yaw;
+}
+function updateCat(c, dt){
+  c.t += dt;
+  if (c.hopT > 0){ c.hopT -= dt; }
+  const pos = c.g.position;
+  if (c.state === 'walk'){
+    const dx = c.tx - pos.x, dz = c.tz - pos.z, d = Math.hypot(dx, dz);
+    const step = c.spd * dt;
+    if (d <= step){
+      pos.x = c.tx; pos.z = c.tz; c.state = 'rub'; c.rubT = 0; c.t = 0;
+      if (!c.thief){ sfx('meow', 1 + rand(-0.1, 0.15)); sfx('purr'); } else sfx('meow', 0.85);
+      if (mode === 'play' && !c.thief && !S.hinted){ S.hinted = true; addLabel('指でなぞって、なでなで', catWorld(c, 1.75), 'say', { life:2.4, vy:0.15 }); }
+    } else {
+      pos.x += dx / d * step; pos.z += dz / d * step;
+      turnTo(c, Math.atan2(dx, dz), dt, 8);
+    }
+    c.phase += dt * (c.tell === 'sneak' ? 5.2 : 7 + c.spd * 2.2);
+  } else if (c.state === 'rub'){
+    c.rubT += dt;
+    const sw = Math.sin(c.rubT * 4.2);
+    const a = c.slotA + sw * 0.2;
+    pos.x = Math.sin(a) * 0.64; pos.z = Math.cos(a) * 0.64;
+    const yaw = a + Math.PI / 2 * (Math.cos(c.rubT * 4.2) >= 0 ? 1 : 1);
+    turnTo(c, yaw, dt, 12);
+    if (!c.thief){
+      c.heartT -= dt;
+      if (c.heartT <= 0){ c.heartT = 0.38; addLabel('♥', catWorld(c, 1.25).add(new THREE.Vector3(rand(-.25, .25), 0, rand(-.15, .15))), 'heart', { life:1.1, vy:0.75 }); }
+    }
+    if (c.rubT >= c.rubDur){ rubDone(c); }
+  } else if (c.state === 'leave'){
+    const dx = c.lx - pos.x, dz = c.lz - pos.z, d = Math.hypot(dx, dz);
+    const sp = c.hopT > 0 ? 0 : c.spd;
+    if (d < 0.3){ c.done = true; }
+    else { pos.x += dx / d * sp * dt; pos.z += dz / d * sp * dt; turnTo(c, Math.atan2(dx, dz), dt, c.mood === 'busted' || c.mood === 'flee' ? 14 : 6); }
+    c.phase += dt * (c.mood === 'sad' ? 5 : c.mood === 'happy' ? 9 : 16);
+  }
+  poseCat(c, dt);
+}
+function poseCat(c, dt){
+  const t = c.t + c.seed, ph = c.phase, sneak = c.tell === 'sneak';
+  const B = c.body, H = c.head;
+  let bodyY = 0, bodyRX = 0, bodyRZ = 0, headRX = 0, headRY = 0, headRZ = 0;
+  let legA = 0, armL = 0, armR = 0, armZ = 0.28, eyesClosed = false, earDroop = 0;
+  if (c.state === 'walk' || c.state === 'leave'){
+    const s = Math.sin(ph);
+    if (sneak && c.state === 'walk'){
+      legA = s * 1.0; bodyY = -0.12 + Math.abs(Math.cos(ph)) * 0.09; bodyRX = 0.42; bodyRZ = Math.sin(ph) * 0.12;
+      armL = -1.9 + Math.sin(ph) * 0.2; armR = -1.9 - Math.sin(ph) * 0.2; armZ = -0.1; headRX = -0.3;
+    } else {
+      legA = s * 0.6; bodyY = Math.abs(s) * 0.045; bodyRZ = s * 0.05;
+      armL = -s * 0.5; armR = s * 0.5;
+      if (c.state === 'leave'){
+        if (c.mood === 'busted' || c.mood === 'flee'){ legA = s * 1.0; armL = -2.5 + s * 0.6; armR = c.mood === 'flee' ? -0.4 : -2.5 - s * 0.6; bodyRX = 0.25; }
+        if (c.mood === 'sad'){ headRX = 0.45; earDroop = 0.7; armL *= 0.3; armR *= 0.3; bodyRX = 0.12; }
+        if (c.mood === 'happy'){ bodyY += Math.abs(Math.sin(ph * 0.5)) * 0.08; headRZ = Math.sin(ph * 0.5) * 0.15; }
+      }
+    }
+  } else if (c.state === 'rub'){
+    const k = Math.sin(c.rubT * 4.2);
+    bodyRZ = -0.22 - Math.abs(k) * 0.12; headRZ = -0.38; headRX = 0.1; headRY = -0.25;
+    bodyY = Math.abs(Math.sin(c.rubT * 8.4)) * 0.03;
+    if (!c.thief){ eyesClosed = true; armL = -0.3; armR = -0.3; }
+    else {
+      armL = -0.2;
+      const r = c.rubT / c.rubDur;
+      armR = r > 0.55 ? -1.2 - (r - 0.55) * 2 : -0.2;   // 手がそろそろ伸びる
+    }
+  }
+  if (c.hopT > 0){ bodyY += Math.sin((1 - c.hopT / 0.35) * Math.PI) * 0.35; earDroop = c.mood === 'sad' ? 0.7 : -0.2; }
+  B.position.y = bodyY; B.rotation.x = bodyRX; B.rotation.z = bodyRZ;
+  c.legs[0].rotation.x = legA; c.legs[1].rotation.x = -legA;
+  c.arms[0].rotation.x = armL; c.arms[1].rotation.x = armR;
+  c.arms[0].rotation.z = -armZ; c.arms[1].rotation.z = armZ;
+  // キョロキョロ
+  let px = 0;
+  if (c.tell === 'shifty' && c.state === 'walk'){
+    c.lookT -= dt;
+    if (c.lookT <= 0){ c.look = c.look > 0 ? -1 : 1; if (Math.random() < 0.25) c.look = 0; c.lookT = rand(0.28, 0.5); }
+    headRY += c.look * 0.75; px = c.look * 0.022;
+  } else if (c.thief && c.state === 'rub'){ px = Math.sin(t * 3) * 0.012; }
+  H.rotation.set(headRX, headRY, headRZ);
+  c.pupils.forEach((p, i) => { p.position.x = (i ? 0.11 : -0.11) + px; p.scale.y = eyesClosed ? 0.12 : 1; p.position.y = eyesClosed ? -0.005 : 0.02; });
+  c.eyes.forEach(e => { e.scale.y = eyesClosed ? 0.012 : 0.085; });
+  c.ears.forEach((e, i) => { const s = i ? 1 : -1; e.rotation.z = -s * (0.32 + earDroop); e.rotation.x = earDroop * 0.6; });
+  // しっぽ
+  const down = c.tell === 'tail' || (c.state === 'leave' && c.mood === 'sad');
+  const sway = c.state === 'rub' ? 0.14 : 0.09;
+  const bx = 0, by = 0.42, bz = -0.21;
+  for (let i = 0; i < c.tail.length; i++){
+    const s = (i + 1) / c.tail.length;
+    let x, y, z;
+    if (down){
+      x = Math.sin(t * 2.2 + s * 2) * 0.03 * s; y = by - 0.36 * s + 0.05 * s * s; z = bz - 0.12 * s - 0.12 * s * s;
+    } else {
+      x = Math.sin(t * 3 + s * 2.4) * sway * s; y = by + 0.98 * s; z = bz - 0.2 * Math.sin(s * Math.PI * 0.8) + 0.16 * s * s * s;
+    }
+    c.tail[i].position.set(bx + x, Math.max(0.05, y), z);
+  }
+}
+
+/* ---------- プレイヤーの動き ---------- */
+function updatePlayer(dt){
+  if (P.lookT > 0) P.lookT -= dt; else P.yawT = 0;
+  const d = Math.atan2(Math.sin(P.yawT - P.yaw), Math.cos(P.yawT - P.yaw));
+  P.yaw += d * Math.min(1, dt * 8);
+  player.rotation.y = P.yaw;
+  if (P.shooT > 0) P.shooT -= dt;
+  const k = P.shooT > 0 ? Math.sin(Math.min(1, (0.55 - P.shooT) / 0.12) * Math.PI / 2) : 0;
+  P.armR.rotation.x = -k * 2.0 + (P.shooT > 0 ? Math.sin(P.shooT * 40) * 0.25 : 0);
+  P.armL.rotation.x = Math.sin(performance.now() / 900) * 0.04;
+}
+
+/* ---------- 入力 ---------- */
+function pickCat(clientX, clientY, onlyRub){
+  const r = cv.getBoundingClientRect();
+  const x = clientX - r.left, y = clientY - r.top, W = r.width, H = r.height;
+  let bestC = null, bestD = 1e9;
+  for (const c of cats){
+    if (c.state !== 'rub' && (onlyRub || c.state !== 'walk')) continue;
+    projV.set(c.g.position.x, 0.62, c.g.position.z).project(camera);
+    const cx = (projV.x * 0.5 + 0.5) * W, cy = (-projV.y * 0.5 + 0.5) * H;
+    projV.set(c.g.position.x, 1.3, c.g.position.z).project(camera);
+    const ty = (-projV.y * 0.5 + 0.5) * H;
+    const rad = Math.max(30, Math.abs(cy - ty) * 0.95) + 14;
+    const dd = Math.hypot(x - cx, (y - cy) * 0.85);
+    if (dd < rad && dd < bestD){ bestD = dd; bestC = c; }
+  }
+  return bestC;
+}
+// タップ(ほとんど動かさずに離す)=「シッ！」、なぞる=スリスリ中の猫をなでなで
+let stroke = null;
+const PET_DIST = 45;   // これだけなぞるごとに1回なでる(px)
+cv.addEventListener('pointerdown', e => {
+  if (mode !== 'play' || paused) return;
+  e.preventDefault();
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  stroke = { id:e.pointerId, x:e.clientX, y:e.clientY, t:performance.now(), moved:0, cat:pickCat(e.clientX, e.clientY) };
+});
+cv.addEventListener('pointermove', e => {
+  if (!stroke || stroke.id !== e.pointerId || mode !== 'play' || paused) return;
+  const dx = e.clientX - stroke.x, dy = e.clientY - stroke.y, d = Math.hypot(dx, dy);
+  const n = Math.max(1, Math.ceil(d / 10));
+  for (let k = 1; k <= n; k++){
+    const px = stroke.x + dx * k / n, py = stroke.y + dy * k / n, seg = d / n;
+    stroke.moved += seg;
+    if (stroke.moved < 14) continue;
+    const c = pickCat(px, py, true);
+    if (c){ c.strokeAcc = (c.strokeAcc || 0) + seg; if (c.strokeAcc >= PET_DIST){ c.strokeAcc -= PET_DIST; petCat(c); } }
+  }
+  stroke.x = e.clientX; stroke.y = e.clientY;
+});
+function endStroke(e){
+  if (!stroke || (e && e.pointerId !== stroke.id)) return;
+  const st = stroke; stroke = null;
+  if (e && e.type === 'pointerup' && st.moved < 14 && performance.now() - st.t < 450 && st.cat && mode === 'play' && !paused) tapCat(st.cat);
+}
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cv.addEventListener(ev, endStroke));
+
+/* ---------- 音 ---------- */
+let AC = null, master = null, noiseBuf = null, bgmNext = 0, bgmStep = 0;
+let unmuteEl = null;
+function silentWav(){            // 8kHz・8bit・0.1秒の無音
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockIOS(){            // スタート・再開のタップの中で呼ぶ(マナーモードでも鳴るように)
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try {
+    if (!unmuteEl){ unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true;
+      unmuteEl.setAttribute('playsinline',''); unmuteEl.setAttribute('x-webkit-airplay','deny'); }
+    const p = unmuteEl.play(); if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+function stopUnlock(){ try { if (unmuteEl) unmuteEl.pause(); } catch (e) {} }
+function initAudio(force){
+  if (AC && force){
+    const old = AC, oldMaster = master;
+    try { oldMaster.gain.setTargetAtTime(0, old.currentTime, 0.01); } catch (e) {}
+    setTimeout(() => { try { old.close().catch(() => {}); } catch (e) {} }, 80);
+    AC = null;
+  }
+  else if (AC){ if (AC.state === 'closed') AC = null; else { if (AC.state === 'suspended') AC.resume(); return; } }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);
+    const lim = AC.createDynamicsCompressor();
+    lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.2;
+    master = AC.createGain(); master.gain.value = 0.7; master.connect(lim); lim.connect(AC.destination);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * 1, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    bgmNext = 0;
+  } catch (e) { AC = null; }
+}
+function sfxOK(){ return AC && soundOn && mode === 'play' && !paused; }
+function env(g, t, a, peak, dur){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); }
+function tone(type, f0, f1, dur, vol, delay){
+  if (!sfxOK()) return;
+  const t = AC.currentTime + (delay || 0);
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  env(g, t, 0.01, vol, dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(dur, ftype, freq, vol, delay, q){
+  if (!sfxOK()) return;
+  const t = AC.currentTime + (delay || 0);
+  const s = AC.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+  const f = AC.createBiquadFilter(); f.type = ftype; f.frequency.value = freq; f.Q.value = q || 1;
+  const g = AC.createGain(); env(g, t, Math.min(0.004, dur * 0.3), vol, dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+  return { f, g, t };
+}
+function meow(p, sad){
+  if (!sfxOK()) return;
+  const t = AC.currentTime, dur = sad ? 0.62 : 0.42;
+  const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
+  o.type = 'sawtooth'; o2.type = 'triangle';
+  const a = 560 * p, b = (sad ? 640 : 860) * p, e = (sad ? 330 : 480) * p;
+  for (const osc of [o, o2]){ osc.frequency.setValueAtTime(a, t); osc.frequency.exponentialRampToValueAtTime(b, t + dur * 0.35); osc.frequency.exponentialRampToValueAtTime(e, t + dur); }
+  o2.detune.value = 8;
+  f.type = 'bandpass'; f.Q.value = 2.2; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(2200, t + dur * 0.35); f.frequency.exponentialRampToValueAtTime(800, t + dur);
+  env(g, t, 0.05, 0.16, dur);
+  o.connect(f); o2.connect(f); f.connect(g); g.connect(master);
+  o.start(t); o2.start(t); o.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+}
+function purr(){
+  if (!sfxOK()) return;
+  const t = AC.currentTime, dur = 1.4;
+  const s = AC.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+  const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 180;
+  const g = AC.createGain(); g.gain.value = 0;
+  const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = 24; lg.gain.value = 0.18;
+  lfo.connect(lg); lg.connect(g.gain);
+  const og = AC.createGain(); env(og, t, 0.15, 0.9, dur);
+  s.connect(f); f.connect(g); g.connect(og); og.connect(master);
+  s.start(t); lfo.start(t); s.stop(t + dur); lfo.stop(t + dur);
+}
+const SFX_GAP = { meow:0.12, purr:0.5, pet:0.06, shoo:0.06, busted:0.1, steal:0.15, sad:0.12 }, sfxLast = {};
+function sfx(k, p){
+  if (!sfxOK()) return;
+  const now = performance.now() / 1000, gap = SFX_GAP[k] == null ? 0.05 : SFX_GAP[k];
+  if (sfxLast[k] != null && now - sfxLast[k] < gap) return;   // 同じ音が同じ瞬間に重ならないように
+  sfxLast[k] = now;
+  try {
+    if (k === 'meow') meow(p || 1);
+    else if (k === 'sad') meow(0.8, true);
+    else if (k === 'purr') purr();
+    else if (k === 'shoo') noise(0.22, 'highpass', 3800, 0.22);
+    else if (k === 'pet'){ tone('sine', 700, 1100, 0.12, 0.12); tone('sine', 1100, 1400, 0.1, 0.07, 0.07); }
+    else if (k === 'busted'){ [660, 880, 1175].forEach((f, i) => tone('triangle', f, f, 0.14, 0.12, i * 0.07)); setTimeout(() => sfxOK() && meow(1.4), 120); }
+    else if (k === 'steal'){ [1568, 1319, 1047, 784].forEach((f, i) => tone('square', f, f * 0.98, 0.09, 0.05, i * 0.08)); tone('sine', 220, 110, 0.4, 0.12, 0.3); }
+    else if (k === 'news'){ tone('sine', 784, 784, 0.18, 0.1); tone('sine', 988, 988, 0.18, 0.1, 0.18); tone('sine', 1175, 1175, 0.3, 0.1, 0.36); }
+    else if (k === 'end'){ [784, 659, 523, 392].forEach((f, i) => tone('triangle', f, f, 0.3, 0.1, i * 0.18)); }
+  } catch (e) {}
+}
+const CHORDS = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]];
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function bgm(){
+  if (!sfxOK()){ bgmNext = 0; return; }
+  if (!bgmNext || bgmNext < AC.currentTime) { bgmNext = AC.currentTime + 0.05; }
+  while (bgmNext < AC.currentTime + 0.2){
+    const ch = CHORDS[((bgmStep / 8) | 0) % 4], st = bgmStep % 8, d = bgmNext - AC.currentTime;
+    const evening = clamp(S.t / DAY, 0, 1);
+    if (st === 0 || st === 4) tone('sine', mtof(ch[0] - 24), mtof(ch[0] - 24), 0.5, 0.07, d);
+    if (st % 2 === 0 || Math.random() < 0.35){
+      const n = ch[(Math.random() * 3) | 0] + (Math.random() < 0.5 ? 12 : 0);
+      tone('triangle', mtof(n), mtof(n), 0.22, 0.035 * (1 - evening * 0.3), d);
+    }
+    bgmStep++; bgmNext += 0.26;
+  }
+}
+
+/* ---------- 画面 ---------- */
+const titleOv = $('titleOv'), resultOv = $('resultOv'), pauseOv = $('pauseOv');
+function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text){
+  el.href = shareHref(text);
+  if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+function refreshHome(){
+  const on = (mode === 'title' || mode === 'result') && !paused;
+  const a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden';
+  a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+}
+function show(m){
+  mode = m;
+  titleOv.hidden = m !== 'title';
+  resultOv.hidden = m !== 'result';
+  const play = m === 'play';
+  $('pill').style.visibility = play ? '' : 'hidden';
+  $('pauseBtn').style.visibility = play ? '' : 'hidden';
+  $('wanted').style.visibility = play ? '' : 'hidden';
+  $('combo').style.visibility = 'hidden';
+  if (!play){ $('toast').classList.remove('on'); }
+  refreshHome();
+  if (m === 'title'){
+    $('bestLine').textContent = best ? '自己ベスト ' + best + '点' : '';
+    setShare($('shareTitle'), 'かわいい猫ちゃん達がスリスリしてくれる癒しの町「スリタウン」。でも、スリが混ざってる…');
+  }
+  fitAll();
+}
+function sndIcon(){
+  const on = soundOn;
+  $('sndBtn').innerHTML = on
+    ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  $('pSndBtn').textContent = '音:' + (on ? 'ON' : 'OFF');
+}
+function toggleSound(){
+  soundOn = !soundOn; lsSet(LS.snd, soundOn ? '1' : '0'); sndIcon();
+  if (soundOn) initAudio(false);
+}
+$('sndBtn').addEventListener('click', toggleSound);
+$('pSndBtn').addEventListener('click', () => { toggleSound(); fitAll(); });
+
+let toastTimer = null;
+function toast(html, sec){
+  const t = $('toast'); t.innerHTML = html; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), (sec || 3.4) * 1000);
+}
+function renderWanted(newKey){
+  const w = $('wantedIn');
+  w.innerHTML = '<span class="h">手配中のスリ</span>' + S.unlocked.map(k => `<span class="c${k === newKey ? ' new' : ''}">${TELLS[k].short}</span>`).join('');
+}
+function flashWallet(){ const w = $('hW'); w.classList.remove('hit'); void w.offsetWidth; w.classList.add('hit'); }
+
+function updateHUD(){
+  const left = Math.max(0, Math.ceil(DAY - S.t));
+  $('hT').textContent = '🕐' + left;
+  $('hH').textContent = '♥' + S.heal;
+  $('hW').textContent = '👛' + yen(S.money);
+  const cb = $('combo');
+  if (S.combo >= 2){ cb.textContent = S.combo + ' 連続！'; cb.style.visibility = mode === 'play' ? '' : 'hidden'; }
+  else cb.style.visibility = 'hidden';
+}
+let hudKey = '';
+function fitHUD(){
+  const pill = $('pillIn'), box = $('pill');
+  pill.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(pill).fontSize) || 15, n = 0;
+  while (n++ < 12 && fs > 9 && (pill.scrollWidth > box.clientWidth || pill.scrollWidth > pill.clientWidth + 1)){ fs -= 1; pill.style.fontSize = fs + 'px'; }
+}
+function fitBtns(){
+  document.querySelectorAll('.rgrid>*').forEach(b => {
+    if (!b.offsetParent) return;
+    b.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 16, k = 0;
+    while (k++ < 8 && fs > 10 && b.scrollWidth > b.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+function fitAll(){ fitHUD(); fitBtns(); }
+window.addEventListener('load', () => requestAnimationFrame(fitAll));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitAll));
+setInterval(() => { if (mode !== 'play' || paused) fitBtns(); }, 1500);
+
+function start(){
+  initAudio(true); unlockIOS();
+  clearCats();
+  labels.splice(0).forEach(l => l.el.remove());
+  Object.assign(S, { t:0, heal:0, money:START_MONEY, combo:0, maxCombo:0, rubs:0, caught:0, stolen:0, shooedNice:0, pets:0,
+    spawnT:0.6, spawnN:0, unlocked:[], broke:false, endT:-1, hinted:false });
+  paused = false; pauseOv.hidden = true;
+  P.yaw = 0; P.yawT = 0; P.shooT = 0; P.lookT = 0;
+  hudKey = '';
+  show('play');
+  unlockTells(true);
+  updateHUD(); fitHUD();
+}
+function unlockTells(first){
+  for (const k of TELL_ORDER){
+    if (S.unlocked.includes(k) || S.t < TELLS[k].at) continue;
+    S.unlocked.push(k);
+    renderWanted(k);
+    toast('📢 町内放送：' + TELLS[k].long, first ? 4 : 3.6);
+    if (!first) sfx('news');
+  }
+}
+function rankOf(score){
+  if (score >= 1500) return '猫まみれ聖人';
+  if (score >= 1100) return 'スリタウン名誉町民';
+  if (score >= 750) return '猫たらし';
+  if (score >= 450) return 'スリタウン町民';
+  if (score >= 200) return '猫好き見習い';
+  return '通りすがりの人';
+}
+function finish(){
+  const score = S.heal + Math.floor(S.money / 100);
+  const isBest = score > best;
+  if (isBest){ best = score; lsSet(LS.best, String(best)); }
+  $('rTitle').textContent = S.broke ? '財布がスッカラカン…' : '夕方になった';
+  $('rSub').textContent = S.broke ? 'スリにやられた。でも猫はかわいかった。' : '今日もたくさんスリスリされた。';
+  $('rScore').textContent = score;
+  $('rNew').hidden = !isBest;
+  const rank = rankOf(score);
+  $('rRank').textContent = '称号「' + rank + '」';
+  const rows = [
+    ['癒し♥', S.heal], ['残った財布', yen(S.money) + '(+' + Math.floor(S.money / 100) + '点)'],
+    ['スリスリされた', S.rubs + '回'], ['見破ったスリ', S.caught + '匹'],
+    ['盗まれた', S.stolen + '回'], ['しょんぼりさせた', S.shooedNice + '匹'], ['最大連続', S.maxCombo]
+  ];
+  $('rRows').innerHTML = rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  setShare($('shareResult'), `スリタウンで${score}点！称号「${rank}」。スリスリ${S.rubs}回・スリを${S.caught}匹見破った・残金${yen(S.money)}`);
+  sfx('end');
+  setTimeout(stopUnlock, 1500);
+  show('result');
+}
+function backToTitle(){
+  paused = false; pauseOv.hidden = true; stopUnlock();
+  clearCats();
+  labels.splice(0).forEach(l => l.el.remove());
+  S.t = 0; S.spawnT = 0.5;
+  show('title');
+}
+$('startBtn').addEventListener('click', start);
+$('againBtn').addEventListener('click', start);
+$('toTitleBtn').addEventListener('click', backToTitle);
+
+/* 一時停止 */
+function openPause(){
+  if (mode !== 'play' || paused) return;
+  paused = true; pauseOv.hidden = false; stopUnlock();
+  $('pStat').textContent = `残り${Math.max(0, Math.ceil(DAY - S.t))}秒 ・ 癒し♥${S.heal} ・ 財布${yen(S.money)}`;
+  $('pTells').innerHTML = '手配中のスリ：' + S.unlocked.map(k => `<span>${TELLS[k].short}</span>`).join('');
+  setShare($('sharePause'), `スリタウンで猫にスリスリされ中(残り${Math.max(0, Math.ceil(DAY - S.t))}秒・癒し♥${S.heal}・財布${yen(S.money)})`);
+  refreshHome(); sndIcon();
+  requestAnimationFrame(fitBtns);
+}
+function closePause(){
+  if (!paused) return;
+  paused = false; pauseOv.hidden = true; disarmAll(); refreshHome();
+  initAudio(false); unlockIOS();
+}
+$('pauseBtn').addEventListener('click', openPause);
+$('resumeBtn').addEventListener('click', closePause);
+function twoStep(btn, label, act){
+  const o = { armed:false, timer:null };
+  const disarm = () => { o.armed = false; clearTimeout(o.timer); btn.textContent = label; btn.classList.remove('danger'); fitBtns(); };
+  btn.addEventListener('click', () => {
+    if (!o.armed){ o.armed = true; btn.textContent = '本当に？(もう一度)'; btn.classList.add('danger'); clearTimeout(o.timer); o.timer = setTimeout(disarm, 3000); fitBtns(); return; }
+    disarm(); act();
+  });
+  return disarm;
+}
+const disarms = [
+  twoStep($('pTitleBtn'), 'タイトルへ', backToTitle),
+  twoStep($('pHomeBtn'), 'サイトのトップへ', () => { location.href = '/'; })
+];
+function disarmAll(){ disarms.forEach(d => d()); }
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox','radio','button','range'].includes(t.type))) return;
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P'){ if (mode === 'play'){ paused ? closePause() : openPause(); } }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && mode === 'play') openPause();
+  if (!document.hidden) initAudio(false);
+});
+
+/* ---------- 画面サイズ ---------- */
+let needLayout = true;
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const ray = new THREE.Raycaster();
+function groundAt(nx, ny){
+  ray.setFromCamera({ x:nx, y:ny }, camera);
+  const p = new THREE.Vector3();
+  return ray.ray.intersectPlane(groundPlane, p) ? p : null;
+}
+function layout(){
+  const w = stageEl.clientWidth, h = stageEl.clientHeight;
+  if (w < 1 || h < 1) return false;
+  renderer.setSize(w, h, false);
+  const a = w / h;
+  camera.aspect = a;
+  const d = 10.8 * Math.pow(Math.max(1, 1.1 / a), 0.38);
+  const tilt = 55 * Math.PI / 180;
+  camera.position.set(0, d * Math.sin(tilt), d * Math.cos(tilt) + 0.4);
+  camera.lookAt(0, 0.7, 0.4);
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
+  const r = groundAt(1, 0), b = groundAt(0, -0.82), tp = groundAt(0, 0.86);
+  VIEW.rx = (r ? Math.abs(r.x) : 6) + 0.9;
+  VIEW.rzBot = clamp((b ? b.z : 6) + 0.6, 3, 14);
+  VIEW.rzTop = clamp((tp ? -tp.z : 8) + 0.6, 4, 15);
+  needLayout = false;
+  return true;
+}
+new ResizeObserver(() => { needLayout = true; fitAll(); }).observe(stageEl);
+window.addEventListener('resize', () => { needLayout = true; });
+
+/* ---------- ループ ---------- */
+function update(dt){
+  if (mode === 'play'){
+    S.t += dt;
+    unlockTells(false);
+    if (S.endT > 0){ S.endT -= dt; if (S.endT <= 0){ finish(); return; } }
+    else if (S.t >= DAY){ S.t = DAY; finish(); return; }
+  }
+  // 出てくる
+  S.spawnT -= dt;
+  const p = mode === 'play' ? clamp(S.t / DAY, 0, 1) : 0;
+  const active = cats.filter(c => c.state === 'walk' || c.state === 'rub').length;
+  const maxA = mode === 'play' ? Math.round(lerp(4, 9, p)) : 3;
+  if (S.spawnT <= 0 && !(mode === 'play' && S.endT > 0)){
+    if (active < maxA){
+      let force = null;
+      if (mode === 'play' && S.spawnN === 0) force = false;
+      if (mode === 'play' && S.spawnN === 1) force = true;
+      spawnCat(force);
+    }
+    S.spawnT = (mode === 'play' ? lerp(2.0, 0.85, p) : 2.4) * rand(0.75, 1.25);
+  }
+  for (let i = cats.length - 1; i >= 0; i--){
+    const c = cats[i];
+    updateCat(c, dt);
+    if (c.done) removeCat(c);
+  }
+  updatePlayer(dt);
+  // 夕方
+  const ev = mode === 'play' ? Math.pow(clamp(S.t / DAY, 0, 1), 1.3) : mode === 'result' ? (S.broke ? Math.pow(clamp(S.t / DAY, 0, 1), 1.3) : 1) : 0.12;
+  scene.background.copy(SKY_NOON).lerp(SKY_EVE, ev);
+  scene.fog.color.copy(scene.background);
+  sun.color.copy(SUN_NOON).lerp(SUN_EVE, ev);
+  hemi.intensity = 0.78 - ev * 0.12;
+  if (mode === 'play'){
+    updateHUD();
+    const key = $('hT').textContent + $('hH').textContent + $('hW').textContent;
+    if (key.length !== hudKey.length){ hudKey = key; fitHUD(); }
+    bgm();
+  }
+}
+let last = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (stageEl.clientWidth < 1 || stageEl.clientHeight < 1) return;
+  if (needLayout && !layout()) return;
+  try {
+    if (!paused) update(dt);
+    drawLabels(paused ? 0 : dt);
+    renderer.render(scene, camera);
+  } catch (e) { console.error(e); }
+}
+
+sndIcon();
+show('title');
+S.spawnT = 0.3;
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
