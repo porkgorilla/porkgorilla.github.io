@@ -236,19 +236,25 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     └── suritown.html
 ```
 
-`theme.css` / `site.js` / `favicon.svg` はルート直下に置き、各作品ページからは絶対パス(`/theme.css` など)で読み込みます。404.html も GitHub Pages の仕様上ルート直下が必須です。
+`theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
 
 ### 作品を追加するとき
 
-1. `works/新しい作品.html` を作る。`<head>` に次を入れる:
+1. `works/新しい作品.html` を作る。`<head>` には、全作品で次を入れる:
    ```html
    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+   ```
+   あわせて Google アナリティクス(GA4)のタグ(`G-MBT4300J0L`)も各ページの `<head>` に入れる(共通ファイルはなく、ページごとに書く)。
+2. 定番ゲーム・定番ツール・語学アプリのように、サイト共通の見た目を使う作品は、さらに次の2つを入れる。アプリ百景の作品のように自前のデザインで作る作品には入れない。
+   ```html
    <link rel="stylesheet" href="/theme.css">
    ```
-   `</body>` の直前に `<script src="/site.js"></script>` を入れる。
-2. `site.js` の `SITE_WORKS` に1行追加する(`href` は `/works/新しい作品.html`)。トップページの一覧に自動で並ぶ。
-3. `tags` で載せるまとめページが決まる。`'CLASSIC'` → `/classic/`、`'TOOL'` → `/tools/`、`'LANGUAGE'` → `/language/`、`'APP'`(定番以外のゲーム・アプリ) → `/apps/`(アプリ百景)。トップには各ページへの入口カードだけが並ぶ。定番以外の作品には `og: '/assets/og-xxx.jpg'` を付けると OGP 画像つきのカードになる。
-4. `index.html` の LOG に更新内容を書く。
+   `</body>` の直前に `<script src="/site.js"></script>`(共通のヘッダー・フッターが入る)。
+3. OGP 画像(1200×630)を `assets/og-新しい作品.jpg` に置き、ページの `og:image` から絶対 URL で指す。
+4. `site.js` の `SITE_WORKS` に1行追加する(`href` は `/works/新しい作品.html`)。`date: 'YYYY-MM-DD'` に公開日を書くと、そこから14日間は自動で NEW が付く。
+5. `tags` で載せるまとめページが決まる。`'CLASSIC'` → `/classic/`、`'TOOL'` → `/tools/`、`'LANGUAGE'` → `/language/`、`'APP'`(定番以外のゲーム・アプリ) → `/apps/`(アプリ百景)。トップには各ページへの入口カードだけが並ぶ。定番以外の作品には `og: '/assets/og-xxx.jpg'` を付けると OGP 画像つきのカードになる。
+6. この README の Works の表とファイル一覧に1行ずつ足す。
+7. `index.html` の LOG には、特に決めたときだけ書く(作品の追加ごとには書かない)。
 
 ## ローカルで確認する
 
