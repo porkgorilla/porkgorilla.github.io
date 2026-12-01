@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ログアウトはこちら 〜楽園崩壊〜 | porkgorilla://</title>
+<meta name="description" content="崩壊していくVR空間で、ローポリの住人たちを出口へ誘導するゲーム">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ログアウトはこちら 〜楽園崩壊〜">
+<meta property="og:description" content="崩壊していくVR空間で、ローポリの住人たちを出口へ誘導するゲーム">
+<meta property="og:url" content="https://porkgorilla.com/works/logoutkochira.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-logoutkochira.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ログアウトはこちら 〜楽園崩壊〜">
+<meta name="twitter:description" content="崩壊していくVR空間で、ローポリの住人たちを出口へ誘導するゲーム">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-logoutkochira.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#05060c;--ink:#e6f7ff;--sub:#7f93a8;--cyan:#2fe6ff;--green:#3dff8a;--red:#ff4d6d;--panel:rgba(8,14,28,.92);--line:rgba(47,230,255,.35)}
+html{height:100%;box-sizing:border-box;background:var(--bg)}
+body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:absolute;inset:0;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scan{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#stage.glitch{animation:gl .28s steps(2) 1}
+@keyframes gl{0%{transform:translate(3px,-2px);filter:hue-rotate(80deg) saturate(2)}50%{transform:translate(-4px,2px);filter:hue-rotate(-60deg)}100%{transform:none;filter:none}}
+.dot{font-family:"DotGothic16",ui-monospace,monospace}
+
+#top{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:8px;padding:0 10px;z-index:6;pointer-events:none}
+#top>*{pointer-events:auto}
+.home{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.home:hover{color:var(--ink)}
+#pill{flex:1;min-width:0;display:flex;justify-content:center;pointer-events:none}
+#hud{display:inline-flex;gap:.7em;align-items:center;white-space:nowrap;overflow:hidden;max-width:100%;
+  padding:6px 12px;border-radius:999px;background:rgba(4,8,18,.78);border:1px solid var(--line);font-size:15px;visibility:hidden}
+#hud b{font-weight:400;color:var(--green)}
+#hud .lost{color:var(--red)}
+#hud .col{color:#ffd166}
+#hud.bump b{animation:bp .35s}
+@keyframes bp{40%{color:#fff;text-shadow:0 0 8px var(--green)}}
+.ib{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;
+  background:rgba(4,8,18,.7);border:1px solid var(--line);color:var(--ink);cursor:pointer;padding:0}
+.ib svg{width:20px;height:20px;display:block}
+
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+  padding:62px 14px 14px}
+.ov.dim{background:rgba(3,5,12,.55)}
+.card{margin-top:auto;flex-shrink:0;width:100%;max-width:460px;background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:18px 18px 14px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 10px 40px rgba(0,0,0,.5)}
+.card.mid{margin-block:auto}
+.card h1{font-family:"DotGothic16",ui-monospace,monospace;font-weight:400;font-size:min(34px,8.2vw);white-space:nowrap;margin:0 0 4px;letter-spacing:.06em;color:var(--green);
+  text-shadow:2px 0 0 rgba(255,77,109,.6),-2px 0 0 rgba(47,230,255,.6)}
+.card h2{font-family:"DotGothic16",ui-monospace,monospace;font-weight:400;font-size:26px;margin:0 0 6px;color:var(--green)}
+.card p{margin:6px 0;font-size:14px;line-height:1.6;color:#c9dbe8}
+.card .how{font-size:13px;color:var(--sub);line-height:1.6;margin:8px 0 12px}
+.card .how b{color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2>*{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-align:center}
+.grid2>.wide{grid-column:1 / -1}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;border:0;cursor:pointer;font-size:16px;font-weight:700;
+  background:var(--green);color:#04210f;box-shadow:0 0 18px rgba(61,255,138,.35);text-decoration:none;font-family:inherit;padding:0 10px}
+.go.ghost{background:transparent;color:var(--green);box-shadow:none;border:2px solid rgba(61,255,138,.55)}
+.go.ghost:hover{background:rgba(61,255,138,.1)}
+.go.x{background:#0b0f18;color:#fff;border:1px solid #3a4658;box-shadow:none}
+.go.danger{background:var(--red)!important;color:#fff!important;border-color:var(--red)!important}
+.card .sub{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:800;font-size:20px;letter-spacing:.18em;
+  color:#ffd6de;margin:-2px 0 8px;text-shadow:0 0 12px rgba(255,77,109,.55)}
+.stg{font-size:13px!important;margin:4px 0 0!important}
+.stg b{color:var(--ink)}
+.go.sm{min-height:40px;font-size:14px;background:transparent;box-shadow:none;border:2px solid currentColor}
+.go.sm.s-collapse{color:var(--green)}.go.sm.s-boss{color:#ff6b84}.go.sm.s-end{color:#ffd166}
+.go.end{background:#ffd166;color:#2a1a00;box-shadow:0 0 18px rgba(255,209,102,.35)}
+.go.boss{background:#ff4d6d;color:#fff;box-shadow:0 0 18px rgba(255,77,109,.35)}
+.credit{font-size:11px;color:#5e6f82;margin-top:12px;letter-spacing:.05em;text-align:center}
+.best{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
+.big{font-family:"DotGothic16",ui-monospace,monospace;font-size:52px;line-height:1.1;color:var(--ink);margin:4px 0}
+.big small{font-size:22px;color:var(--sub)}
+.rank{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--green);color:var(--green);font-size:14px;margin-bottom:6px}
+.rows{font-size:13px;color:var(--sub);margin:6px 0 12px;line-height:1.7}
+.rows span{color:var(--ink)}
+.acts{display:flex;flex-direction:column;gap:10px}
+#pauseOv{z-index:9;background:rgba(3,5,12,.7)}
+#bubs{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.bub{position:absolute;left:0;top:0;padding:4px 8px;border-radius:8px;background:#f4fbff;color:#0b1220;font-size:12px;font-weight:700;white-space:nowrap;
+  box-shadow:0 2px 0 rgba(0,0,0,.35);will-change:transform}
+.bub::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f4fbff}
+.bub.lag{background:#ff4d6d;color:#fff}.bub.lag::after{border-top-color:#ff4d6d}
+.pop{position:absolute;left:0;top:0;font-family:"DotGothic16",ui-monospace,monospace;font-size:22px;color:var(--green);white-space:nowrap;
+  text-shadow:2px 0 0 rgba(255,77,109,.7),-2px 0 0 rgba(47,230,255,.7),0 0 10px rgba(61,255,138,.6);animation:pop 1s ease-out forwards}
+.pop.huge{font-size:30px;color:#fff}
+@keyframes pop{0%{opacity:0;margin-top:10px}15%{opacity:1}100%{opacity:0;margin-top:-46px}}
+#nz{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;image-rendering:pixelated;mix-blend-mode:screen}
+#cut{position:absolute;inset:0;z-index:7;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;animation:cutin .5s steps(4) both}
+#cut .t{font-family:"DotGothic16",ui-monospace,monospace;font-size:min(28px,7vw);color:#fff;text-shadow:3px 0 0 rgba(255,77,109,.8),-3px 0 0 rgba(47,230,255,.8);animation:cutj .2s steps(2) infinite}
+#cut .s{font-family:ui-monospace,monospace;font-size:12px;color:#ff4d6d}
+@keyframes cutin{0%{opacity:0}100%{opacity:1}}
+@keyframes cutj{0%{transform:translate(1px,0)}50%{transform:translate(-2px,1px)}}
+#toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:4;pointer-events:none;padding:6px 14px;border-radius:999px;
+  background:rgba(4,8,18,.85);border:1px solid var(--line);font-size:14px;white-space:nowrap;opacity:0;transition:opacity .25s}
+#toast.show{opacity:1}
+#toast.warn{border-color:var(--red);color:#ffc2cc}
+#hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:4;pointer-events:none;font-size:12px;color:var(--sub);
+  background:rgba(4,8,18,.7);padding:5px 12px;border-radius:999px;white-space:nowrap;transition:opacity .6s}
+@media (max-height:560px) and (orientation:landscape){
+  .ov{padding-top:58px}
+  .card{padding:12px 16px 10px}
+  .card h1{font-size:26px}
+  .card .how{margin:4px 0 8px;font-size:12px}
+  .big{font-size:38px}
+  .result{max-width:680px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-content:center;align-items:center}
+  .result>h2,.result>.big,.result>.rows,.result>.rk{grid-column:1}
+  .result>.acts{grid-column:2;grid-row:1 / span 4}
+}
+@media (max-height:640px) and (orientation:portrait){ .result h2{font-size:22px;margin-bottom:2px} .big{font-size:40px} .rows{margin:4px 0 8px;font-size:12px} .result{padding:12px 14px 10px} .result .grid2{gap:8px} .result .go{min-height:42px} .result .go.sm{min-height:36px} }
+@media (max-height:560px) and (orientation:landscape){
+  .intro{display:none}
+  .tcard{max-width:760px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:center}
+  .tcard>h1,.tcard>p,.tcard>.how{grid-column:1}
+  .tcard>.tside{grid-column:2;grid-row:1 / span 4}
+  .tcard .grid2{grid-template-columns:minmax(0,1fr)}
+  .tcard .grid2>.wide{grid-column:auto}
+  .tcard .grid2 .go{min-height:42px}
+}
+@media (max-height:640px) and (orientation:portrait){
+  .tcard{display:flex;flex-direction:column}
+  .tcard>h1,.tcard>.sub{order:-2}
+  .tcard>.tside{order:-1;margin-bottom:6px}
+}
+@media (max-height:700px) and (orientation:portrait){ .intro{display:none} .card .how{margin:6px 0 10px} }
+@media (max-width:360px){ .grid2 .go{font-size:14px;padding:0 6px} .big{white-space:nowrap;font-size:40px} .big small{font-size:16px} }
+@media (max-width:420px){
+  #pill{position:absolute;left:0;right:0;top:52px;padding:0 10px;pointer-events:none}
+  #hud{font-size:13px;gap:.5em;padding:5px 10px}
+  #toast{top:94px}
+  .ov{padding-top:92px}
+}
+/* 低い画面(320×500 など)と横向きの詰め方。元の指定より後ろに置く(4章) */
+@media (max-height:560px) and (orientation:portrait){
+  .ov{padding-top:86px;padding-bottom:4px}
+  .result .go{min-height:38px} .result .go.sm{min-height:32px} .result .big{font-size:34px} .result .rows{margin:2px 0 6px}
+  #pauseOv .card{padding:12px 14px} #pauseOv h2{font-size:22px;margin:0} #pauseOv .grid2{gap:8px;margin-top:8px!important} #pauseOv .go{min-height:40px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  .tcard .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tcard .grid2>.wide{grid-column:1 / -1}
+  #pauseOv .card{padding:12px 16px;max-width:560px} #pauseOv h2{font-size:22px;margin:0} #pauseOv p{margin:2px 0}
+  #pauseOv .grid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px!important}
+  #pauseOv .grid2>.wide{grid-column:auto} #pauseOv .go{min-height:40px}
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<canvas id="nz"></canvas>
+<div id="scan"></div>
+<div id="bubs"></div>
+<div id="cut" hidden><div class="t" id="cutTxt">接続が切断されました</div><div class="s" id="cutSub">ERROR 0xDEADPOLY</div></div>
+<div id="toast"></div>
+<div id="hint" hidden>画面をタッチ(ドラッグ)した所へ誘導係が歩く</div>
+
+<div id="top">
+  <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+  <div id="pill"><div id="hud" class="dot"></div></div>
+  <button class="ib" id="sndBtn" aria-label="音"></button>
+  <button class="ib" id="pauseBtn" aria-label="一時停止" style="visibility:hidden"><svg viewBox="0 0 20 20"><rect x="4" y="3" width="4" height="14" rx="1" fill="currentColor"/><rect x="12" y="3" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+</div>
+
+<div class="ov" id="titleOv">
+  <div class="card tcard">
+    <h1>ログアウトはこちら</h1>
+    <p class="sub">〜楽園崩壊〜</p>
+    <p class="intro">VR空間が崩壊しはじめた。手も足もない人、レゴっぽい人、Tポーズのままの人……ローポリの住人たちを、空間の端に開く<b style="color:var(--green)">出口</b>へ連れていこう。</p>
+    <p class="stg"><b>① 崩壊</b>：床・ラグ・落下物を読んでルートを選ぶ。<br><b>② 暴走アバター</b>：バグで巨大化したアバターの腕と尻尾から逃げ回る。<br><b>③ サービス終了</b>：最後の駆け込みログインで大混雑。100人以上を引き連れて脱出。</p>
+    <div class="how">
+      <b>操作</b>：画面をタッチ(ドラッグ)した所へ誘導係が歩く。PCは矢印キー/WASDでも。<br>
+      <b>コツ</b>：近づいた住人は一列でついてくる。光る出口(定員あり)へ連れていけばログアウト。<b>ラグ</b>で巻き戻されることも。</div>
+    <div class="tside">
+    <div class="grid2">
+      <button class="go wide" id="startBtn">① 崩壊</button>
+      <button class="go boss" id="bossBtn">② 暴走アバター</button>
+      <button class="go end" id="endBtn">③ サービス終了</button>
+      <a class="go x wide" id="shareTitle" target="_blank" rel="noopener">Xでシェア</a>
+    </div>
+    <div class="best" id="bestTxt"></div>
+    <div class="credit">porkgorilla — 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="ov dim" id="resultOv" hidden>
+  <div class="card result">
+    <h2 id="resTitle">セッション終了</h2>
+    <div class="rk"><span class="rank" id="resRank"></span></div>
+    <div class="big"><span id="resNum">0</span><small> / <span id="resTot">30</span>人 ログアウト</small></div>
+    <div class="rows" id="resRows"></div>
+    <div class="acts">
+      <div class="grid2">
+        <button class="go" id="againBtn">もう一度</button>
+        <button class="go ghost" id="titleBtn">タイトルへ</button>
+        <button class="go sm" id="otherA"></button>
+        <button class="go sm" id="otherB"></button>
+        <a class="go x wide" id="shareRes" target="_blank" rel="noopener">Xでシェア</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="pauseOv" hidden>
+  <div class="card mid">
+    <h2>一時停止</h2>
+    <p id="pauseInfo"></p>
+    <div class="grid2" style="margin-top:12px">
+      <button class="go wide" id="resumeBtn">つづける</button>
+      <button class="go ghost" id="pSnd">音：ON</button>
+      <a class="go x" id="shareP" target="_blank" rel="noopener">Xでシェア</a>
+      <button class="go ghost wide" id="pTitle" data-label="タイトルへ">タイトルへ</button>
+      <button class="go ghost wide" id="pTop" data-label="サイトのトップへ">サイトのトップへ</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const GAME_NAME = 'ログアウトはこちら 〜楽園崩壊〜';
+const GAME_URL = 'https://porkgorilla.com/works/logoutkochira.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#ログアウトはこちら';
+const KEY = 'logoutkochira-';
+const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(KEY + k); localStorage.setItem(KEY + k, v); } catch (e) { return null; } };
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const pick = a => a[(Math.random() * a.length) | 0];
+
+// ---------------- three.js basics ----------------
+const stageEl = $('stage'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setClearColor(0x05060c);
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x05060c, 45, 120);
+const camera = new THREE.PerspectiveCamera(40, 1, .1, 400);
+scene.add(new THREE.HemisphereLight(0xcfe6ff, 0x2a1838, .8));
+const hemi = scene.children[0];
+const sun = new THREE.DirectionalLight(0xffffff, .7); sun.position.set(6, 14, 9); scene.add(sun);
+
+// 白＋透明度だけのぼかし(canvasのグラデーションは iPhone で色つきの粒が出る)
+const glowTex = (() => {
+  const n = 128, d = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const r = Math.hypot(x + .5 - n / 2, y + .5 - n / 2) / (n / 2);
+    const a = r >= 1 ? 0 : r < .25 ? 1 - r * 1.8 : .55 * Math.pow((1 - r) / .75, 2);
+    const i = (y * n + x) * 4; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(clamp(a, 0, 1) * 255);
+  }
+  const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat);
+  t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
+  return t;
+})();
+function canvasTex(w, h, draw, nearest) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); if (nearest) { t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; }
+  return t;
+}
+const tileTex = canvasTex(64, 64, (g) => {
+  g.fillStyle = '#0d1530'; g.fillRect(0, 0, 64, 64);
+  g.strokeStyle = 'rgba(47,230,255,.28)'; g.lineWidth = 1; g.beginPath(); g.moveTo(32, 4); g.lineTo(32, 60); g.moveTo(4, 32); g.lineTo(60, 32); g.stroke();
+  g.strokeStyle = '#2fe6ff'; g.lineWidth = 3; g.strokeRect(2, 2, 60, 60);
+});
+const missTex = canvasTex(4, 4, (g) => { for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.fillStyle = (x + y) % 2 ? '#000' : '#ff00dc'; g.fillRect(x, y, 1, 1); } }, true);
+const exitTex = canvasTex(256, 96, (g, w, h) => {
+  g.fillStyle = '#0a6b34'; g.fillRect(0, 0, w, h); g.strokeStyle = '#eaffef'; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10);
+  g.fillStyle = '#eaffef'; g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('EXIT', w / 2 - 22, h / 2 + 2);
+  g.beginPath(); g.moveTo(190, 30); g.lineTo(226, 48); g.lineTo(190, 66); g.closePath(); g.fill();
+});
+function exitSignTex(n) {
+  return canvasTex(256, 128, (g, w, h) => {
+    g.fillStyle = n > 0 ? '#0a6b34' : '#6b0a1e'; g.fillRect(0, 0, w, h); g.strokeStyle = '#eaffef'; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#eaffef'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 46px sans-serif'; g.fillText('EXIT', w / 2, 40);
+    g.font = 'bold 34px sans-serif'; g.fillText(n >= 999 ? 'ご自由に' : n > 0 ? `あと${n}人` : '満員', w / 2, 92);
+  });
+}
+const errTex = canvasTex(256, 144, (g, w, h) => {
+  g.fillStyle = '#d4d0c8'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#0a246a'; g.fillRect(0, 0, w, 26);
+  g.fillStyle = '#fff'; g.font = 'bold 15px sans-serif'; g.textBaseline = 'middle'; g.fillText('Error', 10, 13);
+  g.fillStyle = '#c0c0c0'; g.fillRect(w - 24, 4, 18, 18); g.fillStyle = '#000'; g.fillText('×', w - 20, 13);
+  g.fillStyle = '#e81123'; g.beginPath(); g.arc(40, 70, 18, 0, 7); g.fill();
+  g.fillStyle = '#fff'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText('×', 40, 71);
+  g.fillStyle = '#000'; g.font = '14px sans-serif'; g.textAlign = 'left';
+  g.fillText('世界が応答していません', 70, 62); g.fillText('0xDEADPOLY', 70, 84);
+  g.fillStyle = '#d4d0c8'; g.strokeStyle = '#000'; g.fillRect(150, 106, 80, 26); g.strokeRect(150, 106, 80, 26);
+  g.fillStyle = '#000'; g.textAlign = 'center'; g.fillText('OK', 190, 120);
+});
+
+const matCache = {};
+const M = c => { if (!matCache[c]) { matCache[c] = new THREE.MeshPhongMaterial({ color: c, flatShading: true, shininess: 10 }); matCache[c].userData.keep = true; } return matCache[c]; };
+const EYE = new THREE.MeshBasicMaterial({ color: 0x0b0b0b });
+const SHADOW = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .35, depthWrite: false });
+const shadowGeo = new THREE.CircleGeometry(.34, 10);
+EYE.userData.keep = SHADOW.userData.keep = true; shadowGeo.userData.keep = true;
+// 使い回す形・材質(userData.keep)は残し、それ以外を片付ける。テクスチャは使い回しが多いので、ここでは片付けない
+function disposeObj(o) {
+  o.traverse(n => {
+    if (n.geometry && !n.geometry.userData.keep) n.geometry.dispose();
+    if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(m => { if (!m.userData.keep) m.dispose(); });
+  });
+}
+function disposePortal(p) { try { p.sign.material.map.dispose(); } catch (e) {} disposeObj(p.g); }
+
+// ---------------- 背景(壊れかけの空) ----------------
+const sky = new THREE.Group(); scene.add(sky);
+{
+  const dome = new THREE.Mesh(new THREE.IcosahedronGeometry(120, 1), new THREE.MeshBasicMaterial({ color: 0x173055, wireframe: true, fog: false }));
+  sky.add(dome);
+  for (let k = 0; k < 40; k++) {
+    const s = rand(.6, 3.2);
+    const m = new THREE.Mesh(pick([new THREE.TetrahedronGeometry(s), new THREE.OctahedronGeometry(s), new THREE.BoxGeometry(s, s, s)]),
+      new THREE.MeshBasicMaterial({ color: pick([0x2fe6ff, 0xff4d6d, 0x3dff8a, 0xb388ff]), wireframe: true }));
+    const a = rand(0, 6.28), r = rand(26, 60);
+    m.position.set(Math.cos(a) * r, rand(-30, 25), Math.sin(a) * r - 10);
+    m.userData.spin = rand(-.5, .5); sky.add(m);
+  }
+}
+
+// ---------------- 床 ----------------
+const N = 11, S = 1.55, HALF = (N - 1) / 2;
+let END_T = 150;
+const tileGeo = new THREE.BoxGeometry(S * .96, .3, S * .96); tileGeo.userData.keep = true;
+const tiles = [];
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  const m = new THREE.Mesh(tileGeo, new THREE.MeshLambertMaterial({ map: tileTex, color: 0xffffff }));
+  scene.add(m);
+  tiles.push({ i, j, x: (i - HALF) * S, z: (j - HALF) * S, m, state: 0, at: 0, vy: 0, rx: 0, rz: 0 });
+}
+function tileAt(x, z) {
+  const i = Math.round(x / S + HALF), j = Math.round(z / S + HALF);
+  return (i < 0 || j < 0 || i >= N || j >= N) ? null : tiles[j * N + i];
+}
+const solid = (x, z) => { const t = tileAt(x, z); return !!t && t.state < 2; };
+const safe = (x, z) => { const t = tileAt(x, z); return !!t && t.state === 0; };
+const ARENA = (HALF + .5) * S;
+
+// ---------------- 世界の状態 ----------------
+let mode = 'title', paused = false, autoOn = false, STAGE = 'collapse', demoIdx = 0;
+const DEMO = ['collapse', 'boss', 'end'];
+const SK = () => STAGE === 'boss' ? 'boss-' : STAGE === 'end' ? 'end-' : '';
+const STAGE_NAME = () => STAGE === 'boss' ? '暴走アバター' : STAGE === 'end' ? 'サービス終了' : '崩壊';
+const END = () => STAGE === 'end';
+const W = {};
+const keys = {};
+const guide = { trail: [], x: 0, z: 0, tx: 0, tz: 0, stun: 0, fall: 0, vy: 0, y: 0, face: 0, g: null, sign: null, legs: [], ph: 0 };
+
+function makeGuide() {
+  const g = new THREE.Group();
+  const legs = [];
+  for (const sx of [-1, 1]) {
+    const p = new THREE.Group(); p.position.set(sx * .12, .5, 0);
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.16, .5, .18), M('#25304a')); l.position.y = -.25; p.add(l); g.add(p); legs.push(p);
+  }
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.27, .3, .62, 8), M('#ff8a1c')); body.position.y = .81; g.add(body);
+  const stripe = new THREE.Mesh(new THREE.CylinderGeometry(.285, .3, .08, 8), M('#e9fff3')); stripe.position.y = .74; g.add(stripe);
+  const head = new THREE.Mesh(new THREE.IcosahedronGeometry(.2, 0), M('#f1c9a5')); head.position.y = 1.3; g.add(head);
+  const hat = new THREE.Mesh(new THREE.SphereGeometry(.23, 8, 4, 0, 6.29, 0, 1.6), M('#ffd400')); hat.position.y = 1.36; g.add(hat);
+  const brim = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .03, 10), M('#ffd400')); brim.position.y = 1.36; g.add(brim);
+  eyes(g, 1.32, .18, .08, .05);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(.1, .5, .1), M('#ff8a1c')); arm.position.set(.36, 1.2, 0); arm.rotation.z = -.3; g.add(arm);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.2, 6), M('#cfd6de')); pole.position.set(.44, 1.75, 0); g.add(pole);
+  const sign = new THREE.Mesh(new THREE.BoxGeometry(.95, .36, .04), [M('#0a6b34'), M('#0a6b34'), M('#0a6b34'), M('#0a6b34'),
+    new THREE.MeshBasicMaterial({ map: exitTex }), M('#0a6b34')]);
+  sign.position.set(.44, 2.38, 0); g.add(sign);
+  const sh = new THREE.Mesh(shadowGeo, SHADOW); sh.rotation.x = -Math.PI / 2; sh.position.y = .02; sh.scale.setScalar(1.3); g.add(sh);
+  g.scale.setScalar(1.3);
+  scene.add(g);
+  guide.g = g; guide.legs = legs; guide.sign = sign;
+}
+function eyes(g, y, z, sp, s) {
+  for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(s, s * 1.5, s), EYE); e.position.set(sx * sp, y, z); g.add(e); }
+}
+
+// ---------------- 住人(ローポリの適当なキャラ) ----------------
+const CS = 1.38;
+const PAL = ['#ff6b6b', '#ffd166', '#06d6a0', '#4cc9f0', '#b388ff', '#ff9f1c', '#f72585', '#8ac926', '#e8e8e8', '#7b8cde', '#ff8fab', '#90e0ef'];
+const TYPES = [['torso', 3], ['lego', 3], ['bean', 2], ['mannequin', 2], ['cone', 2], ['missing', 1], ['blob', 2], ['potato', 2]];
+function pickType() { let s = 0; TYPES.forEach(t => s += t[1]); let r = Math.random() * s; for (const t of TYPES) { if ((r -= t[1]) < 0) return t[0]; } return 'torso'; }
+function legPair(g, y, w, h, col, sp) {
+  const out = [];
+  for (const sx of [-1, 1]) {
+    const p = new THREE.Group(); p.position.set(sx * sp, y, 0);
+    const l = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 1.1), M(col)); l.position.y = -h / 2; p.add(l); g.add(p); out.push(p);
+  }
+  return out;
+}
+function buildChar(type) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const c = pick(PAL), c2 = pick(PAL);
+  let legs = [], hop = false, hover = false, h = .9;
+  if (type === 'torso') {           // 手も足もない胴体だけ
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(.3, .37, .62, 6), M(c)); b.position.y = .31; body.add(b);
+    eyes(body, .45, .3, .1, .07); hop = true; h = .7;
+  } else if (type === 'lego') {     // レゴっぽい人
+    const leg = '#2b59c3';
+    legs = legPair(g, .34, .17, .32, leg, .1);
+    const hip = new THREE.Mesh(new THREE.BoxGeometry(.4, .08, .22), M(leg)); hip.position.y = .37; body.add(hip);
+    const tor = new THREE.Mesh(new THREE.CylinderGeometry(.21, .3, .38, 4), M(c)); tor.rotation.y = Math.PI / 4; tor.scale.z = .62; tor.position.y = .6; body.add(tor);
+    for (const sx of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(.09, .3, .1), M(c)); a.position.set(sx * .27, .6, 0); a.rotation.z = sx * .18; body.add(a);
+      const hd = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .07, 6), M('#ffd400')); hd.position.set(sx * .3, .43, .02); body.add(hd); }
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .22, 10), M('#ffd400')); head.position.y = .9; body.add(head);
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .07, 8), M('#ffd400')); stud.position.y = 1.04; body.add(stud);
+    eyes(body, .93, .145, .055, .035); h = 1.08;
+  } else if (type === 'bean') {
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(.32, 0), M(c)); b.scale.set(1, 1.35, 1); b.position.y = .48; body.add(b);
+    eyes(body, .58, .26, .09, .06);
+    legs = legPair(g, .14, .12, .14, c2, .12); h = .95;
+  } else if (type === 'mannequin') { // 初期アバター、Tポーズのまま
+    const gc = '#b9bec7';
+    legs = legPair(g, .52, .13, .5, gc, .1);
+    const tor = new THREE.Mesh(new THREE.BoxGeometry(.36, .5, .2), M(gc)); tor.position.y = .76; body.add(tor);
+    const arms = new THREE.Mesh(new THREE.BoxGeometry(1.15, .09, .09), M(gc)); arms.position.y = .95; body.add(arms);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(.24, .27, .24), M(gc)); head.position.y = 1.17; body.add(head); h = 1.3;
+  } else if (type === 'cone') {
+    const b = new THREE.Mesh(new THREE.ConeGeometry(.37, .88, 5), M(c)); b.position.y = .44; body.add(b);
+    eyes(body, .44, .2, .08, .06); hop = true; h = .88;
+  } else if (type === 'missing') {   // テクスチャ読み込み失敗
+    legs = legPair(g, .36, .09, .36, '#222', .13);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.52, .52, .52), new THREE.MeshLambertMaterial({ map: missTex })); b.position.y = .62; body.add(b); h = .9;
+  } else if (type === 'blob') {      // 浮いてるだけ
+    const b = new THREE.Mesh(new THREE.DodecahedronGeometry(.3, 0), M(c)); b.position.y = .55; body.add(b);
+    eyes(body, .6, .26, .09, .06); hover = true; h = .85;
+  } else {                           // 適当な箱(potato)
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.5, .58, .38), M(c)); b.position.y = .32; b.rotation.z = rand(-.2, .2); body.add(b);
+    eyes(body, .44, .2, .1, .06); hop = true; h = .7;
+  }
+  const sh = new THREE.Mesh(shadowGeo, SHADOW); sh.rotation.x = -Math.PI / 2; sh.position.y = .02; g.add(sh);
+  const mk = new THREE.Mesh(new THREE.OctahedronGeometry(.12, 0), new THREE.MeshBasicMaterial({ color: 0x3dff8a }));
+  mk.position.y = h + .35; mk.visible = false; g.add(mk);
+  g.scale.setScalar(CS);
+  return { g, body, legs, hop, hover, h, mk, sh };
+}
+
+function addChar(x, z, login) {
+  const type = pickType(), v = buildChar(type);
+  const e = Object.assign(v, { type, x, z, y: 0, vy: 0, head: rand(0, 6.28), sp: rand(.8, 1.3), fsp: rand(3.9, 4.7), state: 'wander',
+    ph: rand(0, 9), idle: 0, turn: rand(1, 3), t: 0, login: login ? 1 : 0, slot: 0, rx: 0, rz: 0, hist: [], hT: 0, bub: null, lagFx: 0 });
+  e.g.position.set(x, 0, z);
+  if (login) e.g.scale.setScalar(.01);
+  scene.add(e.g); W.chars.push(e); W.spawned++;
+  return e;
+}
+
+// ---------------- ボス(暴走アバター) ----------------
+const BR = ARENA + 3.4;
+const BOSS = { g: null, eyes: [], body: null, fist: null, armCyl: null, tail: [], band: null, shadow: null, ring: null,
+  ang: 0, goal: 0, x: 0, z: -BR, st: 'idle', t: 0, next: 3, count: 0, a: null, sink: 0 };
+function buildBoss() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.IcosahedronGeometry(2.3, 0), M('#4b3f7a')); body.scale.set(1, 1.25, .9); body.position.y = 3.6; g.add(body);
+  [[new THREE.BoxGeometry(1.4, 1.4, 1.4), new THREE.MeshLambertMaterial({ map: missTex }), [1.3, 4.4, 1.3]],
+   [new THREE.CylinderGeometry(.7, .7, 1, 10), M('#ffd400'), [-1.5, 4.1, 1.1]],
+   [new THREE.ConeGeometry(.9, 1.8, 5), M('#f72585'), [.4, 2.3, 1.7]],
+   [new THREE.OctahedronGeometry(.9, 0), M('#4cc9f0'), [-1.1, 2.6, 1.4]],
+   [new THREE.BoxGeometry(.6, 2.2, .6), M('#8ac926'), [1.9, 2.4, .5]]].forEach(([geo, mat, q]) => {
+    const m = new THREE.Mesh(geo, mat); m.position.set(q[0], q[1], q[2]); m.rotation.set(rand(0, 3), rand(0, 3), 0); g.add(m);
+  });
+  const head = new THREE.Mesh(new THREE.BoxGeometry(2, 1.7, 1.7), M('#b9bec7')); head.position.y = 6.5; g.add(head);
+  for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(.5, .3, .1), new THREE.MeshBasicMaterial({ color: 0xff2244 })); e.position.set(sx * .5, 6.6, .87); g.add(e); BOSS.eyes.push(e); }
+  const tpose = new THREE.Mesh(new THREE.BoxGeometry(4, .6, .6), M('#b9bec7')); tpose.position.set(-3.3, 5, 0); g.add(tpose);
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2 + .3, leg = new THREE.Mesh(new THREE.CylinderGeometry(.2, .1, 3.6, 5), M('#3a3360'));
+    leg.position.set(Math.cos(a) * 1.7, 1.1, Math.sin(a) * 1.2); leg.rotation.set(Math.sin(a) * .5, 0, -Math.cos(a) * .5); g.add(leg);
+  }
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff2244, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  glow.position.set(0, 6.6, 1); glow.scale.set(3, 2, 1); g.add(glow); BOSS.glow = glow;
+  scene.add(g); BOSS.g = g; BOSS.body = body;
+  const fist = new THREE.Group();
+  fist.add(new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.5, 1.9), M('#d9d4ff')));
+  for (let k = 0; k < 4; k++) { const kn = new THREE.Mesh(new THREE.BoxGeometry(.38, .4, .5), M('#bfb6f2')); kn.position.set(-.69 + k * .46, -.4, .95); fist.add(kn); }
+  scene.add(fist); BOSS.fist = fist;
+  const cg = new THREE.CylinderGeometry(.42, .62, 1, 6); cg.rotateX(Math.PI / 2);
+  BOSS.armCyl = new THREE.Mesh(cg, M('#8f86c9')); scene.add(BOSS.armCyl);
+  for (let k = 0; k < 16; k++) {
+    const sz = .95 - k * .045, m = k === 15 ? new THREE.Mesh(new THREE.ConeGeometry(.35, 1.1, 4).rotateX(Math.PI / 2), M('#ff4d6d'))
+      : new THREE.Mesh(new THREE.BoxGeometry(sz, sz, sz * 1.2), M(k % 2 ? '#6a5acd' : '#ff4d6d'));
+    scene.add(m); BOSS.tail.push(m);
+  }
+  BOSS.band = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xff4d6d, transparent: true, opacity: .3, depthWrite: false }));
+  BOSS.band.rotation.x = -Math.PI / 2; BOSS.band.position.y = .05; scene.add(BOSS.band);
+  BOSS.shadow = new THREE.Mesh(new THREE.CircleGeometry(1, 28), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .4, depthWrite: false }));
+  BOSS.shadow.rotation.x = -Math.PI / 2; BOSS.shadow.position.y = .05; scene.add(BOSS.shadow);
+  BOSS.ring = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 32), new THREE.MeshBasicMaterial({ color: 0xff4d6d, transparent: true, opacity: .9, depthWrite: false }));
+  BOSS.ring.rotation.x = -Math.PI / 2; BOSS.ring.position.y = .06; scene.add(BOSS.ring);
+}
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+function bossLocal(x, y, z, out) { BOSS.g.updateMatrixWorld(true); return BOSS.g.localToWorld(out.set(x, y, z)); }
+function fistRest(out) { return bossLocal(3.4, 3.6, 1.6, out); }
+function tailRoot(out) { return bossLocal(0, 1.6, -1.4, out); }
+function tailRestTip(out) { return bossLocal(-3.4, 2.4, -3.2, out); }
+function placeArm() {
+  const sh = bossLocal(2.3, 5.2, .3, _v1), f = BOSS.fist.position, len = Math.max(.1, sh.distanceTo(f));
+  BOSS.armCyl.position.copy(sh).add(f).multiplyScalar(.5); BOSS.armCyl.scale.set(1, 1, len); BOSS.armCyl.lookAt(f);
+}
+function placeTail(tip, lift) {
+  const r = tailRoot(_v2), n = BOSS.tail.length;
+  const cx = (r.x + tip.x) / 2, cy = Math.max(r.y, tip.y) + lift, cz = (r.z + tip.z) / 2;
+  let px = r.x, py = r.y, pz = r.z;
+  for (let k = 0; k < n; k++) {
+    const t = (k + 1) / n, u = 1 - t;
+    const x = u * u * r.x + 2 * u * t * cx + t * t * tip.x, y = u * u * r.y + 2 * u * t * cy + t * t * tip.y, z = u * u * r.z + 2 * u * t * cz + t * t * tip.z;
+    const m = BOSS.tail[k]; m.position.set(x, y, z); m.lookAt(x + (x - px), y + (y - py), z + (z - pz)); px = x; py = y; pz = z;
+  }
+}
+function hitGuide(msg) {
+  if (guide.fall > 0 || guide.stun > 0) return;
+  guide.stun = 1.4; W.guideHits++; scatter(); sfx('stun'); toast(msg, true); glitch(.5);
+}
+function bossTarget() {
+  const fol = W.chars.filter(e => e.state === 'follow'), al = W.chars.filter(e => e.state === 'wander' && !e.login);
+  const r = Math.random();
+  if (r < .4) { const dx = guide.tx - guide.x, dz = guide.tz - guide.z, l = Math.hypot(dx, dz), a = l > .5 ? Math.min(l, rand(1, 2.5)) : 0;
+    return [guide.x + (l > .5 ? dx / l * a : 0), guide.z + (l > .5 ? dz / l * a : 0)]; }
+  if (r < .75 && fol.length) { const e = pick(fol); return [e.x, e.z]; }
+  if (al.length) { const e = pick(al); return [e.x, e.z]; }
+  return [rand(-ARENA, ARENA), rand(-ARENA, ARENA)];
+}
+function bossStart() {
+  const B = BOSS; B.count++; B.t = 0;
+  const [tx, tz] = bossTarget();
+  if (Math.random() < .58) {
+    B.st = 'arm'; B.a = { x: clamp(tx, -ARENA + .5, ARENA - .5), z: clamp(tz, -ARENA + .5, ARENA - .5), r: 2.0, hit: false, from: B.fist.position.clone() };
+    B.shadow.position.x = B.ring.position.x = B.a.x; B.shadow.position.z = B.ring.position.z = B.a.z;
+  } else {
+    const axis = Math.random() < .5 ? 'x' : 'z', c = clamp(axis === 'x' ? tz : tx, -ARENA + .6, ARENA - .6);
+    const dir = axis === 'x' ? (B.x > 0 ? -1 : 1) : (B.z > 0 ? -1 : 1);   // ボスのいる側から振る
+    B.st = 'tail'; B.a = { axis, c, dir, gHit: false };
+    const L = ARENA * 2 + 1;
+    if (axis === 'x') { B.band.position.set(0, .05, c); B.band.scale.set(L, 1.8, 1); }
+    else { B.band.position.set(c, .05, 0); B.band.scale.set(1.8, L, 1); }
+  }
+  sfx('roar');
+}
+function updateBoss(dt) {
+  const B = BOSS, on = STAGE === 'boss';
+  [B.g, B.fist, B.armCyl, B.band, B.shadow, B.ring].forEach(o => o.visible = on);
+  B.tail.forEach(m => m.visible = on);
+  if (!on) return;
+  B.t += dt;
+  B.ang += (B.goal - B.ang) * Math.min(1, dt * .5);
+  B.x = Math.sin(B.ang) * BR; B.z = -Math.cos(B.ang) * BR;
+  B.sink += ((B.st === 'rest' ? 1 : 0) - B.sink) * Math.min(1, dt * 3);
+  B.g.position.set(B.x, Math.sin(W.t * 1.4) * .18 - B.sink * 1.2, B.z);
+  B.g.rotation.set(B.sink * .25, Math.atan2(-B.x, -B.z) + Math.sin(W.t * .7) * .08, Math.sin(W.t * 2.1) * .03);
+  const angry = B.st === 'arm' || B.st === 'tail';
+  B.eyes.forEach(e => e.material.color.setHex(B.st === 'rest' ? 0x441118 : (angry && Math.floor(W.t * 10) % 2 ? 0xffffff : 0xff2244)));
+  B.glow.material.opacity = B.st === 'rest' ? .15 : angry ? 1 : .6;
+  B.shadow.visible = B.ring.visible = B.st === 'arm' && B.t < 1.5;
+  B.band.visible = B.st === 'tail' && B.t < 2.2;
+  if (W.t > END_T - 3 && (B.st === 'arm' || B.st === 'tail')) B.st = 'idle';
+  if (B.st === 'idle') {
+    fistRest(_v3); B.fist.position.lerp(_v3, Math.min(1, dt * 5)); B.fist.rotation.set(0, B.g.rotation.y, 0);
+    tailRestTip(_v3); _v3.y += Math.sin(W.t * 2) * .5; placeTail(_v3, 1.5);
+    B.next -= dt;
+    if (B.next <= 0 && W.t > 4 && W.t < END_T - 4) {
+      if (B.count >= 5) { B.st = 'rest'; B.t = 0; B.count = 0; sfx('rest'); toast('暴走アバターが息切れ中！ 今のうちに'); }
+      else bossStart();
+    }
+  } else if (B.st === 'rest') {
+    fistRest(_v3); _v3.y -= 1.6; B.fist.position.lerp(_v3, Math.min(1, dt * 3));
+    tailRestTip(_v3); _v3.y = .6; placeTail(_v3, .5);
+    if (B.t > 5.5) { B.st = 'idle'; B.next = 1; B.goal = rand(-1.5, 1.5); }
+  } else if (B.st === 'arm') {
+    const A = B.a, t = B.t;
+    tailRestTip(_v3); placeTail(_v3, 1.5);
+    const k = clamp(t / 1.3, 0, 1);
+    B.shadow.scale.setScalar(A.r * (.4 + .6 * k)); B.shadow.material.opacity = .15 + .4 * k;
+    B.ring.scale.setScalar(A.r); B.ring.material.opacity = .5 + .4 * Math.abs(Math.sin(t * 14));
+    if (t < 1.3) { _v3.set(A.x, 8.5 - k * 2, A.z); B.fist.position.lerpVectors(A.from, _v3, Math.min(1, k * 2.2)); }
+    else if (t < 1.42) { B.fist.position.set(A.x, 6.5 - (t - 1.3) / .12 * 5.75, A.z); }
+    else if (t < 1.95) {
+      B.fist.position.set(A.x, .75, A.z);
+      if (!A.hit) {
+        A.hit = true;
+        for (const e of W.chars) if ((e.state === 'wander' || e.state === 'follow') && !e.login && Math.hypot(e.x - A.x, e.z - A.z) < A.r - .1) killChar(e, 'zap');
+        if (Math.hypot(guide.x - A.x, guide.z - A.z) < A.r - .15) hitGuide('腕に叩かれた！ みんなバラバラに');
+        for (const tl of tiles) if (tl.state === 0 && Math.hypot(tl.x - A.x, tl.z - A.z) < 1.3 && Math.hypot(tl.i - HALF, tl.j - HALF) > 1.6 && Math.random() < .65) tl.at = Math.min(tl.at, W.t + 2.4);
+        sfx('slam'); W.shake = Math.max(W.shake, .7); glitch(.4); burst(A.x, .3, A.z, '#d9d4ff', 14, 5);
+      }
+    } else if (t < 2.6) { fistRest(_v3); B.fist.position.lerp(_v3, Math.min(1, dt * 5)); }
+    else { B.st = 'idle'; B.next = Math.max(1.1, 3.2 - W.t * .013) * rand(.8, 1.2); }
+  } else if (B.st === 'tail') {
+    const A = B.a, t = B.t, L = ARENA + 2.5;
+    fistRest(_v3); B.fist.position.lerp(_v3, Math.min(1, dt * 5));
+    B.band.material.opacity = .18 + .22 * Math.abs(Math.sin(t * (t > 1.1 ? 22 : 10)));
+    if (t < 1.5) {
+      const k = t / 1.5, rest = tailRestTip(new THREE.Vector3());
+      const tip = A.axis === 'x' ? _v3.set(-A.dir * L, 1.5 + k * 2, A.c) : _v3.set(A.c, 1.5 + k * 2, -A.dir * L);
+      placeTail(rest.lerp(tip, k), 2);
+    } else if (t < 2.15) {
+      const k = (t - 1.5) / .65, pos = -A.dir * L + A.dir * 2 * L * k;
+      const tip = A.axis === 'x' ? _v3.set(pos, .7, A.c) : _v3.set(A.c, .7, pos);
+      placeTail(tip, .8);
+      if (!A.snd) { A.snd = true; sfx('swoosh'); }
+      const hit = (x, z) => { const along = A.axis === 'x' ? x : z, perp = A.axis === 'x' ? z : x; const d = (along - pos) * A.dir; return Math.abs(perp - A.c) < .95 && d < .6 && d > -1.6; };
+      for (const e of W.chars) if ((e.state === 'wander' || e.state === 'follow') && !e.login && hit(e.x, e.z)) {
+        e.flx = A.axis === 'x' ? A.dir * 9 : rand(-2, 2); e.flz = A.axis === 'x' ? rand(-2, 2) : A.dir * 9; killChar(e, 'fling');
+      }
+      if (!A.gHit && hit(guide.x, guide.z)) { A.gHit = true; hitGuide('尻尾になぎ払われた！'); }
+    } else if (t < 2.8) { tailRestTip(_v3); placeTail(_v3, 1.5 * (t - 2.15) / .65); }
+    else { B.st = 'idle'; B.next = Math.max(1.1, 3.2 - W.t * .013) * rand(.8, 1.2); }
+  }
+  placeArm();
+}
+function resetBoss() {
+  const B = BOSS; Object.assign(B, { ang: 0, goal: rand(-1, 1), st: 'idle', t: 0, next: 3, count: 0, a: null, sink: 0 });
+  B.x = 0; B.z = -BR; B.g.position.set(0, 0, -BR); B.g.rotation.set(0, 0, 0);
+  fistRest(B.fist.position); tailRestTip(_v3); placeTail(_v3, 1.5); placeArm();
+}
+
+// ---------------- 出口 ----------------
+function makePortal(t) {
+  const g = new THREE.Group();
+  const fm = new THREE.MeshBasicMaterial({ color: 0x3dff8a });
+  for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(.16, 2, .16), fm); p.position.set(sx * .78, 1, 0); g.add(p); }
+  const top = new THREE.Mesh(new THREE.BoxGeometry(1.72, .16, .16), fm); top.position.y = 2; g.add(top);
+  const inner = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.9), new THREE.MeshBasicMaterial({ color: 0x3dff8a, transparent: true, opacity: .4, side: THREE.DoubleSide, depthWrite: false }));
+  inner.position.y = 1; g.add(inner);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x3dff8a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  glow.position.y = 1; glow.scale.set(4.2, 4.2, 1); g.add(glow);
+  const cap = END() ? 999 : 2 + ((Math.random() * 4) | 0);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.15, .58), new THREE.MeshBasicMaterial({ map: exitSignTex(cap) }));
+  sign.position.y = 2.6; g.add(sign);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(1.0, 1.15, 28), new THREE.MeshBasicMaterial({ color: 0x3dff8a, transparent: true, opacity: .7, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = .03; g.add(ring);
+  const barBg = new THREE.Mesh(new THREE.BoxGeometry(1.4, .08, .05), new THREE.MeshBasicMaterial({ color: 0x0a3a1e })); barBg.position.y = 2.18; g.add(barBg);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.4, .09, .06), new THREE.MeshBasicMaterial({ color: 0xeaffef })); bar.position.y = 2.18; g.add(bar);
+  g.position.set(t.x, 0, t.z); g.scale.setScalar(.01); scene.add(g);
+  return { g, inner, ring, bar, glow, sign, cap, tile: t, x: t.x, z: t.z, life: END() ? 15 : 11, max: END() ? 15 : 11, open: 0, closing: false, k: END() ? 1.5 : 1 };
+}
+function choosePortalTile() {
+  const cand = [];
+  for (const t of tiles) {
+    if (t.state !== 0 || t.at - W.t < 15) continue;
+    let edge = false;
+    for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const i = t.i + di, j = t.j + dj;
+      if (i < 0 || j < 0 || i >= N || j >= N || tiles[j * N + i].state >= 1) { edge = true; break; }
+    }
+    if (!edge) continue;
+    if (W.portals.some(p => Math.hypot(p.x - t.x, p.z - t.z) < 6)) continue;
+    const dg = Math.hypot(t.x - guide.x, t.z - guide.z);
+    if (END() && dg < 4.5) continue;
+    let w = dg > 4 ? 1 : .15;
+    if (STAGE === 'boss') w *= Math.pow(Math.hypot(t.x - BOSS.x, t.z - BOSS.z) / (BR + ARENA), 3) * 4 + .05;   // ボスから遠い所に開きやすい
+    cand.push({ t, w });
+  }
+  if (!cand.length) {
+    for (const t of tiles) if (t.state === 0 && t.at - W.t > 6 && !W.portals.some(p => p.tile === t) && !(END() && Math.hypot(t.x - guide.x, t.z - guide.z) < 4.5)) cand.push({ t, w: 1 });
+  }
+  if (!cand.length) return null;
+  let s = 0; cand.forEach(c => s += c.w); let r = Math.random() * s;
+  for (const c of cand) { if ((r -= c.w) < 0) return c.t; }
+  return cand[0].t;
+}
+
+function setCap(p, n) {
+  p.cap = n; const old = p.sign.material.map; p.sign.material.map = exitSignTex(n); p.sign.material.needsUpdate = true; old.dispose();
+}
+// ---------------- 落下物・障害物 ----------------
+const DEB_GEOS = [s => new THREE.BoxGeometry(s, s, s), s => new THREE.TetrahedronGeometry(s * .75), s => new THREE.OctahedronGeometry(s * .7),
+  s => new THREE.CylinderGeometry(s * .5, s * .5, s, 5), s => new THREE.IcosahedronGeometry(s * .62, 0)];
+function spawnDebris(x, z) {
+  const s = rand(.9, 1.35), r = s * .72 + .3;
+  const m = new THREE.Mesh(pick(DEB_GEOS)(s), M(pick(['#ff4d6d', '#b388ff', '#2fe6ff', '#ffd166', '#7b8cde'])));
+  m.position.set(x, 18, z); m.visible = false; scene.add(m);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(r - .12, r, 26), new THREE.MeshBasicMaterial({ color: 0xff4d6d, transparent: true, opacity: .9, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.set(x, .04, z); scene.add(ring);
+  const fill = new THREE.Mesh(new THREE.CircleGeometry(r, 26), new THREE.MeshBasicMaterial({ color: 0xff4d6d, transparent: true, opacity: .15, depthWrite: false }));
+  fill.rotation.x = -Math.PI / 2; fill.position.set(x, .035, z); scene.add(fill);
+  W.debris.push({ m, ring, fill, x, z, s, r, state: 'warn', t: 0, vy: 0, life: 7, spin: new THREE.Vector3(rand(-3, 3), rand(-3, 3), rand(-3, 3)) });
+}
+function spawnWall() {
+  const horiz = Math.random() < .5, dir = Math.random() < .5 ? 1 : -1;
+  const g = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.8, .12), [M('#bdb9b1'), M('#bdb9b1'), M('#bdb9b1'), M('#bdb9b1'),
+    new THREE.MeshBasicMaterial({ map: errTex }), new THREE.MeshBasicMaterial({ map: errTex })]);
+  const lane = rand(-ARENA * .6, ARENA * .6), start = -dir * (ARENA + 2.5);
+  const w = { m: g, horiz, dir, lane, p: start, sp: rand(1.5, 2.1), life: 30 };
+  if (!horiz) g.rotation.y = Math.PI / 2;
+  scene.add(g); W.walls.push(w); placeWall(w);
+  toast('エラーウィンドウが流れてきた', true);
+}
+function placeWall(w) {
+  const x = w.horiz ? w.p : w.lane, z = w.horiz ? w.lane : w.p;
+  w.m.position.set(x, 1.05 + Math.sin(W.t * 2 + w.lane) * .08, z);
+  w.x = x; w.z = z;
+}
+// ---------------- 演出 ----------------
+const fxGeo = new THREE.BoxGeometry(.12, .12, .12); fxGeo.userData.keep = true;
+function burst(x, y, z, col, n, up) {
+  for (let k = 0; k < n; k++) {
+    const m = new THREE.Mesh(fxGeo, M(col)); m.position.set(x, y, z); scene.add(m);
+    W.fx.push({ m, vx: rand(-2.5, 2.5), vy: rand(1, up || 4), vz: rand(-2.5, 2.5), life: rand(.5, 1) });
+  }
+}
+const LINES = {
+  wander: ['ラグい', 'ログアウトボタンどこ？', 'まだ課金アイテム使ってない', 'これイベント？', '重い…', '運営なにしてんの', '回線のせい？', '床、透けてない？', 'え、落ちる？', 'セーブした？', '再起動すれば直る', 'ポリゴン降ってる'],
+  follow: ['ついていきます', 'お願いします！', 'そっち？', '出口どこ', '置いてかないで', 'はぐれた人いる？'],
+  lag: ['あれ？', '戻された', 'ラグ…', 'いまワープした'],
+  torso: ['手がないから何もつかめない', '足もない'], mannequin: ['腕が下りない', 'Tポーズのまま固まった'],
+  end: ['サ終って聞いて来た', '初ログインです', '最後に記念撮影したい', 'ありがとう運営', 'フレンドとはぐれた', '思い出のワールド…', '人多すぎ', 'ここ初めて来た'],
+  missing: ['わたしの顔どこ', 'テクスチャ読めてない'], lego: ['カチッ', '踏むと痛いよ'], blob: ['…', 'ふわふわ'], cone: ['とがってます'], potato: ['適当に作られた']
+};
+const bubbles = [], pops = [];
+function say(e, txt, cls) {
+  if (!e || e.state === 'done') return;
+  if (e.bub) { e.bub.el.textContent = txt; e.bub.el.className = 'bub' + (cls ? ' ' + cls : ''); e.bub.t = 2.2; return; }
+  if (bubbles.length >= 5) return;
+  const el = document.createElement('div'); el.className = 'bub' + (cls ? ' ' + cls : ''); el.textContent = txt; $('bubs').appendChild(el);
+  const b = { el, e, t: 2.2 }; e.bub = b; bubbles.push(b);
+}
+const tmpV = new THREE.Vector3();
+function toScreen(x, y, z) {
+  tmpV.set(x, y, z).project(camera);
+  const w = stageEl.clientWidth, h = stageEl.clientHeight;
+  return { x: (tmpV.x + 1) / 2 * w, y: (1 - tmpV.y) / 2 * h, ok: tmpV.z < 1 };
+}
+function updateBubbles(dt) {
+  const w = stageEl.clientWidth;
+  for (const b of bubbles) {
+    b.t -= dt;
+    const e = b.e, alive = e.state === 'wander' || e.state === 'follow';
+    if (b.t <= 0 || !alive) { b.dead = true; b.el.remove(); e.bub = null; continue; }
+    const p = toScreen(e.x, e.h * CS + .45, e.z), hw = b.el.offsetWidth / 2 + 4;
+    const x = hw * 2 < w ? clamp(p.x, hw, w - hw) : w / 2;
+    b.el.style.transform = `translate(${(x - hw + 4).toFixed(1)}px,${(p.y - b.el.offsetHeight - 6).toFixed(1)}px)`;
+    b.el.style.opacity = b.t < .3 ? b.t / .3 : 1;
+  }
+  for (let i = bubbles.length - 1; i >= 0; i--) if (bubbles[i].dead) bubbles.splice(i, 1);
+  for (let i = pops.length - 1; i >= 0; i--) { pops[i].t -= dt; if (pops[i].t <= 0) { pops[i].el.remove(); pops.splice(i, 1); } }
+}
+function clearBubbles() { bubbles.forEach(b => { b.el.remove(); if (b.e) b.e.bub = null; }); bubbles.length = 0; pops.forEach(p => p.el.remove()); pops.length = 0; }
+function popText(x, y, z, txt, big) {
+  if (mode !== 'play') return;
+  if (big) for (let i = pops.length - 1; i >= 0; i--) if (pops[i].big) { pops[i].el.remove(); pops.splice(i, 1); }
+  const p = toScreen(x, y, z), el = document.createElement('div');
+  el.className = 'pop' + (big ? ' huge' : ''); el.textContent = txt; $('bubs').appendChild(el);
+  const hw = el.offsetWidth / 2, w = stageEl.clientWidth;
+  el.style.transform = `translate(${(clamp(p.x, hw + 4, w - hw - 4) - hw).toFixed(1)}px,${(p.y - 20).toFixed(1)}px)`;
+  pops.push({ el, t: 1, big: !!big });
+}
+const pillarGeo = new THREE.CylinderGeometry(.55, .75, 14, 12, 1, true); pillarGeo.userData.keep = true;
+function pillar(x, z) {
+  for (const p of W.pillars) if (p.t < .3 && Math.abs(p.m.position.x - x) < .1 && Math.abs(p.m.position.z - z) < .1) { p.t = 0; return; }
+  const m = new THREE.Mesh(pillarGeo, new THREE.MeshBasicMaterial({ color: 0x3dff8a, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  m.position.set(x, 7, z); scene.add(m); W.pillars.push({ m, t: 0 });
+}
+function spike() {
+  const t = pick(tiles.filter(t => t.state < 2)); if (!t) return;
+  const len = rand(5, 18);
+  const m = new THREE.Mesh(new THREE.ConeGeometry(rand(.08, .25), len, 3), new THREE.MeshBasicMaterial({ color: pick([0xff4d6d, 0x2fe6ff, 0xb388ff, 0xff00dc, 0x3dff8a]) }));
+  m.geometry.translate(0, len / 2, 0);
+  m.position.set(t.x + rand(-.6, .6), 0, t.z + rand(-.6, .6));
+  m.rotation.set(rand(-.9, .9), rand(0, 6.28), rand(-.9, .9)); m.scale.set(1, .01, 1);
+  scene.add(m); W.spikes.push({ m, t: 0, life: rand(.35, .8) });
+}
+// 画面のブロックノイズ
+const nz = $('nz'), nzc = nz.getContext('2d');
+let nzOn = false;
+function drawNoise(level) {
+  const w = 120, h = Math.max(1, Math.round(120 * (stageEl.clientHeight || 1) / (stageEl.clientWidth || 1)));
+  if (nz.width !== w || nz.height !== h) { nz.width = w; nz.height = h; }
+  if (Math.random() > level) { if (nzOn) { nzc.clearRect(0, 0, w, h); nzOn = false; } return; }
+  nzc.clearRect(0, 0, w, h); nzOn = true;
+  const n = 2 + ((level * 14 * Math.random()) | 0);
+  for (let k = 0; k < n; k++) {
+    nzc.fillStyle = pick(['rgba(255,0,220,.5)', 'rgba(47,230,255,.45)', 'rgba(61,255,138,.4)', 'rgba(255,77,109,.5)', 'rgba(255,255,255,.3)']);
+    const bw = rand(4, 40), bh = rand(1, 6);
+    nzc.fillRect(rand(0, w - bw), rand(0, h), bw, bh);
+  }
+}
+let toastT = 0;
+function toast(msg, warn) {
+  if (mode !== 'play') return;
+  const t = $('toast'); t.textContent = msg; t.classList.toggle('warn', !!warn); t.classList.add('show'); toastT = 2.2;
+}
+function glitch(power) {
+  W.shake = Math.max(W.shake, power); W.nzBoost = Math.max(W.nzBoost || 0, power);
+  if (mode !== 'play') return;
+  stageEl.classList.remove('glitch'); void stageEl.offsetWidth; stageEl.classList.add('glitch');
+}
+
+// ---------------- 音 ----------------
+let AC = null, master = null, soundOn = store('sound') !== '0';
+function initAudio(force) {
+  if (AC && force) {   // ユーザー操作のたびに作り直す。古いほうは音量を下げてから閉じる(5章)
+    const old = AC, om = master;
+    try { om.gain.setTargetAtTime(0, old.currentTime, .01); } catch (e) {}
+    setTimeout(() => { try { old.close().catch(() => {}); } catch (e) {} }, 80);
+    AC = null; master = null;
+  } else if (AC) {
+    if (AC.state === 'closed') { AC = null; master = null; }
+    else { if (AC.state === 'suspended') AC.resume(); return; }
+  }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = .8;
+    const lim = AC.createDynamicsCompressor();   // 出力の最後にリミッター(8章)
+    lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .2;
+    master.connect(lim); lim.connect(AC.destination);
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);
+  } catch (e) { AC = null; master = null; }
+}
+// iPhone のマナーモードでも鳴るように、音を「メディアの再生」扱いにする(5章)
+let unmuteEl = null;
+function silentWav() {
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true);
+  v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockIOS() {
+  if (!soundOn) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try {
+    if (!unmuteEl) { unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true;
+      unmuteEl.setAttribute('playsinline', ''); unmuteEl.setAttribute('x-webkit-airplay', 'deny'); }
+    const p = unmuteEl.play(); if (p && p.catch) p.catch(() => {});
+  } catch (e) {}
+}
+function stopUnlock() { try { if (unmuteEl) unmuteEl.pause(); } catch (e) {} }
+// 鳴らしてよいか。音を作る一番下の関数すべての先頭で確かめる(8章)
+const canPlay = () => !!AC && !!master && soundOn && ((mode === 'play' && !paused) || mode === 'cut');
+function tone(f, d, type, v, f2, delay) {
+  if (!canPlay()) return;
+  const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'square'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .03);
+}
+let noiseBuf = null, noiseCtx = null;
+function noise(d, v, hp) {
+  if (!canPlay()) return;
+  if (!noiseBuf || noiseCtx !== AC) {
+    noiseCtx = AC; noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+    const ch = noiseBuf.getChannelData(0); for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+  }
+  const t = AC.currentTime, s = AC.createBufferSource(), g = AC.createGain(), f = AC.createBiquadFilter();
+  f.type = 'highpass'; f.frequency.value = hp || 600; s.buffer = noiseBuf; s.loop = true;
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + Math.min(.004, d * .3)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * .5); s.stop(t + d + .03);
+}
+// 種類ごとの最短間隔(時計は performance.now()。作り直しで0に戻らない)
+const GAP = { pick: .07, rescue: .09, lost: .06, thud: .07, warn: .2, fall: .08, login: .1, open: .3, slam: .12, swoosh: .12, stun: .25, lag: .2, surge: .5, full: .2, roar: .3, rest: .5 }, lastAt = {};
+function sfx(k) {
+  if (!canPlay() || mode !== 'play') return;
+  const now = performance.now() / 1000, gap = GAP[k] ?? .04;
+  if (lastAt[k] !== undefined && now - lastAt[k] < gap) return;
+  lastAt[k] = now;
+  try {
+    if (k === 'pick') tone(660, .08, 'square', .05, 990);
+    else if (k === 'rescue') { const m = Math.pow(1.122, Math.min(8, (W.chain || 1) - 1)); tone(880 * m, .12, 'triangle', .09); tone(1320 * m, .18, 'triangle', .07, null, .07); }
+    else if (k === 'lost') { noise(.25, .12, 1200); tone(300, .25, 'sawtooth', .04, 60); }
+    else if (k === 'thud') { tone(120, .3, 'sine', .22, 40); noise(.15, .08, 300); }
+    else if (k === 'warn') tone(520, .06, 'square', .025);
+    else if (k === 'open') { tone(523, .1, 'triangle', .07); tone(784, .14, 'triangle', .07, null, .09); }
+    else if (k === 'fall') tone(500, .5, 'sine', .06, 80);
+    else if (k === 'login') tone(300, .15, 'square', .03, 700);
+    else if (k === 'lag') { tone(900, .05, 'square', .04, 300); tone(300, .08, 'square', .04, 900, .06); }
+    else if (k === 'surge') { noise(.6, .12, 150); tone(90, .7, 'sawtooth', .07, 40); }
+    else if (k === 'full') tone(330, .2, 'triangle', .06, 220);
+    else if (k === 'slam') { tone(70, .6, 'sine', .35, 30); noise(.4, .2, 120); }
+    else if (k === 'swoosh') { noise(.5, .16, 900); tone(600, .4, 'sawtooth', .03, 120); }
+    else if (k === 'roar') { tone(110, .5, 'sawtooth', .06, 70); tone(117, .5, 'square', .03, 60); }
+    else if (k === 'rest') { tone(300, .3, 'triangle', .06, 150); tone(240, .4, 'triangle', .05, 110, .25); }
+    else if (k === 'stun') { noise(.3, .14, 800); tone(200, .3, 'square', .05, 90); }
+  } catch (e) {}
+}
+
+// ---------------- リセット ----------------
+function clearWorld() {
+  const rm = o => { scene.remove(o); disposeObj(o); };
+  (W.chars || []).forEach(e => rm(e.g));
+  (W.debris || []).forEach(d => { rm(d.m); rm(d.ring); rm(d.fill); });
+  (W.portals || []).forEach(p => { scene.remove(p.g); disposePortal(p); });
+  (W.walls || []).forEach(w => rm(w.m));
+  (W.fx || []).forEach(f => rm(f.m));
+  (W.pillars || []).forEach(f => rm(f.m));
+  (W.spikes || []).forEach(f => rm(f.m));
+  clearBubbles();
+}
+function resetWorld(stage) {
+  if (stage) STAGE = stage;
+  END_T = END() ? 120 : 150;
+  clearWorld();
+  Object.assign(W, { t: 0, chars: [], debris: [], portals: [], walls: [], fx: [], pillars: [], spikes: [], score: 0, nextLag: 14, nextSay: 2, nextSpike: 15, nextCorrupt: 20, nextSurge: 78, nzBoost: 0, lags: 0, cutT: 0, rescued: 0, lost: 0, total: END() ? 230 : 30, spawned: 0, cd: 31,
+    nextPortal: 2.5, nextDebris: 6, nextLogin: 5, nextWall: 38, shake: 0, endT: 0, maxChain: 0, chain: 0, chainT: 0, guideHits: 0, warnSnd: 0 });
+  const maxD = Math.hypot(HALF, HALF);
+  for (const t of tiles) {
+    const d = Math.hypot(t.i - HALF, t.j - HALF);
+    t.at = d < 1.5 ? END_T : END() ? clamp(END_T - 26 + (1 - d / maxD) * 22 + rand(-2, 2), END_T - 28, END_T - 2) : STAGE === 'boss' ? clamp(34 + (1 - d / maxD) * 108 + rand(-8, 8), 30, END_T - 4) : clamp(12 + (1 - d / maxD) * 112 + rand(-8, 8), 12, END_T - 4);
+    t.state = 0; t.vy = 0; t.m.visible = true; if (t.m.material.map !== tileTex) { t.m.material.map = tileTex; t.m.material.needsUpdate = true; } t.m.position.set(t.x, -.15, t.z); t.m.rotation.set(0, 0, 0); t.m.material.color.setHex(0xffffff);
+  }
+  let holes = 0;
+  while (holes < (END() ? 0 : STAGE === 'boss' ? 3 : 7)) {
+    const t = pick(tiles), d = Math.hypot(t.i - HALF, t.j - HALF);
+    if (d < 2 || d > 4.2 || t.hole) continue;
+    t.hole = true; t.at = Math.min(t.at, rand(28, 95)); holes++;
+  }
+  tiles.forEach(t => t.hole = false);
+  if (!guide.g) makeGuide();
+  if (!BOSS.g) buildBoss();
+  resetBoss(); if (camera.aspect) fitCam();
+  Object.assign(guide, { x: 0, z: 0, tx: 0, tz: 0, stun: 0, fall: 0, vy: 0, y: 0, trail: [[0, 0]] });
+  guide.g.position.set(0, 0, 0); guide.g.rotation.set(0, 0, 0); guide.g.visible = true;
+  for (let k = 0; k < (END() ? 70 : 11); k++) {
+    let x, z, n = 0;
+    do { x = rand(-ARENA + .8, ARENA - .8); z = rand(-ARENA + .8, ARENA - .8); n++; } while (n < 50 && Math.hypot(x, z) < 2.5);
+    addChar(x, z, false);
+  }
+}
+
+// ---------------- 更新 ----------------
+function tryMove(e, dx, dz, careful) {
+  const ok = (x, z) => {
+    const l = Math.hypot(dx, dz) || 1, ax = x + dx / l * .3, az = z + dz / l * .3;
+    return careful ? (safe(x, z) && safe(ax, az)) : (solid(x, z) && solid(ax, az));
+  };
+  const nx = e.x + dx, nz = e.z + dz;
+  if (ok(nx, nz)) { e.x = nx; e.z = nz; return true; }
+  if (Math.abs(dx) > 1e-4 && ok(nx, e.z)) { e.x = nx; return false; }
+  if (Math.abs(dz) > 1e-4 && ok(e.x, nz)) { e.z = nz; return false; }
+  return false;
+}
+function wallPush(e, rad) { // 動く壁に押される
+  for (const w of W.walls) {
+    // 壁の向き: horiz=true → x方向に進む。板は x=const 上の z方向… ではなく、ジオメトリは幅3.2が x 方向
+    const along = w.horiz ? e.x - w.x : e.z - w.z;     // 板の幅方向
+    const across = w.horiz ? e.z - w.z : e.x - w.x;    // 板の厚み方向
+    // horiz のとき板はx方向に3.2の幅、進行方向もx → 板の端が先頭。押すのは進行方向の前面
+    if (w.horiz) {
+      // 板は x 幅3.2・z 厚み。進行はx。前面は x = w.x + dir*1.6。z 方向の幅は厚み .12 しかないので、まわりを .5 で判定
+      if (Math.abs(across) < .25 + rad && Math.abs(along) < 1.6 + rad) {
+        e.z = w.z + (across >= 0 ? 1 : -1) * (.25 + rad);
+      }
+    } else {
+      if (Math.abs(across) < .25 + rad && Math.abs(along) < 1.6 + rad) {
+        e.x = w.x + (across >= 0 ? 1 : -1) * (.25 + rad);
+      }
+    }
+  }
+}
+function pushOut(e, rad) {
+  for (const d of W.debris) {
+    if (d.state !== 'land') continue;
+    const dx = e.x - d.x, dz = e.z - d.z, l = Math.hypot(dx, dz), r = d.s * .55 + rad;
+    if (l < r && l > 1e-4) { e.x = d.x + dx / l * r; e.z = d.z + dz / l * r; }
+  }
+  wallPush(e, rad);
+}
+
+function updateGuide(dt) {
+  const gd = guide;
+  if (gd.fall > 0) {
+    gd.vy -= 22 * dt; gd.y += gd.vy * dt; gd.fall -= dt;
+    gd.g.rotation.x += dt * 4;
+    if (gd.fall <= 0) { // 復帰
+      const c = tiles.filter(t => t.state === 0).sort((a, b) => b.at - a.at)[0];
+      if (c) { gd.x = c.x; gd.z = c.z; gd.tx = c.x; gd.tz = c.z; gd.trail = [[c.x, c.z]]; gd.y = 0; gd.vy = 0; gd.stun = .6; gd.g.rotation.set(0, 0, 0); burst(c.x, 1, c.z, '#2fe6ff', 10); }
+      else { gd.g.visible = false; }
+    }
+    gd.g.position.set(gd.x, gd.y, gd.z);
+    return;
+  }
+  if (!solid(gd.x, gd.z)) { gd.fall = 1.5; gd.vy = 0; scatter(); sfx('fall'); toast('誘導係が落ちた…すぐ復帰する', true); return; }
+  if (mode === 'title' || autoOn) autopilot();
+  else {
+    let kx = 0, kz = 0;
+    if (keys.ArrowLeft || keys.a) kx--; if (keys.ArrowRight || keys.d) kx++;
+    if (keys.ArrowUp || keys.w) kz--; if (keys.ArrowDown || keys.s) kz++;
+    if (kx || kz) { const l = Math.hypot(kx, kz); gd.tx = gd.x + kx / l * 1.5; gd.tz = gd.z + kz / l * 1.5; }
+  }
+  if (gd.stun > 0) {
+    gd.stun -= dt; gd.g.rotation.y += dt * 14;
+  } else {
+    const dx = gd.tx - gd.x, dz = gd.tz - gd.z, l = Math.hypot(dx, dz);
+    if (l > .08) {
+      const st = Math.min(l, 5.6 * dt);
+      tryMove(gd, dx / l * st, dz / l * st, false);
+      gd.face = Math.atan2(dx, dz); gd.ph += dt * 12;
+    } else gd.ph *= .9;
+    let df = gd.face - gd.g.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df));
+    gd.g.rotation.y += df * Math.min(1, dt * 12);
+  }
+  pushOut(gd, .3);
+  const lt = gd.trail[gd.trail.length - 1];
+  if (!lt || Math.hypot(gd.x - lt[0], gd.z - lt[1]) > .12) { gd.trail.push([gd.x, gd.z]); if (gd.trail.length > 400) gd.trail.shift(); }
+  gd.legs.forEach((p, k) => p.rotation.x = Math.sin(gd.ph + k * Math.PI) * .6);
+  gd.g.position.set(gd.x, 0, gd.z);
+  gd.sign.rotation.y = -gd.g.rotation.y; // 看板はいつもカメラ側
+}
+// 誘導係が歩いた道を、後ろから d だけ戻った点
+function trailPoint(d) {
+  const tr = guide.trail; let px = guide.x, pz = guide.z;
+  for (let i = tr.length - 1; i >= 0; i--) {
+    const qx = tr[i][0], qz = tr[i][1], l = Math.hypot(px - qx, pz - qz);
+    if (l >= d && l > 1e-6) return [px + (qx - px) * d / l, pz + (qz - pz) * d / l];
+    d -= l; px = qx; pz = qz;
+  }
+  return [px, pz];
+}
+function nearFollower(e) {   // ③ 行列に触れた人もついてくる
+  for (const o of W.chars) if (o.state === 'follow' && Math.abs(o.x - e.x) < 1.1 && Math.abs(o.z - e.z) < 1.1 && Math.hypot(o.x - e.x, o.z - e.z) < 1.1) return true;
+  return false;
+}
+function scatter() {
+  for (const e of W.chars) if (e.state === 'follow') { e.state = 'wander'; e.mk.visible = false; e.head = rand(0, 6.28); e.idle = 0; }
+}
+function autopilot() {
+  const gd = guide;
+  const alive = W.chars.filter(e => e.state === 'wander' && !e.login);
+  const fol = W.chars.filter(e => e.state === 'follow').length;
+  const ports = W.portals.filter(p => !p.closing && p.open > .5 && p.cap > 0);
+  const near = (arr) => arr.reduce((b, o) => { const d = Math.hypot(o.x - gd.x, o.z - gd.z); return d < b.d ? { o, d } : b; }, { o: null, d: 1e9 });
+  let tgt = null;
+  const np = near(ports);
+  if (np.o && fol > 0 && (fol >= (END() ? 22 : 4) || !alive.length || np.o.life < 6 || W.t > END_T - 40)) tgt = np.o;
+  else if (alive.length) tgt = near(alive).o;
+  else if (np.o) tgt = np.o;
+  if (tgt) { gd.tx = tgt.x; gd.tz = tgt.z; }
+  const B = BOSS;
+  if (STAGE === 'boss' && B.st === 'arm' && B.t < 1.45) {
+    const dx = gd.x - B.a.x, dz = gd.z - B.a.z, l = Math.hypot(dx, dz);
+    if (l < B.a.r + 1) { gd.tx = gd.x + dx / (l || 1) * 3; gd.tz = gd.z + dz / (l || 1) * 3; }
+  }
+  if (STAGE === 'boss' && B.st === 'tail' && B.t < 2.1) {
+    const perp = B.a.axis === 'x' ? gd.z - B.a.c : gd.x - B.a.c;
+    if (Math.abs(perp) < 1.9) {
+      let off = (perp >= 0 ? 1 : -1) * 2.6;
+      if (Math.abs(B.a.c + off) > ARENA - .5) off = -off;
+      if (B.a.axis === 'x') { gd.tx = gd.x; gd.tz = B.a.c + off; } else { gd.tz = gd.z; gd.tx = B.a.c + off; }
+    }
+  }
+  for (const d of W.debris) {
+    if (d.state !== 'warn' && d.state !== 'fall') continue;
+    const dx = gd.x - d.x, dz = gd.z - d.z, l = Math.hypot(dx, dz);
+    if (l < d.r + 1.1) { gd.tx = gd.x + dx / (l || 1) * 2; gd.tz = gd.z + dz / (l || 1) * 2; }
+  }
+}
+
+function killChar(e, how) {
+  if (e.state === 'lost' || e.state === 'rescued' || e.state === 'fall' || e.state === 'zap') return;
+  e.mk.visible = false;
+  if (how === 'fall') { e.state = 'fall'; e.vy = 0; e.rx = rand(-4, 4); e.rz = rand(-4, 4); }
+  else if (how === 'fling') { e.state = 'fall'; e.vy = 8; e.rx = rand(-12, 12); e.rz = rand(-12, 12); e.fly = true; burst(e.x, .6, e.z, '#ff4d6d', 6, 4); }
+  else { e.state = 'zap'; e.t = 0; burst(e.x, .6, e.z, pick(PAL), 12); }
+  W.lost++; W.chain = 0;
+  sfx(how === 'zap' ? 'lost' : 'fall');
+  glitch(how === 'zap' ? .35 : .15);
+}
+
+function updateChars(dt) {
+  const gd = guide, gdOk = gd.fall <= 0 && gd.stun <= 0;
+  let slot = 0;
+  const fl = W.chars.filter(e => e.state === 'follow').sort((a, b) => (a.jt || 0) - (b.jt || 0));   // ついてきた順に並ぶ
+  for (const e of fl) e.slot = slot++;
+  const followers = slot;
+  for (const e of W.chars) {
+    e.t += dt;
+    if (e.login > 0) { // ログイン中(チラつきながら出現)
+      e.login -= dt * .9;
+      const s = CS * clamp(1 - e.login, .01, 1);
+      e.g.scale.setScalar(s); e.g.visible = Math.random() < .8 || e.login <= 0;
+      if (e.login <= 0) { e.login = 0; e.g.visible = true; e.g.scale.setScalar(CS); }
+      continue;
+    }
+    if (e.state === 'rescued') {
+      e.t += dt;
+      const p = e.portal, k = clamp(e.t / .55, 0, 1);
+      e.g.position.set(e.x + (p.x - e.x) * k, k * 1.1, e.z + (p.z - e.z) * k);
+      e.g.rotation.y += dt * 18; e.g.scale.setScalar(CS * (1 - k) + .01);
+      if (k >= 1) { e.state = 'done'; scene.remove(e.g); disposeObj(e.g); }
+      continue;
+    }
+    if (e.state === 'fall') {
+      e.vy -= 22 * dt; e.y += e.vy * dt; e.g.rotation.x += e.rx * dt; e.g.rotation.z += e.rz * dt;
+      if (e.fly) { e.x += (e.flx || 0) * dt; e.z += (e.flz || 0) * dt; }
+      e.g.position.set(e.x, e.y, e.z);
+      if (e.y < -40) { e.state = 'done'; scene.remove(e.g); disposeObj(e.g); }
+      continue;
+    }
+    if (e.state === 'zap') {
+      e.t += dt; e.g.visible = Math.random() < .5; e.g.scale.set(CS * rand(.6, 1.6), CS * rand(.2, 1.4), CS);
+      if (e.t > .45) { e.state = 'done'; scene.remove(e.g); disposeObj(e.g); }
+      continue;
+    }
+    if (e.state === 'done') continue;
+    if (!solid(e.x, e.z)) { killChar(e, 'fall'); continue; }
+    e.hT += dt; if (e.hT > .1) { e.hT = 0; e.hist.push(e.x, e.z); if (e.hist.length > 60) e.hist.splice(0, 2); }
+    if (e.lagFx > 0) { e.lagFx -= dt; e.g.visible = e.lagFx <= 0 || Math.random() < .6; }
+
+    let mx = 0, mz = 0, moving = false;
+    if (e.state === 'wander') {
+      // 誘導係に気づいたらついてくる
+      if ((gdOk && Math.hypot(gd.x - e.x, gd.z - e.z) < (END() ? 2.6 : 1.75)) || (END() && nearFollower(e))) {
+        e.state = 'follow'; e.jt = W.t + Math.random() * .01; e.mk.visible = true; sfx('pick');
+        if (Math.random() < .45) say(e, pick(LINES.follow));
+        continue;
+      }
+      // 点滅中の床・落下予告から逃げる
+      let fx = 0, fz = 0, flee = false;
+      const tt = tileAt(e.x, e.z);
+      if (tt && tt.state === 1) { fx = -e.x; fz = -e.z; flee = true; }
+      for (const d of W.debris) if (d.state === 'warn' && Math.hypot(e.x - d.x, e.z - d.z) < d.r + .6) { fx += e.x - d.x; fz += e.z - d.z; flee = true; }
+      if (flee) { e.head = Math.atan2(fx, fz); e.idle = 0; }
+      e.turn -= dt;
+      if (e.turn <= 0) { e.turn = rand(1.2, 3.5); e.idle = Math.random() < .3 ? rand(.5, 1.6) : 0; e.head += rand(-1.6, 1.6); }
+      if (e.idle > 0 && !flee) e.idle -= dt;
+      else {
+        const sp = e.sp * (flee ? 2.2 : 1);
+        mx = Math.sin(e.head) * sp * dt; mz = Math.cos(e.head) * sp * dt;
+        if (!tryMove(e, mx, mz, true)) { e.head += Math.PI * rand(.6, 1.4); }
+        moving = true;
+      }
+    } else if (e.state === 'follow') {
+      if (!gdOk) { /* scatter() 済み */ }
+      // 誘導係が歩いた道を一列でたどる(穴はよけない)
+      let tp;
+      if (END()) {   // 横4列の大行列
+        const row = Math.floor(e.slot / 4), col = e.slot % 4 - 1.5, d = (row + 1) * .62;
+        const a = trailPoint(d), b = trailPoint(d + .45), ux = a[0] - b[0], uz = a[1] - b[1], ul = Math.hypot(ux, uz);
+        tp = ul > .05 ? [a[0] - uz / ul * col * .62, a[1] + ux / ul * col * .62] : [a[0] + col * .62, a[1]];
+      } else tp = trailPoint((e.slot + 1) * .72);
+      const dx = tp[0] - e.x, dz = tp[1] - e.z, l = Math.hypot(dx, dz);
+      if (!END() && l > 5.5) { e.state = 'wander'; e.mk.visible = false; say(e, 'はぐれた…'); continue; }
+      if (l > .12) {
+        const st = Math.min(l * 4, e.fsp) * dt;
+        e.x += dx / l * st; e.z += dz / l * st; moving = true;
+        e.head = Math.atan2(dx, dz);
+      }
+      e.mk.rotation.y += dt * 3; e.mk.position.y = e.h + .35 + Math.sin(e.t * 5) * .06;
+    }
+    // 住人どうしの押し合い
+    for (const o of W.chars) {
+      if (o === e || o.state !== 'wander' && o.state !== 'follow' || o.login) continue;
+      const dx = e.x - o.x, dz = e.z - o.z, l = Math.hypot(dx, dz);
+      const SR = END() ? .48 : .68;
+      if (l < SR && l > 1e-4) { const p = (SR - l) * .5; const nx = e.x + dx / l * p, nz = e.z + dz / l * p; if (solid(nx, nz)) { e.x = nx; e.z = nz; } }
+    }
+    pushOut(e, .3);
+    // 出口
+    for (const p of W.portals) {
+      if (p.closing || p.open < .5 || p.cap <= 0 || e.state !== 'follow') continue;
+      if (END() && Math.hypot(guide.x - p.x, guide.z - p.z) > 4.2) continue;   // ③ 誘導係が出口で案内している間だけ通れる   // 誘導された人だけ、定員まで
+      if (Math.hypot(e.x - p.x, e.z - p.z) < 1.15 * p.k) {
+        e.state = 'rescued'; e.t = 0; e.portal = p; e.mk.visible = false; W.rescued++;
+        W.chain = W.chainT > 0 ? W.chain + 1 : 1; W.chainT = 1.4; W.maxChain = Math.max(W.maxChain, W.chain);
+        const pts = 100 * Math.min(W.chain, 20); W.score += pts;
+        burst(p.x, 1.2, p.z, '#3dff8a', 10, 6); pillar(p.x, p.z); sfx('rescue');
+        popText(p.x, 2.9, p.z, W.chain > 1 ? `×${W.chain} COMBO  +${pts}` : `+${pts}`, W.chain > 2);
+        if (p.cap < 999) setCap(p, p.cap - 1);
+        if (p.cap <= 0) { p.life = Math.min(p.life, .6); sfx('full'); }
+        const h = $('hud'); h.classList.remove('bump'); void h.offsetWidth; h.classList.add('bump');
+        break;
+      }
+    }
+    if (e.state !== 'wander' && e.state !== 'follow') continue;
+    // 見た目
+    e.ph += dt * (moving ? (e.state === 'follow' ? 12 : 7) : 2);
+    let df = e.head - e.g.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df));
+    e.g.rotation.y += df * Math.min(1, dt * 8);
+    e.body.position.y = e.hop ? (moving ? Math.abs(Math.sin(e.ph)) * .22 : 0) : e.hover ? Math.sin(e.t * 3) * .08 + .05 : 0;
+    e.body.rotation.z = moving ? Math.sin(e.ph) * .08 : 0;
+    e.legs.forEach((p, k) => p.rotation.x = moving ? Math.sin(e.ph + k * Math.PI) * .6 : 0);
+    e.sh.scale.setScalar(e.hop ? 1 - e.body.position.y : 1);
+    e.g.position.set(e.x, 0, e.z);
+  }
+  W.chars = W.chars.filter(e => e.state !== 'done');
+  return followers;
+}
+
+function updateTiles(dt) {
+  let warnNear = false;
+  for (const t of tiles) {
+    if (t.state === 0 && W.t >= t.at - 2.6) { t.state = 1; }
+    if (t.state === 1) {
+      const k = Math.floor(W.t * (t.at - W.t < 1 ? 14 : 7)) % 2;
+      t.m.material.color.setHex(k ? 0xff4d6d : 0xffffff);
+      t.m.position.y = -.15 + Math.sin(W.t * 40 + t.i) * .02;
+      if (Math.hypot(t.x - guide.x, t.z - guide.z) < 5) warnNear = true;
+      if (W.t >= t.at) { t.m.visible = true; t.state = 2; t.vy = 0; t.rx = rand(-1.5, 1.5); t.rz = rand(-1.5, 1.5); t.m.material.color.setHex(0x7b8cde); }
+    } else if (t.state === 2) {
+      t.vy -= 14 * dt; t.m.position.y += t.vy * dt; t.m.rotation.x += t.rx * dt; t.m.rotation.z += t.rz * dt;
+      if (t.m.position.y < -40) { t.state = 3; t.m.visible = false; }
+    }
+  }
+  W.warnSnd -= dt;
+  if (warnNear && W.warnSnd <= 0) { sfx('warn'); W.warnSnd = .5; }
+}
+
+function updatePortals(dt) {
+  const maxOpen = END() ? 1 : W.t < 50 ? 1 : 2;
+  W.nextPortal -= dt;
+  if (W.nextPortal <= 0 && W.portals.filter(p => !p.closing).length < maxOpen && W.t < END_T - 3) {
+    const t = choosePortalTile();
+    if (t) { W.portals.push(makePortal(t)); sfx('open'); toast('出口が開いた！'); }
+    W.nextPortal = END() ? 15 + rand(3.5, 5.5) : rand(1.5, 3);
+  }
+  for (const p of W.portals) {
+    p.life -= dt;
+    if (p.tile.state >= 1 && !p.closing) p.life = Math.min(p.life, .01);
+    if (p.life <= 0 && !p.closing) p.closing = true;
+    p.open = clamp(p.open + (p.closing ? -dt * 3 : dt * 2.5), 0, 1);
+    const s = p.open < 1 ? (1 - Math.pow(1 - p.open, 3)) : 1;
+    p.g.scale.set(Math.max(.01, s * p.k), Math.max(.01, s * p.k * (1 + Math.sin(W.t * 30) * (p.closing ? .1 : 0))), Math.max(.01, s * p.k));
+    p.inner.material.opacity = .3 + Math.sin(W.t * 6) * .12;
+    p.ring.material.opacity = .45 + Math.sin(W.t * 8) * .25;
+    p.glow.scale.setScalar(3.6 + Math.sin(W.t * 4) * .4);
+    const k = clamp(p.life / p.max, 0, 1);
+    p.bar.scale.x = Math.max(.001, k); p.bar.position.x = -.7 * (1 - k);
+    p.bar.material.color.setHex(k < .3 ? 0xff4d6d : 0xeaffef);
+    if (p.closing && p.open <= 0) { scene.remove(p.g); disposePortal(p); p.dead = true; }
+  }
+  W.portals = W.portals.filter(p => !p.dead);
+  if (!END() && !W.portals.some(p => !p.closing) && W.nextPortal > 2.5) W.nextPortal = 2.5;
+}
+
+function updateDebris(dt) {
+  if (STAGE === 'collapse' && W.t > 6 && W.t < END_T) {
+    W.nextDebris -= dt;
+    if (W.nextDebris <= 0) {
+      W.nextDebris = Math.max(.6, 2.1 - W.t * .012) * rand(.7, 1.3);
+      let x, z;
+      const r = Math.random();
+      const alive = W.chars.filter(e => e.state === 'wander' || e.state === 'follow');
+      const fol = alive.filter(e => e.state === 'follow');
+      if (r < .35 && fol.length) { const e = pick(fol); x = e.x + rand(-.9, .9); z = e.z + rand(-.9, .9); }
+      else if (r < .7 && alive.length) { const e = pick(alive); x = e.x + rand(-1.2, 1.2); z = e.z + rand(-1.2, 1.2); }
+      else if (r < .9) {   // 誘導係の行く先(行列がこれから通る所)
+        const dx = guide.tx - guide.x, dz = guide.tz - guide.z, l = Math.hypot(dx, dz);
+        const a = l > .5 ? Math.min(l, rand(1.5, 3.2)) : 0;
+        x = guide.x + (l > .5 ? dx / l * a : 0) + rand(-.8, .8); z = guide.z + (l > .5 ? dz / l * a : 0) + rand(-.8, .8);
+      }
+      else { x = rand(-ARENA, ARENA); z = rand(-ARENA, ARENA); }
+      if (!W.portals.some(p => Math.hypot(p.x - x, p.z - z) < 1.8)) spawnDebris(x, z);
+    }
+  }
+  for (const d of W.debris) {
+    d.t += dt;
+    if (d.state === 'warn') {
+      const k = d.t / 1.35;
+      d.fill.scale.setScalar(clamp(k, .05, 1)); d.ring.material.opacity = .5 + .4 * Math.abs(Math.sin(d.t * 12));
+      if (k >= .55 && !d.m.visible) { d.m.visible = true; d.m.position.y = 16; d.vy = -12; d.state = 'fall'; }
+    } else if (d.state === 'fall') {
+      d.vy -= 30 * dt; d.m.position.y += d.vy * dt;
+      d.m.rotation.x += d.spin.x * dt; d.m.rotation.y += d.spin.y * dt; d.m.rotation.z += d.spin.z * dt;
+      d.fill.scale.setScalar(clamp(d.t / 1.35, .05, 1));
+      if (d.m.position.y <= d.s * .5) {
+        scene.remove(d.ring); scene.remove(d.fill); disposeObj(d.ring); disposeObj(d.fill);
+        // 当たり
+        for (const e of W.chars) if ((e.state === 'wander' || e.state === 'follow') && !e.login && Math.hypot(e.x - d.x, e.z - d.z) < d.r) killChar(e, 'zap');
+        if (guide.fall <= 0 && Math.hypot(guide.x - d.x, guide.z - d.z) < d.r - .05 && guide.stun <= 0) {
+          guide.stun = 1.4; W.guideHits++; scatter(); sfx('stun'); toast('誘導係が被弾！ みんなバラバラに', true); glitch(.5);
+        }
+        sfx('thud'); W.shake = Math.max(W.shake, .25); burst(d.x, .2, d.z, '#9fb4cc', 6, 3);
+        if (solid(d.x, d.z)) { d.state = 'land'; d.m.position.y = d.s * .5; d.t = 0; }
+        else { d.state = 'drop'; }
+      }
+    } else if (d.state === 'land') {
+      if (!solid(d.x, d.z)) { d.state = 'drop'; }
+      if (d.t > d.life) { d.m.visible = Math.random() < .5; if (d.t > d.life + .5) { d.dead = true; scene.remove(d.m); disposeObj(d.m); } }
+    } else if (d.state === 'drop') {
+      d.vy -= 25 * dt; d.m.position.y += d.vy * dt; d.m.rotation.x += dt * 2;
+      if (d.m.position.y < -40) { d.dead = true; scene.remove(d.m); disposeObj(d.m); }
+    }
+  }
+  W.debris = W.debris.filter(d => !d.dead);
+}
+
+function updateWalls(dt) {
+  if (STAGE === 'collapse' && W.t > 30 && W.t < END_T - 10) {
+    W.nextWall -= dt;
+    if (W.nextWall <= 0 && W.walls.length < (W.t > 80 ? 2 : 1)) { spawnWall(); W.nextWall = rand(14, 22); }
+  }
+  for (const w of W.walls) {
+    w.p += w.dir * w.sp * dt; placeWall(w);
+    if (Math.abs(w.p) > ARENA + 3) { w.dead = true; scene.remove(w.m); disposeObj(w.m); }
+  }
+  W.walls = W.walls.filter(w => !w.dead);
+}
+
+function updateRush(dt) {
+  if (W.spawned >= W.total) return;
+  if (W.t > END_T - 10) { W.total = W.spawned; return; }
+  W.nextLogin -= dt;
+  if (W.nextLogin > 0) return;
+  W.nextLogin = rand(3.8, 5.2);
+  const c = tiles.filter(t => t.state === 0 && Math.hypot(t.x - guide.x, t.z - guide.z) > 3);
+  if (!c.length) return;
+  const t0 = pick(c), n = Math.min(W.total - W.spawned, 7 + ((Math.random() * 7) | 0));
+  for (let k = 0; k < n; k++) addChar(t0.x + rand(-1.1, 1.1), t0.z + rand(-1.1, 1.1), true);
+  burst(t0.x, .8, t0.z, '#ffd166', 12, 5); sfx('login');
+  if (Math.random() < .5) toast(`駆け込みログイン！ ×${n}`);
+}
+function updateEnding(dt) {   // ③ サービス終了までのカウントダウンと、落ちていく描画
+  const left = END_T - W.t;
+  if (left <= 30 && W.cd > 30) { W.cd = 30; toast('サービス終了まで あと30秒', true); }
+  if (left <= 10 && left > 0 && Math.ceil(left) < W.cd) { W.cd = Math.ceil(left); toast(`サービス終了まで ${W.cd}`, true); sfx('warn'); }
+  const k = clamp((W.t - (END_T - 22)) / 22, 0, 1);
+  hemi.intensity = .8 * (1 - .65 * k); sun.intensity = .7 * (1 - .7 * k);
+  for (const t of tiles) if (t.state === 0 && k > 0 && Math.random() < k * dt * .6) t.m.visible = !t.m.visible || Math.random() < .5;
+}
+function updateLogins(dt) {
+  if (END()) return updateRush(dt);
+  if (W.spawned >= W.total) return;
+  if (W.t > END_T - 30) { W.total = W.spawned; return; }   // 終盤はもうログインしてこない
+  W.nextLogin -= dt;
+  if (W.nextLogin <= 0) {
+    W.nextLogin = rand(4, 6.5);
+    const c = tiles.filter(t => t.state === 0 && t.at - W.t > 15 && Math.hypot(t.x - guide.x, t.z - guide.z) > 2.5);
+    if (c.length) { const t = pick(c); addChar(t.x + rand(-.3, .3), t.z + rand(-.3, .3), true); burst(t.x, .6, t.z, '#2fe6ff', 8); sfx('login'); if (W.spawned < 14) toast('崩壊中なのにログインしてきた人がいる'); }
+  }
+}
+
+function updateLag(dt) {
+  if (W.t < 10 || W.t > END_T) return;
+  W.nextLag -= dt;
+  if (W.nextLag > 0) return;
+  W.nextLag = Math.max(3.2, 7.5 - W.t * .04) * rand(.8, 1.25);
+  const fol = W.chars.filter(e => e.state === 'follow' && e.hist.length >= 30);
+  const pool = fol.length ? fol : W.chars.filter(e => e.state === 'wander' && e.hist.length >= 16);
+  if (!pool.length) return;
+  const n = Math.min(pool.length, 1 + (Math.random() < Math.min(.7, W.t / 120) ? 1 : 0) + (W.t > 90 && Math.random() < .4 ? 1 : 0));
+  for (let k = 0; k < n; k++) {
+    const e = pool.splice((Math.random() * pool.length) | 0, 1)[0];
+    const i = Math.max(0, e.hist.length - 2 * Math.round(rand(12, 15)));   // 1.2〜1.5秒前(位置は0.1秒ごとに2つずつ)
+    const ox = e.hist[i], oz = e.hist[i + 1];
+    burst(e.x, .6, e.z, '#2fe6ff', 5, 2);
+    e.x = ox; e.z = oz; e.hist.length = 0; e.lagFx = .5; e.g.position.set(e.x, 0, e.z);
+    burst(e.x, .6, e.z, '#ff00dc', 5, 2);
+    say(e, pick(LINES.lag), 'lag');
+  }
+  W.lags++;
+  sfx('lag'); glitch(.3); toast('ラグ発生！ 巻き戻された人がいる', true);
+}
+function updateGlitchArt(dt) {
+  const cor = clamp(W.t / END_T, 0, 1);
+  // ポリゴンが伸びる
+  W.nextSpike -= dt;
+  if (W.t > 15 && W.nextSpike <= 0) { W.nextSpike = Math.max(.35, 2.8 - cor * 2.6) * rand(.6, 1.4) * (STAGE === 'boss' ? 1.8 : 1); spike(); }
+  for (const s of W.spikes) {
+    s.t += dt;
+    const k = s.t < .12 ? s.t / .12 : s.t > s.life ? Math.max(.01, 1 - (s.t - s.life) / .1) : 1;
+    s.m.scale.set(1, Math.max(.01, k), 1);
+    if (s.t > s.life + .1) { scene.remove(s.m); s.m.geometry.dispose(); s.m.material.dispose(); s.dead = true; }
+  }
+  W.spikes = W.spikes.filter(s => !s.dead);
+  // 読み込み失敗のテクスチャが床に広がる
+  W.nextCorrupt -= dt;
+  if (W.t > 20 && W.nextCorrupt <= 0) {
+    W.nextCorrupt = Math.max(.6, 4 - cor * 3.6);
+    const c = tiles.filter(t => t.state === 0 && t.m.material.map === tileTex);
+    if (tiles.filter(t => t.state < 2 && t.m.material.map === missTex).length > tiles.filter(t => t.state < 2).length * .45) c.length = 0;
+    const near = c.filter(t => tiles.some(o => o.m.material.map === missTex && Math.abs(o.i - t.i) + Math.abs(o.j - t.j) === 1));
+    const t = pick(near.length && Math.random() < .7 ? near : c);
+    if (t) { t.m.material.map = missTex; t.m.material.needsUpdate = true; }
+  }
+  // 光る柱
+  for (const p of W.pillars) {
+    p.t += dt; p.m.material.opacity = .55 * (1 - p.t / .8); p.m.scale.set(Math.max(.05, 1 - p.t), 1, Math.max(.05, 1 - p.t));
+    if (p.t > .8) { scene.remove(p.m); p.m.material.dispose(); p.dead = true; }
+  }
+  W.pillars = W.pillars.filter(p => !p.dead);
+  // 空と光の色が赤くなっていく
+  const c = new THREE.Color(0x05060c).lerp(new THREE.Color(0x24060c), cor);
+  renderer.setClearColor(c); scene.fog.color.copy(c);
+  hemi.color.setHex(0xcfe6ff).lerp(new THREE.Color(0xff9aa8), cor * .8);
+  // 後半の大規模崩壊
+  if (STAGE === 'collapse' && W.t > 75 && W.t < END_T - 8) {
+    W.nextSurge -= dt;
+    if (W.nextSurge <= 0) {
+      W.nextSurge = rand(9, 13);
+      const c2 = tiles.filter(t => t.state === 0 && t.at - W.t > 12 && Math.hypot(t.i - HALF, t.j - HALF) > 1.6);
+      const t0 = pick(c2);
+      if (t0) {
+        for (const t of tiles) if (t.state === 0 && Math.abs(t.i - t0.i) <= 1 && Math.abs(t.j - t0.j) <= 1 && Math.hypot(t.i - HALF, t.j - HALF) > 1.6) t.at = Math.min(t.at, W.t + 2.8);
+        sfx('surge'); glitch(.45); toast('大規模崩壊！ まとめて床が落ちる', true);
+      }
+    }
+  }
+  // 住人のぼやき
+  W.nextSay -= dt;
+  if (W.nextSay <= 0) {
+    W.nextSay = rand(1.3, 2.8);
+    const a = W.chars.filter(e => (e.state === 'wander' || e.state === 'follow') && !e.login && !e.bub);
+    if (a.length) { const e = pick(a); const own = END() && Math.random() < .55 ? LINES.end : LINES[e.type]; say(e, own && Math.random() < .4 ? pick(own) : pick(e.state === 'follow' ? LINES.follow.concat(LINES.wander) : LINES.wander)); }
+  }
+  W.nzBoost = Math.max(0, (W.nzBoost || 0) - dt * 1.5);
+  drawNoise(Math.min(.9, cor * cor * .35 + W.nzBoost));
+}
+function updateFx(dt) {
+  for (const f of W.fx) {
+    f.life -= dt; f.vy -= 12 * dt;
+    f.m.position.x += f.vx * dt; f.m.position.y += f.vy * dt; f.m.position.z += f.vz * dt;
+    f.m.rotation.x += dt * 6; f.m.scale.setScalar(Math.max(.01, f.life));
+    if (f.life <= 0) { scene.remove(f.m); f.dead = true; }
+  }
+  W.fx = W.fx.filter(f => !f.dead);
+}
+
+function tick(dt) {
+  W.t += dt;
+  W.chainT -= dt;
+  updateTiles(dt);
+  updateLogins(dt);
+  updatePortals(dt);
+  updateDebris(dt);
+  updateWalls(dt);
+  updateGuide(dt);
+  updateChars(dt);
+  if (STAGE === 'collapse') updateLag(dt);
+  if (END()) updateEnding(dt); else { hemi.intensity = .8; sun.intensity = .7; }
+  updateBoss(dt);
+  updateGlitchArt(dt);
+  updateFx(dt);
+  sky.rotation.y += dt * .02;
+  sky.children.forEach(c => { if (c.userData.spin) { c.rotation.x += c.userData.spin * dt; c.rotation.y += c.userData.spin * dt * .7; } });
+  W.shake = Math.max(0, W.shake - dt * 1.2);
+  if (toastT > 0) { toastT -= dt; if (toastT <= 0) $('toast').classList.remove('show'); }
+  const alive = W.chars.filter(e => e.state === 'wander' || e.state === 'follow' || e.login).length;
+  const pend = W.chars.length;
+  if (mode === 'cut') { W.cutT += dt; if (W.cutT > 2.2) showResult(); return; }
+  if (mode === 'play') {
+    updateHUD();
+    if ((!END() && W.spawned >= W.total && pend === 0) || W.t > END_T + 3) { W.endT += dt; if (W.endT > 1.2) finish(); }
+  } else if (mode === 'title') {
+    if ((W.spawned >= W.total && pend === 0) || W.t > END_T + 4 || alive === 0 && W.t > 20) { demoIdx = (demoIdx + 1) % DEMO.length; resetWorld(DEMO[demoIdx]); }
+  }
+}
+
+// ---------------- 描画 ----------------
+let camBase = new THREE.Vector3(), camLook = new THREE.Vector3(0, 0, .4);
+function fitCam() {
+  const a = camera.aspect, tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const A = ARENA;
+  const boss = STAGE === 'boss', k = boss ? 1.2 : 1;
+  const D = Math.max(A * 1.12 * k / (tanV * a), A * 1.12 * k / tanV);
+  const el = THREE.MathUtils.degToRad(boss ? 52 : 58);
+  camLook.set(0, 0, boss ? -1.4 : .4);
+  if (a < .8) camLook.z += boss ? 1.6 : .8; // 縦長ではタイトルのカードの分だけ上に寄せる
+  camBase.set(0, Math.sin(el) * D, Math.cos(el) * D + camLook.z);
+}
+function render() {
+  camera.position.copy(camBase);
+  if (W.shake > 0) camera.position.add(new THREE.Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(W.shake));
+  camera.lookAt(camLook);
+  renderer.render(scene, camera);
+}
+function resize() {
+  const w = stageEl.clientWidth || 0, h = stageEl.clientHeight || 0;
+  if (w < 1 || h < 1) return false;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix(); fitCam();
+  fitHUD(); fitBtns();
+  return true;
+}
+let lastW = 0, lastH = 0, last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(.033, Math.max(0, (now - last) / 1000)); last = now;
+  const w = stageEl.clientWidth || 0, h = stageEl.clientHeight || 0;
+  if (w < 1 || h < 1) return;
+  if (w !== lastW || h !== lastH) { if (resize()) { lastW = w; lastH = h; } }
+  try { if (!paused) tick(dt); render(); updateBubbles(paused ? 0 : dt); } catch (e) { console.error(e); }
+}
+
+// ---------------- HUD ----------------
+function collapsePct() { return Math.round(tiles.filter(t => t.state >= 2).length / tiles.length * 100); }
+let hudStr = '';
+function fmtT(v) { v = Math.max(0, Math.ceil(v)); return `${(v / 60) | 0}:${String(v % 60).padStart(2, '0')}`; }
+function updateHUD() {
+  const left = W.total - W.rescued - W.lost;
+  const s = `脱出<b>${W.rescued}</b> 消失<span class="lost">${W.lost}</span> 残${left} <span class="col">${END() ? `サ終まで${fmtT(END_T - W.t)}` : `崩壊${collapsePct()}%`}</span> ${W.score}点`;
+  if (s !== hudStr) { hudStr = s; $('hud').innerHTML = s; fitHUD(); }
+}
+function fitBtns() {
+  document.querySelectorAll('.grid2>.go').forEach(b => {
+    if (!b.offsetParent) return;
+    b.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 16, k = 0;
+    while (k++ < 8 && fs > 10 && b.scrollWidth > b.clientWidth + 1) { fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+function fitHUD() {
+  const pill = $('hud'), box = $('pill');
+  pill.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(pill).fontSize) || 15, n = 0;
+  while (n++ < 12 && fs > 8 && (pill.scrollWidth > box.clientWidth || pill.scrollWidth > pill.clientWidth + 1)) { fs -= 1; pill.style.fontSize = fs + 'px'; }
+}
+
+// ---------------- 入力 ----------------
+const ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3(), ndc = new THREE.Vector2();
+let dragId = null;
+function setTarget(e) {
+  const r = cv.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  if (ray.ray.intersectPlane(plane, hit)) { guide.tx = clamp(hit.x, -ARENA, ARENA); guide.tz = clamp(hit.z, -ARENA, ARENA); }
+}
+stageEl.addEventListener('pointerdown', e => {
+  if (mode !== 'play' || paused) return;
+  dragId = e.pointerId; try { stageEl.setPointerCapture(e.pointerId); } catch (_) {}
+  setTarget(e); $('hint').style.opacity = 0;
+});
+stageEl.addEventListener('pointermove', e => { if (dragId === e.pointerId && mode === 'play' && !paused) setTarget(e); });
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => stageEl.addEventListener(ev, e => { if (dragId === e.pointerId) dragId = null; }));
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'range'].includes(t.type))) return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'w', 'a', 's', 'd'].includes(k)) { keys[k] = true; if (mode === 'play') e.preventDefault(); }
+  if ((k === 'Escape' || k === 'p') && mode === 'play') { paused ? resume() : pause(); }
+});
+document.addEventListener('keyup', e => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; keys[k] = false; });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+
+// ---------------- 画面 ----------------
+function refreshHome() {
+  const on = (mode === 'title' || mode === 'result') && !paused;
+  const a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden'; a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+}
+function show(m) {
+  mode = m;
+  $('titleOv').hidden = m !== 'title';
+  $('resultOv').hidden = m !== 'result';
+  $('cut').hidden = m !== 'cut';
+  $('hud').style.visibility = m === 'title' ? 'hidden' : 'visible';
+  $('pauseBtn').style.visibility = m === 'play' ? 'visible' : 'hidden';
+  $('hint').hidden = m !== 'play';
+  if (m === 'title' || m === 'play') clearBubbles();
+  refreshHome();
+  requestAnimationFrame(() => { fitHUD(); fitBtns(); });
+  if (m === 'title') { refreshBest(); setShare($('shareTitle'), '崩壊していくVR空間で、ローポリの住人たちを出口へ誘導するゲーム「' + GAME_NAME + '」。暴走した巨大アバターから逃げ回るステージも'); }
+}
+function refreshBest() {
+  const line = (k, nm) => { const b = parseInt(store(k + 'best') || '0', 10), bs = parseInt(store(k + 'bestScore') || '0', 10);
+    return b > 0 || bs > 0 ? `${nm} ${b}人・${bs.toLocaleString()}点` : ''; };
+  const ls2 = [line('', '崩壊'), line('boss-', '暴走アバター'), line('end-', 'サ終')].filter(Boolean);
+  $('bestTxt').textContent = ls2.length ? '自己ベスト：' + ls2.join('／') : '';
+}
+function shareHref(text) { return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text) {
+  el.href = shareHref(text);
+  if (matchMedia('(pointer: coarse)').matches) { el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+function drawSndIcon() {
+  const on = soundOn;
+  $('sndBtn').innerHTML = on
+    ? '<svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7c1.3 1.6 1.3 4.4 0 6M15.5 5c2.4 2.8 2.4 7.2 0 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 20 20"><path d="M3 8h3l4-3v10l-4-3H3z" fill="currentColor"/><path d="M13 7l5 6M18 7l-5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  $('sndBtn').setAttribute('aria-label', on ? '音：ON' : '音：OFF');
+  $('pSnd').textContent = on ? '音：ON' : '音：OFF';
+}
+function toggleSound() { soundOn = !soundOn; store('sound', soundOn ? '1' : '0'); if (soundOn) { initAudio(); if (mode === 'play' && !paused) unlockIOS(); } else stopUnlock(); drawSndIcon(); }
+$('sndBtn').addEventListener('click', toggleSound);
+$('pSnd').addEventListener('click', toggleSound);
+
+function start(stage) {
+  initAudio(true); unlockIOS();
+  resetWorld(stage || STAGE);
+  hudStr = ''; updateHUD();
+  paused = false;
+  $('hint').style.opacity = 1;
+  show('play');
+  for (const k in keys) keys[k] = false;
+}
+function finish() {
+  if (mode !== 'play') return;
+  const r = W.rescued / W.total;
+  $('cutSub').textContent = END() ? 'ご利用ありがとうございました' : 'ERROR 0xDEADPOLY';
+  $('cutTxt').textContent = END() ? 'サービスは終了しました' : W.lost === 0 ? '全員のログアウトを確認しました' : STAGE === 'boss' && r >= .5 ? '暴走アバターから逃げ切った' : r >= .5 ? 'セッションを終了しました' : '接続が切断されました';
+  W.cutT = 0; show('cut'); sfxForce('cut');
+}
+function sfxForce(k) { if (!canPlay()) return; try { noise(.9, .14, 200); tone(220, 1.2, 'sawtooth', .05, 30); } catch (e) {} }
+const STAGES = { collapse: '① 崩壊へ', boss: '② 暴走アバターへ', end: '③ サービス終了へ' };
+function setOthers() {
+  const o = Object.keys(STAGES).filter(k => k !== STAGE);
+  [['otherA', o[0]], ['otherB', o[1]]].forEach(([id, k]) => { const b = $(id); b.textContent = STAGES[k]; b.dataset.stage = k; b.className = 'go sm s-' + k; });
+}
+$('otherA').addEventListener('click', e => start(e.currentTarget.dataset.stage));
+$('otherB').addEventListener('click', e => start(e.currentTarget.dataset.stage));
+function showResult() {
+  stopUnlock();
+  setOthers();
+  show('result');
+  const n = W.rescued, tot = W.total, r = n / tot;
+  const rank = r >= .9 ? '神運営' : r >= .7 ? '優秀な誘導係' : r >= .5 ? 'ふつうの誘導係' : r >= .3 ? '見習い誘導係' : r >= .1 ? '迷子の誘導係' : 'サービス終了';
+  const best = parseInt(store(SK() + 'best') || '0', 10), isBest = n > best;
+  if (isBest) store(SK() + 'best', String(n));
+  const bestS = parseInt(store(SK() + 'bestScore') || '0', 10), isBestS = W.score > bestS;
+  if (isBestS) store(SK() + 'bestScore', String(W.score));
+  $('resTitle').textContent = r >= .5 ? 'ログアウト完了' : 'セッション終了';
+  $('resRank').textContent = `${STAGE_NAME()}｜${rank}`;
+  $('resNum').textContent = n; $('resTot').textContent = tot;
+  $('resRows').innerHTML = `スコア：<span>${W.score.toLocaleString()}</span>${isBestS ? '　<span style="color:var(--green)">ベスト更新！</span>' : `　(ベスト ${Math.max(bestS, W.score).toLocaleString()})`}<br>消失：<span>${W.lost}人</span>　最大コンボ：<span>×${W.maxChain}</span>　ラグ：<span>${W.lags}回</span><br>誘導係の被弾：<span>${W.guideHits}回</span>${isBest ? '　<span style="color:var(--green)">人数の自己ベスト更新！</span>' : `　人数の自己ベスト：<span>${Math.max(best, n)}人</span>`}`;
+  setShare($('shareRes'), `${STAGE === 'boss' ? '暴走アバターから逃げ回って' : END() ? 'サービス終了直前の大混雑から' : '崩壊するVR空間から'} ${n}/${tot}人をログアウトさせた！ スコア${W.score.toLocaleString()}・最大×${W.maxChain}コンボ【${rank}】`);
+  $('toast').classList.remove('show');
+}
+function backToTitle() { stopUnlock(); paused = false; $('pauseOv').hidden = true; resetWorld(DEMO[demoIdx]); show('title'); }
+function pause() {
+  if (mode !== 'play' || paused) return;
+  paused = true; dragId = null; stopUnlock();
+  $('pauseOv').hidden = false;
+  $('pauseInfo').textContent = `ログアウト ${W.rescued}人／消失 ${W.lost}人／崩壊 ${collapsePct()}%`;
+  setShare($('shareP'), `「${GAME_NAME}」の${STAGE_NAME()}ステージで避難誘導中(${W.rescued}/${W.total}人ログアウト済み)`);
+  refreshHome();
+}
+function resume() { paused = false; $('pauseOv').hidden = true; disarmAll(); refreshHome(); last = performance.now(); initAudio(); unlockIOS(); }
+$('pauseBtn').addEventListener('click', pause);
+$('resumeBtn').addEventListener('click', resume);
+$('startBtn').addEventListener('click', () => start('collapse'));
+$('bossBtn').addEventListener('click', () => start('boss'));
+$('endBtn').addEventListener('click', () => start('end'));
+$('againBtn').addEventListener('click', () => start(STAGE));
+$('titleBtn').addEventListener('click', backToTitle);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (mode === 'play') pause(); } else initAudio(); });
+
+// 2回押しの確認
+const armed = new Map();
+function twoPress(btn, fn) {
+  btn.addEventListener('click', () => {
+    if (!armed.get(btn)) {
+      armed.set(btn, setTimeout(() => disarm(btn), 3000));
+      btn.textContent = '本当に？(もう一度)'; btn.classList.add('danger'); fitBtns(); return;
+    }
+    disarm(btn); fn();
+  });
+}
+function disarm(btn) { clearTimeout(armed.get(btn)); armed.delete(btn); btn.textContent = btn.dataset.label; btn.classList.remove('danger'); fitBtns(); }
+function disarmAll() { [...armed.keys()].forEach(disarm); }
+twoPress($('pTitle'), backToTitle);
+twoPress($('pTop'), () => { location.href = '/'; });
+
+// ---------------- 起動 ----------------
+drawSndIcon();
+resetWorld();
+show('title');
+window.addEventListener('load', () => requestAnimationFrame(() => { fitHUD(); fitBtns(); }));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(() => { fitHUD(); fitBtns(); }));
+setInterval(() => { if (mode !== 'play') fitBtns(); }, 1500);
+requestAnimationFrame(loop);
+
+
+
+
+})();
+</script>
+</body>
+</html>
