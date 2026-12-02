@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3秒で決めろ！ | porkgorilla://</title>
+<meta name="description" content="朝から夜まで、どうでもいい決断を3秒以内に次々と迫られるゲーム">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="3秒で決めろ！">
+<meta property="og:description" content="朝から夜まで、どうでもいい決断を3秒以内に次々と迫られるゲーム">
+<meta property="og:url" content="https://porkgorilla.com/works/kimero3.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-kimero3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="3秒で決めろ！">
+<meta name="twitter:description" content="朝から夜まで、どうでもいい決断を3秒以内に次々と迫られるゲーム">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-kimero3.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+1p:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: バラエティ番組の早押しコーナー。せかす、でも明るい
+IDEA: 1日の時計が進み、空が朝→昼→夕→夜に変わる。決断ごとに日記の1行になる
+PICTURE: 上に街と空と太陽(月)の情景+大きな時刻、下に問いと縮む赤い3秒バー
+COLOUR: 黒の枠線と影、黄色のボタン、警告の赤。空だけが時間で色を変える
+TYPE: Dela Gothic One(時刻・秒・称号)+ M PLUS 1p。LAYOUT: 縦1列、最大520px
+*/
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+:root{--ink:#17140f;--paper:#fffaf0;--yel:#ffd23f;--red:#ff3b30;--sub:#8c8372;--line:#2a251c;color-scheme:light}
+html{height:100%;box-sizing:border-box}
+body{height:100%;margin:0;position:relative;overflow:hidden;background:#17140f;color:var(--ink);
+  font:16px/1.55 "M PLUS 1p",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+#app{position:absolute;inset:0;display:grid;grid-template-rows:52px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#app>*{min-width:0}
+#top{display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;background:#17140f;color:#fff}
+.home{color:#b9b09c;text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.home:hover{color:#fff}
+.home.off{position:absolute;left:12px}   /* プレイ中は場所を空けて、上部バーの帯を広く使う */
+#top{position:relative}
+#hud{flex:1;min-width:0;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:12px;font-weight:800;white-space:nowrap;font-size:14px}
+#hud b{font-family:"Dela Gothic One",sans-serif;font-weight:400;color:var(--yel)}
+.lives{display:flex;gap:4px}.lives i{width:.75em;height:.75em;border-radius:50%;background:var(--red);display:block}
+.lives i.off{background:#4a4336}
+.ib{min-width:44px;min-height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;border-radius:10px}
+.ib:hover{background:#2c271e}.ib svg{width:22px;height:22px}
+#game{position:relative;overflow:hidden;width:100%;max-width:520px;justify-self:center;display:grid;
+  grid-template-rows:minmax(110px,30%) minmax(0,1fr);background:var(--paper)}
+#sky{position:relative;overflow:hidden;border-bottom:4px solid var(--ink)}
+#sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#clock{position:absolute;left:14px;top:10px;font-family:"Dela Gothic One",sans-serif;font-size:clamp(30px,calc(var(--u,3.9px)*9),44px);line-height:1;color:#fff;
+  text-shadow:0 3px 0 rgba(0,0,0,.35)}
+#slot{position:absolute;left:16px;top:clamp(46px,calc(var(--u,3.9px)*12),60px);font-weight:800;font-size:13px;color:#fff;background:rgba(0,0,0,.3);padding:1px 10px;border-radius:99px}
+#panel{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px 16px max(16px,env(safe-area-inset-bottom));min-height:0}
+#q{font-weight:800;font-size:clamp(22px,calc(var(--u,3.9px)*6.4),30px);line-height:1.35;text-wrap:balance;transition:opacity .2s}
+#q small{display:block;font-size:13px;color:var(--sub);font-weight:700}
+#timer{position:relative;height:30px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}
+#bar{position:absolute;inset:0 auto 0 0;width:100%;background:var(--yel)}
+#bar.hot{background:var(--red);animation:hotBlink .3s steps(2) infinite}
+@keyframes hotBlink{50%{background:#c8160c}}
+#sky stop{transition:stop-color 1s}
+#fbS{position:absolute;top:12%;right:8%;font:800 22px/1.2 "M PLUS 1p",sans-serif;color:var(--red);border:3px solid var(--red);border-radius:10px;
+  padding:2px 10px;background:rgba(255,250,240,.85);transform:rotate(12deg);opacity:0;pointer-events:none}
+#fbS.on{animation:stampFb .28s ease-out forwards}
+@keyframes stampFb{from{transform:rotate(12deg) scale(2.4);opacity:0}to{transform:rotate(12deg) scale(1);opacity:1}}
+#game.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+#endFx{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 16px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(#0c1130,#2b2358);color:#fff;text-align:center}
+#efClock{font-family:"Dela Gothic One",sans-serif;font-size:clamp(34px,calc(var(--u,3.9px)*11),56px);line-height:1}
+#efList{list-style:none;margin:0;padding:0;width:100%;max-width:420px;flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
+  font-size:14px;text-align:left;-webkit-mask-image:linear-gradient(transparent,#000 3em);mask-image:linear-gradient(transparent,#000 3em)}
+#efList li{display:flex;gap:10px;padding:2px 0;animation:pop .2s ease-out}
+#efList time{color:#9aa0c8;font-variant-numeric:tabular-nums;flex:none}
+#efList b{font-weight:800}#efList li.x b{color:#ff6b61}
+#efLead{font-weight:800;font-size:17px;opacity:0;transition:opacity .3s}
+#efLead.on{opacity:1}
+#efStamp{min-height:64px;display:grid;place-items:center;gap:4px}
+#efTitle{display:inline-block;font:800 clamp(24px,calc(var(--u,3.9px)*7.6),36px)/1.25 "M PLUS 1p",sans-serif;color:var(--red);background:var(--paper);
+  border:4px solid var(--red);border-radius:14px;padding:6px 16px;transform:rotate(-5deg);opacity:0;text-wrap:balance}
+#efTitle.on{animation:stampEnd .32s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stampEnd{from{transform:rotate(-5deg) scale(2.6);opacity:0}to{transform:rotate(-5deg) scale(1);opacity:1}}
+#efBest{font-weight:800;color:var(--yel);font-size:15px;min-height:1.3em}
+.efSkip{font-size:12px;color:#9aa0c8}
+#resOv .card.pop{animation:pop .3s ease-out}
+#sec{position:absolute;inset:0;display:grid;place-items:center;line-height:1;font-family:"Dela Gothic One",sans-serif;font-size:17px}
+#opts{margin-top:auto;display:grid;gap:12px}
+#opts.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;min-height:64px;padding:10px 12px;border:3px solid var(--ink);border-radius:16px;background:var(--yel);
+  box-shadow:0 5px 0 var(--ink);font-weight:800;font-size:clamp(17px,calc(var(--u,3.9px)*4.6),21px);line-height:1.3;transition:transform .06s}
+#opts.n2 .opt{min-height:clamp(110px,26vh,240px);font-size:clamp(19px,calc(var(--u,3.9px)*5.4),24px)}
+.opt{min-height:clamp(64px,9vh,84px)}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.opt:disabled{opacity:.45;cursor:default}
+.opt kbd{position:absolute;left:8px;top:5px;font:700 11px/1 "M PLUS 1p",sans-serif;color:#6b5a14;display:none}
+@media (pointer:fine){.opt kbd{display:block}}
+.opt:focus-visible,.go:focus-visible,.ib:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+#fb{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:6px;
+  padding:16px;background:var(--paper);cursor:pointer}
+#fbT{white-space:nowrap;font-family:"Dela Gothic One",sans-serif;font-size:clamp(40px,calc(var(--u,3.9px)*13),64px);line-height:1}
+#fbC{display:inline-block;font-weight:800;font-size:20px;background:var(--yel);border:3px solid var(--ink);border-radius:12px;padding:2px 14px;transform:rotate(-2deg)}
+#fbM{font-weight:700;font-size:17px;max-width:24em;text-wrap:balance}
+#fbB{font-weight:800;color:var(--red);font-size:14px;min-height:1.2em}
+#fb.x #fbT{color:var(--red);font-family:"M PLUS 1p",sans-serif;font-weight:800}#fb.x #fbC{background:var(--red);color:#fff}
+.pop{animation:pop .28s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+  padding:16px;background:rgba(23,20,15,.78)}
+#pauseOv{z-index:9;background:rgba(23,20,15,.96)}
+.card{margin-block:auto;flex-shrink:0;width:100%;max-width:440px;background:var(--paper);border:4px solid var(--ink);border-radius:20px;
+  box-shadow:0 8px 0 rgba(0,0,0,.5);padding:20px}
+.logo{font-family:"Dela Gothic One",sans-serif;font-size:clamp(40px,calc(var(--u,3.9px)*12),52px);line-height:1.05;margin:0 0 6px;font-weight:400}
+.logo span{color:var(--red)}
+.lead{font-weight:700;margin:0 0 12px}
+.rules{margin:0 0 14px;padding:12px 14px;background:#fff;border:2px solid var(--ink);border-radius:12px;font-size:14px}
+.rules p{margin:0 0 4px}.rules p:last-child{margin:0}
+.best{font-weight:800;font-size:14px;color:var(--sub);margin:0 0 12px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acts>*{width:100%;min-width:0}.acts>.wide{grid-column:1 / -1}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;
+  background:var(--yel);box-shadow:0 4px 0 var(--ink);font-weight:800;font-size:17px;text-decoration:none;color:var(--ink);white-space:nowrap;overflow:hidden}
+.go.ghost{background:#fff;box-shadow:none}
+.go.danger{background:var(--red);color:#fff}
+.go.big{font-weight:800;font-size:21px;min-height:60px}
+.credit{font-size:11px;color:var(--sub);margin-top:16px;letter-spacing:.05em;text-align:center}
+h2{margin:0 0 4px;font-size:15px;color:var(--sub)}
+#rTitle{font-family:"M PLUS 1p",sans-serif;font-weight:800;letter-spacing:.02em;font-size:clamp(21px,calc(var(--u,3.9px)*6.2),32px);line-height:1.15;margin:4px 0 6px;color:var(--red);text-wrap:balance}
+#rSub{font-weight:700;margin:0 0 12px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.stats div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:6px 10px}
+.stats small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.stats b{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;white-space:nowrap}
+.u{font-family:"M PLUS 1p",sans-serif;font-weight:800;font-size:.7em;margin-left:1px}
+#diary{list-style:none;margin:0 0 14px;padding:10px 12px;background:#fff;border:2px solid var(--ink);border-radius:12px;max-height:min(220px,24vh);overflow-y:auto;font-size:14px}
+#diary li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px;padding:5px 0;border-bottom:1px dashed #d8cfbb}
+#diary li:last-child{border-bottom:0}
+#diary time{font-weight:800;font-variant-numeric:tabular-nums}
+#diary em{grid-column:2;font-style:normal;color:#5d5546;font-size:13px}
+#diary li.x span{color:var(--red)}
+.ptitle{font-family:"Dela Gothic One",sans-serif;font-size:30px;margin:0 0 14px;font-weight:400}
+@media (max-height:560px) and (orientation:landscape){
+  #game{grid-template-rows:64px minmax(0,1fr)}
+  #clock{font-size:26px;top:8px}#slot{left:auto;right:12px;top:14px}
+  #panel{gap:8px;padding-top:10px}
+  #q{font-size:18px}#timer{height:24px}
+  #opts,#opts.n2{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+  .opt,#opts.n2 .opt{min-height:52px;font-size:16px}
+  .card{padding:14px 16px}.logo{font-size:34px}
+  #sec{font-size:14px}
+  #endFx{padding:8px 16px;gap:4px}#efClock{font-size:26px}#efList{font-size:12px}#efStamp{min-height:48px}#efTitle{font-size:22px;padding:3px 12px}
+  #titleOv .card{max-width:760px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:18px;align-items:center}
+  .rules{font-size:12px;padding:6px 10px;margin-bottom:8px}.rules p{margin:0}
+  .best{margin:0 0 6px}.lead{font-size:14px;margin:0}.credit{margin-top:6px}
+  #titleOv .acts>.wide{grid-column:auto}
+  #pauseOv .card{max-width:600px}.ptitle{display:none}
+  #pauseOv .acts{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #pauseOv .acts>*{grid-column:span 2}#pauseOv .acts>#pTitle,#pauseOv .acts>#pHome{grid-column:span 3}
+  #resOv .card{max-width:760px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;align-items:start}
+  .ov{padding:8px}
+  #resOv .card{padding:10px 14px}
+  #resOv h2{font-size:12px;margin-bottom:2px}
+  #rTitle{font-size:22px;margin:0 0 2px}#rSub{font-size:12px;margin-bottom:6px;line-height:1.4}
+  #diary{max-height:62px;margin-bottom:8px;padding:6px 10px;font-size:12px}
+  .stats{gap:6px;margin-bottom:0}.stats div{padding:2px 8px}.stats b{font-size:15px}.stats small{font-size:11px}
+  .go{min-height:44px;font-size:15px}.go.big{min-height:44px;font-size:17px}
+  .acts{gap:8px}
+}
+@media (max-height:600px) and (orientation:portrait){
+  #game{grid-template-rows:96px minmax(0,1fr)}
+  .card{padding:14px 16px}.logo{font-size:30px}.lead{display:none}
+  .rr>h2,#diary,#rSub{display:none}   /* 低い画面では日記を省く(終わりの演出で1日を振り返っている) */
+  #resOv .go{min-height:46px}#resOv .acts{gap:8px}#rTitle{font-size:22px}#rSub{font-size:12px;margin-bottom:8px}
+  .stats{gap:6px;margin-bottom:8px}.stats div{padding:2px 8px}.stats b{font-size:16px}#resOv h2{font-size:12px}
+  #titleOv .acts>.wide{grid-column:auto}
+  .rules{font-size:12.5px;padding:8px 10px;margin-bottom:10px}.go.big{min-height:52px}.credit{margin-top:10px}
+  #opts.n2 .opt{min-height:72px}.opt{min-height:48px;font-size:15px;padding:6px 8px}
+  #opts.n3,#opts.n4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #opts.n3 .opt:last-child{grid-column:1 / -1}
+  #q{font-size:19px}#panel{gap:8px;padding-top:10px}
+}
+@media (prefers-reduced-motion:reduce){.pop,#game.shake,#bar.hot,#efList li{animation:none}#efTitle.on,#fbS.on{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+    <div id="hud" style="visibility:hidden"><span><b id="hN">1</b>/15</span><span class="lives" id="hL"></span><span><b id="hS">0</b>点</span></div>
+    <button class="ib" id="sndBtn" aria-label="音のオン・オフ"></button>
+    <button class="ib" id="pauseBtn" aria-label="一時停止" style="visibility:hidden"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+  </header>
+  <main id="game">
+    <div id="sky">
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset="1"/></linearGradient></defs>
+        <rect width="400" height="150" fill="url(#sg)"/>
+        <circle id="sun" cx="300" cy="50" r="16"/>
+        <g id="city"></g>
+      </svg>
+      <div id="clock">06:58</div><div id="slot">朝</div>
+    </div>
+    <div id="panel">
+      <div id="q">目覚ましが鳴った。</div>
+      <div id="timer"><div id="bar"></div><span id="sec">3.0</span></div>
+      <div id="opts"></div>
+      <div id="fb" hidden><div id="fbS">即決！</div><div id="fbT"></div><div id="fbC"></div><div id="fbM"></div><div id="fbB"></div></div>
+    </div>
+
+    <section class="ov" id="titleOv">
+      <div class="card">
+        <div class="tl">
+        <h1 class="logo">3秒で<br><span>決めろ！</span></h1>
+        <p class="lead">朝から夜まで、人生はどうでもいい決断の連続だ。</p>
+        </div><div class="tr">
+        <div class="rules">
+          <p>・1日に15回、ささいな選択を迫られます</p>
+          <p>・<b>3秒以内</b>にどれかをタップ。早いほど高得点</p>
+          <p>・正解はありません。迷うことだけが罪です</p>
+          <p>・時間切れ3回で、その日は終わり</p>
+        </div>
+        <p class="best" id="bestT"></p>
+        <div class="acts">
+          <button class="go big wide" id="startBtn">1日をはじめる</button>
+          <a class="go ghost wide" id="shareT" target="_blank" rel="noopener">Xでシェア</a>
+        </div>
+        <div class="credit">porkgorilla — 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="endFx" hidden>
+      <div id="efClock">23:59</div>
+      <ul id="efList"></ul>
+      <div id="efLead">今日のあなたは…</div>
+      <div id="efStamp"><span id="efTitle"></span><div id="efBest"></div></div>
+      <div class="efSkip">タップでとばす</div>
+    </div>
+
+    <section class="ov" id="pauseOv" hidden>
+      <div class="card">
+        <p class="ptitle">ひと休み</p>
+        <div class="acts">
+          <button class="go big wide" id="resumeBtn">つづける</button>
+          <button class="go ghost" id="pSnd">音：ON</button>
+          <a class="go ghost" id="shareP" target="_blank" rel="noopener">Xでシェア</a>
+          <button class="go ghost wide" id="pTitle">タイトルへ</button>
+          <button class="go ghost wide" id="pHome">サイトのトップへ</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ov" id="resOv" hidden>
+      <div class="card">
+        <div class="rl">
+        <h2 id="rHead">今日のあなたの称号</h2>
+        <div id="rTitle"></div>
+        <p id="rSub"></p>
+        <div class="stats">
+          <div><small>スコア</small><b id="rScore">0</b></div>
+          <div><small>平均の決断時間</small><b id="rAvg">-</b></div>
+          <div><small>最速</small><b id="rFast">-</b></div>
+          <div><small>自己ベスト</small><b id="rBest">-</b></div>
+        </div>
+        </div>
+        <div class="rr">
+        <h2>今日の日記</h2>
+        <ul id="diary"></ul>
+        <div class="acts">
+          <button class="go big" id="againBtn">もう一度</button>
+          <button class="go ghost" id="titleBtn">タイトルへ</button>
+          <a class="go ghost wide" id="shareR" target="_blank" rel="noopener">結果をXでシェア</a>
+        </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const GAME_NAME = '3秒で決めろ！';
+const GAME_URL = 'https://porkgorilla.com/works/kimero3.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#3秒で決めろゲーム';
+const LIMIT = 3, ROUNDS = 15, LIVES = 3;
+const KEY_BEST = 'kimero3-best', KEY_SND = 'kimero3-sound';
+
+// [時刻, 問い, [[選択肢, 傾向, その後]...]]  傾向 Y=勢い S=慎重 L=省エネ K=お人好し
+const QS = [
+ ['06:58','目覚ましが鳴った。',[['起きる','S','すっきり起きた。今日はいける気がする'],['あと5分','L','5分のつもりが12分たっていた']]],
+ ['07:10','朝ごはん、どうする？',[['パン','Y','トーストが焦げた。香ばしいことにした'],['ごはん','S','炊飯器が空。冷凍ごはんをチンした'],['食べない','L','10時にお腹が鳴った']]],
+ ['07:24','今日の靴下は？',[['白','S','無難。誰も見ていない'],['黒','S','片方だけ紺だったと昼に気づいた'],['柄もの','Y','足元だけ攻めている人になった']]],
+ ['07:38','降水確率40%。傘は？',[['持っていく','S','1日中晴れた。傘はただの棒だった'],['持っていかない','Y','夕方、普通に降った']]],
+ ['07:50','エレベーターの扉が閉まりかけている。',[['走る','Y','ギリギリ乗れた。中の人と目が合った'],['見送る','S','次が来るまで2分。悪くない2分']]],
+ ['08:06','電車で席がひとつ空いた。',[['座る','L','3駅で熟睡した'],['立ったまま','S','つり革と心を通わせた'],['近くの人に譲る','K','「どうも」と言われ、朝から満たされた']]],
+ ['08:40','コンビニ「袋いりますか？」',[['いります','S','3円で安心を買った'],['いりません','Y','両手がおにぎりでいっぱいになった']]],
+ ['09:15','メールの返事、ひとこと目は？',[['承知しました','S','完璧な社会人の一文'],['了解です','Y','相手が部長だったと送信後に気づいた'],['スタンプ','L','既読のまま、返事は来なかった']]],
+ ['10:20','上司「ちょっといい？」',[['いいですよ','K','ちょっとが45分になった'],['今ちょっと…','S','「じゃあ後で」がいちばん怖い']]],
+ ['11:05','プリンターが紙切れだ。',[['補充する','K','ついでにトナーも替えた。誰も知らない'],['見なかったことに','L','3分後、誰かのため息が聞こえた']]],
+ ['12:02','大盛り無料！',[['大盛り','Y','午後の会議で意識が遠のいた'],['普通','S','ちょうどいい。それが一番むずかしい'],['少なめ','L','3時にお腹がすいた']]],
+ ['12:30','ランチのお店は？',[['いつもの店','S','店員さんに「いつもの？」と聞かれた'],['新しい店','Y','大当たり。明日から「いつもの店」']]],
+ ['13:10','同僚「これ食べる？」謎のお土産。',[['食べる','Y','どこの何かは最後まで謎。おいしかった'],['あとで','S','引き出しの中で3週間眠った']]],
+ ['14:20','自販機の前。',[['あったか〜い','S','手のひらが温まった'],['つめた〜い','Y','目が覚めた。頭も少しキーンとした']]],
+ ['15:00','3時のおやつ。',[['甘いもの','Y','脳に糖分が届いた気がする'],['しょっぱいもの','S','指がうす塩味になった'],['我慢する','S','我慢した自分をほめた']]],
+ ['15:40','会議「何か質問ある人？」',[['手を挙げる','Y','会議が20分のびた'],['黙っておく','S','定刻に終わった。全員ほっとした']]],
+ ['17:30','「誰か、これ頼める？」',[['やります','K','今日も残業が決まった'],['目をそらす','L','そらした先で目が合った']]],
+ ['18:15','帰り道、雨が降ってきた。',[['走る','Y','びしょぬれ。でも妙に楽しかった'],['傘を買う','S','家のビニール傘がまた1本増えた'],['止むまで待つ','L','止まなかった']]],
+ ['18:50','スーパーのお惣菜。',[['半額シールを待つ','L','店員さんとの静かな駆け引きに勝った'],['定価で買う','Y','時間をお金で買った']]],
+ ['19:20','晩ごはん。',[['作る','S','洗い物の山ができた'],['買ってきた','L','パックのまま食べた。洗い物ゼロ'],['カップ麺','Y','3分待つのが一番長かった']]],
+ ['19:50','お風呂とごはん、どっちが先？',[['お風呂','S','さっぱりしてから食べた'],['ごはん','L','満腹でお風呂が面倒になった']]],
+ ['20:40','今夜見る動画は？',[['新しいもの','Y','冒頭10分で寝落ちした'],['いつものやつ','S','同じところで、また笑った']]],
+ ['21:30','冷凍庫にアイスが1個。',[['食べる','Y','最高の5分間だった'],['明日にとっておく','S','明日の自分が食べた'],['家族に譲る','K','「ありがと」と言われ、少し後悔した']]],
+ ['22:15','友だちから「明日ひま？」',[['ひま！','Y','明日の予定がひとつ決まった'],['ちょっと考える','S','考えているうちに寝た'],['既読スルー','L','朝、怒りのスタンプが届いていた']]],
+ ['23:10','寝る前のスマホ。',[['あと5分','L','気づいたら1時だった'],['もう寝る','S','すんなり眠れた']]],
+ ['23:40','明日の目覚ましは？',[['6:58','S','明日の自分に期待した'],['7:30','L','明日の自分を甘やかした'],['かけない','Y','明日の自分に全部まかせた']],0,1],
+ // ---- ここから変な問い: どうでもいい・気まずい(1)/3秒で読みきれない・かなり変(2) ----
+ ['07:02','靴下、どっちの足から履く？',[['右から','S','右足から履いた。今日の運勢がわずかに上向いた気がする'],['左から','Y','左足から履いた。特に何も起きなかった。それでいい']],1],
+ ['07:31','歯みがき粉、どこから押す？',[['真ん中から','Y','家族の誰かが、小さくため息をついた'],['おしりから','S','チューブが几帳面に平らになった']],1],
+ ['07:45','玄関の鍵、閉めたっけ？',[['戻って確かめる','S','閉まっていた。わかっていた'],['信じて進む','Y','1日中、ほんのり気になった'],['今日は運にまかせる','L','帰ったら閉まっていた。昨日の自分が閉めていた']],1],
+ ['08:20','改札でICカード、どっちの手？',[['右手','S','ピッ。完璧な朝'],['左手','Y','体をひねって、ピッ。少しだけ踊った']],1],
+ ['08:55','ティッシュを1枚取る。',[['上からそっと','S','1枚だけ取れた。小さな勝利'],['勢いよく引く','Y','3枚出てきた。2枚は戻せなかった']],1],
+ ['09:40','名前の思い出せない知り合いに「おはよう！」と言われた。',[['「どうも〜」でごまかす','S','最後まで思い出せなかった'],['正直に聞く','Y','「3年前に名刺交換した者です」と言われ、もっと思い出せなくなった'],['気づかないふり','L','向こうも気づかないふりをしてくれた']],1],
+ ['10:45','上司のネクタイにご飯粒がついている。',[['言う','Y','「朝からついてた？」と青ざめていた'],['言わない','L','午後の会議で社長が気づいた'],['そっと取る','K','無言で取ったら、無言でうなずかれた']],1],
+ ['11:30','「帰らないわけではない？」と聞かれた。',[['はい','Y','帰らないわけではないことになった'],['いいえ','S','帰らないわけではなくないことになった']],2],
+ ['12:10','券売機のボタンが4つある。',[['大盛り','Y','普通に大盛りが来た'],['並盛り','S','普通に並盛りが来た'],['並の大盛り','Y','店員さんが静かに首をかしげた'],['大盛りの並','L','なぜか普通の並盛りが来た']],2],
+ ['13:40','エレベーターで元上司と2人きり。',[['天気の話をする','K','「降りそうですね」「ですね」で10階分もった'],['スマホを見る','L','圏外だった'],['階数の表示を見つめる','S','2人で同じ数字を見つめ続けた']],1],
+ ['14:45','コピー機の上に、誰かの忘れ物の書類。',[['持ち主に届ける','K','表紙に「社外秘」とあった。読んでいない'],['そのままにする','L','30分後も、まだそこにあった'],['「忘れ物」と付箋を貼る','S','夕方には付箋が3枚に増えていた']],1],
+ ['15:20','隣の席の人がくしゃみをした。',[['「お大事に」','K','2回目のくしゃみにも言うべきか、迷い続けた'],['聞こえなかったことにする','L','3回目で、さすがに気まずくなった']],1],
+ ['16:10','同僚「この2色、どっちがいいと思う？」(同じ色に見える)',[['左','S','「やっぱりそうだよね」と言われた'],['右','Y','「えっ、そっち？」と言われた']],2],
+ ['16:50','「すみません、ちょっと押してもらえますか？」',[['押す','K','押した。何を押したのかは最後までわからなかった'],['何をですか？','S','説明が15分続いた']],2],
+ ['17:10','「お疲れさまです、先ほどの件、明日の会議の前に一度確認した上で、問題なければそのまま進める形で大丈夫でしょうか？」',[['はい','K','何に「はい」と言ったのかは、明日わかる'],['いいえ','S','「えっ」と言われた']],2],
+ ['18:30','帰り道、知らない犬と目が合った。',[['会釈する','K','犬も会釈した気がする'],['目をそらす','S','なぜか負けた気がした'],['見つめ返す','Y','飼い主さんと目が合った']],2],
+ ['19:05','レジ「お箸は何膳おつけしますか？」(1人分)',[['1膳','S','当然の1膳'],['2膳','Y','見えない誰かと夕食をとった'],['いりません','L','家に帰ったら、お箸が全部洗い物の山の中だった']],2],
+ ['20:10','お風呂。同じボトルが2本並んでいる。',[['右のボトル','S','リンスだった'],['左のボトル','Y','リンスだった']],2],
+ ['21:05','冷蔵庫を開けた。何をしに来たんだっけ？',[['とりあえず閉める','S','思い出したのは布団の中だった'],['とりあえず麦茶','L','麦茶を飲みに来たことにした']],1],
+ ['22:40','寝る前、枕はどっち向き？',[['このまま','S','いつもどおり眠れた'],['裏返す','Y','ひんやりした。2分でぬるくなった'],['縦にする','Y','新しい寝相が生まれた']],2],
+ ['23:25','明日の自分にメモを残す。',[['「がんばれ」','K','朝の自分は読まずに出かけた'],['「早く寝ろ」','S','今の自分に刺さった'],['何も残さない','L','明日の自分も、何も残さなかった']],2],
+ ['23:50','電気を消す。',[['リモコンで','L','暗闇でリモコンを探して5分かかった'],['スイッチまで歩く','S','小指をぶつけた'],['つけたまま寝る','Y','朝まで明るかった。夢も明るかった']],1,1]
+];
+// 称号 = 傾向(勢いY・慎重S・省エネL・お人好しK・同点M) × 速さ(0 爆速・1 テキパキ・2 じっくり)
+const TITLES = {
+  Y:[['考える前に決まっている人','頭より先に指が動いている。だいたい何とかなっている。'],['直感で生きる人','考えるより先に体が動く。だいたい何とかなっている。'],['勢いだけはある人','迷った末に、いちばん勢いのある方を選んでいる。']],
+  S:[['石橋を全力で走り抜ける人','安全な道を、誰よりも速く選んでいる。'],['石橋を叩いて渡る人','無難を積み重ねて、今日も無事に1日を終えた。'],['石橋を叩きすぎて割る人','慎重すぎて、ときどき橋のほうが先に壊れる。']],
+  L:[['秒で楽な方を選ぶ人','楽をするための判断だけは、誰よりも速い。'],['省エネの達人','がんばらない選択に、迷いがない。'],['楽をするのに時間をかける人','楽な道を探しているうちに、少し疲れた。']],
+  K:[['反射で引き受ける人','頼まれる前から「やります」と言っている。'],['頼まれたら断れない人','あなたのおかげで、職場の誰かが今日も助かった。'],['断る言葉を探して結局やる人','3秒では、断る言葉が見つからなかった。']],
+  M:[['とにかく速いふつうの人','何を選んだかより、速さだけが記憶に残った。'],['どこにでもいる人','勢いも慎重さも、ほどほど。それが一番強い。'],['ふつうに迷う人','どれも選べそうで、どれもちょっと迷った。']]
+};
+
+let S = { mode:'title', paused:false, list:[], qi:0, phase:'idle', rt:0, t:0, fbT:0, lastTick:0,
+  lives:LIVES, score:0, combo:0, log:[], order:[] };
+let sound = true, best = 0;
+try { sound = localStorage.getItem(KEY_SND) !== '0'; best = +localStorage.getItem(KEY_BEST) || 0; } catch(e){}
+
+/* ---------- 空と街 ---------- */
+const city = $('city');
+{
+  let x = -4, k = 7, h = '';
+  const rnd = () => (k = (k * 9301 + 49297) % 233280) / 233280;
+  while (x < 404){
+    const w = 22 + rnd()*34, ht = 30 + rnd()*62, y = 150 - ht;
+    h += `<rect class="bld" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${ht.toFixed(1)}"/>`;
+    for (let wy = y + 8; wy < 142; wy += 12) for (let wx = x + 5; wx < x + w - 7; wx += 9)
+      if (rnd() > .35) h += `<rect class="win" x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" width="4" height="6"/>`;
+    x += w + 2;
+  }
+  city.innerHTML = h;
+}
+function setSky(hhmm){
+  const [hh, mm] = hhmm.split(':').map(Number), h = hh + mm/60;
+  const night = h >= 19 || h < 6;
+  let c = h < 9 ? ['#ffc999','#a6dcff'] : h < 16 ? ['#3aa6ff','#c4ebff'] : h < 19 ? ['#ff7a59','#ffd27a'] : ['#10173d','#3a2f6e'];
+  $('s0').style.stopColor = c[0]; $('s1').style.stopColor = c[1];
+  const sun = $('sun');
+  let p, col, r;
+  if (!night){ p = (h - 6) / 13; col = h < 16 ? '#fff3b0' : '#ffb347'; r = 16; }
+  else { p = ((h - 19 + 24) % 24) / 6; col = '#f4f1d6'; r = 12; }
+  p = Math.max(0, Math.min(1, p));
+  sun.setAttribute('cx', (40 + p * 320).toFixed(1));
+  sun.setAttribute('cy', (110 - Math.sin(Math.PI * p) * 80).toFixed(1));
+  sun.setAttribute('r', r); sun.setAttribute('fill', col);
+  city.querySelectorAll('.bld').forEach(b => b.setAttribute('fill', night ? '#0b0f26' : h >= 16 ? '#5a3444' : '#2f4a6e'));
+  city.querySelectorAll('.win').forEach(w => w.setAttribute('fill', night ? '#ffd96a' : 'rgba(255,255,255,.28)'));
+  $('clock').textContent = hhmm;
+  $('slot').textContent = h < 10 ? '朝' : h < 16 ? '昼' : h < 19 ? '夕方' : '夜';
+}
+
+/* ---------- 音 ---------- */
+let AC = null, master = null;
+function initAudio(force){
+  if (AC && force){
+    const old = AC, om = master;
+    try { om.gain.setTargetAtTime(0, old.currentTime, .01); } catch(e){}
+    setTimeout(() => { try { old.close().catch(()=>{}); } catch(e){} }, 80);
+    AC = null; master = null;
+  } else if (AC){ if (AC.state === 'closed'){ AC = null; master = null; } else { if (AC.state === 'suspended') AC.resume(); return; } }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = .9;
+    const lim = AC.createDynamicsCompressor();
+    lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .2;
+    master.connect(lim); lim.connect(AC.destination);
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);
+  } catch(e){ AC = null; master = null; }
+}
+// iPhone のマナーモードでも鳴るように(スタート・再開のタップの中で呼ぶ)
+let unmuteEl = null;
+function silentWav(){
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockIOS(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  try {
+    if (!unmuteEl){ unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true;
+      unmuteEl.setAttribute('playsinline',''); unmuteEl.setAttribute('x-webkit-airplay','deny'); }
+    const pr = unmuteEl.play(); if (pr && pr.catch) pr.catch(()=>{});
+  } catch(e){}
+}
+function stopUnlock(){ try { if (unmuteEl) unmuteEl.pause(); } catch(e){} }
+// 鳴らしてよいのは、プレイ中と結果の演出中だけ(タイトル・一時停止・音オフでは鳴らさない)
+function can(){ return !!(AC && master && sound && !S.paused && (S.mode === 'play' || S.fx)); }
+function beep(f, d, type, v, f2, at){
+  if (!can()) return;
+  try {
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + (at || 0);
+    o.type = type || 'square'; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+    g.gain.setValueAtTime(v || .08, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(master); o.start(t); o.stop(t + d + .02);
+  } catch(e){}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AC) initAudio(false); });
+const SND_ON = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const SND_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function refreshSnd(){ $('sndBtn').innerHTML = sound ? SND_ON : SND_OFF; $('pSnd').textContent = sound ? '音：ON' : '音：OFF'; }
+function toggleSnd(){ sound = !sound; try { localStorage.setItem(KEY_SND, sound ? '1' : '0'); } catch(e){} if (sound) initAudio(false); refreshSnd(); fitBtns(); }
+$('sndBtn').addEventListener('click', toggleSnd); $('pSnd').addEventListener('click', toggleSnd);
+
+const SFX = {
+  jihou(){ [0, .5, 1].forEach(a => beep(440, .14, 'sine', .14, 0, a)); beep(880, 1.3, 'sine', .16, 0, 1.5); },   // ピッ・ピッ・ピッ・ポーン
+  chime(night){ beep(night ? 523 : 784, .9, 'sine', .11, 0, 0); beep(night ? 392 : 1047, 1.1, 'sine', .08, 0, .14); },
+  pick(fast){ beep(fast ? 1320 : 880, .12, 'square', .07, fast ? 1760 : 1100); },
+  stampSmall(at){ beep(140, .14, 'sine', .16, 60, at); beep(2100, .05, 'square', .03, 0, at + .01); },
+  buzz(){ beep(180, .45, 'sawtooth', .09, 90); beep(120, .45, 'square', .05, 70); },
+  tick(i){ beep(900 + i * 45, .035, 'square', .035); },
+  roll(){ for (let k = 0; k < 14; k++) beep(95 + (k % 2) * 18, .05, 'triangle', .1, 0, k * .06); },
+  thud(){ beep(110, .3, 'sine', .3, 45); beep(70, .35, 'triangle', .14, 40); },
+  fanfare(){
+    [[523,0],[659,.13],[784,.26]].forEach(([f, a]) => beep(f, .12, 'square', .06, 0, a));
+    [1047, 784, 659].forEach(f => beep(f, .9, 'square', .045, 0, .39));
+    beep(1568, .25, 'triangle', .05, 0, .75); beep(2093, .5, 'triangle', .05, 0, .9);
+  },
+  sad(){ [[392,0,.32],[370,.36,.32],[349,.72,.32],[330,1.08,1.1]].forEach(([f, a, d]) => beep(f, d, 'sawtooth', .07, f * .97, a)); },
+  best(at){ [1319, 1568, 2093].forEach((f, k) => beep(f, .3, 'triangle', .06, 0, at + k * .09)); }
+};
+
+/* ---------- 共有 ---------- */
+function setShare(el, text){
+  el.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL);
+  if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+
+/* ---------- 画面 ---------- */
+function refreshHome(){
+  const on = (S.mode === 'title' || (S.mode === 'result' && !S.fx)) && !S.paused, a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden'; a.classList.toggle('off', !on); a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+}
+function show(mode){
+  S.mode = mode;
+  $('titleOv').hidden = mode !== 'title';
+  $('resOv').hidden = mode !== 'result';
+  $('hud').style.visibility = mode === 'play' ? '' : 'hidden';
+  $('pauseBtn').style.visibility = mode === 'play' ? '' : 'hidden';
+  if (mode === 'title'){
+    $('bestT').textContent = best ? `自己ベスト ${best.toLocaleString()}点` : '';
+    setShare($('shareT'), `${GAME_NAME} ― どうでもいい決断を3秒で迫られ続ける1日`);
+  }
+  refreshHome();
+  requestAnimationFrame(fitBtns);
+}
+function hud(){
+  $('hN').textContent = Math.min(S.qi + 1, S.list.length);
+  $('hS').textContent = S.score.toLocaleString();
+  $('hL').innerHTML = Array.from({length:LIVES}, (_, i) => `<i class="${i < S.lives ? '' : 'off'}"></i>`).join('');
+  fitHUD();
+}
+
+/* ---------- ゲーム ---------- */
+// 朝はふつうの問い、昼から変な問いが混ざり、夜はほぼ変な問いになるように選ぶ
+const hourOf = q => { const [h, m] = q[0].split(':').map(Number); return h + m / 60; };
+function weight(q){
+  const h = hourOf(q), w = q[3] || 0;
+  if (w === 0) return Math.max(.12, 1.1 - (h - 6) / 13);
+  if (w === 1) return .35 + (h - 6) / 22;
+  return Math.max(.03, Math.min(1.6, (h - 10.5) / 6));
+}
+function pickDay(){
+  const first = QS[0], ends = QS.filter(q => q[4]);
+  const last = ends[Math.floor(Math.random() * ends.length)];
+  const pool = QS.filter(q => q !== first && !q[4]), picked = [], times = new Set([first[0], last[0]]);
+  while (picked.length < ROUNDS - 2){
+    const cand = pool.filter(q => !times.has(q[0]) && !picked.includes(q));
+    if (!cand.length) break;
+    let r = Math.random() * cand.reduce((a, q) => a + weight(q), 0), k = 0;
+    while (k < cand.length - 1 && (r -= weight(cand[k])) > 0) k++;
+    picked.push(cand[k]); times.add(cand[k][0]);
+  }
+  return [first, ...picked.sort((a, b) => hourOf(a) - hourOf(b)), last];
+}
+function start(){
+  initAudio(true); unlockIOS();
+  Object.assign(S, { paused:false, list:pickDay(), qi:0, lives:LIVES, score:0, combo:0, log:[], fx:null, intro:true, slot:null });
+  $('endFx').hidden = true;
+  show('play'); hud();
+  const q0 = S.list[0];
+  setSky(q0[0]); S.slot = slotOf(q0[0]);
+  $('q').textContent = ''; $('opts').innerHTML = ''; $('opts').className = '';
+  S.t = 0; drawTimer();
+  feedback(false, q0[0], '1日がはじまる', 'どうでもいいことを、3秒で決めろ。', '');
+  S.fbT = 2.4;
+  SFX.jihou();
+}
+const slotOf = t => { const h = +t.split(':')[0]; return h < 10 ? 0 : h < 16 ? 1 : h < 19 ? 2 : 3; };
+function ask(){
+  const q = S.list[S.qi];
+  setSky(q[0]);
+  const sl = slotOf(q[0]);
+  if (S.slot !== null && sl !== S.slot){
+    SFX.chime(sl === 3);
+    const b = $('slot'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  }
+  S.slot = sl;
+  const opts = q[2].map((o, i) => ({o, i})).sort(() => Math.random() - .5);
+  S.order = opts.map(x => x.o);
+  $('q').innerHTML = esc(q[1]);
+  const box = $('opts');
+  box.className = opts.length === 2 ? 'n2' : 'n' + opts.length;
+  box.innerHTML = S.order.map((o, i) => `<button class="opt" data-i="${i}" disabled><kbd>${i + 1}</kbd>${esc(o[0])}</button>`).join('');
+  $('fb').hidden = true;
+  S.phase = 'reveal'; S.rt = 0; S.t = 0; S.lastTick = 0; S.halfTick = false;
+  drawTimer(); hud();
+  $('q').classList.remove('pop'); void $('q').offsetWidth; $('q').classList.add('pop');
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+$('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (b) choose(+b.dataset.i); });
+function choose(i){
+  if (S.mode !== 'play' || S.paused || S.phase !== 'decide' || !S.order[i]) return;
+  const o = S.order[i], t = S.t, q = S.list[S.qi];
+  const fast = t < 1;
+  S.combo = fast ? S.combo + 1 : 0;
+  const bonus = S.combo >= 2 ? 50 * (S.combo - 1) : 0;
+  const pts = Math.round(300 * (LIMIT - t) / LIMIT) + 50 + bonus;
+  S.score += pts;
+  S.log.push({ time:q[0], q:q[1], c:o[0], tag:o[1], m:o[2], t });
+  SFX.pick(fast); if (fast) SFX.stampSmall(.06);
+  feedback(false, t.toFixed(2) + '<span class="u">秒</span>', o[0], o[2], bonus ? `即決コンボ ×${S.combo}  +${bonus}` : '', t < .5 ? '神速！' : fast ? '即決！' : '');
+}
+function timeout(){
+  const q = S.list[S.qi];
+  S.lives--; S.combo = 0;
+  S.log.push({ time:q[0], q:q[1], c:null, tag:null, m:'決められないまま、時は流れた', t:LIMIT });
+  SFX.buzz();
+  const gm = $('game'); gm.classList.remove('shake'); void gm.offsetWidth; gm.classList.add('shake');
+  try { navigator.vibrate && navigator.vibrate(120); } catch(e){}
+  feedback(true, '時間切れ！', '決められなかった', S.lives > 0 ? '決められないまま、時は流れた。' : 'その日は、何も決められずに終わった。', `のこりライフ ${S.lives}`);
+}
+function feedback(x, big, chip, msg, b, stamp){
+  S.phase = 'fb'; S.fbT = x ? 1.5 : 1.25;
+  const st = $('fbS'); st.classList.remove('on'); st.textContent = stamp || '';
+  if (stamp){ void st.offsetWidth; st.classList.add('on'); }
+  document.querySelectorAll('.opt').forEach(el => el.disabled = true);
+  const f = $('fb'); f.className = x ? 'x' : '';
+  $('fbT').innerHTML = big; $('fbC').textContent = chip; $('fbM').textContent = msg; $('fbB').textContent = b;
+  f.hidden = false; f.classList.remove('pop'); void f.offsetWidth; f.classList.add('pop');
+  hud();
+}
+$('fb').addEventListener('click', () => { if (S.phase === 'fb' && !S.paused) S.fbT = Math.min(S.fbT, .05); });
+function next(){
+  S.qi++;
+  if (S.lives <= 0 || S.qi >= S.list.length) return finish();
+  ask();
+}
+function drawTimer(){
+  const rem = S.phase === 'decide' ? Math.max(0, LIMIT - S.t) : S.phase === 'reveal' ? LIMIT : Math.max(0, LIMIT - S.t);
+  $('bar').style.width = (rem / LIMIT * 100) + '%';
+  $('bar').classList.toggle('hot', rem < 1);
+  $('sec').textContent = rem.toFixed(1);
+}
+function update(dt){
+  if (S.phase === 'reveal'){
+    S.rt += dt;
+    if (S.rt >= .35){ S.phase = 'decide'; S.t = 0; document.querySelectorAll('.opt').forEach(el => el.disabled = false); }
+  } else if (S.phase === 'decide'){
+    S.t += dt;
+    const sec = Math.floor(S.t);
+    if (sec > S.lastTick && sec < LIMIT){ S.lastTick = sec; beep(sec === 2 ? 990 : 660, .06, 'square', sec === 2 ? .07 : .05); }
+    if (S.t >= 2.5 && !S.halfTick){ S.halfTick = true; beep(990, .05, 'square', .07); }
+    if (S.t >= LIMIT){ S.t = LIMIT; timeout(); }
+  } else if (S.phase === 'fb'){
+    S.fbT -= dt;
+    if (S.fbT <= 0){ if (S.intro){ S.intro = false; ask(); } else next(); }
+  }
+  drawTimer();
+}
+
+/* ---------- 結果 ---------- */
+function finish(){
+  S.phase = 'idle';
+  const done = S.log.filter(l => l.c);
+  const failed = S.lives <= 0;
+  if (!failed) S.score += 500;
+  const cnt = {Y:0, S:0, L:0, K:0};
+  done.forEach(l => cnt[l.tag]++);
+  const sorted = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  let key = sorted[0][1] === sorted[1][1] ? 'M' : sorted[0][0];
+  const avg = done.length ? done.reduce((s, l) => s + l.t, 0) / done.length : 0;
+  const fastest = done.slice().sort((a, b) => a.t - b.t)[0];
+  const si = avg < .9 ? 0 : avg < 1.6 ? 1 : 2;
+  const speed = !done.length ? '' : ['爆速', 'テキパキ', 'じっくり'][si];
+  let [title, sub] = failed ? ['決められない人', 'その日は、何も決まらないまま終わった。明日こそ。'] : TITLES[key][si];
+  if (speed && !failed) sub += `決断スピードは「${speed}」。`;
+  const isBest = S.score > best;
+  if (isBest){ best = S.score; try { localStorage.setItem(KEY_BEST, best); } catch(e){} }
+  $('rHead').textContent = failed ? 'ゲームオーバー ― 今日のあなたは' : '1日おつかれさま ― 今日のあなたは';
+  $('rTitle').textContent = title;
+  $('rSub').textContent = sub;
+  $('rScore').textContent = S.score.toLocaleString() + (isBest ? '★' : '');
+  $('rAvg').innerHTML = done.length ? avg.toFixed(2) + '<span class="u">秒</span>' : '-';
+  $('rFast').innerHTML = fastest ? fastest.t.toFixed(2) + '<span class="u">秒</span>' : '-';
+  $('rBest').textContent = best.toLocaleString();
+  $('diary').innerHTML = S.log.map(l => l.c
+    ? `<li><time>${l.time}</time><span>${esc(l.q)} → <b>${esc(l.c)}</b> <small>(${l.t.toFixed(2)}秒)</small></span><em>${esc(l.m)}</em></li>`
+    : `<li class="x"><time>${l.time}</time><span>${esc(l.q)} → <b>決められず</b></span><em>${esc(l.m)}</em></li>`).join('');
+  $('diary').scrollTop = 0;
+  startEndFx(title, failed, isBest);
+  setShare($('shareR'), failed
+    ? `${GAME_NAME}で${S.log.length}回目の決断で力尽きた。称号は【${title}】(${S.score.toLocaleString()}点)`
+    : `${GAME_NAME}で1日を過ごした。平均${avg.toFixed(2)}秒で決断、称号は【${title}】(${S.score.toLocaleString()}点)`);
+}
+
+function startEndFx(title, failed, isBest){
+  S.fx = { t:0, n:0, step:0, failed, isBest };
+  $('efList').innerHTML = ''; $('efLead').classList.remove('on');
+  $('efTitle').classList.remove('on'); $('efTitle').textContent = title; $('efBest').textContent = '';
+  $('fb').hidden = true;
+  $('endFx').hidden = false;
+  show('result');
+  $('resOv').hidden = true;
+  setSky('23:59');
+}
+const EF_GAP = .14;
+function fxUpdate(dt){
+  const f = S.fx; f.t += dt;
+  const listEnd = S.log.length * EF_GAP;
+  while (f.n < S.log.length && f.t >= f.n * EF_GAP){
+    const l = S.log[f.n];
+    $('efList').insertAdjacentHTML('beforeend', l.c
+      ? `<li><time>${l.time}</time><span><b>${esc(l.c)}</b></span></li>`
+      : `<li class="x"><time>${l.time}</time><span><b>決められず</b></span></li>`);
+    if (!f.quiet) SFX.tick(f.n);
+    f.n++;
+  }
+  if (f.step === 0 && f.t >= listEnd + .35){ f.step = 1; $('efLead').classList.add('on'); SFX.roll(); }
+  if (f.step === 1 && f.t >= listEnd + 1.25){
+    f.step = 2; $('efTitle').classList.add('on'); SFX.thud();
+    if (f.failed) SFX.sad(); else SFX.fanfare();
+    if (f.isBest){ $('efBest').textContent = '自己ベスト更新！'; SFX.best(.9); }
+  }
+  if (f.step === 2 && f.t >= listEnd + 3.6) endFx();
+}
+function skipFx(){
+  const f = S.fx; if (!f) return;
+  if (f.step < 2){
+    const listEnd = S.log.length * EF_GAP;
+    f.t = Math.max(f.t, listEnd + 1.25); f.step = Math.max(f.step, 1);
+    $('efLead').classList.add('on');
+    f.quiet = true; fxUpdate(0); f.quiet = false;
+    f.t = listEnd + 1.3;
+  } else endFx();
+}
+function endFx(){
+  S.fx = null; stopUnlock();
+  $('endFx').hidden = true;
+  $('resOv').hidden = false; $('resOv').scrollTop = 0;
+  const c = $('resOv').querySelector('.card'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+  refreshHome(); fitBtns();
+}
+$('endFx').addEventListener('click', skipFx);
+
+/* ---------- 一時停止 ---------- */
+function pause(){
+  if (S.mode !== 'play' || S.paused) return;
+  S.paused = true; $('pauseOv').hidden = false; stopUnlock(); fitBtns();
+  setShare($('shareP'), `${GAME_NAME}で1日を過ごしている途中(${S.list[S.qi][0]}、${S.score.toLocaleString()}点)`);
+  refreshHome();
+}
+function resume(){ S.paused = false; $('pauseOv').hidden = true; disarmAll(); refreshHome(); initAudio(false); unlockIOS(); }
+$('pauseBtn').addEventListener('click', () => S.paused ? resume() : pause());
+// アプリを切り替えたら(Xを開いたなど)プレイを止めておく
+document.addEventListener('visibilitychange', () => { if (document.hidden && S.mode === 'play') pause(); });
+$('resumeBtn').addEventListener('click', resume);
+const armed = new Map();
+function twoStep(btn, label, act){
+  btn.addEventListener('click', () => {
+    if (!armed.has(btn)){
+      btn.textContent = '本当に？(もう一度)'; btn.classList.add('danger'); fitBtns();
+      armed.set(btn, setTimeout(() => disarm(btn, label), 3000));
+      return;
+    }
+    disarm(btn, label); act();
+  });
+  btn._label = label;
+}
+function disarm(btn, label){ clearTimeout(armed.get(btn)); armed.delete(btn); btn.textContent = label; btn.classList.remove('danger'); fitBtns(); }
+function disarmAll(){ [...armed.keys()].forEach(b => disarm(b, b._label)); }
+twoStep($('pTitle'), 'タイトルへ', () => { S.intro = false; S.paused = false; $('pauseOv').hidden = true; disarmAll(); S.phase = 'idle'; stopUnlock(); show('title'); });
+twoStep($('pHome'), 'サイトのトップへ', () => { location.href = '/'; });
+
+$('startBtn').addEventListener('click', start);
+$('againBtn').addEventListener('click', start);
+$('titleBtn').addEventListener('click', () => show('title'));
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (e.repeat || t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox','radio','button','range'].includes(t.type))) return;
+  if (S.fx && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); skipFx(); return; }
+  if (S.mode !== 'play') return;
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P'){ S.paused ? resume() : pause(); return; }
+  const n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 4){ e.preventDefault(); choose(n - 1); }
+});
+
+/* ---------- ループ ---------- */
+let last = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (S.fx){ try { fxUpdate(dt); } catch(e){ console.error(e); } return; }
+  if (S.mode !== 'play' || S.paused) return;
+  try { update(dt); } catch(e){ console.error(e); }
+}
+requestAnimationFrame(loop);
+
+/* ---------- 幅合わせ ---------- */
+function fitHUD(){
+  const h = $('hud'); h.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(h).fontSize) || 14, n = 0;
+  while (n++ < 8 && fs > 9 && h.scrollWidth > h.clientWidth + 1){ fs -= 1; h.style.fontSize = fs + 'px'; }
+}
+function fitBtns(){
+  document.querySelectorAll('.acts>.go').forEach(b => {
+    if (!b.clientWidth) return;
+    b.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 16, k = 0;
+    while (k++ < 10 && fs > 11 && b.scrollWidth > b.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+const gameEl = $('game');
+function setUnit(){ const w = gameEl.clientWidth; if (w > 0) document.documentElement.style.setProperty('--u', (w / 100).toFixed(2) + 'px'); fitHUD(); fitBtns(); }
+const unitRO = new ResizeObserver(setUnit); unitRO.observe(gameEl);
+window.addEventListener('load', () => requestAnimationFrame(setUnit));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(setUnit));
+
+setSky('06:58'); refreshSnd(); show('title'); hud(); setUnit();
+}
+</script>
+</body>
+</html>
