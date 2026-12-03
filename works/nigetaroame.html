@@ -106,15 +106,38 @@ button{font-family:inherit;cursor:pointer}
 @keyframes bump{0%{transform:scale(1.45)}100%{transform:scale(1)}}
 #badge span.warn{background:rgba(200,30,60,.85)}
 .credit{text-align:center;font-size:12px;color:#8a6c5c;margin-top:10px}
+/* 縦向きで低い画面(320×500 など): ボタンを説明の前に出して、開いた直後に見えるようにする */
+@media (orientation:portrait) and (max-height:640px){
+  .scr{padding-top:calc(54px + env(safe-area-inset-top))}
+  #title .card{display:flex;flex-direction:column;padding:12px 14px 8px}
+  #title .card h1{font-size:34px}
+  #title .card .lead{margin:4px 0 8px;font-size:13px}
+  #title .card .rightcol{order:2}
+  #title .card ul{order:3;margin:10px 0 2px;font-size:12.5px;line-height:1.5}
+  #title .btn.main{min-height:48px}
+  #title .btn{min-height:42px}
+}
 @media (orientation:landscape) and (max-height:520px){
   .scr{padding-top:calc(56px + env(safe-area-inset-top))}
   #title .card{width:min(620px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:12px 16px 8px}
   #title .card h1{font-size:34px;grid-column:1}
   #title .card .lead{grid-column:1;margin:2px 0}
   #title .card ul{grid-column:1;grid-row:3 / span 2;margin:0;font-size:12.5px}
-  #title .card .rightcol{grid-column:2;grid-row:1 / span 4;align-self:center}
+  #title .card .rightcol{grid-column:2;grid-row:1 / span 4;align-self:start}
+  #title .btn.main{min-height:46px}
+  #title .btn{min-height:40px}
+  #title .best{margin-top:3px}
+  #title .rightcol .btns.two{margin-top:6px!important;gap:6px}
+  #title .credit{margin-top:4px}
   #title .card .lead br{display:none}
   .big{font-size:52px}
+  #result{padding-top:calc(52px + env(safe-area-inset-top))}
+  #result .card{width:min(620px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;padding:10px 16px 10px;align-items:center}
+  #result .card > :not(.resBtns){grid-column:1}
+  #result .resBtns{grid-column:2;grid-row:1 / span 4}
+  #result .resBtns .btns.two{grid-template-columns:minmax(0,1fr)}
+  #result .stats{margin:2px 0 6px;font-size:14px}
+  #result .newbest{margin-bottom:0}
   .rank{font-size:21px}
   #pause{padding-top:calc(12px + env(safe-area-inset-top))}
   #pause .card{width:min(560px,100%);padding:12px 16px 12px}
@@ -179,11 +202,11 @@ button{font-family:inherit;cursor:pointer}
     <div class="big"><span id="resNum">0</span><small>人</small></div>
     <div class="stats" id="resStats">切った 0枚 ／ 逃がした 0人</div>
     <div class="newbest" id="resBest" hidden>最高記録！</div>
-    <div class="btns two">
+    <div class="resBtns"><div class="btns two">
       <button class="btn main" id="againBtn">もう一度</button>
       <button class="btn sub" id="resTitleBtn">タイトルへ</button>
     </div>
-    <div class="btns" style="margin-top:8px"><a class="btn x" id="resShare" href="#" target="_blank" rel="noopener">𝕏 で結果をシェア</a></div>
+    <div class="btns" style="margin-top:8px"><a class="btn x" id="resShare" href="#" target="_blank" rel="noopener">𝕏 で結果をシェア</a></div></div>
   </div>
 </div>
 
