@@ -117,6 +117,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [スリタウン](https://porkgorilla.com/works/suritown.html) | GAME | 猫たちにスリスリされながら、混ざっているスリを見破る3Dゲーム |
 | [ログアウトはこちら 〜楽園崩壊〜](https://porkgorilla.com/works/logoutkochira.html) | GAME | 崩壊していくVR空間で、ローポリの住人たちを出口へ誘導するゲーム |
 | [3秒で決めろ！](https://porkgorilla.com/works/kimero3.html) | GAME | 朝から夜まで、どうでもいい決断を3秒以内に次々と迫られるゲーム |
+| [逃げ太郎飴](https://porkgorilla.com/works/nigetaroame.html) | GAME | 金太郎飴を回転カッターで切って、床にたまったところを大きな手でまとめて掬う3Dゲーム |
 
 ## 構成
 
@@ -237,7 +238,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── aedrachne.html
     ├── suritown.html
     ├── logoutkochira.html
-    └── kimero3.html
+    ├── kimero3.html
+    └── nigetaroame.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。

@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>逃げ太郎飴 | porkgorilla://</title>
+<meta name="description" content="工場の機械から押し出されてくる金太郎飴を回転カッターで切り、床にたまったところを大きな手でまとめて掬う3Dゲーム。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="逃げ太郎飴">
+<meta property="og:description" content="工場の機械から押し出されてくる金太郎飴を回転カッターで切り、床にたまったところを大きな手でまとめて掬う3Dゲーム。">
+<meta property="og:url" content="https://porkgorilla.com/works/nigetaroame.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-nigetaroame.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="逃げ太郎飴">
+<meta name="twitter:description" content="工場の機械から押し出されてくる金太郎飴を回転カッターで切り、床にたまったところを大きな手でまとめて掬う3Dゲーム。">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-nigetaroame.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+html{height:100%;box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+:root{--ink:#3a2418;--red:#d8406a;--deep:#9e2445;--cream:#fff6ea;--sub:rgba(255,255,255,.78)}
+body{margin:0;height:100%;position:relative;overflow:hidden;background:#2a2320;color:#fff;
+  font-family:'Zen Maru Gothic',system-ui,-apple-system,'Hiragino Maru Gothic ProN',sans-serif;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+button{font-family:inherit;cursor:pointer}
+#stage{position:absolute;inset:0}
+#cv{display:block;width:100%;height:100%}
+
+/* 上部バー */
+#top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(12px + env(safe-area-inset-left));
+  pointer-events:none}
+#top>*{pointer-events:auto}
+.home{color:#fff;text-decoration:none;font-size:13px;letter-spacing:.04em;white-space:nowrap;
+  background:rgba(0,0,0,.38);padding:7px 10px;border-radius:10px;font-weight:700}
+.home:hover{background:rgba(0,0,0,.55)}
+.home.off{position:absolute;left:12px}
+#badge{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;font-weight:700;font-size:15px;
+  color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#badge span{display:inline-block;background:rgba(0,0,0,.38);padding:6px 12px;border-radius:999px}
+.ibtn{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:none;background:rgba(0,0,0,.42);color:#fff;
+  font-size:19px;display:flex;align-items:center;justify-content:center;padding:0}
+.ibtn:active{transform:scale(.94)}
+.ibtn.ghost{visibility:hidden}
+
+/* 下の操作パネル */
+#ctrl{position:absolute;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;pointer-events:none;
+  padding:0 calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+#ctrl .panel{pointer-events:auto;width:min(520px,100%);background:rgba(255,246,234,.92);color:var(--ink);border-radius:18px;
+  padding:10px 14px 8px;box-shadow:0 6px 24px rgba(0,0,0,.3);display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center}
+#ctrl label{font-weight:700;font-size:14px;white-space:nowrap}
+#ctrl input[type=range]{width:100%;height:36px;accent-color:var(--red);margin:0}
+#ctrl input[type=range]:disabled{opacity:.85}
+#scoopBtn{grid-column:1 / -1;min-height:44px;font-size:16px;margin-top:2px}
+#scoopBtn:disabled{opacity:.55;transform:none}
+#thick{grid-column:1 / -1;text-align:center;font-size:13px;font-weight:700;color:var(--deep);min-height:18px;white-space:nowrap;overflow:hidden}
+
+/* 画面(タイトル・一時停止) */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;
+  padding:calc(64px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+#title{z-index:10;pointer-events:none}
+#title .card{pointer-events:auto;margin-top:auto}
+#pause{z-index:50;background:rgba(30,20,16,.55);justify-content:flex-start}
+#pause .card{margin:auto 0}
+.card{width:min(440px,100%);flex:0 0 auto;background:var(--cream);color:var(--ink);border-radius:22px;padding:18px 18px 12px;
+  box-shadow:0 10px 40px rgba(0,0,0,.35);border:3px solid var(--red)}
+.card h1{margin:0;font-size:44px;line-height:1.1;font-weight:900;color:var(--red);text-align:center;letter-spacing:.04em}
+.card h2{margin:0 0 6px;font-size:24px;font-weight:900;color:var(--red);text-align:center}
+.card .lead{margin:6px 0 8px;text-wrap:balance;text-align:center;font-weight:700;font-size:14px;line-height:1.5}
+.card ul{margin:0 0 12px;padding-left:1.25em;font-size:13.5px;line-height:1.6}
+.card .stats{white-space:pre-line;text-align:center;font-weight:700;margin:4px 0 12px;font-size:15px}
+.btns{display:grid;gap:8px}
+.btns.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;border:none;font-weight:700;
+  font-size:15px;text-decoration:none;padding:6px 10px;text-align:center;line-height:1.25}
+.btn.main{background:var(--red);color:#fff;font-size:19px;min-height:54px;box-shadow:0 4px 0 var(--deep)}
+.btn.main:active{transform:translateY(2px);box-shadow:0 2px 0 var(--deep)}
+.btn.sub{background:#f1dfcf;color:var(--ink)}
+.btn.x{background:#111;color:#fff}
+.btn.warn{background:#f6d1d9;color:var(--deep)}
+.best{text-align:center;font-size:13px;font-weight:700;color:var(--deep);margin-top:6px}
+#result{z-index:30;background:rgba(30,20,16,.35);justify-content:flex-start}
+#result .card{margin:auto 0}
+.rank{text-align:center;font-size:26px;font-weight:900;color:var(--red);letter-spacing:.06em}
+.big{text-align:center;font-weight:900;font-size:72px;line-height:1;color:var(--ink);margin:4px 0}
+.big small{font-size:26px;margin-left:4px}
+.newbest{text-align:center;font-weight:900;color:#fff;background:var(--red);border-radius:999px;padding:3px 12px;width:max-content;margin:0 auto 10px;font-size:14px}
+#pop{position:absolute;left:0;right:0;top:22%;z-index:25;text-align:center;pointer-events:none}
+#popNum{font-size:84px;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--red);text-shadow:0 4px 0 var(--deep),0 8px 18px rgba(0,0,0,.35);line-height:1}
+#popSub{font-size:26px;font-weight:900;color:var(--red);text-shadow:0 2px 0 #fff,0 0 10px #fff;margin-top:6px}
+#pop.bump #popNum{animation:bump .22s ease-out}
+@keyframes bump{0%{transform:scale(1.45)}100%{transform:scale(1)}}
+#badge span.warn{background:rgba(200,30,60,.85)}
+.credit{text-align:center;font-size:12px;color:#8a6c5c;margin-top:10px}
+@media (orientation:landscape) and (max-height:520px){
+  .scr{padding-top:calc(56px + env(safe-area-inset-top))}
+  #title .card{width:min(620px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:12px 16px 8px}
+  #title .card h1{font-size:34px;grid-column:1}
+  #title .card .lead{grid-column:1;margin:2px 0}
+  #title .card ul{grid-column:1;grid-row:3 / span 2;margin:0;font-size:12.5px}
+  #title .card .rightcol{grid-column:2;grid-row:1 / span 4;align-self:center}
+  #title .card .lead br{display:none}
+  .big{font-size:52px}
+  .rank{font-size:21px}
+  #pause{padding-top:calc(12px + env(safe-area-inset-top))}
+  #pause .card{width:min(560px,100%);padding:12px 16px 12px}
+  #pause .card h2{font-size:20px;margin:0}
+  #pause .stats{margin:2px 0 8px}
+  #pause .btns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #pause .btn{min-height:44px}
+  #ctrl .panel{width:min(620px,100%);grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);padding:6px 12px 4px}
+  #ctrl input[type=range]{height:30px}
+}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+
+<div id="top">
+  <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+  <div id="badge"><span id="badgeTxt"></span></div>
+  <button class="ibtn" id="soundBtn" aria-label="音のオン・オフ">🔊</button>
+  <button class="ibtn" id="pauseBtn" aria-label="一時停止">⏸</button>
+</div>
+
+<div id="ctrl" hidden>
+  <div class="panel">
+    <label for="spdIn">押し出し</label><input type="range" id="spdIn" min="1" max="5" step="1" value="3">
+    <label for="cutIn">カッター</label><input type="range" id="cutIn" min="1" max="5" step="1" value="3">
+    <div id="thick">厚さ: ふつう</div>
+    <button class="btn main" id="scoopBtn">✋ まとめて掬う</button>
+  </div>
+</div>
+
+<div class="scr" id="title">
+  <div class="card">
+    <h1>逃げ太郎飴</h1>
+    <p class="lead">工場の機械から押し出されてくる金太郎飴を、<br>大きな手でまとめて掬う3Dゲーム</p>
+    <ul>
+      <li>押し出す速さとカッターの速さで、飴の厚さが変わる(一網打尽では機械まかせ)</li>
+      <li><b>一網打尽</b>: 切った飴は床で眠る。60秒のうちに、大きな手で<b>一回だけ</b>まとめて掬う。掬った数が得点</li>
+      <li>ためすぎ注意。1人が起きて逃げると、まわりもつられて起きる</li>
+      <li>まれに<b>金の金太郎</b>(+5)と、顔の違う<b>桃太郎</b>(−3)が混ざる。棒の切り口を見ると、次の1枚が分かる</li>
+      <li>ながめる: 何度でも掬える。切った飴をタップするとつつける</li>
+    </ul>
+    <div class="rightcol">
+      <div class="btns"><button class="btn main" id="startBtn">一網打尽(60秒)</button></div>
+      <div class="best" id="bestTxt">最高 0人</div>
+      <div class="btns two" style="margin-top:8px">
+        <button class="btn sub" id="freeBtn">ながめる</button>
+        <button class="btn sub" id="titleTime">時間: 自動</button>
+      </div>
+      <div class="btns two" style="margin-top:8px">
+        <button class="btn sub" id="titleMotor">機械の音: 中</button>
+        <a class="btn x" id="titleShare" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
+      </div>
+      <div class="credit">porkgorilla — 2026</div>
+    </div>
+  </div>
+</div>
+
+<div class="scr" id="result" hidden>
+  <div class="card">
+    <div class="rank" id="resRank">大漁</div>
+    <div class="big"><span id="resNum">0</span><small>人</small></div>
+    <div class="stats" id="resStats">切った 0枚 ／ 逃がした 0人</div>
+    <div class="newbest" id="resBest" hidden>最高記録！</div>
+    <div class="btns two">
+      <button class="btn main" id="againBtn">もう一度</button>
+      <button class="btn sub" id="resTitleBtn">タイトルへ</button>
+    </div>
+    <div class="btns" style="margin-top:8px"><a class="btn x" id="resShare" href="#" target="_blank" rel="noopener">𝕏 で結果をシェア</a></div>
+  </div>
+</div>
+
+<div id="pop" hidden><div id="popNum">0</div><div id="popSub"></div></div>
+
+<div class="scr" id="pause" hidden>
+  <div class="card">
+    <h2>一時停止</h2>
+    <div class="stats" id="pauseStats">切った 0枚 ／ 逃げた 0人 ／ 掬った 0人</div>
+    <div class="btns">
+      <button class="btn main" id="resumeBtn">再開</button>
+      <button class="btn sub" id="pauseTime">時間: 自動</button>
+      <button class="btn sub" id="pauseMotor">機械の音: 中</button>
+      <a class="btn x" id="pauseShare" href="#" target="_blank" rel="noopener">𝕏 でシェア</a>
+      <button class="btn warn" id="toTitleBtn">タイトルへ</button>
+      <button class="btn warn" id="toTopBtn">サイトのトップへ</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const GAME_NAME = '逃げ太郎飴';
+const GAME_URL = 'https://porkgorilla.com/works/nigetaroame.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#逃げ太郎飴';
+const KEY = { sound:'nigetaroame_sound', time:'nigetaroame_time', total:'nigetaroame_total', spd:'nigetaroame_speed' };
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v === null ? d : v; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
+};
+const rand = (a, b) => a + Math.random() * (b - a);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeBack = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const TAU = Math.PI * 2;
+
+// ---------- 状態 ----------
+let mode = 'title';        // 'title' | 'play'
+let paused = false;
+let soundOn = store.get(KEY.sound, '1') !== '0';
+let timePref = store.get(KEY.time, 'auto');   // 'auto' | 'day' | 'night'
+let total = parseInt(store.get(KEY.total, '0'), 10) || 0;
+let cutCount = 0, escCount = 0, scoopCount = 0;
+let gameMode = 'game';        // 'game'(一網打尽) | 'free'(ながめる)
+const GAME_TIME = 60;
+let timeLeft = GAME_TIME, scoopUsed = false, finishT = -1, gotGold = 0, gotMomo = 0;
+let best = parseInt(store.get('nigetaroame_best', '0'), 10) || 0;
+const SPD = [0.10, 0.15, 0.21, 0.29, 0.40];   // 押し出し(m/秒)
+const CUT = [0.6, 0.9, 1.3, 1.9, 2.6];         // カッター(回転/秒)
+let spdLv = 3, cutLv = 3;
+try { const s = JSON.parse(store.get(KEY.spd, 'null')); if (s && s.length === 2){ spdLv = clamp(s[0]|0, 1, 5); cutLv = clamp(s[1]|0, 1, 5); } } catch(e){}
+
+// ---------- Three.js ----------
+const stage = $('stage'), cv = $('cv');
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 80);
+const C = h => new THREE.Color(h).convertSRGBToLinear();
+
+function canvasTex(w, h, draw, srgb = true){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.encoding = THREE.sRGBEncoding;
+  t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  t.userData = { keep: true };
+  return t;
+}
+function makeEnv(stops){
+  const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+  const tex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); stops.forEach(([o, c]) => gr.addColorStop(o, c)); g.fillStyle = gr; g.fillRect(0, 0, w, h); });
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide })));
+  const t = pm.fromScene(es, 0.04).texture; pm.dispose(); return t;
+}
+const ENV = {
+  day: makeEnv([[0, '#ffffff'], [0.45, '#efe6da'], [0.6, '#bcae9c'], [1, '#3a302a']]),
+  night: makeEnv([[0, '#2a3248'], [0.5, '#151a26'], [1, '#050608']])
+};
+
+// --- 顔のテクスチャ(金太郎飴の断面) ---
+// kind: 'kin'(金太郎) / 'gold'(金の金太郎) / 'momo'(桃太郎。顔の違う飴)
+const RIM = { kin: '#d8406a', gold: '#c9961a', momo: '#ef8a5a' };
+function drawFace(g, S, st, kind = 'kin'){
+  const r = S / 2, ri = r * 0.9;
+  g.save(); g.translate(r, r);
+  g.fillStyle = RIM[kind]; g.fillRect(-r, -r, S, S);
+  g.beginPath(); g.arc(0, 0, ri, 0, TAU); g.fillStyle = '#fff1e2'; g.fill();
+  g.save(); g.beginPath(); g.arc(0, 0, ri, 0, TAU); g.clip();
+  g.fillStyle = '#1d1515';
+  if (kind === 'momo'){
+    // 桃太郎: ちょんまげと、桃の印のはちまき
+    g.beginPath(); g.ellipse(0, -ri * 0.86, ri * 0.16, ri * 0.13, 0, 0, TAU); g.fill();
+    g.beginPath(); g.moveTo(-ri, ri * 0.12); g.lineTo(-ri * 0.74, ri * 0.12); g.quadraticCurveTo(-ri * 0.8, -ri * 0.2, -ri * 0.62, -ri * 0.36);
+    g.lineTo(ri * 0.62, -ri * 0.36); g.quadraticCurveTo(ri * 0.8, -ri * 0.2, ri * 0.74, ri * 0.12); g.lineTo(ri, ri * 0.12); g.lineTo(ri, -ri); g.lineTo(-ri, -ri); g.closePath(); g.fill();
+    g.fillStyle = '#ffffff'; g.fillRect(-ri, -ri * 0.46, ri * 2, ri * 0.17);
+    g.strokeStyle = '#d9d0c4'; g.lineWidth = ri * 0.012; g.strokeRect(-ri, -ri * 0.46, ri * 2, ri * 0.17);
+    g.fillStyle = '#ff8fa3'; g.beginPath(); g.moveTo(0, -ri * 0.3); g.bezierCurveTo(-ri * 0.16, -ri * 0.34, -ri * 0.12, -ri * 0.52, 0, -ri * 0.47); g.bezierCurveTo(ri * 0.12, -ri * 0.52, ri * 0.16, -ri * 0.34, 0, -ri * 0.3); g.fill();
+    g.fillStyle = '#4aa35a'; g.beginPath(); g.ellipse(ri * 0.06, -ri * 0.31, ri * 0.06, ri * 0.025, -0.4, 0, TAU); g.fill();
+    g.restore();
+  } else {
+  // 髪(おかっぱ)
+  g.beginPath();
+  g.moveTo(-ri, ri * 0.28); g.lineTo(-ri * 0.71, ri * 0.28);
+  g.quadraticCurveTo(-ri * 0.76, -ri * 0.04, -ri * 0.6, -ri * 0.31);
+  const by = -ri * 0.31;
+  for (let i = 0; i <= 10; i++){ const x = -ri * 0.6 + ri * 1.2 * i / 10; g.lineTo(x, by + (i % 2 ? ri * 0.035 : 0)); }
+  g.quadraticCurveTo(ri * 0.76, -ri * 0.04, ri * 0.71, ri * 0.28);
+  g.lineTo(ri, ri * 0.28); g.lineTo(ri, -ri); g.lineTo(-ri, -ri); g.closePath(); g.fill();
+  g.restore();
+  }
+  // 眉
+  g.strokeStyle = '#1d1515'; g.lineCap = 'round'; g.lineWidth = ri * 0.075;
+  const worried = st.eye === 'panic';
+  [-1, 1].forEach(s => {
+    g.beginPath();
+    if (worried){ g.moveTo(s * ri * 0.42, -ri * 0.12); g.lineTo(s * ri * 0.15, -ri * 0.2); }
+    else { g.moveTo(s * ri * 0.42, -ri * 0.17); g.lineTo(s * ri * 0.15, -ri * 0.11); }
+    g.stroke();
+  });
+  // 目
+  const ey = ri * 0.04, ex = ri * 0.25;
+  [-1, 1].forEach(s => {
+    const x = s * ex;
+    if (st.eye === 'blink'){
+      g.lineWidth = ri * 0.03; g.beginPath(); g.arc(x, ey - ri * 0.03, ri * 0.07, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+    } else if (st.eye === 'panic'){
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x, ey, ri * 0.1, 0, TAU); g.fill();
+      g.lineWidth = ri * 0.022; g.stroke();
+      g.fillStyle = '#1d1515'; g.beginPath(); g.arc(x, ey, ri * 0.03, 0, TAU); g.fill();
+    } else {
+      const dx = st.eye === 'L' ? -ri * 0.045 : st.eye === 'R' ? ri * 0.045 : 0;
+      g.fillStyle = '#1d1515'; g.beginPath(); g.ellipse(x + dx, ey, ri * 0.068, ri * 0.085, 0, 0, TAU); g.fill();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x + dx - ri * 0.02, ey - ri * 0.03, ri * 0.024, 0, TAU); g.fill();
+    }
+  });
+  // ほっぺ
+  g.fillStyle = 'rgba(240,86,110,.85)';
+  [-1, 1].forEach(s => { g.beginPath(); g.ellipse(s * ri * 0.47, ri * 0.24, ri * 0.13, ri * 0.1, 0, 0, TAU); g.fill(); });
+  // 鼻
+  g.strokeStyle = '#b8665a'; g.lineWidth = ri * 0.025; g.beginPath(); g.arc(0, ri * 0.13, ri * 0.04, 0.1 * Math.PI, 0.9 * Math.PI); g.stroke();
+  // 口
+  if (st.mouth === 'o'){
+    g.fillStyle = '#8a1c2c'; g.beginPath(); g.ellipse(0, ri * 0.38, ri * 0.075, ri * 0.095, 0, 0, TAU); g.fill();
+  } else {
+    g.strokeStyle = '#c0283c'; g.lineWidth = ri * 0.04; g.beginPath(); g.arc(0, ri * 0.26, ri * 0.14, 0.18 * Math.PI, 0.82 * Math.PI); g.stroke();
+  }
+  // 汗
+  if (st.eye === 'panic'){
+    g.fillStyle = '#8fd3ff'; g.beginPath();
+    g.moveTo(ri * 0.56, -ri * 0.02); g.quadraticCurveTo(ri * 0.66, ri * 0.12, ri * 0.56, ri * 0.15); g.quadraticCurveTo(ri * 0.46, ri * 0.12, ri * 0.56, -ri * 0.02); g.fill();
+  }
+  // 縁の白い線と、飴のつや
+  g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = r * 0.025; g.beginPath(); g.arc(0, 0, ri, 0, TAU); g.stroke();
+  const gl = g.createLinearGradient(-r, -r, r * 0.2, r * 0.2);
+  gl.addColorStop(0, 'rgba(255,255,255,.22)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gl; g.beginPath(); g.arc(0, 0, ri, 0, TAU); g.fill();
+  if (kind === 'gold'){
+    g.globalCompositeOperation = 'multiply'; g.fillStyle = '#ffcf3a'; g.fillRect(-r, -r, S, S);
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = 'rgba(255,255,235,.9)';
+    [[-0.55, -0.55, 0.09], [0.62, -0.42, 0.06], [0.5, 0.58, 0.07]].forEach(([x, y, k]) => {
+      g.beginPath(); for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4, rr = (i % 2 ? 0.28 : 1) * ri * k; g.lineTo(x * ri + Math.cos(a) * rr, y * ri + Math.sin(a) * rr); } g.fill();
+    });
+  }
+  g.restore();
+}
+const FACE_KINDS = { open:{eye:'open'}, blink:{eye:'blink'}, L:{eye:'L'}, R:{eye:'R'}, panic:{eye:'panic', mouth:'o'} };
+const faceMats = {};
+for (const kind of ['kin', 'gold', 'momo']){
+  faceMats[kind] = {};
+  for (const k in FACE_KINDS){
+    const tex = canvasTex(512, 512, (g, w) => drawFace(g, w, FACE_KINDS[k], kind));
+    const m = new THREE.MeshStandardMaterial({ map: tex, roughness: kind === 'gold' ? 0.2 : 0.28, metalness: kind === 'gold' ? 0.35 : 0, envMapIntensity: kind === 'gold' ? 1.2 : 0.7 });
+    if (kind === 'gold'){ m.emissive = C('#5a4200'); m.emissiveIntensity = 0.35; }
+    m.userData.keep = true; faceMats[kind][k] = m;
+  }
+}
+const faceMat = faceMats.kin;
+// まれに混ざる飴(点: 金の金太郎 +5、桃太郎 −3)
+const KIND_PTS = { kin: 1, gold: 5, momo: -3 };
+function rollKind(){ const r = Math.random(); return r < 0.045 ? 'gold' : r < 0.105 ? 'momo' : 'kin'; }
+let nextKind = 'kin';
+// 側面(縁の色。押し出しの動きが見えるよう、うすい縞を入れる)
+const sideTex = canvasTex(64, 256, (g, w, h) => {
+  g.fillStyle = '#d8406a'; g.fillRect(0, 0, w, h);
+  const bands = [[20, 10, .16], [70, 4, .1], [118, 16, .12], [170, 6, .16], [214, 12, .1]];
+  bands.forEach(([y, hh, a]) => { const gr = g.createLinearGradient(0, y - hh, 0, y + hh); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, y - hh, w, hh * 2); });
+});
+sideTex.wrapS = sideTex.wrapT = THREE.RepeatWrapping;
+const sideMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: sideTex, roughness: 0.3, envMapIntensity: 0.7 }); sideMat.userData.keep = true;
+const plainSideTex = canvasTex(64, 256, (g, w, h) => {   // 色の付かない縞(色はマテリアルで付ける)
+  g.fillStyle = '#e6e6e6'; g.fillRect(0, 0, w, h);
+  [[20, 10], [70, 4], [118, 16], [170, 6], [214, 12]].forEach(([y, hh]) => { const gr = g.createLinearGradient(0, y - hh, 0, y + hh); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, y - hh, w, hh * 2); });
+});
+plainSideTex.wrapS = plainSideTex.wrapT = THREE.RepeatWrapping;
+const sideMats = {
+  kin: sideMat,
+  gold: new THREE.MeshStandardMaterial({ color: C('#f2be2e'), map: plainSideTex, roughness: 0.2, metalness: 0.6, envMapIntensity: 1.3, emissive: C('#5a4200'), emissiveIntensity: 0.4 }),
+  momo: new THREE.MeshStandardMaterial({ color: C('#ef8a5a'), map: plainSideTex, roughness: 0.3, envMapIntensity: 0.7 })
+};
+sideMats.gold.userData.keep = sideMats.momo.userData.keep = true;
+const rodSideTex = sideTex.clone(); rodSideTex.needsUpdate = true; rodSideTex.wrapS = rodSideTex.wrapT = THREE.RepeatWrapping;
+const rodSideMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: rodSideTex, roughness: 0.3, envMapIntensity: 0.7 });
+
+// 円柱(長さの向きを z にし、切り口の UV を正面から見た向きに付け直す)
+function makeCandyGeo(){
+  const geo = new THREE.CylinderGeometry(1, 1, 1, 48, 1);
+  geo.rotateX(Math.PI / 2);
+  const pos = geo.attributes.position, nor = geo.attributes.normal, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++){
+    if (Math.abs(nor.getZ(i)) > 0.99){ uv.setXY(i, pos.getX(i) * 0.5 + 0.5, pos.getY(i) * 0.5 + 0.5); }
+  }
+  uv.needsUpdate = true;
+  return geo;
+}
+const candyGeo = makeCandyGeo(); candyGeo.userData.keep = true;
+
+const R = 0.34;               // 飴の半径
+const ROD_Y = 0.95;           // 棒の高さ
+const Z_MACH = -1.6;          // 機械の前の面
+const Z_NOZ = -1.48;          // 出口の先
+const Z_BACK = -2.1;          // 棒の後ろの端(機械の中)
+const ZC = 0.0;               // カッターの面
+const HUB_Y = ROD_Y + R + 0.3;
+const BLADE_L = (HUB_Y - ROD_Y) + R + 0.12;
+
+// --- 床・壁 ---
+const floorTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#ece4d6'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#e4dac9'; g.fillRect(0, 0, w / 2, h / 2); g.fillRect(w / 2, h / 2, w / 2, h / 2);
+  g.strokeStyle = '#c4b8a4'; g.lineWidth = 4; for (let i = 0; i <= 2; i++){ g.beginPath(); g.moveTo(i * w / 2, 0); g.lineTo(i * w / 2, h); g.stroke(); g.beginPath(); g.moveTo(0, i * h / 2); g.lineTo(w, i * h / 2); g.stroke(); }
+});
+floorTex.wrapS = floorTex.wrapT = THREE.RepeatWrapping; floorTex.repeat.set(16, 16);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(32, 32), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.78, envMapIntensity: 0.5 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+const wallTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#cfe3d8'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#a9c4b6'; g.lineWidth = 3; for (let i = 0; i <= 4; i++){ g.beginPath(); g.moveTo(i * w / 4, 0); g.lineTo(i * w / 4, h); g.stroke(); g.beginPath(); g.moveTo(0, i * h / 4); g.lineTo(w, i * h / 4); g.stroke(); }
+});
+wallTex.wrapS = wallTex.wrapT = THREE.RepeatWrapping; wallTex.repeat.set(8, 2);
+const wall = new THREE.Mesh(new THREE.PlaneGeometry(32, 8), new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.85, envMapIntensity: 0.4 }));
+wall.position.set(0, 4, -4.2); wall.receiveShadow = true; scene.add(wall);
+const skirt = new THREE.Mesh(new THREE.BoxGeometry(32, 0.25, 0.06), new THREE.MeshStandardMaterial({ color: C('#7d8f86'), roughness: 0.7 }));
+skirt.position.set(0, 0.125, -4.17); scene.add(skirt);
+
+// --- 機械 ---
+const metal = new THREE.MeshStandardMaterial({ color: C('#c9ced3'), metalness: 0.75, roughness: 0.32 });
+const darkMetal = new THREE.MeshStandardMaterial({ color: C('#5d646b'), metalness: 0.6, roughness: 0.45 });
+const paint = new THREE.MeshStandardMaterial({ color: C('#e9a23b'), metalness: 0.1, roughness: 0.55 });
+function box(w, h, d, mat, x, y, z, parent = scene){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; }
+function cyl(r1, r2, h, mat, seg = 24){ const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.castShadow = m.receiveShadow = true; return m; }
+box(2.1, 1.75, 1.7, metal, 0, 0.95, -2.45);
+box(2.2, 0.12, 1.8, darkMetal, 0, 0.06, -2.45);
+box(2.16, 0.1, 1.76, paint, 0, 1.86, -2.45);
+// ホッパー(上の漏斗)
+const hop = cyl(0.75, 0.38, 0.7, metal, 32); hop.position.set(0, 2.25, -2.5); scene.add(hop);
+const dough = new THREE.Mesh(new THREE.SphereGeometry(0.66, 32, 12, 0, TAU, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: C('#f3b8c4'), roughness: 0.4 }));
+dough.scale.y = 0.35; dough.position.set(0, 2.52, -2.5); scene.add(dough);
+// 出口
+const noz = cyl(R + 0.08, R + 0.1, Z_NOZ - Z_MACH, darkMetal, 40); noz.rotation.x = Math.PI / 2; noz.position.set(0, ROD_Y, (Z_MACH + Z_NOZ) / 2); scene.add(noz);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(R + 0.09, 0.035, 12, 40), metal); ring.position.set(0, ROD_Y, Z_NOZ); scene.add(ring);
+// 看板
+const signTex = canvasTex(512, 160, drawSign);
+function drawSign(g, w, h){
+  g.fillStyle = '#fff6e8'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = '#d8406a'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12);
+  g.fillStyle = '#d8406a'; g.font = "900 92px 'Zen Maru Gothic', sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('金太郎飴', w / 2, h / 2 + 4);
+}
+const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.34), new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.6 }));
+sign.position.set(0, 1.55, Z_MACH - 0.249); sign.position.z = Z_MACH + 0.006; scene.add(sign);
+// 操作盤とランプ
+box(0.42, 0.55, 0.08, darkMetal, 0.72, 0.95, Z_MACH + 0.04);
+const lampMats = [];
+[['#ff4a4a', 0.62, 1.1], ['#ffd84a', 0.72, 1.1], ['#4aff7a', 0.82, 1.1]].forEach(([c, x, y]) => {
+  const m = new THREE.MeshStandardMaterial({ color: C(c), emissive: C(c), emissiveIntensity: 0.6, roughness: 0.3 });
+  lampMats.push(m);
+  const s = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 8), m); s.position.set(x, y, Z_MACH + 0.09); scene.add(s);
+});
+const stopBtn = cyl(0.07, 0.07, 0.05, new THREE.MeshStandardMaterial({ color: C('#d62828'), roughness: 0.4 })); stopBtn.rotation.x = Math.PI / 2; stopBtn.position.set(0.72, 0.85, Z_MACH + 0.1); scene.add(stopBtn);
+// 段ボール
+const cardMat = new THREE.MeshStandardMaterial({ color: C('#c99a62'), roughness: 0.9 });
+box(0.6, 0.45, 0.5, cardMat, -2.0, 0.225, -2.9).rotation.y = 0.2;
+box(0.5, 0.4, 0.45, cardMat, -1.95, 0.65, -2.95).rotation.y = -0.15;
+box(0.6, 0.45, 0.5, cardMat, 2.1, 0.225, -2.7).rotation.y = -0.3;
+
+// --- ローラー台 ---
+const rollers = [];
+const ROLL_R = 0.055;
+const railY = ROD_Y - R - ROLL_R;
+for (const s of [-1, 1]) box(0.05, 0.1, Z_NOZ - (-0.12) - 0.02, darkMetal, s * (R + 0.16), railY, (Z_NOZ + -0.12) / 2 + 0.01);
+for (const z of [Z_NOZ + 0.12, -0.2]) for (const s of [-1, 1]) box(0.05, railY, 0.05, darkMetal, s * (R + 0.16), railY / 2, z);
+for (let z = Z_NOZ + 0.14; z < -0.12; z += 0.2){
+  const r = cyl(ROLL_R, ROLL_R, 2 * R + 0.26, metal, 16); r.rotation.z = Math.PI / 2; r.position.set(0, railY, z); scene.add(r); rollers.push(r);
+}
+
+// --- カッター(門形の台・モーター・回転する刃) ---
+const gantryX = BLADE_L + 0.18, gantryH = HUB_Y + BLADE_L + 0.2;
+for (const s of [-1, 1]) box(0.1, gantryH, 0.1, paint, s * gantryX, gantryH / 2, ZC - 0.22);
+box(gantryX * 2 + 0.1, 0.12, 0.12, paint, 0, gantryH, ZC - 0.22);
+box(0.06, gantryH - HUB_Y, 0.06, darkMetal, 0, (gantryH + HUB_Y) / 2, ZC - 0.22);
+const motor = cyl(0.13, 0.13, 0.22, darkMetal, 24); motor.rotation.x = Math.PI / 2; motor.position.set(0, HUB_Y, ZC - 0.15); scene.add(motor);
+const arm = new THREE.Group(); arm.position.set(0, HUB_Y, ZC); scene.add(arm);
+const bladeMat = new THREE.MeshStandardMaterial({ color: C('#eef2f5'), metalness: 0.9, roughness: 0.18 });
+const hub = cyl(0.07, 0.07, 0.06, metal, 20); hub.rotation.x = Math.PI / 2; arm.add(hub);
+const blade = new THREE.Mesh(new THREE.BoxGeometry(0.09, BLADE_L, 0.012), bladeMat); blade.position.y = -BLADE_L / 2; blade.castShadow = true; arm.add(blade);
+const bladeEdge = new THREE.Mesh(new THREE.BoxGeometry(0.02, BLADE_L * 0.55, 0.013), new THREE.MeshStandardMaterial({ color: C('#ffffff'), metalness: 1, roughness: 0.05 }));
+bladeEdge.position.set(0.05, -BLADE_L * 0.72, 0); arm.add(bladeEdge);
+const weight = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.03), darkMetal); weight.position.y = 0.14; arm.add(weight);
+
+// --- 棒 ---
+const rod = new THREE.Mesh(candyGeo, [rodSideMat, faceMat.open, faceMat.open]);
+const WHITE = new THREE.Color(1, 1, 1);
+rod.castShadow = true; scene.add(rod);
+let zEnd = ZC + 0.05, extruded = 0, bladeAng = 0.6;
+const ROD_PERIOD = 0.9;
+function updateRod(){
+  const len = zEnd - Z_BACK;
+  rod.scale.set(R, R, len); rod.position.set(0, ROD_Y, (zEnd + Z_BACK) / 2);
+  rodSideTex.repeat.set(1, len / ROD_PERIOD); rodSideTex.offset.set(0, (Z_BACK - extruded) / ROD_PERIOD);
+}
+
+// --- 光 ---
+const hemi = new THREE.HemisphereLight(0xfff6ea, 0x8a7a6a, 0.55); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2e0, 1.15);
+sun.position.set(3.5, 6.5, 4); sun.target.position.set(0, 0, -0.8); scene.add(sun.target);
+sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 20 }); sun.shadow.bias = -0.0008;
+scene.add(sun);
+const spot = new THREE.SpotLight(0xffd9a8, 0, 12, 0.62, 0.5, 1.2);
+spot.position.set(0.4, 4.6, 1.2); spot.target.position.set(0, 0.4, -0.4); scene.add(spot.target); scene.add(spot);
+spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024);
+let isNight = false;
+function applyTime(){
+  isNight = timePref === 'night' || (timePref === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  scene.environment = isNight ? ENV.night : ENV.day;
+  scene.background = isNight ? C('#0d0f16') : C('#d9e8df');
+  scene.fog = new THREE.Fog(scene.background.getHex(), 9, 24);
+  hemi.intensity = isNight ? 0.08 : 0.55;
+  sun.intensity = isNight ? 0.12 : 1.15; sun.color.set(isNight ? 0x8fa6ff : 0xfff2e0);
+  spot.intensity = isNight ? 2.4 : 0;
+  renderer.toneMappingExposure = isNight ? 0.95 : 1.05;
+  lampMats.forEach(m => m.emissiveIntensity = isNight ? 2.2 : 0.6);
+  const label = '時間: ' + ({ auto: '自動', day: '昼', night: '夜' })[timePref];
+  $('titleTime').textContent = label; $('pauseTime').textContent = label;
+}
+function cycleTime(){
+  timePref = timePref === 'auto' ? 'day' : timePref === 'day' ? 'night' : 'auto';
+  store.set(KEY.time, timePref); applyTime();
+}
+if (window.matchMedia){ const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { if (timePref === 'auto') applyTime(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener && mq.addListener(f); }
+
+// --- 手足 ---
+const skinMat = new THREE.MeshStandardMaterial({ color: C('#f4c7a4'), roughness: 0.55 }); skinMat.userData.keep = true;
+const zoriMat = new THREE.MeshStandardMaterial({ color: C('#7a4a2a'), roughness: 0.7 }); zoriMat.userData.keep = true;
+const LEG_L = 0.3, ARM_L = 0.25;
+const limbGeo = new THREE.CylinderGeometry(0.042, 0.038, 1, 10); limbGeo.translate(0, -0.5, 0); limbGeo.userData.keep = true;
+const handGeo = new THREE.SphereGeometry(0.058, 14, 10); handGeo.userData.keep = true;
+const footGeo = new THREE.SphereGeometry(0.06, 14, 8); footGeo.scale(1, 0.55, 1.5); footGeo.userData.keep = true;
+const HIP_Y = -R * 0.8;
+const STAND_Y = -HIP_Y + LEG_L + 0.035;
+function makeLimb(len, endGeo, endMat, isLeg){
+  const p = new THREE.Group();
+  const l = new THREE.Mesh(limbGeo, skinMat); l.scale.set(1, len, 1); l.castShadow = true; p.add(l);
+  const e = new THREE.Mesh(endGeo, endMat); e.position.y = -len; e.castShadow = true; if (isLeg) e.position.z = 0.03; p.add(e);
+  p.scale.setScalar(0.001); p.visible = false;
+  return p;
+}
+
+// --- 切った飴 ---
+const slices = [];
+// 速さ(1〜5の段。一網打尽では機械まかせで、段の間の値も取る)
+let spdF = spdLv, cutF = cutLv;
+const lvVal = (arr, f) => { const i = clamp(f, 1, 5) - 1, a = Math.floor(i), b = Math.min(4, a + 1); return lerp(arr[a], arr[b], i - a); };
+function curSpd(){ return lvVal(SPD, spdF); }
+function curCut(){ return lvVal(CUT, cutF); }
+// 一網打尽: 押し出しとカッターの速さを、機械がかってに変える
+const drive = { t: 0, sT: 3, cT: 3, ev: '' };
+function driveMachine(dt){
+  if (!(mode === 'play' && gameMode === 'game')) return;
+  drive.t -= dt;
+  if (drive.t <= 0){
+    const r = Math.random();
+    if (r < 0.15){ drive.sT = 5; drive.cT = 5; drive.ev = '暴走中！'; drive.t = rand(2.5, 4); }
+    else if (r < 0.27){ drive.sT = 1; drive.cT = 1; drive.ev = 'ひと休み'; drive.t = rand(2.5, 4); }
+    else { drive.sT = rand(1, 5); drive.cT = rand(1, 5); drive.ev = ''; drive.t = rand(2.5, 5); }
+  }
+  const k = 1.6 * dt;
+  spdF += clamp(drive.sT - spdF, -k, k); cutF += clamp(drive.cT - cutF, -k, k);
+  const a = $('spdIn'), b = $('cutIn'), rs = String(Math.round(spdF)), rc = String(Math.round(cutF));
+  if (a.value !== rs) a.value = rs; if (b.value !== rc) b.value = rc;
+  updateThick();
+}
+function thickness(){ return curSpd() / curCut(); }
+function thickLabel(t){ return t < 0.07 ? 'ぺらぺら' : t < 0.12 ? 'うす切り' : t < 0.21 ? 'ふつう' : t < 0.36 ? 'あつ切り' : 'ぶつ切り'; }
+function makeSlice(t, kind = 'kin'){
+  const g = new THREE.Group();
+  const disc = new THREE.Mesh(candyGeo, [sideMats[kind], faceMats[kind].open, faceMats[kind].open]);
+  disc.scale.set(R, R, t); disc.castShadow = true; g.add(disc);
+  const legL = makeLimb(LEG_L, footGeo, zoriMat, true), legR = makeLimb(LEG_L, footGeo, zoriMat, true);
+  legL.position.set(-0.12, HIP_Y, 0); legR.position.set(0.12, HIP_Y, 0);
+  const armL = makeLimb(ARM_L, handGeo, skinMat), armR = makeLimb(ARM_L, handGeo, skinMat);
+  armL.position.set(-R * 0.96, 0.0, 0); armR.position.set(R * 0.96, 0.0, 0);
+  g.add(legL, legR, armL, armR);
+  scene.add(g);
+  disc.userData.slice = null;
+  const s = { g, disc, legL, legR, armL, armR, t, state: 'fall', time: 0, st: 0,
+    x: 0, y: ROD_Y, z: ZC + t / 2, vx: rand(0.25, 0.6), vy: rand(0.1, 0.4), vz: curSpd() + rand(0.25, 1.5),
+    a: 0, w: rand(-2.5, -1), yaw: rand(-0.25, 0.25), lean: 0, leanAmp: 0, bounces: 0,
+    phase: 0, speed: 0, dir: 1, face: 'open', kind, limb: 0, a0: 0, aT: 0, counted: false, stepI: 0 };
+  disc.userData.slice = s;
+  slices.push(s);
+  return s;
+}
+function setFace(s, k){ if (s.face === k) return; s.face = k; s.disc.material[1] = s.disc.material[2] = faceMats[s.kind][k]; }
+function removeSlice(i){
+  const s = slices[i];
+  if (s.g.parent) s.g.parent.remove(s.g);   // 形と材質は全員で使い回しているので、片付けない(手に乗っていれば手から外す)
+  slices.splice(i, 1);
+}
+
+
+// --- デカい手(まとめて掬う) ---
+const handSkin = new THREE.MeshStandardMaterial({ color: C('#efbf98'), roughness: 0.62, envMapIntensity: 0.5 });
+const nailMat = new THREE.MeshStandardMaterial({ color: C('#f7dccb'), roughness: 0.3 });
+const sleeveMat = new THREE.MeshStandardMaterial({ color: C('#f4f4f0'), roughness: 0.8 });
+const hand = new THREE.Group(); hand.visible = false; scene.add(hand);
+const HAND_Z = 0.62, PALM_HX = 0.6, PALM_HZ = 0.75, PALM_TOP = 0.22;
+function seg(len, r, mat){   // -x の向きに伸びる指の節
+  const g = new THREE.CylinderGeometry(r * 0.94, r, len, 14); g.rotateZ(Math.PI / 2); g.translate(-len / 2, 0, 0);
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; return m;
+}
+function sph(r, mat){ const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mat); m.castShadow = true; return m; }
+(() => {
+  // 手のひら: 角を丸めた板(箱だと角が立って、手首とのつながりが硬く見える)
+  const sh = new THREE.Shape(), hx = PALM_HX, hz = PALM_HZ, rr = 0.28;
+  sh.moveTo(-hx + rr, -hz); sh.lineTo(hx - rr, -hz); sh.quadraticCurveTo(hx, -hz, hx, -hz + rr); sh.lineTo(hx, hz - rr); sh.quadraticCurveTo(hx, hz, hx - rr, hz);
+  sh.lineTo(-hx + rr, hz); sh.quadraticCurveTo(-hx, hz, -hx, hz - rr); sh.lineTo(-hx, -hz + rr); sh.quadraticCurveTo(-hx, -hz, -hx + rr, -hz);
+  const bv = 0.07, pg = new THREE.ExtrudeGeometry(sh, { depth: PALM_TOP - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 4, curveSegments: 10 });
+  pg.rotateX(-Math.PI / 2); pg.translate(0, bv, 0);
+  const palm = new THREE.Mesh(pg, handSkin);
+  palm.position.y = 0; palm.castShadow = palm.receiveShadow = true; hand.add(palm);
+  const heel = sph(1, handSkin); heel.scale.set(0.62, 0.16, PALM_HZ); heel.position.set(0.25, PALM_TOP * 0.55, 0); hand.add(heel);
+  const edge = sph(1, handSkin); edge.scale.set(0.2, 0.14, PALM_HZ * 0.98); edge.position.set(-PALM_HX + 0.05, PALM_TOP * 0.5, 0); hand.add(edge);
+})();
+const fingers = [];
+[0.8, 0.9, 0.84, 0.62].forEach((L, i) => {   // 人さし指(奥)〜小指(手前)
+  const z = -0.56 + i * 0.37, r = 0.15 - (i === 3 ? 0.02 : 0);
+  const base = new THREE.Group(); base.position.set(-PALM_HX + 0.02, PALM_TOP * 0.5, z); hand.add(base);
+  base.add(seg(L * 0.55, r, handSkin));
+  const k = new THREE.Group(); k.position.x = -L * 0.55; base.add(k);
+  k.add(sph(r, handSkin)); k.add(seg(L * 0.45, r * 0.92, handSkin));
+  const tip = sph(r * 0.92, handSkin); tip.position.x = -L * 0.45; k.add(tip);
+  const nail = sph(1, nailMat); nail.scale.set(r * 0.6, r * 0.25, r * 0.6); nail.position.set(-L * 0.45 + r * 0.15, -r * 0.82, 0);   // 手のひらが上なので、爪は下側 k.add(nail);
+  fingers.push({ base, k });
+});
+// 右手の手のひらを上に、指を左へ向けると、親指は奥(-z)側になる
+const thumb = new THREE.Group(); thumb.position.set(0.05, PALM_TOP * 0.5, -(PALM_HZ - 0.05)); thumb.rotation.y = 0.75; hand.add(thumb);
+thumb.add(seg(0.42, 0.17, handSkin));
+const thumbK = new THREE.Group(); thumbK.position.x = -0.42; thumb.add(thumbK);
+thumbK.add(sph(0.17, handSkin)); thumbK.add(seg(0.34, 0.16, handSkin));
+{ const t = sph(0.16, handSkin); t.position.x = -0.34; thumbK.add(t); }
+// 手首: 平たい手のひらから丸い腕へ、断面の楕円を少しずつ変えながら曲線に沿って作る(つなぎ目を滑らかに)
+function sweepGeo(curve, prof, nL = 40, nR = 28){
+  const pos = [], idx = [], Z = new THREE.Vector3(0, 0, 1), Sv = new THREE.Vector3(), Uv = new THREE.Vector3();
+  for (let i = 0; i <= nL; i++){
+    const t = i / nL, P = curve.getPoint(t), T = curve.getTangent(t).normalize();
+    Sv.copy(Z).addScaledVector(T, -Z.dot(T)).normalize(); Uv.crossVectors(T, Sv).normalize();
+    const [a, b] = prof(t);
+    for (let j = 0; j <= nR; j++){
+      const th = j / nR * TAU, c = Math.cos(th), sn = Math.sin(th);
+      pos.push(P.x + Sv.x * a * c + Uv.x * b * sn, P.y + Sv.y * a * c + Uv.y * b * sn, P.z + Sv.z * a * c + Uv.z * b * sn);
+    }
+  }
+  for (let i = 0; i < nL; i++) for (let j = 0; j < nR; j++){
+    const A = i * (nR + 1) + j, B = A + nR + 1;
+    idx.push(A, A + 1, B, B, A + 1, B + 1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+(() => {   // 手首と、白衣の袖(上と奥へのびる)
+  const d = new THREE.Vector3(0.25, 1, -0.55).normalize(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d);
+  const o = new THREE.Vector3(PALM_HX + 0.05, 0.2, 0);
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0.05, PALM_TOP * 0.5, 0),
+    new THREE.Vector3(PALM_HX + 0.05, PALM_TOP * 0.55, 0),
+    o.clone().addScaledVector(d, 0.45).add(new THREE.Vector3(0.12, -0.05, 0)),
+    o.clone().addScaledVector(d, 1.15)
+  ], false, 'centripetal');
+  const wrist = new THREE.Mesh(sweepGeo(curve, t => [
+    lerp(PALM_HZ * 0.97, 0.5, sstep(0.18, 0.8, t)),          // 横幅: 手のひらの幅 → 腕の太さ
+    lerp(PALM_TOP * 0.56, 0.47, sstep(0.12, 0.8, t))         // 厚み: 平たい → 丸い
+  ]), handSkin);
+  wrist.castShadow = true; hand.add(wrist);
+  const cuff = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.22, 24), sleeveMat); cuff.quaternion.copy(q); cuff.position.copy(o).addScaledVector(d, 1.05); cuff.castShadow = true; hand.add(cuff);
+  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.64, 7, 24), sleeveMat); sleeve.quaternion.copy(q); sleeve.position.copy(o).addScaledVector(d, 4.6); sleeve.castShadow = true; hand.add(sleeve);
+})();
+function curl(k){   // 0=開く 1=握る(すくう形)
+  fingers.forEach((f, i) => { f.base.rotation.z = -1.0 * k - 0.08; f.k.rotation.z = -1.2 * k; });
+  thumb.rotation.z = -0.5 * k; thumbK.rotation.z = -0.7 * k;
+}
+curl(0);
+const HAND_T = { enter: 0.55, sweep: 1.35, grab: 0.35, lift: 0.9 };
+const handS = { on: false, t: 0, x0: 4.6, x1: -2.4, carried: [] };
+function startScoop(){
+  if (handS.on || mode !== 'play' || paused) return;
+  if (gameMode === 'game'){ if (scoopUsed) return; scoopUsed = true; }
+  handS.on = true; handS.t = 0; handS.carried = [];
+  handS.x0 = LIM_X + 1.9; handS.x1 = -LIM_X + 0.3;   // 見えている幅の中で掬って、持ち上げる
+  hand.visible = true; curl(0);
+  sfxWhoosh();
+  refreshScoopBtn();
+}
+function scoopCapture(){
+  const lead = hand.position.x - PALM_HX - 0.85, back = hand.position.x + PALM_HX;
+  for (const s of slices){
+    if (s.state === 'carried' || s.y > 1.4) continue;
+    if (s.x < lead - 0.1 || s.x > back) continue;
+    if (Math.abs(s.z - HAND_Z) > PALM_HZ + 0.15) continue;
+    s.prevState = s.state; s.state = 'carried'; s.st = 0;
+    pose(s); s.g.updateMatrixWorld(true);
+    hand.updateMatrixWorld(true); hand.attach(s.g);
+    const n = handS.carried.length;
+    s.from = s.g.position.clone(); s.fromQ = s.g.quaternion.clone();
+    s.to = new THREE.Vector3(rand(-0.35, 0.4), PALM_TOP + (s.limb > 0.5 ? STAND_Y : R) + Math.floor(n / 6) * 0.35, rand(-0.5, 0.5));
+    s.toQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand(-0.35, 0.35), 0));
+    setFace(s, 'panic');
+    handS.carried.push(s);
+    if (mode === 'play' && s.counted){
+      if (gameMode === 'game'){ scoopCount += KIND_PTS[s.kind]; if (s.kind === 'gold') gotGold++; if (s.kind === 'momo') gotMomo++; }
+      else scoopCount++;
+      onCatch(s.kind);
+    } else sfxYelp();
+  }
+}
+function updateHand(dt){
+  if (!handS.on) return;
+  handS.t += dt;
+  const T = HAND_T, t = handS.t;
+  let x, y, rz = 0.1, k = 0;
+  if (t < T.enter){ const e = easeOut(t / T.enter); x = lerp(handS.x0 + 1.5, handS.x0, e); y = lerp(4.5, 0.02, e); rz = lerp(-0.5, 0.1, e); }
+  else if (t < T.enter + T.sweep){ const e = (t - T.enter) / T.sweep, ee = e < 0.5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2; x = lerp(handS.x0, handS.x1, ee); y = 0.02; if (!handS.swept){ handS.swept = true; sfxSweep(); } }
+  else if (t < T.enter + T.sweep + T.grab){ const e = (t - T.enter - T.sweep) / T.grab; x = handS.x1; y = 0.02 + e * 0.15; k = easeOut(e); rz = lerp(0.1, -0.15, e); if (!handS.grabbed){ handS.grabbed = true; sfxGrab(); } }
+  else { const e = Math.min(1, (t - T.enter - T.sweep - T.grab) / T.lift); x = lerp(handS.x1, handS.x1 + 0.9, easeOut(e)); y = 0.17 + e * e * 7; k = 1; rz = lerp(-0.15, -0.35, e); }
+  hand.position.set(x, y, HAND_Z); hand.rotation.set(0, 0, rz); curl(k);
+  if (t >= T.enter && t < T.enter + T.sweep + 0.1) scoopCapture();
+  // 手の上の飴: 乗る位置へ寄せて、手足をばたばた
+  for (const s of handS.carried){
+    s.st += dt; s.phase += dt * 14;
+    const e = Math.min(1, s.st / 0.25);
+    s.g.position.lerpVectors(s.from, s.to, easeOut(e)); s.g.position.y += Math.sin(Math.PI * e) * 0.3;
+    s.g.quaternion.copy(s.fromQ).slerp(s.toQ, easeOut(e));
+    s.disc.rotation.z = lerp(s.a, Math.round(s.a / TAU) * TAU, easeOut(e));
+    if (s.limb > 0.5){
+      s.armL.rotation.set(0, 0, -2.6 - Math.sin(s.phase) * 0.4); s.armR.rotation.set(0, 0, 2.6 + Math.sin(s.phase + 1) * 0.4);
+      s.legL.rotation.set(Math.sin(s.phase) * 0.6, 0, 0); s.legR.rotation.set(-Math.sin(s.phase) * 0.6, 0, 0);
+    }
+  }
+  if (t >= T.enter + T.sweep + T.grab + T.lift){
+    for (const s of handS.carried){
+      const i = slices.indexOf(s);
+      if (i >= 0) removeSlice(i);
+    }
+    handS.carried = []; handS.on = false; handS.swept = handS.grabbed = false; hand.visible = false;
+    updateBadge(); refreshScoopBtn();
+    if (mode === 'play' && gameMode === 'game') finishT = 0.9;
+  }
+}
+function refreshScoopBtn(){
+  const b = $('scoopBtn');
+  if (gameMode === 'game'){ b.disabled = handS.on || scoopUsed; b.textContent = handS.on ? '✋ 掬っています…' : scoopUsed ? '✋ 掬いました' : '✋ 一回だけ掬う'; }
+  else { b.disabled = handS.on; b.textContent = handS.on ? '✋ 掬っています…' : '✋ まとめて掬う'; }
+}
+let popHold = 0;
+function onCatch(kind = 'kin'){
+  const p = $('pop'); p.hidden = false;
+  $('popNum').textContent = scoopCount;
+  const g = gameMode === 'game';
+  if (g && kind === 'gold'){ $('popSub').textContent = '金の金太郎 +5！'; popHold = performance.now() + 700; sfxGold(); }
+  else if (g && kind === 'momo'){ $('popSub').textContent = '桃太郎が混ざってた… −3'; popHold = performance.now() + 900; sfxMomo(); }
+  else {
+    if (performance.now() > popHold) $('popSub').textContent = scoopCount >= 22 ? '一網打尽！' : scoopCount >= 12 ? '大漁！' : '';
+    sfxCatch(scoopCount);
+  }
+  p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump');
+}
+function resetHand(){
+  for (const s of handS.carried){ const i = slices.indexOf(s); if (i >= 0) removeSlice(i); }
+  handS.carried = []; handS.on = false; handS.swept = handS.grabbed = false; hand.visible = false;
+}
+
+// 見えている範囲(床の上)
+const ray = new THREE.Raycaster(), groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+let LIM_X = 1.6;
+function groundAt(nx, ny){ ray.setFromCamera({ x: nx, y: ny }, camera); const p = new THREE.Vector3(); return ray.ray.intersectPlane(groundPlane, p) ? p : null; }
+function measureView(){
+  camera.updateMatrixWorld(true);
+  const a = groundAt(-0.92, -0.35), b = groundAt(0.92, -0.35);
+  if (a && b){ LIM_X = clamp(Math.min(Math.abs(a.x), Math.abs(b.x)) - R - 0.1, 0.7, 2.4); }
+}
+
+function cut(){
+  const t = zEnd - ZC;
+  if (t < 0.02) return;
+  zEnd = ZC;
+  const s = makeSlice(t, nextKind);
+  // 次に切る1枚の種類を決めて、棒の切り口に見せる(金太郎飴なので、断面がそのまま次の顔)
+  nextKind = rollKind();
+  rod.material[1] = faceMats[nextKind].open;
+  s.z = ZC + t / 2;
+  s.counted = mode === 'play';
+  if (mode === 'play'){ cutCount++; updateBadge(); }
+  sfxCut();
+}
+
+function startRoll(s){
+  s.state = 'roll';
+  let dir = Math.random() < 0.5 ? -1 : 1;
+  if (Math.abs(s.x) > LIM_X * 0.5) dir = -Math.sign(s.x);
+  const room = LIM_X - dir * s.x;
+  const d = clamp(rand(0.3, 1.9), 0.15, Math.max(0.15, room));
+  s.vx = dir * Math.sqrt(2 * 1.4 * d);
+}
+const tmpV = new THREE.Vector3();
+function updateSlice(s, dt){
+  if (s.state === 'carried') return;
+  s.time += dt; s.st += dt;
+  switch (s.state){
+    case 'fall': {
+      s.vy -= 9.8 * dt; s.x += s.vx * dt; s.y += s.vy * dt; s.z += s.vz * dt; s.a += s.w * dt;
+      if (s.y <= R){
+        s.y = R;
+        if (s.bounces === 0){ sfxDrop(s.t, 1); }
+        if (s.vy < -0.9 && s.bounces < 2){ s.vy = -s.vy * 0.28; s.bounces++; s.vz *= 0.4; s.vx *= 0.5; }
+        else { s.vy = 0; s.vz = 0; startRoll(s); }
+      }
+      break;
+    }
+    case 'roll': {
+      const sg = Math.sign(s.vx);
+      s.vx -= sg * 1.4 * dt;
+      if (Math.sign(s.vx) !== sg || Math.abs(s.vx) < 0.03){ s.vx = 0; s.state = 'rest'; s.st = 0; s.restT = rand(0.7, 1.3); s.leanAmp = clamp(0.03 / s.t, 0.06, 0.32); }
+      s.x += s.vx * dt; s.a -= s.vx / R * dt;
+      s.yaw *= Math.pow(0.05, dt);
+      s.lean = Math.sin(s.time * 13) * 0.04 * Math.min(1, Math.abs(s.vx));
+      break;
+    }
+    case 'rest': {
+      s.lean = s.leanAmp * Math.sin(s.st * 11) * Math.exp(-s.st * 3.2);
+      if (sleepy()){
+        // 一網打尽: 止まると眠る。ひとりでに起きることがあり、起きた子が逃げ出すと、近くの子もつられて起きる
+        if (s.st > 0.5) setFace(s, 'blink');
+        let go = false;
+        if (s.alarm > 0){ s.alarm -= dt; go = s.alarm <= 0; }
+        else if (s.st > 1.5 && Math.random() < WAKE_RATE * Math.sqrt(0.17 / s.t) * dt) go = true;
+        if (go){ s.alarm = 0; setFace(s, 'open'); wakeUp(s); }
+      } else if (s.st >= s.restT) wakeUp(s);
+      break;
+    }
+    case 'wake': {
+      s.lean *= Math.pow(0.001, dt);
+      const k1 = 0.3, k2 = 0.35;
+      if (s.st < k1){ s.jit = Math.sin(s.st * 90) * 0.012; }
+      else {
+        s.jit = 0;
+        const k = Math.min(1, (s.st - k1) / k2);
+        s.a = lerp(s.a0, s.aT, easeOut(k)); s.y = R + Math.sin(Math.PI * k) * 0.12;
+        if (k >= 1){ s.a = s.aT; s.y = R; s.state = 'sprout'; s.st = 0; sfxPop(); [s.legL, s.legR, s.armL, s.armR].forEach(l => l.visible = true); }
+      }
+      break;
+    }
+    case 'sprout': {
+      const k = Math.min(1, s.st / 0.38);
+      s.limb = Math.max(0.001, easeBack(k));
+      s.y = lerp(R, STAND_Y, easeOut(k));
+      if (k >= 1){ s.state = 'look'; s.st = 0; s.limb = 1; }
+      break;
+    }
+    case 'look': {
+      const t = s.st;
+      setFace(s, t < 0.18 ? 'open' : t < 0.3 ? 'blink' : t < 0.62 ? 'L' : t < 0.96 ? 'R' : t < 1.06 ? 'blink' : 'panic');
+      const yawT = t < 0.3 ? 0 : t < 0.62 ? -0.35 : t < 0.96 ? 0.35 : 0;
+      s.yaw = lerp(s.yaw, yawT, 1 - Math.pow(0.0005, dt));
+      if (t > 1.06 && t < 1.12 && !s.yelled){ s.yelled = true; sfxYelp(); s.vy = 1.6; }
+      if (t >= 1.3) startRun(s);
+      break;
+    }
+    case 'run': {
+      s.yaw = lerp(s.yaw, s.head, 1 - Math.pow(0.01, dt));
+      s.x += Math.sin(s.yaw) * s.speed * dt; s.z += Math.cos(s.yaw) * s.speed * dt;
+      const prev = Math.floor(s.phase / Math.PI);
+      s.phase += s.speed * 9 * dt;
+      // ときどき、腕をばたつかせて飛んで逃げる子がいる
+      if (s.fly && !s.flying && s.st > 0.45){ s.flying = true; s.vy = 0; s.head = camS.yaw + Math.PI + s.dir * 0.55; s.speed = Math.min(s.speed, 1.3); sfxYelp(); }   // 奥の空へ(機械の上を越えていく)
+      if (s.flying){
+        s.vy = Math.min(1.9, s.vy + 2.6 * dt); s.y += s.vy * dt;
+        s.flapT = (s.flapT || 0) + dt * 17;
+        if (Math.floor(s.flapT / Math.PI) !== Math.floor((s.flapT - dt * 17) / Math.PI)) sfxFlap();
+      } else if (Math.floor(s.phase / Math.PI) !== prev) sfxStep(s.t);
+      break;
+    }
+  }
+  // 跳ねる(手足が生えたあと)
+  if ((s.state === 'look' || s.state === 'run') && !s.flying){
+    if (s.vy || s.y > STAND_Y + 1e-4){ s.vy -= 9.8 * dt; s.y += s.vy * dt; if (s.y <= STAND_Y){ s.y = STAND_Y; s.vy = 0; } }
+  }
+}
+function sleepy(){ return mode === 'play' && gameMode === 'game'; }
+const WAKE_RATE = 0.012, SPREAD_R = 1.5, SPREAD_P = 0.6;
+function wakeUp(s){ s.state = 'wake'; s.st = 0; s.a0 = s.a; s.aT = Math.round(s.a / TAU) * TAU; }
+function startRun(s){
+  s.state = 'run'; s.st = 0;
+  s.fly = Math.random() < 0.08; s.flying = false;
+  if (sleepy()){
+    for (const o of slices){
+      if (o.state !== 'rest' || o.alarm > 0) continue;
+      if (Math.hypot(o.x - s.x, o.z - s.z) < SPREAD_R && Math.random() < SPREAD_P) o.alarm = rand(0.15, 0.9);
+    }
+  }
+  tmpV.set(s.x, s.y, s.z).project(camera);
+  s.dir = tmpV.x > 0.08 ? 1 : tmpV.x < -0.08 ? -1 : (Math.random() < 0.5 ? -1 : 1);
+  s.head = camS.yaw + s.dir * rand(0.7, 0.95);   // カメラの斜め前へ(顔が見えるように)
+  s.speed = clamp(0.5 / (s.t + 0.1), 1.0, 3.2) * rand(0.9, 1.1);
+  setFace(s, 'panic');
+}
+function pose(s){
+  if (s.state === 'carried' && s.st > 0) return;
+  const g = s.g;
+  let bob = 0;
+  if (s.state === 'run' && !s.flying) bob = Math.abs(Math.sin(s.phase)) * 0.05;
+  if (s.flying) bob = Math.sin(s.flapT || 0) * 0.03;
+  g.position.set(s.x + (s.jit || 0), s.y + bob, s.z);
+  g.rotation.set(s.lean, s.yaw, 0);
+  s.disc.rotation.z = s.a;
+  const L = s.limb;
+  if (L > 0){
+    [s.legL, s.legR, s.armL, s.armR].forEach(l => l.scale.setScalar(L));
+    if (s.state === 'run' && s.flying){
+      const f = s.flapT || 0;
+      s.armL.rotation.set(0, 0, -1.55 - Math.sin(f) * 0.85); s.armR.rotation.set(0, 0, 1.55 + Math.sin(f) * 0.85);
+      s.legL.rotation.set(0.25 + Math.sin(f * 0.5) * 0.15, 0, 0.1); s.legR.rotation.set(0.25 - Math.sin(f * 0.5) * 0.15, 0, -0.1);
+    } else if (s.state === 'run'){
+      const p = s.phase;
+      s.legL.rotation.set(Math.sin(p) * 0.9, 0, 0); s.legR.rotation.set(-Math.sin(p) * 0.9, 0, 0);
+      s.armL.rotation.set(Math.sin(p * 1.3) * 0.5, 0, -2.5 - Math.sin(p) * 0.35);
+      s.armR.rotation.set(-Math.sin(p * 1.3) * 0.5, 0, 2.5 + Math.sin(p + 1) * 0.35);
+    } else {
+      const sway = s.state === 'look' ? Math.sin(s.st * 6) * 0.1 : 0;
+      const up = s.face === 'panic' ? 1.4 : 0;
+      s.legL.rotation.set(0, 0, 0.06); s.legR.rotation.set(0, 0, -0.06);
+      s.armL.rotation.set(0, 0, -0.45 - up - sway); s.armR.rotation.set(0, 0, 0.45 + up + sway);
+    }
+  }
+}
+// 床の上でぶつかる
+function collide(){
+  const g = slices.filter(s => s.state === 'roll' || s.state === 'rest' || s.state === 'wake' || s.state === 'sprout' || s.state === 'look');
+  for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++){
+    const A = g[i], B = g[j];
+    if (Math.abs(A.z - B.z) > (A.t + B.t) / 2 + 0.01) continue;
+    const dx = B.x - A.x, ov = 2 * R - Math.abs(dx);
+    if (ov <= 0) continue;
+    const sgn = dx >= 0 ? 1 : -1;
+    A.x -= sgn * ov / 2; B.x += sgn * ov / 2;
+    if (A.state === 'roll' || A.state === 'rest') A.a += sgn * ov / 2 / R;
+    if (B.state === 'roll' || B.state === 'rest') B.a -= sgn * ov / 2 / R;
+    if (A.state === 'roll' || B.state === 'roll'){
+      const va = A.state === 'roll' ? A.vx : 0, vb = B.state === 'roll' ? B.vx : 0;
+      if ((vb - va) * sgn < 0){
+        if (A.state === 'roll') A.vx = vb * 0.7; if (B.state === 'roll') B.vx = va * 0.7;
+        if (A.state === 'rest' && Math.abs(vb) > 0.2){ A.state = 'roll'; A.vx = vb * 0.6; }
+        if (B.state === 'rest' && Math.abs(va) > 0.2){ B.state = 'roll'; B.vx = va * 0.6; }
+        sfxBump(Math.abs(va - vb));
+      }
+    }
+  }
+  for (const s of g){ if (Math.abs(s.x) > LIM_X + 0.4){ s.x = Math.sign(s.x) * (LIM_X + 0.4); if (s.state === 'roll') s.vx *= -0.3; } }
+}
+function offscreen(s){
+  tmpV.set(s.x, s.y, s.z).project(camera);
+  const d = camera.position.distanceTo(s.g.position);
+  return Math.abs(tmpV.x) > 1.25 || tmpV.y < -1.35 || tmpV.y > 1.25 || tmpV.z > 1 || d < 1.0;
+}
+
+// ---------- 進行 ----------
+function tick(dt){
+  driveMachine(dt);
+  const v = curSpd(), f = curCut();
+  zEnd += v * dt; extruded += v * dt;
+  const prevRev = Math.floor(bladeAng / TAU);
+  bladeAng += TAU * f * dt;
+  if (Math.floor(bladeAng / TAU) !== prevRev) cut();
+  if (zEnd - ZC > 1.2) cut();
+  arm.rotation.z = bladeAng;
+  rollers.forEach(r => r.rotation.x -= v / ROLL_R * dt);
+  updateRod();
+  for (const s of slices) updateSlice(s, dt);
+  collide();
+  updateHand(dt);
+  if (mode === 'play' && gameMode === 'game'){
+    if (!scoopUsed){
+      timeLeft -= dt;
+      if (timeLeft <= 0){ timeLeft = 0; showPopText('時間切れ！'); startScoop(); }
+      updateBadge();
+    }
+    if (finishT > 0){ finishT -= dt; if (finishT <= 0){ finishT = -1; finishGame(); } }
+  }
+  for (let i = slices.length - 1; i >= 0; i--){
+    const s = slices[i];
+    if (s.state === 'run' && s.st > 0.2 && offscreen(s)){
+      if (mode === 'play' && s.counted){ escCount++; total++; store.set(KEY.total, total); updateBadge(); }
+      removeSlice(i);
+    } else if (s.time > 40){ removeSlice(i); }
+  }
+  updateHum();
+}
+
+// ---------- カメラ ----------
+const camS = { yaw: 0.5, pitch: 0.3, tYaw: 0.5, tPitch: 0.3, d: 5.6 };
+const camTarget = new THREE.Vector3(0, 0.72, -0.5);
+function updateCamera(dt){
+  const k = 1 - Math.pow(0.002, dt || 0.016);
+  camS.yaw = lerp(camS.yaw, camS.tYaw, k); camS.pitch = lerp(camS.pitch, camS.tPitch, k);
+  const cp = Math.cos(camS.pitch);
+  camera.position.set(camTarget.x + Math.sin(camS.yaw) * cp * camS.d, camTarget.y + Math.sin(camS.pitch) * camS.d, camTarget.z + Math.cos(camS.yaw) * cp * camS.d);
+  camera.lookAt(camTarget);
+}
+
+// ---------- 画面サイズ ----------
+let W = 0, H = 0;
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  W = Math.max(1, w); H = Math.max(1, h);
+  renderer.setSize(W, H, false);
+  camera.aspect = W / H;
+  const a = W / H;
+  camS.d = 5.6 * Math.pow(Math.max(1, 1.35 / a), 0.5);
+  camera.updateProjectionMatrix();
+  updateCamera(0); measureView();
+  fitBadge(); fitLine($('thick'), 13, 9);
+}
+window.addEventListener('resize', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+
+// ---------- 音 ----------
+let AC = null, master = null, comp = null, hum = null, noiseBuf = null;
+const lastT = {};
+function canPlay(){ return !!AC && soundOn && mode === 'play' && !paused; }
+function gate(type, ms){ const n = performance.now(); if (lastT[type] && n - lastT[type] < ms) return false; lastT[type] = n; return true; }
+function initAudio(){
+  if (AC){
+    const old = AC, om = master;
+    try { om.gain.setValueAtTime(0, old.currentTime); } catch(e){}
+    setTimeout(() => { try { old.close(); } catch(e){} }, 80);
+    hum = null;
+  }
+  try {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -12; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = 0.002; comp.release.value = 0.15;
+    master = AC.createGain(); master.gain.value = 0.8;
+    master.connect(comp); comp.connect(AC.destination);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate * 0.5, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  } catch(e){ AC = null; }
+}
+function tone(f0, f1, dur, vol, type = 'sine', delay = 0){
+  if (!canPlay()) return;
+  const t = AC.currentTime + delay;
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(dur, vol, ftype, freq, q = 1, delay = 0){
+  if (!canPlay()) return;
+  const t = AC.currentTime + delay;
+  const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = noiseBuf; f.type = ftype; f.frequency.value = freq; f.Q.value = q;
+  g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 0.3); s.stop(t + dur + 0.02);
+}
+// 機械の音(モーターのうなりと、切る音)の大きさ
+const MOTOR_VOL = [['大', 1], ['中', 0.5], ['小', 0.22], ['なし', 0]];
+let motorIdx = clamp(parseInt(store.get('nigetaroame_motor', '1'), 10) || 0, 0, 3);
+const motorK = () => MOTOR_VOL[motorIdx][1];
+function refreshMotorBtns(){ const t = '機械の音: ' + MOTOR_VOL[motorIdx][0]; $('titleMotor').textContent = t; $('pauseMotor').textContent = t; }
+function cycleMotor(){
+  motorIdx = (motorIdx + 1) % MOTOR_VOL.length; store.set('nigetaroame_motor', motorIdx); refreshMotorBtns();
+  if (hum && AC) hum.g.gain.setTargetAtTime(Math.max(0.0001, 0.035 * motorK()), AC.currentTime, 0.1);
+  updateHum();
+}
+function sfxCut(){ const k = motorK(); if (!k || !gate('cut', 60)) return; noise(0.07, 0.22 * k, 'highpass', 3200, 0.7); tone(2100, 1300, 0.09, 0.05 * k, 'triangle'); }
+function sfxDrop(t, k){ if (!gate('drop', 50)) return; const f = clamp(520 * Math.pow(0.17 / t, 0.4), 260, 1100); tone(f, f * 0.45, 0.1, 0.28 * k); noise(0.025, 0.12, 'bandpass', 2400, 1.5); }
+function sfxBump(v){ if (!gate('bump', 70)) return; tone(760, 600, 0.05, clamp(v * 0.08, 0.03, 0.12), 'triangle'); }
+function sfxPop(){ if (!gate('pop', 60)) return; tone(380, 980, 0.13, 0.22); }
+function sfxYelp(){ if (!gate('yelp', 90)) return; tone(950, 1600, 0.11, 0.1, 'triangle'); }
+function sfxWhoosh(){ if (!gate('whoosh', 300)) return; noise(0.5, 0.16, 'bandpass', 500, 0.8); tone(220, 90, 0.5, 0.08, 'sine'); }
+function sfxSweep(){ if (!gate('sweep', 500)) return; noise(1.2, 0.13, 'lowpass', 700, 0.6); }
+function sfxGrab(){ if (!gate('grab', 300)) return; tone(160, 90, 0.18, 0.25, 'sine'); noise(0.08, 0.12, 'lowpass', 900, 0.7); }
+function sfxCatch(n){ if (!gate('catch', 35)) return; const f = Math.min(2400, 520 * Math.pow(1.07, n)); tone(f, f * 1.25, 0.09, 0.16, 'triangle'); }
+function sfxEnd(n){ [523, 659, 784, n >= 8 ? 1047 : 0].forEach((f, i) => { if (f) tone(f, f, 0.35, 0.16, 'triangle', i * 0.11); }); }
+function sfxGold(){ [880, 1175, 1568].forEach((f, i) => tone(f, f, 0.18, 0.15, 'triangle', i * 0.06)); }
+function sfxMomo(){ tone(330, 180, 0.35, 0.18, 'sawtooth'); }
+function sfxFlap(){ if (!gate('flap', 110)) return; noise(0.05, 0.05, 'bandpass', 900, 1.2); }
+function sfxPoke(){ if (!gate('poke', 60)) return; tone(1300, 900, 0.06, 0.12, 'square'); }
+function sfxStep(t){
+  const runners = slices.filter(s => s.state === 'run').length;
+  const ms = 45 + runners * 18;
+  if (!gate('step', ms)) return;
+  const v = 0.09 / Math.sqrt(Math.max(1, runners));
+  const f = clamp(340 * Math.pow(0.17 / t, 0.3), 180, 620);
+  noise(0.035, v, 'lowpass', 1400, 0.7); tone(f, f * 0.7, 0.04, v * 0.7);
+}
+function updateHum(){
+  const want = canPlay() && motorK() > 0;
+  if (want && !hum){
+    const o = AC.createOscillator(), o2 = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain();
+    o.type = 'sawtooth'; o2.type = 'square'; f.type = 'lowpass'; f.frequency.value = 380; g.gain.value = 0.0001;
+    o.connect(f); o2.connect(f); f.connect(g); g.connect(master); o.start(); o2.start();
+    g.gain.linearRampToValueAtTime(0.035 * motorK(), AC.currentTime + 0.3);
+    hum = { o, o2, g };
+  } else if (!want && hum){
+    const h = hum; hum = null;
+    try { const t = AC.currentTime; h.g.gain.cancelScheduledValues(t); h.g.gain.setValueAtTime(h.g.gain.value, t); h.g.gain.linearRampToValueAtTime(0.0001, t + 0.12); h.o.stop(t + 0.15); h.o2.stop(t + 0.15); } catch(e){}
+  }
+  if (hum){ const fr = 48 + curCut() * 14; hum.o.frequency.setTargetAtTime(fr, AC.currentTime, 0.2); hum.o2.frequency.setTargetAtTime(fr * 2.01, AC.currentTime, 0.2); }
+}
+// iPhone のマナーモード対策
+function makeSilentURL(){
+  const sr = 8000, n = sr, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+const silentEl = document.createElement('audio');
+silentEl.loop = true; silentEl.setAttribute('playsinline', ''); silentEl.preload = 'auto';
+try { silentEl.src = makeSilentURL(); } catch(e){}
+function keepAlive(on){
+  try {
+    if (on && soundOn){ if (navigator.audioSession) navigator.audioSession.type = 'playback'; const p = silentEl.play(); if (p && p.catch) p.catch(() => {}); }
+    else silentEl.pause();
+  } catch(e){}
+}
+
+// ---------- 画面 ----------
+function refreshHome(){
+  const on = (mode === 'title' || mode === 'result') && !paused;
+  const a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden'; a.classList.toggle('off', !on);
+  a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+}
+function updateBadge(){
+  const el = $('badgeTxt');
+  let txt, warn = false;
+  if (mode === 'play' && gameMode === 'game'){
+    const onFloor = slices.filter(s => s.counted && s.state !== 'fall' && s.state !== 'carried').length;
+    txt = scoopUsed ? `掬った ${scoopCount}人 ・ 逃げた ${escCount}人` : `残り ${Math.ceil(timeLeft)}秒 ・ 床に ${onFloor}人 ・ 逃げた ${escCount}人`;
+    warn = !scoopUsed && timeLeft <= 10;
+  } else if (mode === 'play'){ txt = `切った ${cutCount} ・ 逃げた ${escCount} ・ 掬った ${scoopCount}`; }
+  else { txt = `逃げた金太郎 累計${total}人`; }
+  if (el.textContent !== txt){ el.textContent = txt; el.classList.toggle('warn', warn); fitBadge(); }
+}
+function fitLine(el, max, min){   // 1行の文字を、枠に収まるまで縮める
+  let f = max; el.style.fontSize = f + 'px';
+  while (f > min && el.scrollWidth > el.clientWidth + 0.5){ f -= 0.5; el.style.fontSize = f + 'px'; }
+}
+function fitBadge(){
+  const box = $('badge'), sp = $('badgeTxt');
+  let f = 15; sp.style.fontSize = f + 'px';
+  while (f > 9 && sp.offsetWidth > box.clientWidth){ f -= 0.5; sp.style.fontSize = f + 'px'; }
+}
+function updateThick(){
+  const t = thickness();
+  const txt = gameMode === 'game' && mode === 'play'
+    ? `機械まかせ ・ 厚さ: ${thickLabel(t)} ・ 1秒に${curCut().toFixed(1)}回${drive.ev ? '(' + drive.ev + ')' : ''}`
+    : `厚さ: ${thickLabel(t)}(1秒に${curCut().toFixed(1)}回切る)`;
+  const el = $('thick'); if (el.textContent !== txt){ el.textContent = txt; fitLine(el, 13, 9); }
+}
+function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text){
+  el.href = shareHref(text);
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+function show(m){
+  mode = m;
+  $('title').hidden = m !== 'title';
+  $('result').hidden = m !== 'result';
+  $('ctrl').hidden = m !== 'play';
+  if (m !== 'play') $('pop').hidden = true;
+  $('bestTxt').textContent = `一網打尽の最高 ${best}人`;
+  $('pauseBtn').hidden = m !== 'play';   // タイトル・結果では並びから外して、帯の幅を空ける
+  if (m === 'title') setShare($('titleShare'), `工場の機械から押し出されてくる金太郎飴を、大きな手でまとめて掬う3Dゲーム「${GAME_NAME}」`);
+  refreshHome(); updateBadge(); updateHum();
+}
+function setPaused(p){
+  if (mode !== 'play') p = false;
+  paused = p;
+  $('pause').hidden = !p;
+  if (p){
+    $('pauseStats').textContent = gameMode === 'game' ? `一網打尽 残り ${Math.ceil(timeLeft)}秒 ／ 逃げた ${escCount}人` : `切った ${cutCount}枚 ／ 逃げた ${escCount}人 ／ 掬った ${scoopCount}人`;
+    setShare($('pauseShare'), gameMode === 'game' ? `${GAME_NAME}の「一網打尽」で、金太郎飴を床にためている(逃げた ${escCount}人)` : `${GAME_NAME}で金太郎飴を${cutCount}枚切ったら、${escCount}人に逃げられて、${scoopCount}人をまとめて掬った`);
+    resetArmed();
+  }
+  keepAlive(mode === 'play' && !p);
+  refreshHome(); updateHum();
+}
+// 2回押し
+const armed = new Map();
+function twoPress(btn, label, armLabel, act){
+  btn.addEventListener('click', () => {
+    if (armed.get(btn)){ clearTimeout(armed.get(btn)); armed.delete(btn); btn.textContent = label; act(); return; }
+    btn.textContent = armLabel;
+    armed.set(btn, setTimeout(() => { armed.delete(btn); btn.textContent = label; }, 3000));
+  });
+}
+function resetArmed(){ armed.forEach((t, b) => { clearTimeout(t); }); armed.clear(); $('toTitleBtn').textContent = 'タイトルへ'; $('toTopBtn').textContent = 'サイトのトップへ'; }
+
+function start(gm){
+  initAudio();
+  gameMode = gm;
+  cutCount = 0; escCount = 0; scoopCount = 0;
+  timeLeft = GAME_TIME; scoopUsed = false; finishT = -1; gotGold = 0; gotMomo = 0;
+  const lock = gm === 'game';
+  $('spdIn').disabled = $('cutIn').disabled = lock;
+  if (lock){ spdF = cutF = 3; drive.t = rand(2, 4); drive.sT = drive.cT = 3; drive.ev = ''; }
+  else { spdF = spdLv; cutF = cutLv; $('spdIn').value = spdLv; $('cutIn').value = cutLv; }
+  resetHand();
+  while (slices.length) removeSlice(slices.length - 1);   // どちらのモードも、床を空にして始める
+  $('pop').hidden = true;
+  show('play'); setPaused(false);
+  updateThick(); refreshScoopBtn(); updateBadge();
+}
+function rankOf(n){ return n >= 35 ? '金太郎の天敵' : n >= 22 ? '一網打尽' : n >= 12 ? '大漁' : n >= 5 ? 'ひとすくい' : n >= 1 ? 'つまみ食い' : 'すくい損ね'; }
+function showPopText(t){ const p = $('pop'); p.hidden = false; $('popNum').textContent = ''; $('popSub').textContent = t; }
+function finishGame(){
+  scoopCount = Math.max(0, scoopCount);
+  const n = scoopCount, isBest = n > best;
+  if (isBest){ best = n; store.set('nigetaroame_best', best); }
+  $('resRank').textContent = rankOf(n);
+  $('resNum').textContent = n;
+  $('resStats').textContent = `切った ${cutCount}枚 ／ 逃がした ${escCount}人` + (gotGold || gotMomo ? `\n金の金太郎 ×${gotGold}(+${gotGold * 5}) ／ 桃太郎 ×${gotMomo}(−${gotMomo * 3})` : '');
+  $('resBest').hidden = !isBest;
+  setShare($('resShare'), `${GAME_NAME}で金太郎飴を${n}人分まとめて掬った！【${rankOf(n)}】` + (gotGold ? `金の金太郎も${gotGold}人！` : '') + (gotMomo ? `(桃太郎が${gotMomo}人混ざってた)` : ''));
+  sfxEnd(n); keepAlive(false);
+  show('result');
+}
+$('startBtn').addEventListener('click', () => start('game'));
+$('freeBtn').addEventListener('click', () => start('free'));
+$('againBtn').addEventListener('click', () => start('game'));
+$('resTitleBtn').addEventListener('click', () => { show('title'); });
+$('resumeBtn').addEventListener('click', () => setPaused(false));
+$('pauseBtn').addEventListener('click', () => { if (mode === 'play') setPaused(!paused); });
+twoPress($('toTitleBtn'), 'タイトルへ', 'もう一度押すとタイトルへ', () => { setPaused(false); show('title'); keepAlive(false); });
+twoPress($('toTopBtn'), 'サイトのトップへ', 'もう一度押すとトップへ', () => { location.href = '/'; });
+$('titleTime').addEventListener('click', cycleTime);
+$('titleMotor').addEventListener('click', cycleMotor);
+$('pauseMotor').addEventListener('click', cycleMotor);
+refreshMotorBtns();
+$('pauseTime').addEventListener('click', cycleTime);
+$('soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn; store.set(KEY.sound, soundOn ? '1' : '0');
+  $('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  if (soundOn && !AC && mode === 'play') initAudio();
+  if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+  keepAlive(mode === 'play' && !paused);
+  updateHum();
+});
+function setLevels(){
+  if (gameMode === 'game' && mode === 'play') return;
+  spdLv = parseInt($('spdIn').value, 10) || 3; cutLv = parseInt($('cutIn').value, 10) || 3; spdF = spdLv; cutF = cutLv;
+  store.set(KEY.spd, JSON.stringify([spdLv, cutLv])); updateThick();
+}
+$('scoopBtn').addEventListener('click', startScoop);
+$('spdIn').addEventListener('input', setLevels); $('cutIn').addEventListener('input', setLevels);
+$('spdIn').value = spdLv; $('cutIn').value = cutLv;
+document.addEventListener('keydown', e => {
+  const tg = e.target;
+  if (tg && (tg.tagName === 'TEXTAREA' || (tg.tagName === 'INPUT' && tg.type !== 'range' && tg.type !== 'checkbox'))) return;
+  if ((e.key === 'Escape' || e.key === 'p' || e.key === 'P') && mode === 'play'){ setPaused(!paused); e.preventDefault(); }
+  if ((e.key === 's' || e.key === 'S') && mode === 'play' && !paused) startScoop();
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'play' && !paused) setPaused(true); });
+
+// ---------- タップ・ドラッグ ----------
+const ptr = { id: null, x: 0, y: 0, sx: 0, sy: 0, drag: false };
+stage.addEventListener('pointerdown', e => {
+  if (ptr.id !== null) return;
+  ptr.id = e.pointerId; ptr.x = ptr.sx = e.clientX; ptr.y = ptr.sy = e.clientY; ptr.drag = false;
+  try { stage.setPointerCapture(e.pointerId); } catch(err){}
+});
+stage.addEventListener('pointermove', e => {
+  if (e.pointerId !== ptr.id) return;
+  if (!ptr.drag && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 9) ptr.drag = true;
+  if (ptr.drag && !paused){
+    camS.tYaw = clamp(camS.tYaw - (e.clientX - ptr.x) * 0.006, -0.9, 1.3);
+    camS.tPitch = clamp(camS.tPitch + (e.clientY - ptr.y) * 0.004, 0.08, 0.85);
+    measureView();
+  }
+  ptr.x = e.clientX; ptr.y = e.clientY;
+});
+function endPtr(e, cancel){
+  if (e.pointerId !== ptr.id) return;
+  if (!ptr.drag && !cancel && !paused) poke(e.clientX, e.clientY);
+  ptr.id = null;
+}
+stage.addEventListener('pointerup', e => endPtr(e, false));
+stage.addEventListener('pointercancel', e => endPtr(e, true));
+function poke(cx, cy){
+  const r = cv.getBoundingClientRect();
+  ray.setFromCamera({ x: (cx - r.left) / r.width * 2 - 1, y: -(cy - r.top) / r.height * 2 + 1 }, camera);
+  const hits = ray.intersectObjects(slices.map(s => s.disc), false);
+  if (!hits.length) return;
+  const s = hits[0].object.userData.slice;
+  if (!s) return;
+  sfxPoke();
+  if (s.state === 'roll' || s.state === 'rest'){
+    if (s.state === 'rest' && Math.random() < 0.5){ s.state = 'wake'; s.st = 0; s.a0 = s.a; s.aT = Math.round(s.a / TAU) * TAU; }
+    else { s.state = 'roll'; s.vx = (Math.random() < 0.5 ? -1 : 1) * rand(0.9, 1.6); s.lean = 0; }
+  } else if (s.state === 'look'){
+    s.st = Math.max(s.st, 1.06); s.yelled = true; sfxYelp(); s.vy = 2.2;
+  } else if (s.state === 'run' && !s.flying){
+    if (s.y <= STAND_Y + 1e-3){ s.vy = 2.4; s.speed *= 1.25; sfxYelp(); }
+  }
+}
+
+// ---------- ループ ----------
+let last = performance.now(), errShown = false;
+function frame(now){
+  requestAnimationFrame(frame);
+  try {
+    let dt = (now - last) / 1000; last = now;
+    if (!isFinite(dt) || dt < 0) dt = 0;
+    dt = Math.min(dt, 0.05);
+    if (!paused) tick(dt);
+    for (const s of slices) pose(s);
+    updateCamera(dt);
+    if (W > 0 && H > 0) renderer.render(scene, camera);
+  } catch(e){ if (!errShown){ errShown = true; console.error(e); } }
+}
+
+// ---------- はじめ ----------
+$('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+applyTime();
+updateRod();
+show('title');
+updateThick();
+resize();
+// タイトルの後ろで少し進めておく(すでに何枚か転がっている状態から)
+for (let i = 0; i < 240; i++){ tick(1 / 60); }
+requestAnimationFrame(t => { last = t; frame(t); });
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(() => {
+    const c = signTex.image; drawSign(c.getContext('2d'), c.width, c.height); signTex.needsUpdate = true;
+    fitBadge(); fitLine($('thick'), 13, 9);
+  });
+}
+</script>
+</body>
+</html>
