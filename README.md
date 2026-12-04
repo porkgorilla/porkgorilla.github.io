@@ -119,6 +119,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [3秒で決めろ！](https://porkgorilla.com/works/kimero3.html) | GAME | 朝から夜まで、どうでもいい決断を3秒以内に次々と迫られるゲーム |
 | [逃げ太郎飴](https://porkgorilla.com/works/nigetaroame.html) | GAME | 金太郎飴を回転カッターで切って、床にたまったところを大きな手でまとめて掬う3Dゲーム |
 | [広告なしの無料ゲーム](https://porkgorilla.com/works/adfree.html) | GAME | 勝手に進むキャラの行き先から広告を消して、広告だらけの画面でゴールを目指すゲーム |
+| [チクワッ笛](https://porkgorilla.com/works/chikuwappe.html) | GAME | 並んだ人をタップすると、ちくわをくわえて演奏を始める。人を足すほど合奏になっていく3D |
 
 ## 構成
 
@@ -241,7 +242,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── logoutkochira.html
     ├── kimero3.html
     ├── nigetaroame.html
-    └── adfree.html
+    ├── adfree.html
+    └── chikuwappe.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
