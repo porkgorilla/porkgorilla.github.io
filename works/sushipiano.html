@@ -49,7 +49,8 @@ body{height:100%;margin:0;overflow:hidden;background:#1a120d;color:var(--cream);
 .home{color:var(--cream-sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap}
 .home:hover{color:var(--cream)}
 .ttl{font-family:var(--f-disp);font-size:17px;letter-spacing:.08em;white-space:nowrap}
-.stat{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cream)}
+.stat{margin-left:auto;flex:0 1 auto;min-width:0;overflow:hidden;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--cream)}
+html.playing .home{visibility:hidden}
 .stat b{font-weight:700}
 .icon{min-width:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;color:var(--cream);cursor:pointer;border-radius:8px;padding:0}
 .icon:hover{background:rgba(255,255,255,.08)}
@@ -58,19 +59,22 @@ body{height:100%;margin:0;overflow:hidden;background:#1a120d;color:var(--cream);
 .bars i{display:block;width:4px;height:14px;background:currentColor;border-radius:1px}
 .stage{position:relative;overflow:hidden;background:#2a1d16}
 #cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer}
-.ctrl{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--noren);
+.ctrl{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) 7.4em auto;grid-template-areas:"lab sel play make";align-items:center;gap:8px;background:var(--noren);
   padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
   padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));
   border-top:2px solid #121b2e}
-.songlab{font-size:12px;color:var(--cream-sub);white-space:nowrap}
-select{min-height:40px;min-width:0;flex:1 1 140px;max-width:240px;background:#16213a;color:var(--cream);border:1px solid #3b4f7a;border-radius:8px;padding:0 8px;font:inherit;font-size:14px}
-.btn{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid #3b4f7a;background:var(--noren-2);color:var(--cream);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.songlab{grid-area:lab;font-size:12px;color:var(--cream-sub);white-space:nowrap}
+#song{grid-area:sel}#playBtn{grid-area:play}#remakeBtn{grid-area:make}
+@media (max-width:560px){.ctrl{grid-template-columns:7.4em minmax(0,1fr);grid-template-areas:"lab sel" "play make"}}
+select{min-height:40px;min-width:0;width:100%;max-width:320px;background:#16213a;color:var(--cream);border:1px solid #3b4f7a;border-radius:8px;padding:0 8px;font:inherit;font-size:14px}
+.btn{min-height:40px;padding:0 10px;border-radius:8px;border:1px solid #3b4f7a;background:var(--noren-2);color:var(--cream);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#34497a}
 .btn.on{background:var(--hinoki);color:var(--ink);border-color:var(--hinoki)}
 /* ポップアップ */
 .ov{position:absolute;inset:0;z-index:4;display:grid;place-items:center;padding:60px 16px 16px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:rgba(18,12,8,.62);overflow:auto}
+#pauseOv{z-index:20;padding-top:16px}  /* 一時停止画面は上部バーより前に出す */
 .card{width:min(440px,100%);background:var(--washi);color:var(--ink);border-radius:6px;padding:22px 22px 18px;
   box-shadow:0 18px 50px rgba(0,0,0,.45);border-top:10px solid var(--noren);position:relative}
 .card h1,.card h2{font-family:var(--f-disp);font-weight:400;margin:0 0 6px;letter-spacing:.1em;text-wrap:balance}
@@ -81,6 +85,7 @@ select{min-height:40px;min-width:0;flex:1 1 140px;max-width:240px;background:#16
 .how li{display:grid;grid-template-columns:20px 1fr;gap:6px}
 .how li::before{content:"";width:12px;height:12px;margin-top:4px;border-radius:3px;background:var(--hinoki);border:1px solid #c9a76e}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.actions.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}  /* 2回押しで文字が変わるボタンは横いっぱいの枠に */
 .go{min-height:46px;padding:0 22px;border-radius:6px;border:0;background:var(--noren);color:var(--cream);font:inherit;font-size:16px;font-weight:700;letter-spacing:.06em;cursor:pointer}
 .go:hover{background:var(--noren-2)}
 .go.ghost{background:transparent;color:var(--noren);border:2px solid rgba(31,45,74,.5)}
@@ -138,9 +143,10 @@ select{min-height:40px;min-width:0;flex:1 1 140px;max-width:240px;background:#16
     <div class="card">
       <h2>仕込み中</h2>
       <p class="pmsg" id="pauseMsg"></p>
-      <div class="actions">
+      <div class="actions stack">
         <button class="go" id="resumeBtn">再開する</button>
         <button class="go ghost" id="closeBtn">暖簾をしまう</button>
+        <button class="go ghost" id="topBtn">サイトのトップへ</button>
       </div>
       <div class="actions"><a class="share" id="sharePause" target="_blank" rel="noopener">Xでシェア</a></div>
     </div>
@@ -257,7 +263,7 @@ function genGunkan(){
 }
 
 /* ---------- 状態 ---------- */
-let W = 1, H = 1, DPR = 1;
+let W = 0, H = 0, DPR = 1;
 const cv = $('cv'), ctx = cv.getContext('2d');
 let L = {};             // レイアウト
 let keys = [];          // 白鍵・黒鍵
@@ -327,17 +333,45 @@ function say(c, text, dur){ c.bubble = {text, t:dur || 1.8}; }
 /* ---------- 音 ---------- */
 let AC = null, master = null, noiseBuf = null;
 function initAudio(force){
-  if (AC && force){ try { AC.close().catch(() => {}); } catch(e){} AC = null; }
+  if (AC && force){
+    // 古いほうは音量を下げてから閉じる(いきなり閉じるとプツッと鳴る)
+    const old = AC, om = master;
+    try { om.gain.setTargetAtTime(0, old.currentTime, .015); } catch(e){}
+    setTimeout(() => { try { old.close().catch(() => {}); } catch(e){} }, 80);
+    AC = null;
+  }
   else if (AC){ if (AC.state === 'closed') AC = null; else { if (AC.state === 'suspended') AC.resume(); return; } }
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     const comp = AC.createDynamicsCompressor();
     master = AC.createGain(); master.gain.value = .55;
     master.connect(comp).connect(AC.destination);
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);
     noiseBuf = AC.createBuffer(1, AC.sampleRate * .4, AC.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   } catch(e){ AC = null; }
 }
+/* iPhone のマナーモードでも鳴るように、音を「メディアの再生」扱いにする(覚書5章) */
+let unmuteEl = null;
+function silentWav(){
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockIOS(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
+  try {
+    if (!unmuteEl){ unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true;
+      unmuteEl.setAttribute('playsinline',''); unmuteEl.setAttribute('x-webkit-airplay','deny'); }
+    const p = unmuteEl.play(); if (p && p.catch) p.catch(() => {});
+  } catch(e){}
+}
+function stopUnlock(){ try { if (unmuteEl) unmuteEl.pause(); } catch(e){} }
 function playNote(m){
   if (!soundOn || !AC) return;
   const t = AC.currentTime, f = 440 * Math.pow(2, (m - 69) / 12);
@@ -385,7 +419,7 @@ function remake(k){
   k.sushi = newSushi(k.black); k.making = .001; S.remade++; sfxMake();
 }
 
-const ptrs = new Map();
+const ptrs = new Map(), ptrPos = new Map();
 function canvasPos(e){ const r = cv.getBoundingClientRect(); return {x:e.clientX - r.left, y:e.clientY - r.top}; }
 function inRect(p, k){ return p.x >= k.x && p.x <= k.x + k.w && p.y >= k.y && p.y <= k.y + k.h; }
 function hitKey(p){ return keys.find(k => k.black && inRect(p, k)) || keys.find(k => !k.black && inRect(p, k)) || null; }
@@ -402,18 +436,24 @@ cv.addEventListener('pointerdown', e => {
   const k = hitKey(p);
   if (!k) return;
   try { cv.setPointerCapture(e.pointerId); } catch(err){}
+  ptrPos.set(e.pointerId, p);
   if (!k.present){ remake(k); ptrs.set(e.pointerId, null); return; }
   pressKey(k); ptrs.set(e.pointerId, k);
 });
 cv.addEventListener('pointermove', e => {
   if (!ptrs.has(e.pointerId) || S.mode !== 'play') return;
-  const cur = ptrs.get(e.pointerId), k = hitKey(canvasPos(e));
-  if (k === cur) return;
-  if (cur) releaseKey(cur);
-  if (k && k.present && !k.making){ pressKey(k); ptrs.set(e.pointerId, k); }
-  else ptrs.set(e.pointerId, null);
+  const p1 = canvasPos(e), p0 = ptrPos.get(e.pointerId) || p1;
+  const n = Math.max(1, Math.ceil(Math.hypot(p1.x - p0.x, p1.y - p0.y) / 10));   // 速くなぞっても間の鍵盤を飛ばさない
+  let cur = ptrs.get(e.pointerId);
+  for (let i = 1; i <= n; i++){
+    const k = hitKey({x:p0.x + (p1.x - p0.x) * i / n, y:p0.y + (p1.y - p0.y) * i / n});
+    if (k === cur) continue;
+    if (cur) releaseKey(cur);
+    if (k && k.present && !k.making){ pressKey(k); cur = k; } else cur = null;
+  }
+  ptrs.set(e.pointerId, cur); ptrPos.set(e.pointerId, p1);
 });
-function endPtr(e){ if (!ptrs.has(e.pointerId)) return; releaseKey(ptrs.get(e.pointerId)); ptrs.delete(e.pointerId); }
+function endPtr(e){ ptrPos.delete(e.pointerId); if (!ptrs.has(e.pointerId)) return; releaseKey(ptrs.get(e.pointerId)); ptrs.delete(e.pointerId); }
 cv.addEventListener('pointerup', endPtr);
 cv.addEventListener('pointercancel', endPtr);
 cv.addEventListener('lostpointercapture', endPtr);
@@ -831,10 +871,12 @@ function render(){
 /* ---------- 画面サイズ ---------- */
 const stage = $('stage');
 function resize(){
-  W = Math.max(1, stage.clientWidth || 0); H = Math.max(1, stage.clientHeight || 0);
+  const w = stage.clientWidth || 0, h = stage.clientHeight || 0;
+  if (w < 1 || h < 1){ W = 0; H = 0; return; }
+  W = w; H = h;
   DPR = Math.min(3, window.devicePixelRatio || 1);
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
-  if (W > 1 && H > 1) layout();
+  layout(); fitStat();
 }
 if (window.ResizeObserver) new ResizeObserver(resize).observe(stage); else addEventListener('resize', resize);
 resize();
@@ -844,12 +886,23 @@ function loop(now){
   requestAnimationFrame(loop);
   const dt = Math.min(.033, Math.max(0, (now - last) / 1000)); last = now;
   if (W < 2 || H < 2) return;
-  try { if (S.mode === 'play') update(dt); else time += dt * .3; render(); } catch(e){ console.error(e); }
+  try { if (S.mode === 'play') update(dt); else if (S.mode !== 'pause') time += dt * .3; render(); } catch(e){ console.error(e); }
 }
 requestAnimationFrame(loop);
 
 /* ---------- UI ---------- */
-function updateStat(){ $('stat').innerHTML = `売上 <b>¥${S.sales.toLocaleString()}</b> · ${S.eaten}貫`; }
+function updateStat(){ $('stat').innerHTML = `売上 <b>¥${S.sales.toLocaleString()}</b> · ${S.eaten}貫`; fitStat(); }
+function fitStat(){
+  const el = $('stat'); let fs = 13;
+  el.style.fontSize = fs + 'px';
+  while (fs > 9 && el.scrollWidth > el.clientWidth + .5){ fs -= .5; el.style.fontSize = fs + 'px'; }
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStat).catch(() => {});
+/* 画面の状態。演奏中と一時停止中は、左上のトップへのリンクを隠す(14章) */
+function setMode(m){
+  S.mode = m;
+  document.documentElement.classList.toggle('playing', m === 'play' || m === 'pause');
+}
 function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
 function setShare(el, text){
   el.href = shareHref(text);
@@ -873,30 +926,30 @@ function resetShop(){
   customers = []; layout(); floats = []; ptrs.clear(); kbHeld.clear(); updateStat();
 }
 function startGame(){
-  initAudio(true);
+  initAudio(true); unlockIOS();
   resetShop();
-  S.mode = 'play';
+  setMode('play');
   $('titleOv').hidden = true; $('resultOv').hidden = true; $('pauseOv').hidden = true; $('pauseBtn').hidden = false;
   setTimeout(() => { if (customers[0]) say(customers[0], 'へい、大将！', 1.6); }, 300);
 }
 $('startBtn').addEventListener('click', startGame);
 $('againBtn').addEventListener('click', startGame);
 function backToTitle(){
-  S.mode = 'title'; stopSong();
+  setMode('title'); stopSong(); stopUnlock();
   $('resultOv').hidden = true; $('pauseOv').hidden = true; $('titleOv').hidden = false; $('pauseBtn').hidden = true;
 }
 $('titleBtn').addEventListener('click', backToTitle);
 
 function openPause(){
   if (S.mode !== 'play') return;
-  S.mode = 'pause';
+  setMode('pause'); stopUnlock(); disarmTop();
   keys.forEach(k => { k.down = 0; }); ptrs.clear();
   const songTxt = S.song ? `「${S.song.title}」を演奏中、` : '';
   $('pauseMsg').textContent = `${songTxt}売上 ¥${S.sales.toLocaleString()}、食べられた鍵盤 ${S.eaten}貫`;
   setShare($('sharePause'), `スシピアノで営業中。${S.notes}音弾いて、${S.eaten}貫食べられた`);
   disarm(); $('pauseOv').hidden = false;
 }
-function closePause(){ if (S.mode !== 'pause') return; S.mode = 'play'; $('pauseOv').hidden = true; initAudio(); }
+function closePause(){ if (S.mode !== 'pause') return; setMode('play'); $('pauseOv').hidden = true; initAudio(); unlockIOS(); disarm(); disarmTop(); }
 $('pauseBtn').addEventListener('click', openPause);
 $('resumeBtn').addEventListener('click', closePause);
 
@@ -909,8 +962,17 @@ closeBtn.addEventListener('click', () => {
   disarm(); showResult();
 });
 
+let armedTop = false, armTopTimer = null;
+const topBtn = $('topBtn');
+function disarmTop(){ armedTop = false; clearTimeout(armTopTimer); topBtn.textContent = 'サイトのトップへ'; topBtn.classList.remove('danger'); topBtn.classList.add('ghost'); }
+topBtn.addEventListener('click', () => {
+  if (!armedTop){ armedTop = true; topBtn.textContent = '本当に？(もう一度タップ)'; topBtn.classList.add('danger'); topBtn.classList.remove('ghost');
+    clearTimeout(armTopTimer); armTopTimer = setTimeout(disarmTop, 3000); return; }
+  disarmTop(); location.href = '/';
+});
+
 function showResult(){
-  S.mode = 'result'; stopSong();
+  setMode('result'); stopSong(); stopUnlock(); disarmTop();
   $('pauseOv').hidden = true; $('pauseBtn').hidden = true;
   let best = 0; try { best = +localStorage.getItem(LS_BEST) || 0; } catch(e){}
   const isBest = S.sales > best;
