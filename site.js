@@ -279,7 +279,7 @@ window.SITE_WORKS = [
     desc: '工場の機械から押し出されてくる金太郎飴を回転カッターで切り、床にたまったところを大きな手でまとめて掬う3Dゲーム。',
     og: '/assets/og-nigetaroame.jpg',
     tags: ['GAME', 'APP'] },
-  { id: 'adfree', href: '/works/adfree.html', icon: '🚫', title: 'AD_FREE', date: '2026-12-04',
+  { id: 'adfree', href: '/works/adfree.html', icon: '📢', title: 'AD_FREE', date: '2026-12-04',
     desc: '勝手に進むキャラの行き先から、広告を消していく。広告だらけの画面でゴールを目指す、ちょっとメタな無料ゲーム。',
     og: '/assets/og-adfree.jpg',
     tags: ['GAME', 'APP'] },
