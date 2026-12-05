@@ -106,6 +106,9 @@ button{font-family:inherit;cursor:pointer}
 @keyframes bump{0%{transform:scale(1.45)}100%{transform:scale(1)}}
 #badge span.warn{background:rgba(200,30,60,.85)}
 .credit{text-align:center;font-size:12px;color:#8a6c5c;margin-top:10px}
+.nogl{font-size:14px;line-height:1.6;margin-top:6px}
+.nogl p{margin:0 0 8px}
+.nogl b{color:var(--deep)}
 /* 縦向きで低い画面(320×500 など): ボタンを説明の前に出して、開いた直後に見えるようにする */
 @media (orientation:portrait) and (max-height:640px){
   .scr{padding-top:calc(54px + env(safe-area-inset-top))}
@@ -266,7 +269,22 @@ try { const s = JSON.parse(store.get(KEY.spd, 'null')); if (s && s.length === 2)
 
 // ---------- Three.js ----------
 const stage = $('stage'), cv = $('cv');
-const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+// 3D表示(WebGL)が使えない環境(Chrome でグラフィック アクセラレーションが使えない PC など)では、理由を出して止める
+function showNoGL(){
+  const card = document.querySelector('#title .card');
+  card.querySelectorAll('ul, .rightcol').forEach(e => e.remove());
+  const d = document.createElement('div'); d.className = 'nogl';
+  d.innerHTML = '<p><b>この環境では、3D表示(WebGL)が使えないため遊べません。</b></p>'
+    + '<p>Chrome の場合は、設定 → システム →「グラフィック アクセラレーションが使用可能な場合は使用する」をオンにして、Chrome を再起動してください。</p>'
+    + '<p>それでも動かないときは、Firefox など別のブラウザか、別の端末でお試しください。</p>'
+    + '<div class="credit">porkgorilla — 2026</div>';
+  card.appendChild(d);
+  $('pauseBtn').hidden = true; $('soundBtn').style.visibility = 'hidden'; $('badge').style.visibility = 'hidden';
+}
+function webglOK(){ try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); } catch(e){ return false; } }
+let renderer = null;
+try { if (webglOK()) renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true }); } catch(e){ renderer = null; }
+if (!renderer){ showNoGL(); throw new Error('WebGL が使えないため、ここで止めます'); }
 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
