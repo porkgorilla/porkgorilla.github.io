@@ -547,6 +547,7 @@ let cpIdx = 0, hintIdx = 0, keyDir = 0;
 let endT = 0, head = null, endVar = '', endObj = null, endSkippable = false, impactMul = 1;
 let camX = 0, camY = 2, camD = 20, camHalfW = 10, camRoll = 0, visT = 0;
 const drinkCam0 = new THREE.Vector3(), drinkLook0 = new THREE.Vector3(), camLook = new THREE.Vector3();
+const povPos = new THREE.Vector3();
 
 function platAt(t, p){
   if (!p.mv) return;
@@ -814,11 +815,17 @@ function updateCamera(rdt, snap){
   else { tx = pl.x + camHalfW * .38; ty = Math.max(-1, pl.alive ? pl.y : camY - 1) + 1.6 + camD * .02; }
   if (mode === 'ending' && head && head.st === 'drink'){
     const k = ease(head.dt / 1.0), bob = head.dt > 2 && head.dt < (head.bitter ? 2.7 : 3.7) ? Math.sin(head.dt * 15) * .05 : 0;
-    camera.position.lerpVectors(drinkCam0, POV.pos, k); camera.position.y += bob;
+    // 縦長の画面は横が狭いので、口もとより後ろに下がって、容器と手が入るようにする
+    const asp = Math.max(1, stage.clientWidth) / Math.max(1, stage.clientHeight), back = clamp(1 + (.8 - asp) * .9, 1, 1.4);
+    povPos.copy(POV.pos); povPos.z += (POV.pos.z - MOUTH.z) * (back - 1) * 1.2; povPos.y += (back - 1) * .5;
+    camera.position.lerpVectors(drinkCam0, povPos, k); camera.position.y += bob;
+    // 縦長では、さらに画角を広げる(一人称らしく広角に。横の狭さを補う)
+    const fov = lerp(40, 40 + (back - 1) * 105, k); if (Math.abs(camera.fov - fov) > .01){ camera.fov = fov; camera.updateProjectionMatrix(); }
     camLook.lerpVectors(drinkLook0, POV.look, k); const E = head.bitter ? 2.7 : 3.7, up = ease((head.dt - 1.3) / .8) * 1.4 + ease((head.dt - 2.1) / 1.3) * .9 - ease((head.dt - E) / .7) * 2.3; camLook.y += up; camLook.z += up * .35;
     if (head.bitter && head.dt > E && head.dt < E + .8){ const a = (1 - (head.dt - E) / .8) * .12; camera.position.x += (Math.random() - .5) * a; camera.position.y += (Math.random() - .5) * a; }
     camera.lookAt(camLook); return;
   }
+  if (camera.fov !== 40){ camera.fov = 40; camera.updateProjectionMatrix(); }
   drinkCam0.copy(camera.position); drinkLook0.set(camX, camY, 0);
   if (mode === 'title'){ tx = pl.x - (stage.clientWidth > 700 ? 4.5 : .5); ty = 1.9; }
   const k = snap ? 1 : Math.min(1, rdt * (mode === 'ending' ? 1.6 : 6));
