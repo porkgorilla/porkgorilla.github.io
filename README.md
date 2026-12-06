@@ -121,6 +121,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [広告なしの無料ゲーム](https://porkgorilla.com/works/adfree.html) | GAME | 勝手に進むキャラの行き先から広告を消して、広告だらけの画面でゴールを目指すゲーム |
 | [チクワッ笛](https://porkgorilla.com/works/chikuwappe.html) | GAME | 並んだ人をタップすると、ちくわをくわえて演奏を始める。人を足すほど合奏になっていく3D |
 | [キコキコペーさん](https://porkgorilla.com/works/kikokiko-pesan.html) | GAME | 梨の精の男が自転車をこいで、障害物だらけの空中コースを進むローポリ3Dゲーム |
+| [BBQシミュレーター](https://porkgorilla.com/works/bbqsimulator.html) | APP | 分厚い肉を焼いて、かぶりついて、ビールを飲む。点数も時間制限もない一人称BBQシミュレーター。肉は絶対に焦げません |
 
 ## 構成
 
@@ -245,7 +246,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── nigetaroame.html
     ├── adfree.html
     ├── chikuwappe.html
-    └── kikokiko-pesan.html
+    ├── kikokiko-pesan.html
+    └── bbqsimulator.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
