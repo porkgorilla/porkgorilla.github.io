@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ピッキング通勤 | porkgorilla://</title>
+<meta name="description" content="駅のロボットアームが、人を車両の棚に積み込んで運ぶ。人が自分で乗り降りしない、理想の通勤電車を眺めるシミュレーター。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="ピッキング通勤">
+<meta property="og:description" content="駅のロボットアームが、人を車両の棚に積み込んで運ぶ。人が自分で乗り降りしない、理想の通勤電車を眺めるシミュレーター。">
+<meta property="og:url" content="https://porkgorilla.com/works/pickingtsukin.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-pickingtsukin.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ピッキング通勤">
+<meta name="twitter:description" content="駅のロボットアームが、人を車両の棚に積み込んで運ぶ。人が自分で乗り降りしない、理想の通勤電車を眺めるシミュレーター。">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-pickingtsukin.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 物流倉庫の案内板のように、まじめで事務的。中身はばかばかしい
+   IDEA: 駅を「仕分けセンター」に、通勤客を「荷物」に見立てた断面図
+   PICTURE: 横から切った車両の棚と、ホームの群衆と、天井のロボットアーム
+   COLOUR and TYPE: 生成りの車体に橙の帯、黄色い門型クレーン。M PLUS 1
+   LAYOUT: 上に帯、真ん中に断面図、下に等級ボタンと数字 */
+[hidden]{display:none!important}
+:root{--bg:#e8e2d6;--panel:#fbf8f1;--ink:#1f2226;--sub:#6b665d;--line:#d4ccbd;--accent:#e0662f;--chip:#efe9dd;--chipOn:#1f2226;--chipOnInk:#fbf8f1;--warn:#c2361f;color-scheme:light}
+:root[data-skin="night"]{--bg:#15181d;--panel:#1e232a;--ink:#ece7dd;--sub:#9a958c;--line:#343a43;--accent:#ff8a4c;--chip:#272d35;--chipOn:#ece7dd;--chipOnInk:#15181d;--warn:#ff6b52;color-scheme:dark}
+:root[data-skin="warehouse"]{--bg:#2a2a27;--panel:#f3c400;--ink:#151513;--sub:#4a4410;--line:#151513;--accent:#151513;--chip:#ffd83a;--chipOn:#151513;--chipOnInk:#f3c400;--warn:#b3260d;color-scheme:light}
+:root[data-skin="terminal"]{--bg:#020a04;--panel:#04140a;--ink:#5dff8f;--sub:#2fa857;--line:#145a2a;--accent:#5dff8f;--chip:#062010;--chipOn:#5dff8f;--chipOnInk:#020a04;--warn:#ffcf4d;color-scheme:dark}
+:root[data-skin="terminal"] body{font-family:ui-monospace,Menlo,Consolas,monospace}
+html{height:100%;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+body{margin:0;height:100%;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.5 "M PLUS 1",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#top{grid-row:1;grid-column:1/-1;position:relative;display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line);min-height:52px}
+.home{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.home:hover{color:var(--ink)}
+.home.off{position:absolute;left:12px}
+#strip{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;overflow:hidden;font-weight:700;font-size:15px}
+#strip .dot{width:12px;height:12px;border-radius:50%;flex:none}
+#strip .arr{color:var(--sub);font-weight:400}
+#strip .lab{font-size:11px;color:var(--sub);font-weight:400}
+.ib{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:18px;display:grid;place-items:center}
+.ib:focus-visible,.btn:focus-visible,.pre:focus-visible,.seg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<div id="app">
+<div id="top">
+  <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+  <div id="strip" aria-live="polite"></div>
+  <button class="ib" id="sndBtn" aria-label="音のオン・オフ">🔇</button>
+  <button class="ib" id="pauseBtn" aria-label="一時停止" hidden>⏸</button>
+</div>
+
+<style>
+#stage{grid-row:2;grid-column:1;position:relative;overflow:hidden;isolation:isolate}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--chipOn);color:var(--chipOnInk);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap;z-index:5}
+#toast.show{opacity:1}
+#clock{position:absolute;left:8px;top:8px;z-index:4;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+#resOv{grid-row:2/-1;grid-column:1/-1;position:relative;z-index:30;background:color-mix(in srgb,var(--bg) 70%,transparent);display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:14px}
+#resOv .card{margin:auto 0;width:min(460px,100%)}
+.rep h2{margin:0;font-size:24px}
+.rep .sub{margin:2px 0 8px;color:var(--sub);font-size:13px}
+.rep .vd{margin:8px 0 10px;padding:8px 10px;border-left:4px solid var(--accent);background:var(--chip);font-weight:700;font-size:15px}
+@media (orientation:landscape) and (max-height:560px){
+  #resOv{padding:8px}
+  #resOv .card{width:min(760px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head btns";gap:0 18px;padding:12px 16px}
+  #resOv .head{grid-area:head}
+  #resOv .vd{flex-basis:100%;margin:4px 0 6px;padding:4px 8px;font-size:14px}
+  #resOv .sub{margin:0}
+  #resOv .btns{grid-area:btns;margin-top:0;align-content:start}
+}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:16px;z-index:10}
+.ov.dim{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.card{margin:auto 0;width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.card h1{margin:0 0 4px;font-size:clamp(32px,9vw,44px);line-height:1.05;font-weight:800;letter-spacing:.02em}
+.card h1 small{display:block;font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em;margin-bottom:6px}
+.card h2{margin:0 0 10px;font-size:22px}
+.card p{margin:8px 0;font-size:15px}
+.card ul{margin:8px 0 12px;padding-left:1.2em;font-size:14px;color:var(--sub)}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-weight:700;font-size:15px;display:grid;place-items:center;text-decoration:none;color:var(--ink);padding:4px 8px;text-align:center}
+.btn.main{background:var(--accent);color:#fff;border-color:transparent;font-size:18px}
+:root[data-skin="warehouse"] .btn.main,:root[data-skin="terminal"] .btn.main{color:var(--panel)}
+.btn.wide{grid-column:1/-1}
+.btn.arm{background:var(--warn);color:#fff;border-color:transparent}
+.credit{margin-top:12px;text-align:center;font-size:12px;color:var(--sub)}
+#setOv{justify-content:flex-end;align-items:stretch;padding:0}
+#setOv .card{margin:0;width:100%;max-width:none;border-radius:16px 16px 0 0;max-height:100%;overflow-y:auto;padding-bottom:12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row label,.row .k{font-size:14px;font-weight:700}
+.row .k small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+.seg button{min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px;padding:0 4px}
+.seg button.on{background:var(--chipOn);color:var(--chipOnInk);border-color:transparent;font-weight:700}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;align-items:center;gap:8px}
+.rng input{width:100%;accent-color:var(--accent);height:32px}
+.rng output{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--sub);margin:8px 0 0}
+.slist{display:grid;gap:6px}
+.sbtn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--chip);cursor:pointer;text-align:left}
+.sbtn b{font-size:16px}.sbtn small{display:block;font-size:12px;color:var(--sub)}
+.sbtn .tm{font-size:12px;color:var(--sub);white-space:nowrap}
+.sbtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#sub{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;width:min(560px,calc(100% - 24px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;padding:10px 14px;font-size:clamp(15px,2.2vw,18px);font-weight:700;line-height:1.5;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:opacity .35s;pointer-events:none}
+#sub.fade{opacity:0}
+@media (max-height:600px){
+  .card{padding:14px 16px 12px}
+  .card h1{font-size:28px}.card h1 small{font-size:11px;margin-bottom:2px}
+  .card p{font-size:13px;margin:6px 0}.card ul{font-size:12px;margin:4px 0 6px}
+  .btns{margin-top:8px;gap:6px}.btn{min-height:44px}.credit{margin-top:6px}
+  .sbtn{min-height:46px;padding:5px 10px}
+}
+@media (orientation:landscape) and (max-height:560px){
+  #titleOv .card{width:min(720px,100%);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"h b" "p b" "u b" "u c";gap:0 16px;align-items:start}
+  #titleOv h1{grid-area:h}#titleOv .card>p{grid-area:p}#titleOv ul{grid-area:u}#titleOv .btns{grid-area:b;margin-top:0}#titleOv .credit{grid-area:c}
+  #pauseOv .card{width:min(680px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"h b" "p b";gap:0 16px}
+  #pauseOv h2{grid-area:h}#pauseOv .card>p{grid-area:p}#pauseOv .btns{grid-area:b;margin-top:0}
+  .slist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #storyOv h2{font-size:18px;margin-bottom:2px}#storyOv .card>p{display:none}
+  .sbtn{grid-template-columns:minmax(0,1fr);min-height:44px;padding:4px 8px}.sbtn b{font-size:14px}.sbtn .tm{display:none}
+}
+</style>
+<div id="stage">
+  <canvas id="cv" aria-label="駅のロボットアームが人を車両の棚に積み込む様子"></canvas>
+  <div id="toast"></div>
+  <div id="clock"></div>
+
+  <div class="ov dim" id="titleOv">
+    <div class="card">
+      <h1><small>理想の通勤電車シミュレーター</small>ピッキング通勤</h1>
+      <p>人が自分で乗り降りするから、ドアの前で詰まる。それなら、駅のロボットアームに積み込んでもらえばいい。</p>
+      <ul>
+        <li>アームが人をつまんで車両の棚に入れ、降りる駅のアームが取り出します。服の色が降りる駅です</li>
+        <li>乗客の話: 5つの等級それぞれの乗客の、1分ほどの話です</li>
+        <li>眺める: 朝ラッシュから終電まで、ずっと走り続けます。下のボタンで客室の等級を、⚙で棚やアームを変えられます</li>
+      </ul>
+      <div class="btns">
+        <button class="btn main" id="storyBtn">乗客の話</button>
+        <button class="btn main" id="startBtn">眺める</button>
+        <a class="btn wide" id="shareTitle" target="_blank" rel="noopener">Xでシェア</a>
+      </div>
+      <div class="credit">porkgorilla — 2026</div>
+    </div>
+  </div>
+
+  <div class="ov dim" id="storyOv" hidden>
+    <div class="card">
+      <h2>乗客の話</h2>
+      <p style="font-size:14px;color:var(--sub);margin-top:0">どの車両に乗りますか。1分ほどの話です。</p>
+      <div class="slist" id="storyList"></div>
+    </div>
+  </div>
+  <div id="sub" aria-live="polite" hidden></div>
+
+  <div class="ov dim" id="pauseOv" hidden style="z-index:20">
+    <div class="card">
+      <h2>一時停止</h2>
+      <p id="pauseInfo" style="font-size:14px;color:var(--sub)"></p>
+      <div class="btns">
+        <button class="btn main wide" id="resumeBtn">続ける</button>
+        <button class="btn" id="toTitleBtn">タイトルへ</button>
+        <button class="btn" id="toSiteBtn">サイトのトップへ</button>
+        <a class="btn wide" id="sharePause" target="_blank" rel="noopener">Xでシェア</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ov" id="setOv" hidden>
+    <div class="card" role="dialog" aria-label="詳しい設定">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+        <h2 style="margin:0">詳しい設定</h2>
+        <button class="ib" id="setClose" aria-label="閉じる">✕</button>
+      </div>
+      <div class="row"><span class="k">棚の向き<small>次の駅で入れ替え</small></span><div class="seg" data-k="o"><button data-v="v">縦(立って乗る)</button><button data-v="h">横(寝て乗る)</button></div></div>
+      <div class="row"><span class="k">マスの大きさ<small>次の駅で入れ替え</small></span><div class="seg" data-k="s"><button data-v="0">小</button><button data-v="1">中</button><button data-v="2">大</button></div></div>
+      <div class="row"><span class="k">1マスの人数<small>次の駅で入れ替え</small></span><div class="seg" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+      <div class="row"><label for="rArms">アームの数<small style="display:block;font-weight:400;color:var(--sub);font-size:12px">1両あたり</small></label><div class="rng"><input type="range" id="rArms" min="1" max="10" step="1" data-k="arms"><output id="oArms"></output></div></div>
+      <div class="row"><label for="rSpd">アームの速さ</label><div class="rng"><input type="range" id="rSpd" min="1" max="5" step="1" data-k="spd"><output id="oSpd"></output></div></div>
+      <div class="row"><label for="rCare">丁寧 ↔ 雑</label><div class="rng"><input type="range" id="rCare" min="1" max="5" step="1" data-k="care"><output id="oCare"></output></div></div>
+      <div class="row"><span class="k">人の多さ<small>時間帯の混み方に掛ける</small></span><div class="seg" data-k="crowd"><button data-v="0">少なめ</button><button data-v="1">普通</button><button data-v="2">多め</button></div></div>
+      <div class="row"><span class="k">再生の速さ</span><div class="seg" data-k="rate"><button data-v="1">×1</button><button data-v="2">×2</button><button data-v="4">×4</button></div></div>
+      <div class="row"><span class="k">デザイン</span><div class="seg" data-k="skin"><button data-v="auto">自動</button><button data-v="day">昼</button><button data-v="night">終電</button><button data-v="warehouse">倉庫</button><button data-v="terminal">端末</button></div></div>
+      <p class="note">雑にすると、放り込む・逆さまに入れる・違う駅で降ろす、が起きます。違う駅で降ろされた人は、ホームで次の電車を待ちます。棚を変えると、次に止まった駅で乗客をいったんホームに降ろして、編成を入れ替えます。</p>
+    </div>
+  </div>
+</div>
+
+<div id="resOv" hidden>
+  <div class="card rep" role="dialog" aria-label="話のおわり">
+    <div class="head"><h2 id="endTitle">おわり</h2><p class="sub" id="endInfo"></p><p class="vd" id="endLine"></p></div>
+    <div class="btns">
+      <button class="btn main" id="againBtn">もう一度</button>
+      <button class="btn" id="otherBtn">ほかの話</button>
+      <button class="btn" id="watchBtn">眺める</button>
+      <button class="btn" id="endTitleBtn">タイトルへ</button>
+      <a class="btn wide" id="shareEnd" target="_blank" rel="noopener">Xでシェア</a>
+    </div>
+  </div>
+</div>
+
+<style>
+#bottom{grid-row:3;grid-column:1;background:var(--panel);border-top:1px solid var(--line);padding:8px 10px calc(8px + 0px);display:grid;gap:8px}
+#presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 48px;gap:5px}
+.pre{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:13px;font-weight:700;line-height:1.15;padding:2px 3px;display:grid;place-items:center;text-align:center}
+.pre small{display:block;font-size:10px;font-weight:400;color:var(--sub)}
+.pre[data-p=metro]{font-size:12px;letter-spacing:-.02em}
+.pre.on{background:var(--chipOn);color:var(--chipOnInk);border-color:transparent}
+.pre.on small{color:inherit;opacity:.75}
+#setBtn{width:48px;height:auto}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+.st{display:flex;flex-direction:column;line-height:1.2;padding:2px 0}
+.st .k{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .v{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st .v small{font-size:12px;font-weight:700}
+.st .v.bad{color:var(--warn)}
+@media (orientation:landscape) and (max-height:560px){
+  #app{grid-template-columns:minmax(0,1fr) 270px;grid-template-rows:auto minmax(0,1fr)}
+  #top{grid-column:1/-1}
+  #bottom{grid-column:2;grid-row:2;border-top:0;border-left:1px solid var(--line);overflow-y:auto;align-content:start}
+  #presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #setBtn{width:auto;min-height:46px}
+  #stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:440px) and (orientation:portrait){
+  #presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #setBtn{width:auto}
+  .pre{min-height:42px}
+}
+#app.nobar{grid-template-columns:minmax(0,1fr)!important}
+#app.nobar #stage{grid-column:1/-1;grid-row:2/-1}
+@media (min-width:900px) and (min-height:561px){
+  #bottom{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:center;padding:10px 16px}
+}
+</style>
+<div id="bottom">
+  <div id="presets">
+    <button class="pre" data-p="first">ファースト<small>横・大・1人</small></button>
+    <button class="pre" data-p="business">ビジネス<small>縦・大・1人</small></button>
+    <button class="pre" data-p="economy">エコノミー<small>縦・中・2人</small></button>
+    <button class="pre" data-p="sleeper">寝台<small>横・中・1人</small></button>
+    <button class="pre" data-p="metro">メトロ<br>コミューター</button>
+    <button class="pre ib" id="setBtn" aria-label="詳しい設定">⚙</button>
+  </div>
+  <div id="stats">
+    <div class="st"><span class="k">定員(1両)</span><span class="v" id="sCap">-</span></div>
+    <div class="st"><span class="k">ゆとり(体の大きさ比)</span><span class="v" id="sRoom">-</span></div>
+    <div class="st"><span class="k">運んだ人</span><span class="v" id="sDone">0</span></div>
+    <div class="st"><span class="k">停車時間(前の駅)</span><span class="v" id="sDwell">-</span></div>
+    <div class="st"><span class="k">自力で乗降なら(概算)</span><span class="v" id="sEst">-</span></div>
+    <div class="st"><span class="k">積み残し・誤配送</span><span class="v" id="sLeft">-</span></div>
+  </div>
+</div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const GAME_NAME = 'ピッキング通勤';
+const GAME_URL = 'https://porkgorilla.com/works/pickingtsukin.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#ピッキング通勤';
+const KEY = 'pickingtsukin_';
+function load(k, d){ try{ const v = localStorage.getItem(KEY + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} }
+
+/* ---------- データ ---------- */
+const STATIONS = [
+  {n:'パレット台', c:'#e4572e'}, {n:'コンテナ橋', c:'#e9a100'}, {n:'カートン町', c:'#2a9d5c'},
+  {n:'フォークリフト坂', c:'#7b5cff'}, {n:'ダンボール谷', c:'#e0479e'}
+];
+const PRESETS = {
+  first:    {name:'ファースト',         o:'h', s:2, n:1, arms:6,  spd:2, care:1},
+  business: {name:'ビジネス',           o:'v', s:2, n:1, arms:6,  spd:3, care:2},
+  economy:  {name:'エコノミー',         o:'v', s:1, n:2, arms:6,  spd:3, care:3},
+  sleeper:  {name:'寝台',               o:'h', s:1, n:1, arms:6,  spd:3, care:2},
+  metro:    {name:'メトロコミューター', o:'v', s:0, n:4, arms:8,  spd:5, care:5}
+};
+const STORIES = {
+  metro:{name:'メトロコミューター', who:'朝ラッシュ・新入社員', band:0, dest:3, throwHero:true, flipHero:true, lines:[
+    ['start','ホームに人が詰まっている。でも今日は、並ばなくていい。'],
+    ['pick','アームが来た。つままれた。'],
+    ['placed','投げられた。逆さまに入った。'],
+    ['dep1','1マスに4人。体の幅は35%。隣の人の肘が、私の肘だった気がする。'],
+    ['dep2','逆さまのまま3駅。足の裏が天井を見ている。'],
+    ['drop','降ろされた。というか、落とされた。'],
+    ['drop','遅刻はしなかった。5本見送る朝よりは、ましなのかもしれない。']]},
+  economy:{name:'エコノミー', who:'昼・知らない人と2人1マス', band:1, dest:3, pair:true, lines:[
+    ['start','昼のエコノミー。1マスに2人。'],
+    ['placed2','隣の人と目が合う距離。マスの中では、会釈もできない。'],
+    ['dep2','3駅、ずっと同じ顔を見ている。向こうも同じ顔を見ている。'],
+    ['out','降りる駅が同じだった。アームが二人まとめてつまんだ。'],
+    ['drop','ホームで初めて、おつかれさまですと言った。']]},
+  business:{name:'ビジネス', who:'夕ラッシュ・出張帰り', band:2, dest:3, nb:true, lines:[
+    ['start','ビジネスは、1マスに1人。立ったままだが、腕は伸ばせる。'],
+    ['placed','ノートパソコンは開けない。開けたら、たぶん閉まらない。'],
+    ['dep1','横の車両では、4人が1マスに詰まっている。見なかったことにした。'],
+    ['dep2','ビジネスとは、立って仕事のことを考えられる広さのことだ。'],
+    ['drop','考えなかった。']]},
+  sleeper:{name:'寝台', who:'終電・飲み会帰り', band:3, dest:3, lines:[
+    ['start','終電は寝台。横になれるのは助かる。'],
+    ['placed','アームの音が、子守唄に聞こえてきた。'],
+    ['dep1','寝た。'],
+    ['arr3','目が覚めたら、フォークリフト坂だった。降りるのは2つ前だった。'],
+    ['drop','アームは服の色しか見ていない。今日、紫の服を着てきてしまった。']]},
+  first:{name:'ファースト', who:'朝・役員', band:0, dest:2, lines:[
+    ['start','ファーストは、横になれる大きなマスに1人。'],
+    ['placed','アームが、私に一礼した。'],
+    ['placed','人間に一礼されるより、気分がいい。'],
+    ['dep1','扱いが丁寧なぶん、乗るまでに少し時間がかかる。ホームには人が残っている。'],
+    ['drop','降りるときも一礼。運賃の半分は、このおじぎ代だと思う。']]}
+};
+const STORY_ORDER = ['metro', 'economy', 'business', 'sleeper', 'first'];
+let story = null, savedCfg = null, camX = 0, G2 = null;
+const DEF = Object.assign({preset:'metro', crowd:1, rate:1, skin:'auto'}, PRESETS.metro);
+let cfg = Object.assign({}, DEF, load('cfg', {}));
+delete cfg.name;
+let soundOn = !!load('sound', true);
+
+const CW = 18, CH = 5, UNIT = 19.6, RAILY = 8.6, LT = 0.6, D = 130;
+const TTf = () => story ? 4.5 : 7;
+const VD = {w:[.6,.9,1.3], h:[2.0,2.3,2.45]}, HD = {w:[1.95,2.25,3.0], h:[.62,.95,1.25]};
+const MULT = [.6, 1, 1.4], SEED_BASE = 60, CAP = 160;
+const BANDS = [
+  {n:'朝ラッシュ', rate:2.2, h0:7*60,      h1:9*60},
+  {n:'昼',         rate:.5,  h0:12*60,     h1:14*60},
+  {n:'夕ラッシュ', rate:1.8, h0:17*60+30,  h1:19*60+30},
+  {n:'終電',       rate:.8,  h0:23*60+15,  h1:24*60+45}
+];
+const STOPS_PER_BAND = 5, STOPS_PER_DAY = 20;
+const SKINS = ['#f2d2b6','#e0b48f','#c68e66','#8d5a3b','#f6dcc4'];
+const HAIRS = ['#1d1a18','#3b2a20','#5a4a3c','#8a8580','#24201c'];
+const BAGS = [null, null, '#3a3a3a', '#6b4b33', '#2f4b6e'];
+
+/* ---------- 状態 ---------- */
+let mode = 'title', paused = false;
+let G = null;            // 棚(グリッド)
+let stations = [];       // 駅ごとの群衆とアーム
+let cur = 0, phase = 'dock', phaseT = 0, dockT = 0, idleT = 0, closing = false;
+let travelS = 0, scroll = 0, speedNow = 0;
+let flying = [];
+let stats = {done:0, mis:0, lastDwell:null, lastEst:null, left:null, boards:0, alights:0};
+let pendingArms = false, pendingGrid = false, rebalT = 0;
+let day = 1, stopIdx = 0;
+const band = () => Math.min(3, Math.floor(stopIdx / STOPS_PER_BAND));
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[(Math.random() * a.length) | 0];
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const approach = (v, t, d) => v < t ? Math.min(t, v + d) : Math.max(t, v - d);
+
+function newPerson(here){
+  let dest = (Math.random() * 4) | 0; if (dest >= here) dest++;
+  return {dest, skin:pick(SKINS), hair:pick(HAIRS), bag:pick(BAGS), flip:false, angry:0, state:'wait', x:0, y:0, tx:0, ty:0, zone:0, vy:0, bounced:false, ph:Math.random()*6};
+}
+
+/* ---------- 棚を作る ---------- */
+function buildGrid(){
+  const d = cfg.o === 'v' ? VD : HD;
+  const cw = d.w[cfg.s], ch = d.h[cfg.s];
+  const cols = Math.floor(CW / cw), rows = Math.floor(CH / ch);
+  const x0 = -cols * cw / 2, y0 = (CH - rows * ch) / 2;
+  const cells = [], slots = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+    const cx = x0 + c * cw, cy = y0 + r * ch;
+    cells.push({x:cx, y:cy, w:cw, h:ch});
+    for (let k = 0; k < cfg.n; k++){
+      if (cfg.o === 'v') slots.push({x:cx + (k + .5) * cw / cfg.n, yb:cy + .05, w:cw / cfg.n, h:ch - .1, row:r, p:null, res:false, zone:0});
+      else slots.push({x:cx + cw / 2, yb:cy + k * ch / cfg.n + .02, w:cw, h:ch / cfg.n - .04, row:r * cfg.n + k, p:null, res:false, zone:0});
+    }
+  }
+  const body = cfg.o === 'v' ? .5 * 1.72 : 1.72 * .5;
+  const room = (cw * ch / cfg.n) / body;
+  G = {o:cfg.o, cw, ch, cols, rows, cells, slots, cap:slots.length, room};
+}
+function zoneOf(x, A){ return clamp(Math.floor((x + CW / 2) / CW * A), 0, A - 1); }
+function zoneRange(z, A){ const w = CW / A; return [-CW / 2 + z * w, -CW / 2 + (z + 1) * w]; }
+function validZones(A){
+  const v = new Array(A).fill(false);
+  for (const s of G.slots) v[zoneOf(s.x, A)] = true;
+  return v;
+}
+function makeArms(st){
+  const A = cfg.arms;
+  st.A = A; st.valid = validZones(A);
+  st.arms = [];
+  for (let i = 0; i < A; i++){
+    const [a, b] = zoneRange(i, A);
+    st.arms.push({i, home:(a + b) / 2, x:(a + b) / 2, L:LT, steps:[], carry:null, sw:0, vx:0});
+  }
+  for (const s of G.slots) s.zone = zoneOf(s.x, A);
+}
+function spotIn(st, z){
+  const [a, b] = zoneRange(z, st.A);
+  return [rnd(a + .2, b - .2), rnd(-4.5, -1.7)];
+}
+function chooseZone(st){
+  const free = new Array(st.A).fill(0), wait = new Array(st.A).fill(0);
+  if (st === stations[cur]) for (const s of G.slots) if (!s.p && !s.res) free[s.zone]++;
+  for (const p of st.crowd) if (p.state === 'wait' || p.state === 'walk' || p.state === 'arrive') wait[p.zone]++;
+  let best = -1, bv = -1e9;
+  for (let z = 0; z < st.A; z++){ if (!st.valid[z]) continue; const v = free[z] - wait[z] + Math.random() * .5; if (v > bv){ bv = v; best = z; } }
+  return best < 0 ? 0 : best;
+}
+function addCrowd(st, idx, walkIn){
+  if (st.crowd.length >= CAP) return;
+  const p = newPerson(idx);
+  p.zone = chooseZone(st);
+  const [x, y] = spotIn(st, p.zone);
+  p.tx = x; p.ty = y;
+  if (walkIn){ p.x = x + rnd(-1, 1); p.y = -5.8; p.state = 'arrive'; }
+  else { p.x = x; p.y = y; p.state = 'wait'; }
+  st.crowd.push(p);
+}
+
+function resetSim(){
+  buildGrid();
+  stations = STATIONS.map(() => ({crowd:[], arms:[], A:1, valid:[true]}));
+  pendingArms = false; pendingGrid = false;
+  startDay(true);
+}
+function startDay(first){
+  day = first ? 1 : day + 1; stopIdx = 0;
+  for (const s of G.slots){ s.p = null; s.res = false; }
+  stations.forEach((st, i) => { st.crowd = []; makeArms(st); for (let k = 0; k < Math.round(SEED_BASE * MULT[cfg.crowd]); k++) addCrowd(st, i, false); });
+  cur = 0; phase = 'dock'; phaseT = 0; dockT = 0; idleT = 0; closing = false;
+  travelS = 0; speedNow = 0; flying = [];
+  stats = {done:0, mis:0, lastDwell:null, lastEst:null, left:null, boards:0, alights:0};
+  updStats(true); updStrip(); updClock();
+}
+function swapGrid(){
+  // 編成の入れ替え: 乗っている人は、いまの駅のホームに降ろす
+  const st = stations[cur], ps = [];
+  for (const s of G.slots) if (s.p){ ps.push(s.p); }
+  buildGrid(); makeArms(st);
+  for (const p of ps){ p.flip = false; p.zone = chooseZone(st); const [x, y] = spotIn(st, p.zone); p.x = x; p.y = y; p.tx = x; p.ty = y; p.state = 'wait'; st.crowd.push(p); }
+  stations.forEach(s2 => { if (s2 !== st){ s2.A = cfg.arms; s2.valid = validZones(cfg.arms); for (const p of s2.crowd) if (p.zone >= s2.A || !s2.valid[p.zone]) p.zone = chooseZone(s2); } });
+  for (const p of st.crowd) if (p.zone >= st.A || !st.valid[p.zone]) p.zone = chooseZone(st);
+  pendingGrid = false; updStats(true);
+}
+
+/* ---------- 姿勢 ---------- */
+// 姿勢: 中心(cx,cy)、回転rot(0=直立)、体の長さの倍率l、幅の倍率w
+function slotPose(sl, p, g){
+  if ((g || G).o === 'v'){
+    const l = Math.min(1, (sl.h - .06) / 1.72), w = Math.max(.36, Math.min(1, (sl.w - .03) / .5));
+    return {cx:sl.x, cy:sl.yb + .86 * l, rot:p.flip ? Math.PI : 0, l, w};
+  }
+  const l = Math.min(1, (sl.w - .14) / 1.72), w = Math.min(1, (sl.h - .02) / .5);
+  return {cx:sl.x, cy:sl.yb + sl.h / 2, rot:p.flip ? -Math.PI / 2 : Math.PI / 2, l, w};
+}
+function slotHook(sl, p){
+  const ps = slotPose(sl, p);
+  return G.o === 'v' ? sl.yb + 1.72 * ps.l : ps.cy + .25 * ps.w + .05;
+}
+function hangPose(a){ const hy = RAILY - a.L; return {cx:a.x + Math.sin(a.sw) * .86, cy:hy - Math.cos(a.sw) * .86, rot:a.sw, l:1, w:1}; }
+function crowdPose(p){ const k = 1 - (p.y + 3) * .03; return {cx:p.x, cy:p.y + .86 * k, rot:0, l:k, w:k}; }
+function lerp(a, b, t){ return a + (b - a) * t; }
+function lerpPose(A, B, t){
+  t = clamp(t, 0, 1);
+  return {cx:lerp(A.cx, B.cx, t), cy:lerp(A.cy, B.cy, t), rot:lerp(A.rot, B.rot, t), l:lerp(A.l, B.l, t), w:lerp(A.w, B.w, t)};
+}
+
+/* ---------- アームの仕事 ---------- */
+const vx = () => 3 + 3 * cfg.spd, vL = () => 4 + 5 * cfg.spd;
+const gripT = () => Math.max(.1, .42 - .06 * cfg.spd) + (cfg.care === 1 ? .3 : cfg.care === 2 ? .12 : 0);
+const mv = (x, L, o) => Object.assign({type:'move', x, L}, o || {});
+const wt = (d, o) => Object.assign({type:'wait', d}, o || {});
+
+function loadTask(a, st, p, sl){
+  p.state = 'picked'; sl.res = true;
+  let rough = cfg.care >= 4 && (cfg.care === 5 || Math.random() < .5);
+  p.flip = Math.random() < [0, 0, 0, .02, .1, .25][cfg.care];
+  if (p.hero){ rough = !!story.S.throwHero; p.flip = !!story.S.flipHero; }
+  if (p.partner){ rough = false; p.flip = false; }
+  const k = 1 - (p.y + 3) * .03;
+  a.steps = [
+    mv(p.x, LT),
+    mv(p.x, RAILY - (p.y + 1.72 * k), {down:true}),
+    wt(gripT(), {end(){ a.carry = {p, mode:'hang'}; p.state = 'carried'; st.crowd.splice(st.crowd.indexOf(p), 1); sfx('grab'); if (p.hero) ev('pick'); }}),
+    mv(p.x, LT),
+    mv(sl.x, LT),
+  ];
+  if (rough){
+    a.steps.push(wt(.02, {end(){
+      flying.push({p, sl, from:hangPose(a), t:0, dur:.42, spin:(Math.random() < .5 ? -1 : 1) * Math.PI * 2});
+      a.carry = null; sfx('whoosh');
+    }}));
+  } else {
+    a.steps.push(mv(sl.x, RAILY - slotHook(sl, p), {down:true, start(){ a.carry.mode = 'insert'; a.carry.to = slotPose(sl, p); a.carry.from = hangPose(a); }}));
+    a.steps.push(wt(gripT(), {end(){ sl.p = p; sl.res = false; a.carry = null; stats.boards++; sfx('clunk'); placedEv(p); }}));
+    if (cfg.care === 1){ const L1 = RAILY - slotHook(sl, p) - .9; a.steps.push(mv(sl.x, L1), mv(sl.x, L1 + .35), wt(.35), mv(sl.x, L1)); }
+  }
+  a.steps.push(mv(sl.x, LT));
+}
+function unloadTask(a, st, sl){
+  const p = sl.p; sl.res = true;
+  const here = cur;
+  const [z0, z1] = zoneRange(a.i, st.A);
+  const dx = rnd(z0 + .3, z1 - .3), dy = rnd(-4.3, -2.4);
+  const rough = cfg.care >= 4;
+  a.steps = [
+    mv(sl.x, LT),
+    mv(sl.x, RAILY - slotHook(sl, p), {down:true}),
+    wt(gripT(), {end(){
+      sl.p = null; a.carry = {p, mode:'extract', from:slotPose(sl, p)}; sfx('grab');
+      if (p.hero){
+        ev('out');
+        const q = story.partner, qs = q && G.slots.find(s2 => s2.p === q);
+        if (qs){ qs.p = null; a.carry.p2 = q; q.flip = false; q.state = 'carried'; }
+      }
+    }}),
+    mv(sl.x, LT, {end(){ sl.res = false; a.carry.mode = 'hang'; p.flip = false; }}),
+    mv(dx, LT),
+    mv(dx, RAILY - (dy + 1.72 + (rough ? 1.3 : 0)), {down:true}),
+    wt(rough ? .05 : gripT(), {end(){
+      const q2 = a.carry && a.carry.p2;
+      a.carry = null;
+      p.x = dx; p.ty = dy; p.tx = dx;
+      if (q2){ q2.x = dx + .55; q2.y = dy; q2.tx = q2.x; q2.ty = dy; q2.state = 'stand'; st.crowd.push(q2); stats.done++; }
+      const wrong = p.dest !== here;
+      if (wrong){ p.angry = 7; stats.mis++; sfx('angry'); } else { stats.done++; stats.alights++; }
+      if (rough){ p.y = dy + 1.3; p.vy = 0; p.bounced = false; p.state = 'fall'; p.next = p.hero ? 'stand' : wrong ? 'wait' : 'leave'; }
+      else { p.y = dy; p.state = p.hero ? 'stand' : wrong ? 'wait' : 'leave'; if (!wrong) sfx('thud', .5); }
+      if (p.hero) ev('drop');
+      if (wrong){ p.zone = chooseZone(st); const [x, y] = spotIn(st, p.zone); p.tx = x; p.ty = y; if (p.state === 'wait') p.state = 'walk'; }
+      st.crowd.push(p);
+    }}),
+    mv(dx, LT)
+  ];
+  if (cfg.care === 1){ const L1 = RAILY - (dy + 1.72) - .9; a.steps.splice(a.steps.length - 1, 0, mv(dx, L1), mv(dx, L1 + .35), wt(.35), mv(dx, L1)); }
+}
+function assignTask(a, st){
+  if (!st.valid[a.i] || pendingGrid) return;
+  const z = a.i, here = cur;
+  const mine = G.slots.filter(s => s.zone === z && s.p && !s.res);
+  const outs = mine.filter(s => s.p.dest === here && !s.p.partner);
+  if (outs.length){
+    let sl = outs.find(s => s.p.hero) || outs.reduce((b, s) => Math.abs(s.x - a.x) < Math.abs(b.x - a.x) ? s : b);
+    const misP = [0, 0, 0, 0, .015, .04][cfg.care];
+    if (misP && !sl.p.hero && Math.random() < misP){ const wr = mine.filter(s => s.p.dest !== here && !s.p.hero && !s.p.partner); if (wr.length) sl = pick(wr); }
+    unloadTask(a, st, sl); return;
+  }
+  if (story && cur === 0){
+    for (const [q, qs] of [[story.hero, story.heroSlot], [story.partner, story.partnerSlot]]){
+      if (q && q.state === 'wait' && q.zone === z){ qs.res = false; loadTask(a, st, q, qs); return; }
+    }
+  }
+  if (closing) return;
+  const ws = st.crowd.filter(p => p.state === 'wait' && p.zone === z && !p.hero && !p.partner);
+  if (!ws.length) return;
+  const free = G.slots.filter(s => s.zone === z && !s.p && !s.res);
+  if (!free.length) return;
+  const p = ws.reduce((b, q) => Math.abs(q.x - a.x) < Math.abs(b.x - a.x) ? q : b);
+  const sl = free.reduce((b, s) => {
+    const d = Math.abs(s.x - p.x) + s.row * .3, db = Math.abs(b.x - p.x) + b.row * .3;
+    return d < db ? s : b;
+  });
+  loadTask(a, st, p, sl);
+}
+function armUpdate(a, st, dt, canWork){
+  const x0 = a.x;
+  if (!a.steps.length && canWork) assignTask(a, st);
+  if (!a.steps.length){
+    a.L = approach(a.L, LT, vL() * dt);
+    if (a.L === LT) a.x = approach(a.x, a.home, vx() * .4 * dt);
+  } else {
+    const s = a.steps[0];
+    if (!s.init){ s.init = true; s.L0 = a.L; s.t = 0; if (s.start) s.start(); if (s.type === 'move' && s.x !== a.x) sfx('servo'); }
+    let done = false;
+    if (s.type === 'move'){
+      let f = 1;
+      if (s.down && cfg.care <= 2){ const pr = Math.abs(s.L - s.L0) > 1e-6 ? (a.L - s.L0) / (s.L - s.L0) : 1; if (pr > .7) f = cfg.care === 1 ? .3 : .55; }
+      a.x = approach(a.x, s.x, vx() * dt);
+      a.L = approach(a.L, s.L, vL() * dt * f);
+      s.prog = Math.abs(s.L - s.L0) > 1e-6 ? (a.L - s.L0) / (s.L - s.L0) : 1;
+      done = a.x === s.x && a.L === s.L;
+    } else { s.t += dt; done = s.t >= s.d; }
+    if (done){ if (s.end) s.end(); a.steps.shift(); }
+  }
+  a.vx = dt > 0 ? (a.x - x0) / dt : 0;
+  a.sw += (clamp(-a.vx * .035, -.5, .5) - a.sw) * Math.min(1, dt * 6);
+  if (a.carry){
+    const c = a.carry, s = a.steps[0], pr = s && s.prog != null ? s.prog : 0;
+    const mv2 = s && s.type === 'move';
+    if (c.mode === 'insert') c.pose = mv2 ? lerpPose(c.from, c.to, pr) : c.to;
+    else if (c.mode === 'extract') c.pose = mv2 ? lerpPose(c.from, hangPose(a), pr) : c.from;
+    else c.pose = hangPose(a);
+    if (c.p2){ c.pose2 = Object.assign({}, c.pose, {cx:c.pose.cx + .5}); }
+  }
+}
+
+/* ---------- 進める ---------- */
+function crowdUpdate(st, dt){
+  for (let i = st.crowd.length - 1; i >= 0; i--){
+    const p = st.crowd[i];
+    if (p.angry > 0) p.angry -= dt;
+    if (p.state === 'arrive' || p.state === 'walk'){
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), v = 1.5 * dt;
+      if (d <= v){ p.x = p.tx; p.y = p.ty; p.state = 'wait'; } else { p.x += dx / d * v; p.y += dy / d * v; }
+      p.ph += dt * 9;
+    } else if (p.state === 'leave'){
+      p.y -= 1.3 * dt; p.ph += dt * 9;
+      if (p.y < -6){ st.crowd.splice(i, 1); }
+    } else if (p.state === 'fall'){
+      p.vy -= 22 * dt; p.y += p.vy * dt;
+      if (p.y <= p.ty){ p.y = p.ty; if (!p.bounced && p.vy < -2){ p.vy = -p.vy * .3; p.bounced = true; sfx('thud', 1); } else { p.state = p.next === 'leave' ? 'leave' : p.next === 'stand' ? 'stand' : 'walk'; } }
+    }
+  }
+}
+function rebalance(st){
+  const A = st.A, free = new Array(A).fill(0), wait = new Array(A).fill(0);
+  for (const s of G.slots) if (!s.p && !s.res) free[s.zone]++;
+  for (const p of st.crowd) if (p.state === 'wait' || p.state === 'walk') wait[p.zone]++;
+  let moves = 0;
+  for (let z = 0; z < A && moves < 8; z++){
+    while (wait[z] > free[z] && moves < 8){
+      let best = -1, bv = 0;
+      for (let z2 = 0; z2 < A; z2++){ if (!st.valid[z2]) continue; const v = free[z2] - wait[z2]; if (v > bv){ bv = v; best = z2; } }
+      if (best < 0) return;
+      const cand = st.crowd.filter(p => p.state === 'wait' && p.zone === z);
+      if (!cand.length) break;
+      const p = cand.reduce((b, q) => Math.abs(q.x - zoneRange(best, A)[0]) < Math.abs(b.x - zoneRange(best, A)[0]) ? q : b);
+      p.zone = best; const [x, y] = spotIn(st, best); p.tx = x; p.ty = y; p.state = 'walk';
+      wait[z]--; wait[best]++; moves++;
+    }
+  }
+}
+function onboard(){ let n = 0; for (const s of G.slots) if (s.p) n++; return n; }
+
+function step(dt){
+  const visible = new Set([cur]); if (phase === 'travel') visible.add((cur + 1) % 5);
+  stations.forEach((st, i) => {
+    let r = BANDS[band()].rate * MULT[cfg.crowd] * dt;
+    while (r > 0){ if (Math.random() < Math.min(1, r)) addCrowd(st, i, visible.has(i)); r -= 1; }
+    crowdUpdate(st, dt);
+  });
+  const st = stations[cur];
+  for (let i = flying.length - 1; i >= 0; i--){
+    const f = flying[i]; f.t += dt;
+    if (f.t >= f.dur){ f.sl.p = f.p; f.sl.res = false; flying.splice(i, 1); stats.boards++; sfx('clunk'); placedEv(f.p); }
+  }
+  if (phase === 'dock'){
+    dockT += dt;
+    if (story){ const h = story.hero, q = story.partner; closing = dockT > 6 && !['wait','picked','carried'].includes(h.state) && !(q && ['wait','picked','carried'].includes(q.state)); }
+    else if (dockT > 75 || stopIdx === STOPS_PER_DAY - 1) closing = true;
+    if (pendingGrid && st.arms.every(a => !a.steps.length) && !flying.length){ swapGrid(); toast('編成を入れ替えました'); }
+    if (pendingArms && st.arms.every(a => !a.steps.length) && !flying.length){ pendingArms = false; makeArms(st); for (const p of st.crowd) if (p.state === 'wait'){ p.zone = zoneOf(p.x, st.A); if (!st.valid[p.zone]) p.zone = chooseZone(st); } }
+    rebalT -= dt; if (rebalT <= 0 && !closing){ rebalT = .5; rebalance(st); }
+    for (const a of st.arms) armUpdate(a, st, dt, true);
+    const busy = st.arms.some(a => a.steps.length) || flying.length || st.crowd.some(p => p.state === 'fall' || (p.state === 'walk' && !closing));
+    idleT = busy ? 0 : idleT + dt;
+    if (idleT > .5 && dockT > 1.5){
+      phase = 'bell'; phaseT = 0;
+      const B = stats.boards, U = stats.alights, load = onboard();
+      stats.lastDwell = dockT;
+      stats.lastEst = 10 + (B + U) * 1.1 / 4 * (1 + Math.max(0, load / 140 - 1) * 1.2);
+      stats.left = st.crowd.filter(p => p.state === 'wait').length;
+      stopIdx++;
+      if (stopIdx >= STOPS_PER_DAY){ day++; stopIdx = 0; }
+      updStats(true);
+      sfx('chime');
+    }
+  } else if (phase === 'bell'){
+    phaseT += dt;
+    for (const a of st.arms) armUpdate(a, st, dt, false);
+    if (phaseT > 1.4){
+      phase = 'travel'; phaseT = 0; travelS = 0; makeArms(stations[(cur + 1) % 5]);
+      if (stopIdx % STOPS_PER_BAND === 0 && mode === 'play') toast(stopIdx === 0 ? day + '日目の朝になりました' : BANDS[band()].n + 'の時間になりました');
+      if (story && heroAboard()){ story.leg++; ev('dep' + story.leg); }
+    }
+  } else if (phase === 'travel'){
+    phaseT += dt;
+    for (const a of st.arms) armUpdate(a, st, dt, false);
+    const t = clamp(phaseT / TTf(), 0, 1), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    const ns = D * e; speedNow = (ns - travelS) / Math.max(dt, 1e-4); scroll += ns - travelS; travelS = ns;
+    if (t >= 1){
+      cur = (cur + 1) % 5; phase = 'dock'; dockT = 0; idleT = 0; closing = false; speedNow = 0; travelS = 0;
+      stats.boards = 0; stats.alights = 0;
+      const ns2 = stations[cur]; if (pendingArms){ pendingArms = false; makeArms(ns2); }
+      for (const p of ns2.crowd){ if (p.zone >= ns2.A || !ns2.valid[p.zone]){ p.zone = chooseZone(ns2); } }
+      updStrip(); sfx('arrive');
+      if (story && heroAboard()) ev('arr' + story.leg);
+    }
+  }
+}
+
+/* ---------- 配色 ---------- */
+const PAL = {
+  day:{bg:'#d9d3c7', wall:'#ebe5d8', wallLine:'#d6cebf', tunnel:'#2f3238', tlight:'#ffe6a8', plat:'#cfc7b8', platDark:'#b9b0a0', edge:'#f2c200', ballast:'#5a564f', car:'#f7f2e8', carLine:'#2a2c30', stripe:'#e0662f', cell:'#fffbf3', cellLine:'#c9bfae', win:'#bcd9e0', gantry:'#f2b705', gantryD:'#3a3c40', arm:'#4a4e55', armL:'#8d939b', legs:'#2b2d33', sign:'#1f2a38', signInk:'#ffffff', ad:'#c0392b', adInk:'#fff5e0', shadow:'rgba(0,0,0,.18)', text:'#1f2226'},
+  night:{bg:'#0f1115', wall:'#1d2128', wallLine:'#272c35', tunnel:'#08090b', tlight:'#ffcf73', plat:'#2a2f38', platDark:'#20242b', edge:'#c99d00', ballast:'#141518', car:'#d8d2c6', carLine:'#0b0c0e', stripe:'#ff7a3d', cell:'#fff1c9', cellLine:'#b8a98a', win:'#fff1c9', gantry:'#d49c00', gantryD:'#101215', arm:'#3a3f47', armL:'#6b7280', legs:'#15171b', sign:'#0b1220', signInk:'#ffe6a8', ad:'#a0281c', adInk:'#ffe6c4', shadow:'rgba(0,0,0,.4)', text:'#ece7dd'},
+  warehouse:{bg:'#2a2a27', wall:'#8f8c84', wallLine:'#7b7870', tunnel:'#1a1a18', tlight:'#f3c400', plat:'#6f6c65', platDark:'#5d5a54', edge:'#f3c400', ballast:'#2a2a27', car:'#e9e4d6', carLine:'#151513', stripe:'#151513', cell:'#f5efe0', cellLine:'#8f8571', win:'#cfc7b1', gantry:'#f3c400', gantryD:'#151513', arm:'#151513', armL:'#55534c', legs:'#22221f', sign:'#151513', signInk:'#f3c400', ad:'#f3c400', adInk:'#151513', shadow:'rgba(0,0,0,.3)', text:'#151513'},
+  terminal:{bg:'#020a04', wall:'#041208', wallLine:'#0c3418', tunnel:'#010502', tlight:'#5dff8f', plat:'#05180b', platDark:'#041208', edge:'#5dff8f', ballast:'#020a04', car:'#03140a', carLine:'#5dff8f', stripe:'#5dff8f', cell:'#021008', cellLine:'#1c7a3a', win:'#0c3418', gantry:'#5dff8f', gantryD:'#020a04', arm:'#1c7a3a', armL:'#5dff8f', legs:'#0c3418', sign:'#020a04', signInk:'#5dff8f', ad:'#04140a', adInk:'#5dff8f', shadow:'rgba(0,0,0,0)', text:'#5dff8f'}
+};
+let P = PAL.day, skinNow = 'day';
+const mq = matchMedia('(prefers-color-scheme: dark)');
+function applySkin(){
+  let s = cfg.skin;
+  if (s === 'auto'){
+    const th = document.documentElement.dataset.theme;
+    s = th === 'dark' ? 'night' : th === 'light' ? 'day' : (mq.matches ? 'night' : 'day');
+  }
+  skinNow = s; P = PAL[s];
+  if (s === 'day') document.documentElement.removeAttribute('data-skin'); else document.documentElement.dataset.skin = s;
+}
+mq.addEventListener && mq.addEventListener('change', applySkin);
+new MutationObserver(applySkin).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+
+/* ---------- 描く ---------- */
+const cv = $('cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, sc = 20, ox = 0, oy = 0, baseOX = 0;
+function resize(){
+  const st = $('stage'); const w = st.clientWidth, h = st.clientHeight;
+  if (!w || !h) return;
+  DPR = Math.min(3, window.devicePixelRatio || 1);
+  W = Math.max(1, w); H = Math.max(1, h);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const vw = W / H < 1.15 ? 12.5 : 22, vh = 15;
+  sc = Math.min(W / vw, H / vh);
+  ox = W / 2; oy = H / 2 + 2.3 * sc; baseOX = ox;
+}
+const wx = x => ox + x * sc, wy = y => oy - y * sc;
+function world(){ ctx.setTransform(DPR * sc, 0, 0, -DPR * sc, DPR * ox, DPR * oy); }
+function screen(){ ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); ctx.fill(); }
+
+function drawPerson(ps, p, walkPh){
+  ctx.save(); ctx.translate(ps.cx, ps.cy); ctx.rotate(ps.rot); ctx.scale(ps.w, ps.l);
+  const sw = walkPh != null ? Math.sin(walkPh) * .06 : 0;
+  ctx.fillStyle = P.legs;
+  ctx.fillRect(-.17, -.86 + Math.max(0, sw), .14, .8 - Math.max(0, sw));
+  ctx.fillRect(.03, -.86 + Math.max(0, -sw), .14, .8 - Math.max(0, -sw));
+  ctx.fillStyle = skinNow === 'terminal' ? '#020a04' : STATIONS[p.dest].c;
+  rr(-.23, -.12, .46, .66, .09);
+  if (skinNow === 'terminal'){ ctx.strokeStyle = STATIONS[p.dest].c; ctx.lineWidth = .05; ctx.strokeRect(-.23, -.12, .46, .66); }
+  if (p.bag){ ctx.fillStyle = p.bag; ctx.fillRect(.16, -.05, .14, .26); }
+  ctx.fillStyle = p.skin; ctx.beginPath(); ctx.arc(0, .7, .16, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = p.hair; ctx.beginPath(); ctx.arc(0, .73, .165, 0, Math.PI); ctx.fill();
+  ctx.restore();
+}
+function drawArm(a, x0){
+  const x = x0 + a.x, hy = RAILY - a.L;
+  ctx.fillStyle = P.arm;
+  ctx.fillRect(x - .11, hy + .1, .22, RAILY - hy - .1);
+  ctx.fillStyle = P.armL;
+  ctx.fillRect(x - .06, hy + .1, .12, Math.max(0, (RAILY - hy) * .55));
+  ctx.fillStyle = P.gantryD; rr(x - .45, RAILY - .1, .9, .5, .06);
+  ctx.fillStyle = P.gantry; ctx.fillRect(x - .38, RAILY + .02, .76, .12);
+  // つかむ指
+  const open = a.carry ? .12 : .24;
+  ctx.fillStyle = P.arm; ctx.fillRect(x - .3, hy + .02, .6, .1);
+  ctx.fillRect(x - open - .05, hy - .2, .06, .24); ctx.fillRect(x + open - .01, hy - .2, .06, .24);
+}
+function drawStationBack(off, idx){
+  const L = -2.5 * UNIT + off, R = 2.5 * UNIT + off;
+  ctx.fillStyle = P.wall; ctx.fillRect(L, -.7, R - L, 80);
+  ctx.strokeStyle = P.wallLine; ctx.lineWidth = .05;
+  ctx.beginPath(); for (let y = 1; y < 40; y += 1.5){ ctx.moveTo(L, y); ctx.lineTo(R, y); } ctx.stroke();
+  for (let k = -2; k <= 2; k++){
+    const cx = off + k * UNIT;
+    ctx.fillStyle = P.sign; rr(cx - 4.8, 6.3, 5.0, 1.15, .12);
+    ctx.fillStyle = STATIONS[idx].c; ctx.fillRect(cx - 4.8, 6.3, .3, 1.15);
+    if (k === 1){ ctx.fillStyle = P.ad; rr(cx + 2.6, 6.25, 3.6, 1.25, .1); }
+  }
+}
+function drawStationText(off, idx){
+  screen();
+  for (let k = -2; k <= 2; k++){
+    const cx = off + k * UNIT;
+    const x = wx(cx - 4.25), y = wy(6.875), fs = .62 * sc;
+    if (x > W + 200 || x < -200) continue;
+    ctx.fillStyle = P.signInk; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    fitFont(STATIONS[idx].n, 4.2 * sc, fs, 800);
+    ctx.fillText(STATIONS[idx].n, x, y);
+    if (k === 1){
+      const ax = wx(cx + 4.4);
+      ctx.fillStyle = P.adInk; ctx.textAlign = 'center';
+      fitFont('中華 近品豚屁', 3.3 * sc, .42 * sc, 800); ctx.fillText('中華 近品豚屁', ax, wy(7.08));
+      fitFont('駅前すぐ・大盛無料', 3.3 * sc, .26 * sc, 400); ctx.fillText('駅前すぐ・大盛無料', ax, wy(6.6));
+    }
+  }
+  world();
+}
+function fitFont(t, maxW, fs, wgt){
+  const fam = skinNow === 'terminal' ? 'ui-monospace,Menlo,monospace' : '"M PLUS 1",system-ui,sans-serif';
+  ctx.font = wgt + ' ' + fs + 'px ' + fam;
+  const m = ctx.measureText(t).width;
+  if (m > maxW){ ctx.font = wgt + ' ' + Math.max(6, fs * maxW / m) + 'px ' + fam; }
+}
+function drawTrain(bob){
+  const vxMin = (-ox) / sc - 2, vxMax = (W - ox) / sc + 2;
+  for (let k = -2; k <= 2; k++){
+    const cx = k * UNIT;
+    if (cx + 10 < vxMin || cx - 10 > vxMax) continue;
+    ctx.save(); ctx.translate(cx, bob);
+    // 台車
+    ctx.fillStyle = P.carLine;
+    for (const bx of [-6.5, 6.5]){ ctx.fillRect(bx - 1.3, -.75, 2.6, .3); ctx.beginPath(); ctx.arc(bx - .8, -.72, .32, 0, 7); ctx.arc(bx + .8, -.72, .32, 0, 7); ctx.fill(); }
+    // 車体
+    ctx.fillStyle = P.car; rr(-9.4, -.5, 18.8, 6.15, .45);
+    ctx.strokeStyle = P.carLine; ctx.lineWidth = .08; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-9.4, -.5, 18.8, 6.15, .45) : ctx.rect(-9.4, -.5, 18.8, 6.15); ctx.stroke();
+    ctx.fillStyle = P.stripe; ctx.fillRect(-9.4, -.32, 18.8, .2); ctx.fillRect(-9.4, 5.2, 18.8, .14);
+    // 棚
+    ctx.fillStyle = P.cell; ctx.fillRect(-CW / 2, 0, CW, CH);
+    ctx.strokeStyle = P.cellLine; ctx.lineWidth = .04;
+    const g = (story && story.S.nb && k !== 0 && G2) ? G2 : G;
+    ctx.beginPath();
+    for (const c of g.cells){ ctx.rect(c.x + .02, c.y + .02, c.w - .04, c.h - .04); }
+    ctx.stroke();
+    for (const s of g.slots) if (s.p){
+      if (k !== 0 && (s.p.hero || s.p.partner)) continue;
+      const ps = slotPose(s, s.p, g); drawPerson(ps, s.p); if (k === 0 && s.p.hero) heroAt(ps, cx);
+    }
+    // 連結部
+    ctx.fillStyle = P.carLine; ctx.fillRect(9.4, 1.4, .4, 2.2);
+    ctx.restore();
+  }
+}
+function drawCrowdAt(st, off){
+  const vxMin = (-ox) / sc - 2, vxMax = (W - ox) / sc + 2;
+  const list = st.crowd.slice().sort((a, b) => b.y - a.y);
+  for (let k = -2; k <= 2; k++){
+    const bx = off + k * UNIT;
+    if (bx + 11 < vxMin || bx - 11 > vxMax) continue;
+    ctx.save(); ctx.translate(bx, 0);
+    for (const p of list){
+      if (p.state === 'carried') continue;
+      if (k !== 0 && (p.hero || p.partner)) continue;
+      const moving = p.state === 'arrive' || p.state === 'walk' || p.state === 'leave';
+      const ps = crowdPose(p); drawPerson(ps, p, moving ? p.ph : null); if (p.hero) heroAt(ps, bx);
+    }
+    ctx.restore();
+  }
+}
+function drawGantry(st, off){
+  const vxMin = (-ox) / sc - 2, vxMax = (W - ox) / sc + 2;
+  ctx.fillStyle = P.gantryD; ctx.fillRect(off - 2.5 * UNIT, RAILY + .35, 5 * UNIT, .35);
+  ctx.fillStyle = P.gantry; ctx.fillRect(off - 2.5 * UNIT, RAILY + .4, 5 * UNIT, .12);
+  for (let k = -2; k <= 3; k++){
+    const px = off + (k - .5) * UNIT;
+    ctx.fillStyle = P.gantryD; ctx.fillRect(px - .15, -5.5, .3, RAILY + 6.2);
+    ctx.fillStyle = P.gantry; ctx.fillRect(px - .06, -5.5, .12, RAILY + 6.2);
+  }
+  for (let k = -2; k <= 2; k++){
+    const bx = off + k * UNIT;
+    if (bx + 11 < vxMin || bx - 11 > vxMax) continue;
+    for (const a of st.arms){
+      if (a.carry && a.carry.pose && !(k !== 0 && (a.carry.p.hero || a.carry.p.partner))){
+        ctx.save(); ctx.translate(bx, 0); drawPerson(a.carry.pose, a.carry.p);
+        if (a.carry.p2 && a.carry.pose2) drawPerson(a.carry.pose2, a.carry.p2);
+        ctx.restore(); if (a.carry.p.hero) heroAt(a.carry.pose, bx);
+      }
+      drawArm(a, bx);
+    }
+  }
+}
+function draw(){
+  if (!W || !H) return;
+  { const half = W / sc / 2, peek = story && story.peek > 0, mx = peek ? 14 : Math.max(0, 10.2 - half), tgt = peek ? 9.8 + half * .55 : story && story.hp ? clamp(story.hp.x, -mx, mx) : 0;
+    camX += (tgt - camX) * .06; if (Math.abs(camX) > mx) camX = clamp(camX, -mx, mx); ox = baseOX - camX * sc; }
+  world();
+  const vxMin = (-ox) / sc - 2, vxMax = (W - ox) / sc + 2;
+  // トンネル
+  ctx.fillStyle = P.tunnel; ctx.fillRect(vxMin - 5, -60, vxMax - vxMin + 10, 140);
+  ctx.fillStyle = P.tlight;
+  const s0 = Math.floor((vxMin + scroll) / 9) * 9;
+  for (let x = s0; x < vxMax + scroll + 9; x += 9){ ctx.fillRect(x - scroll, 7.5, 1.6, .18); }
+  // 駅(停車中の駅と、近づいてくる駅)
+  const sts = [];
+  if (phase === 'travel'){ sts.push([cur, -travelS], [(cur + 1) % 5, D - travelS]); } else sts.push([cur, 0]);
+  for (const [i, off] of sts) drawStationBack(off, i);
+  for (const [i, off] of sts) drawStationText(off, i);
+  const bob = phase === 'travel' ? Math.sin(performance.now() / 90) * .03 * Math.min(1, speedNow / 10) : 0;
+  drawTrain(bob);
+  // 投げ込まれている人
+  for (const f of flying){
+    const t = clamp(f.t / f.dur, 0, 1), to = slotPose(f.sl, f.p);
+    const ps = lerpPose(f.from, to, t); ps.cy += Math.sin(t * Math.PI) * 1.2; ps.rot = lerp(f.from.rot, to.rot + f.spin, t);
+    for (let k = -2; k <= 2; k++){ if (k !== 0 && f.p.hero) continue; ctx.save(); ctx.translate(k * UNIT, 0); drawPerson(ps, f.p); ctx.restore(); }
+    if (f.p.hero) heroAt(ps, 0);
+  }
+  // 地面
+  ctx.fillStyle = P.ballast; ctx.fillRect(vxMin - 5, -60, vxMax - vxMin + 10, 59.3);
+  for (const [i, off] of sts){
+    const L = off - 2.5 * UNIT, R = off + 2.5 * UNIT;
+    ctx.fillStyle = P.plat; ctx.fillRect(L, -60, R - L, 59.3);
+    ctx.fillStyle = P.platDark; ctx.fillRect(L, -.98, R - L, .28);
+    ctx.fillStyle = P.edge; ctx.fillRect(L, -1.32, R - L, .16);
+  }
+  for (const [i, off] of sts) drawCrowdAt(stations[i], off);
+  for (const [i, off] of sts) drawGantry(stations[i], off);
+  // 怒っている人の印
+  screen();
+  for (const [i, off] of sts){
+    for (const p of stations[i].crowd){
+      if (p.angry <= 0) continue;
+      for (let k = -2; k <= 2; k++){
+        const x = wx(off + k * UNIT + p.x + .28), y = wy(p.y + 2.0);
+        if (x < -20 || x > W + 20) continue;
+        ctx.font = Math.max(10, .55 * sc) + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('💢', x, y);
+      }
+    }
+  }
+  const tint = {day:[null, null, 'rgba(255,130,40,.12)', 'rgba(15,25,70,.34)'], warehouse:[null, null, 'rgba(255,130,40,.10)', 'rgba(10,10,30,.3)'], night:[null, null, 'rgba(255,120,40,.06)', null], terminal:[null, null, null, null]}[skinNow][band()];
+  if (tint){ ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H); }
+  if (story && story.hp){
+    const hp = story.hp, x = wx(hp.x), y = wy(hp.top) - 6, fs = Math.max(12, .42 * sc);
+    ctx.font = '800 ' + fs + 'px "M PLUS 1",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    const lab = story.sleep ? 'わたし 💤' : 'わたし', tw = ctx.measureText(lab).width + 12;
+    ctx.fillStyle = '#e0662f'; rr(x - tw / 2, y - fs - 10, tw, fs + 6, 6);
+    ctx.beginPath(); ctx.moveTo(x - 5, y - 4); ctx.lineTo(x + 5, y - 4); ctx.lineTo(x, y + 2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(lab, x, y - 6);
+  }
+  if (phase === 'bell' || (phase === 'travel' && phaseT < .8)){
+    const a = phase === 'bell' ? 1 : 1 - phaseT / .8;
+    ctx.globalAlpha = a; ctx.fillStyle = P.sign; ctx.font = '800 ' + Math.max(14, .8 * sc) + 'px "M PLUS 1",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const t = '発車します'; const tw = ctx.measureText(t).width + 30;
+    rr(W / 2 - tw / 2, wy(9.3) - .55 * sc, tw, 1.1 * sc, 8); ctx.fillStyle = P.signInk; ctx.fillText(t, W / 2, wy(9.3)); ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- 音 ---------- */
+let AC = null, master = null, runGain = null, lastSnd = {};
+function makeAudio(){
+  const AudioC = window.AudioContext || window.webkitAudioContext; if (!AudioC) return;
+  if (AC){ try{ master.gain.setTargetAtTime(0, AC.currentTime, .02); const old = AC; setTimeout(() => old.close().catch(() => {}), 120); }catch(e){} }
+  AC = new AudioC();
+  const comp = AC.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 12; comp.connect(AC.destination);
+  master = AC.createGain(); master.gain.value = .9; master.connect(comp);
+  const len = AC.sampleRate * 2, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+  let last = 0; for (let i = 0; i < len; i++){ last = (last + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3; }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
+  runGain = AC.createGain(); runGain.gain.value = 0;
+  src.connect(lp); lp.connect(runGain); runGain.connect(master); src.start();
+  lastSnd = {};
+}
+const playing = () => mode === 'play' || mode === 'story';
+// 一時停止: いきなり止めるとプツッと鳴るので、音量を0まで下げてから止める
+function audioHush(on){
+  if (!AC || !master) return;
+  const t = AC.currentTime;
+  master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t);
+  if (on){
+    master.gain.linearRampToValueAtTime(0, t + .08);
+    const ac = AC; setTimeout(() => { if (paused && ac === AC) ac.suspend().catch(() => {}); }, 120);
+  } else {
+    AC.resume().catch(() => {});
+    master.gain.linearRampToValueAtTime(.9, AC.currentTime + .08);
+  }
+}
+function canPlay(){ return AC && soundOn && playing() && !paused && AC.state === 'running'; }
+function tone(f, dur, type, vol, f2, delay){
+  if (!canPlay()) return;
+  const t = AC.currentTime + (delay || 0), o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .005); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .02);
+}
+function noise(dur, vol, fc){
+  if (!canPlay()) return;
+  const t = AC.currentTime, n = Math.floor(AC.sampleRate * dur), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = AC.createBufferSource(); s.buffer = b; const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = fc;
+  const g = AC.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .004);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t);
+}
+function sfx(k, v){
+  if (!canPlay()) return;
+  const now = performance.now(), gap = {servo:90, grab:70, clunk:60, thud:80, whoosh:90, angry:200, chime:500, arrive:500}[k] || 60;
+  if (lastSnd[k] && now - lastSnd[k] < gap) return; lastSnd[k] = now;
+  if (k === 'servo') tone(380, .09, 'sawtooth', .018, 620);
+  else if (k === 'grab') tone(900, .05, 'square', .03, 1300);
+  else if (k === 'clunk'){ noise(.06, .14, 1200); tone(150, .09, 'sine', .14, 90); }
+  else if (k === 'thud'){ noise(.09, .12 * (v || 1), 380); tone(110, .1, 'sine', .1 * (v || 1), 70); }
+  else if (k === 'whoosh'){ noise(.18, .06, 2400); }
+  else if (k === 'angry') tone(330, .16, 'square', .04, 210);
+  else if (k === 'chime'){ [659, 784, 988, 1319].forEach((f, i) => tone(f, .32, 'triangle', .07, null, i * .16)); }
+  else if (k === 'arrive'){ tone(523, .4, 'sine', .06, null, 0); tone(392, .5, 'sine', .06, null, .25); }
+}
+let silent = null;
+function silentLoop(on){
+  try{
+    if (!silent){
+      const sr = 8000, n = sr / 2, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); ws(8, 'WAVE'); ws(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); ws(36, 'data'); v.setUint32(40, n * 2, true);
+      silent = new Audio(URL.createObjectURL(new Blob([buf], {type:'audio/wav'}))); silent.loop = true;
+    }
+    if (on && soundOn){ const pr = silent.play(); pr && pr.catch(() => {}); } else silent.pause();
+  }catch(e){}
+}
+function sndIcon(){ $('sndBtn').textContent = soundOn ? '🔊' : '🔇'; }
+
+/* ---------- 画面 ---------- */
+function refreshHome(){
+  const on = (mode === 'title' || mode === 'result') && !paused, a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden'; a.classList.toggle('off', !on);
+  a.tabIndex = on ? 0 : -1; if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+  $('pauseBtn').hidden = !playing();
+  $('bottom').hidden = mode !== 'play'; $('app').classList.toggle('nobar', mode !== 'play');
+  fitStrip();
+}
+function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text){ el.href = shareHref(text); if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); } }
+function presetName(){ return cfg.preset && PRESETS[cfg.preset] ? PRESETS[cfg.preset].name : 'カスタム'; }
+function pct(v){ return Math.round(v * 100); }
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toast.tm); toast.tm = setTimeout(() => e.classList.remove('show'), 1800); }
+
+function clockMin(){
+  const b = BANDS[band()], k = stopIdx % STOPS_PER_BAND;
+  let f = (k + (phase === 'travel' ? clamp(phaseT / TTf(), 0, 1) : 0)) / STOPS_PER_BAND;
+  if (stopIdx >= STOPS_PER_DAY) f = 1;
+  return Math.round(b.h0 + (b.h1 - b.h0) * f) % (24 * 60);
+}
+let lastClock = '';
+function updClock(){
+  const m = clockMin(), t = (story ? '' : day + '日目 ') + BANDS[band()].n + ' ' + Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+  if (t === lastClock) return; lastClock = t; $('clock').textContent = t;
+}
+function updStrip(){
+  const s = STATIONS[cur], n = STATIONS[(cur + 1) % 5];
+  $('strip').innerHTML = '<span class="lab">いま</span><span class="dot" style="background:' + s.c + '"></span><span>' + s.n + '</span><span class="arr">→</span><span class="lab">つぎ</span><span class="dot" style="background:' + n.c + '"></span><span>' + n.n + '</span>';
+  fitStrip();
+}
+function fitStrip(){
+  const e = $('strip'); e.style.fontSize = '';
+  e.querySelectorAll('.lab').forEach(l => l.hidden = false);
+  let fs = 15; while (e.scrollWidth > e.clientWidth + 1 && fs > 9){ fs -= 1; e.style.fontSize = fs + 'px'; }
+  if (e.scrollWidth > e.clientWidth + 1){ e.querySelectorAll('.lab').forEach(l => l.hidden = true); fs = 15; e.style.fontSize = ''; while (e.scrollWidth > e.clientWidth + 1 && fs > 9){ fs -= 1; e.style.fontSize = fs + 'px'; } }
+}
+let lastStatKey = '';
+function updStats(force){
+  const ob = onboard();
+  const key = [G.cap, ob, stats.done, stats.mis, stats.lastDwell, stats.left].join('|');
+  if (!force && key === lastStatKey) return; lastStatKey = key;
+  $('sCap').innerHTML = G.cap + '<small>人</small>';
+  const r = $('sRoom'); r.innerHTML = pct(G.room) + '<small>%</small>'; r.classList.toggle('bad', G.room < .8);
+  $('sDone').innerHTML = stats.done.toLocaleString() + '<small>人</small>';
+  $('sDwell').innerHTML = stats.lastDwell == null ? '-' : Math.round(stats.lastDwell) + '<small>秒</small>';
+  $('sEst').innerHTML = stats.lastEst == null ? '-' : '約' + Math.round(stats.lastEst) + '<small>秒</small>';
+  const l = $('sLeft'); l.innerHTML = (stats.left == null ? '-' : stats.left + '<small>人</small>') + ' / ' + stats.mis + '<small>人</small>';
+  l.classList.toggle('bad', stats.mis > 0);
+  for (const id of ['sCap','sRoom','sDone','sDwell','sEst','sLeft']){
+    const e = $(id); e.style.fontSize = ''; let fs = 18;
+    while (e.scrollWidth > e.clientWidth + 1 && fs > 11){ fs--; e.style.fontSize = fs + 'px'; }
+  }
+}
+function syncUI(){
+  document.querySelectorAll('.pre[data-p]').forEach(b => b.classList.toggle('on', b.dataset.p === cfg.preset));
+  document.querySelectorAll('.seg').forEach(sg => { const k = sg.dataset.k; sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(cfg[k]) === b.dataset.v)); });
+  $('rArms').value = cfg.arms; $('oArms').textContent = cfg.arms + '本';
+  $('rSpd').value = cfg.spd; $('oSpd').textContent = cfg.spd;
+  $('rCare').value = cfg.care; $('oCare').textContent = ['', '丁寧', 'やや丁寧', '普通', 'やや雑', '雑'][cfg.care];
+}
+function setCfg(ch, fromPreset){
+  const gridChange = ['o', 's', 'n'].some(k => k in ch && ch[k] !== cfg[k]);
+  const armsChange = 'arms' in ch && ch.arms !== cfg.arms;
+  Object.assign(cfg, ch);
+  if (!fromPreset && ['o','s','n','arms','spd','care'].some(k => k in ch)){
+    const m = Object.keys(PRESETS).find(p => ['o','s','n','arms','spd','care'].every(k => PRESETS[p][k] === cfg[k]));
+    cfg.preset = m || null;
+  }
+  save('cfg', cfg);
+  if (gridChange){ pendingGrid = true; toast(phase === 'dock' ? 'いまの作業が終わったら、編成を入れ替えます' : '次の駅で編成を入れ替えます'); }
+  else if (armsChange){ if (phase === 'dock') pendingArms = true; }
+  if ('skin' in ch) applySkin();
+  syncUI(); updStats(true);
+}
+document.querySelectorAll('.pre[data-p]').forEach(b => b.addEventListener('click', () => {
+  const p = PRESETS[b.dataset.p]; setCfg({preset:b.dataset.p, o:p.o, s:p.s, n:p.n, arms:p.arms, spd:p.spd, care:p.care}, true);
+}));
+document.querySelectorAll('.seg').forEach(sg => sg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = sg.dataset.k; let v = b.dataset.v; if (k !== 'o' && k !== 'skin') v = +v;
+  setCfg({[k]:v});
+}));
+document.querySelectorAll('input[type=range]').forEach(r => r.addEventListener('input', () => setCfg({[r.dataset.k]:+r.value})));
+$('setBtn').addEventListener('click', () => { $('setOv').hidden = !$('setOv').hidden; });
+$('setClose').addEventListener('click', () => { $('setOv').hidden = true; });
+$('setOv').addEventListener('click', e => { if (e.target === $('setOv')) $('setOv').hidden = true; });
+
+$('sndBtn').addEventListener('click', () => {
+  soundOn = !soundOn; save('sound', soundOn); sndIcon();
+  if (soundOn && playing()){ if (!AC) makeAudio(); AC && AC.resume(); silentLoop(true); } else silentLoop(false);
+});
+$('startBtn').addEventListener('click', () => {
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  makeAudio(); silentLoop(true);
+  mode = 'play'; paused = false; $('titleOv').hidden = true;
+  resetSim(); refreshHome();
+});
+/* ---------- 乗客の話 ---------- */
+function heroAboard(){ return story && (G.slots.some(x => x.p === story.hero) || flying.some(f => f.p === story.hero)); }
+function heroAt(ps, bx){
+  if (!story) return;
+  const top = ps.cy + Math.abs(Math.cos(ps.rot)) * .86 * ps.l + Math.abs(Math.sin(ps.rot)) * .25 * ps.w;
+  story.hp = {x:bx + ps.cx, top};
+}
+function placedEv(p){ p.state = 'ride'; if (!story) return; if (p.hero) ev('placed'); if (p.partner) ev('placed2'); }
+function ev(name){
+  if (!story) return;
+  if (name === 'dep1' && story.key === 'sleeper') story.sleep = true;
+  if (name === 'arr3' && story.key === 'sleeper') story.sleep = false;
+  if (name === 'dep1' && story.S.nb) story.peek = 5.5;
+  for (const l of story.S.lines) if (l[0] === name && !l.done){ l.done = true; story.q.push(l[1]); }
+  if (name === 'drop') story.dropped = true;
+}
+function storyTick(dt){
+  const sb = $('sub'), S = story;
+  S.t += dt; if (S.peek > 0) S.peek -= dt;
+  if (S.q.length && (S.cur == null || S.t - S.shownAt >= 2.8)){
+    S.cur = S.q.shift(); S.shownAt = S.t; S.last = S.cur;
+    sb.textContent = S.cur; sb.hidden = false; sb.classList.remove('fade');
+  }
+  if (S.dropped && !S.q.length && S.t - S.shownAt >= 3.4 && !S.ended){ S.ended = true; endStory(); }
+}
+function buildFakeGrid(){
+  const cw = VD.w[0], ch = VD.h[0], cols = Math.floor(CW / cw), rows = Math.floor(CH / ch);
+  const x0 = -cols * cw / 2, y0 = (CH - rows * ch) / 2, cells = [], slots = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+    const cx = x0 + c * cw, cy = y0 + r * ch; cells.push({x:cx, y:cy, w:cw, h:ch});
+    for (let k = 0; k < 4; k++) slots.push({x:cx + (k + .5) * cw / 4, yb:cy + .05, w:cw / 4, h:ch - .1, p:newPerson(Math.floor(Math.random() * 5))});
+  }
+  return {o:'v', cells, slots};
+}
+function startStory(key){
+  const S = STORIES[key];
+  for (const l of S.lines) l.done = false;
+  if (!savedCfg) savedCfg = Object.assign({}, cfg);
+  const P0 = PRESETS[key];
+  Object.assign(cfg, {preset:key, o:P0.o, s:P0.s, n:P0.n, arms:P0.arms, spd:P0.spd, care:P0.care, rate:1, crowd:1});
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  makeAudio(); silentLoop(true);
+  story = {key, S, q:[], t:0, shownAt:0, cur:null, last:'', leg:0, hp:null, sleep:false, dropped:false, ended:false};
+  buildGrid();
+  stations = STATIONS.map(() => ({crowd:[], arms:[], A:1, valid:[true]}));
+  stopIdx = S.band * STOPS_PER_BAND;
+  stations.forEach((st, i) => { makeArms(st); for (let k = 0; k < Math.round(SEED_BASE * .8); k++) addCrowd(st, i, false); });
+  cur = 0; phase = 'dock'; phaseT = 0; dockT = 0; idleT = 0; closing = false; travelS = 0; speedNow = 0; flying = [];
+  pendingArms = false; pendingGrid = false;
+  stats = {done:0, mis:0, lastDwell:null, lastEst:null, left:null, boards:0, alights:0};
+  // 主人公(と相方)。真ん中あたりのアームの受け持ちに立たせる
+  const st = stations[0], A = st.A;
+  let z = Math.floor(A / 2); while (!st.valid[z] && z > 0) z--;
+  const [za, zb] = zoneRange(z, A), zc = (za + zb) / 2;
+  const mk = (dx) => { const p = newPerson(0); p.dest = S.dest; p.zone = z; p.x = p.tx = zc + dx; p.y = p.ty = -2.3; p.state = 'wait'; p.bag = '#3a3a3a'; st.crowd.push(p); return p; };
+  const hero = mk(S.pair ? -.35 : 0); hero.hero = true;
+  const free = G.slots.filter(x => x.zone === z);
+  const topRow = Math.max(...free.map(x => x.row));
+  let hs;
+  if (S.pair){
+    const cellsOk = G.cells.filter(c => { const ss = free.filter(x => x.x > c.x && x.x < c.x + c.w && x.yb > c.y && x.yb < c.y + c.h); return ss.length >= 2; });
+    const c = cellsOk.reduce((b, c2) => (c2.y > b.y || (c2.y === b.y && Math.abs(c2.x + c2.w / 2 - zc) < Math.abs(b.x + b.w / 2 - zc))) ? c2 : b);
+    const ss = free.filter(x => x.x > c.x && x.x < c.x + c.w && x.yb > c.y && x.yb < c.y + c.h);
+    hs = ss[0]; story.partnerSlot = ss[1];
+    const q = mk(.35); q.partner = true; q.skin = SKINS[3]; q.hair = HAIRS[2]; q.bag = null; story.partner = q;
+    story.partnerSlot.res = true;
+  } else {
+    hs = free.filter(x => x.row === topRow).reduce((b, x) => Math.abs(x.x - zc) < Math.abs(b.x - zc) ? x : b);
+  }
+  hs.res = true; story.hero = hero; story.heroSlot = hs;
+  G2 = S.nb ? buildFakeGrid() : null;
+  mode = 'story'; paused = false;
+  for (const id of ['titleOv', 'storyOv', 'resOv', 'pauseOv', 'setOv']) $(id).hidden = true;
+  $('sub').hidden = true; camX = 0;
+  updStats(true); updStrip(); updClock(); refreshHome();
+  ev('start');
+}
+function restoreCfg(){ if (savedCfg){ cfg = savedCfg; savedCfg = null; } story = null; G2 = null; $('sub').hidden = true; syncUI(); }
+function endStory(){
+  const S = story.S;
+  mode = 'result';
+  silentLoop(false); if (runGain && AC) runGain.gain.setTargetAtTime(0, AC.currentTime, .05);
+  $('endTitle').textContent = S.name + 'の話';
+  $('endInfo').textContent = S.who + '。' + STATIONS[0].n + ' から ' + STATIONS[S.dest].n + ' まで';
+  $('endLine').textContent = '「' + story.last + '」';
+  setShare($('shareEnd'), GAME_NAME + '「' + S.name + 'の話」を見た。「' + story.last + '」');
+  setTimeout(() => { if (mode === 'result'){ $('sub').classList.add('fade'); $('resOv').hidden = false; refreshHome(); $('againBtn').focus({preventScroll:true}); } }, 400);
+}
+function openStoryList(){
+  $('storyList').innerHTML = STORY_ORDER.map(k => '<button class="sbtn" data-s="' + k + '"><span><b>' + STORIES[k].name + '</b><small>' + STORIES[k].who + '</small></span><span class="tm">約1分</span></button>').join('') + '<button class="btn" id="storyBack">戻る</button>';
+  $('storyOv').hidden = false; $('titleOv').hidden = true; $('resOv').hidden = true;
+}
+$('storyBtn').addEventListener('click', openStoryList);
+$('storyList').addEventListener('click', e => {
+  if (e.target.closest('#storyBack')){ $('storyOv').hidden = true; $('titleOv').hidden = false; return; }
+  const b = e.target.closest('.sbtn'); if (b) startStory(b.dataset.s);
+});
+$('againBtn').addEventListener('click', () => { const k = story.key; startStory(k); });
+$('otherBtn').addEventListener('click', () => { restoreCfg(); mode = 'title'; resetSim(); refreshHome(); openStoryList(); });
+$('watchBtn').addEventListener('click', () => {
+  restoreCfg(); $('resOv').hidden = true;
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  makeAudio(); silentLoop(true); mode = 'play'; paused = false; resetSim(); refreshHome();
+});
+$('endTitleBtn').addEventListener('click', () => { restoreCfg(); $('resOv').hidden = true; mode = 'title'; $('titleOv').hidden = false; resetSim(); refreshHome(); });
+function openPause(){
+  if (!playing()) return;
+  paused = true; $('pauseOv').hidden = false; $('setOv').hidden = true;
+  if (story){
+    $('pauseInfo').textContent = '「' + story.S.name + 'の話」を見ているところ';
+    setShare($('sharePause'), GAME_NAME + '「' + story.S.name + 'の話」を見ている');
+  } else {
+  $('pauseInfo').textContent = day + '日目の' + BANDS[band()].n + '。「' + presetName() + '」で ' + stats.done.toLocaleString() + '人を運んだところ(定員' + G.cap + '人・ゆとり' + pct(G.room) + '%)';
+  setShare($('sharePause'), GAME_NAME + 'の「' + presetName() + '」で、' + day + '日目の' + BANDS[band()].n + 'までに' + stats.done.toLocaleString() + '人を運んだ。1両' + G.cap + '人、ゆとり' + pct(G.room) + '%');
+  }
+  silentLoop(false); audioHush(true);
+  refreshHome();
+}
+function closePause(){
+  paused = false; $('pauseOv').hidden = true;
+  audioHush(false); silentLoop(true);
+  resetConfirm(); refreshHome();
+}
+$('pauseBtn').addEventListener('click', openPause);
+$('resumeBtn').addEventListener('click', closePause);
+const confirmBtns = {toTitleBtn:'タイトルへ', toSiteBtn:'サイトのトップへ'};
+function resetConfirm(){ for (const id in confirmBtns){ const b = $(id); b.textContent = confirmBtns[id]; b.classList.remove('arm'); clearTimeout(b.tm); } }
+function twoPress(id, fn){
+  $(id).addEventListener('click', () => {
+    const b = $(id);
+    if (b.classList.contains('arm')){ resetConfirm(); fn(); return; }
+    resetConfirm(); b.classList.add('arm'); b.textContent = 'もう一度押す';
+    b.tm = setTimeout(() => { b.textContent = confirmBtns[id]; b.classList.remove('arm'); }, 3000);
+  });
+}
+twoPress('toTitleBtn', () => {
+  paused = false; $('pauseOv').hidden = true; restoreCfg(); mode = 'title'; $('titleOv').hidden = false; silentLoop(false);
+  if (runGain) runGain.gain.value = 0; resetSim(); refreshHome();
+});
+twoPress('toSiteBtn', () => { location.href = '/'; });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input[type=text],textarea')) return;
+  if (e.key === 'Escape'){ if (!$('setOv').hidden) $('setOv').hidden = true; else if (paused) closePause(); else openPause(); }
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden && playing() && !paused) openPause(); });
+
+/* ---------- ループ ---------- */
+let lastT = performance.now(), statT = 0;
+function frame(now){
+  requestAnimationFrame(frame);
+  try{
+    let dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
+    if (!isFinite(dt) || dt < 0) dt = 0;
+    if (!paused && mode !== 'result'){
+      const n = cfg.rate; for (let i = 0; i < n; i++) step(dt);
+      if (story && mode === 'story') storyTick(dt);
+      statT -= dt; if (statT <= 0){ statT = .25; updStats(false); updClock(); }
+    }
+    if (runGain && AC){ const v = canPlay() ? Math.min(.5, speedNow / 40) * .5 : 0; runGain.gain.setTargetAtTime(v, AC.currentTime, .1); }
+    draw();
+  }catch(err){ console.error(err); }
+}
+
+applySkin(); sndIcon(); syncUI();
+resetSim();
+setShare($('shareTitle'), '駅のロボットアームが、人を車両の棚に積み込んで運ぶ。理想の通勤電車を眺めた');
+refreshHome();
+resize();
+new ResizeObserver(() => { resize(); fitStrip(); updStats(true); }).observe($('stage'));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitStrip(); updStats(true); });
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
