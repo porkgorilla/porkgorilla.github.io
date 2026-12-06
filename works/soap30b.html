@@ -557,7 +557,7 @@ function show(m){
     $('phoneTxt').innerHTML = TRUST.runs > 0
       ? '「また来ました。48時間以内に、薬用石鹸を300億個。<br>前回の働きぶりは、伝わっています」'
       : '「48時間以内に、薬用石鹸を300億個。<br>理由は聞かないでください」';
-    $('trustT').hidden = TRUST.t <= 0;
+    $('trustT').hidden = Math.round(TRUST.t * 100) < 1;   // 0%アップのときは出さない
     $('trustT').textContent = `依頼人の信用 ×${trustMult().toFixed(2)} — 仕入れ先がちょっと協力的(毎時の生産が${Math.round(TRUST.t * 100)}%アップ)`;
     setShare($('shareTitle'), `依頼人「48時間以内に、薬用石鹸を300億個。理由は聞かないでください」『${GAME_NAME}』`);
   }
@@ -905,7 +905,7 @@ function finish(ok){
     TRUST = { t: 0, runs: 0 };
   } else {
     TRUST.t = Math.min(TRUST_MAX, TRUST.t + trustGain(S.soap)); TRUST.runs++;
-    trustRow = [`依頼人の信用`, `×${before.toFixed(2)} → ×${trustMult().toFixed(2)}`];
+    trustRow = [`依頼人の信用`, trustMult().toFixed(2) === before.toFixed(2) ? `×${before.toFixed(2)}(変わらず)` : `×${before.toFixed(2)} → ×${trustMult().toFixed(2)}`];
   }
   saveTrust();
   const vol = S.soap * 162e-6, dome = vol / 1.24e6;
@@ -933,7 +933,7 @@ function finish(ok){
     '📞 依頼人「……足りませんね」',
     `${fmtFull(S.soap)}個の薬用石鹸を前に、依頼人はしばらく黙っていた。`,
     '「では、また48時間後に」',
-    `依頼人は手を洗わずに帰っていった。<br><b>信用 ×${trustMult().toFixed(2)}</b>(次の回は仕入れ先が少し協力的になる)`,
+    Math.round(TRUST.t * 100) >= 1 ? `依頼人は手を洗わずに帰っていった。<br><b>信用 ×${trustMult().toFixed(2)}</b>(次の回は仕入れ先が少し協力的になる)` : '依頼人は手を洗わずに帰っていった。',
   ];
   $('rStory').innerHTML = story.map(s => `<p>${s}</p>`).join('');
   [...$('rStory').children].forEach((p, i) => setTimeout(() => p.classList.add('on'), 400 + i * 900));
