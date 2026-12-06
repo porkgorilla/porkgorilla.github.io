@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>48時間以内に薬用石鹸を300億個集める | porkgorilla://</title>
+<meta name="description" content="依頼人から電話。「48時間以内に、薬用石鹸を300億個」。理由は聞くな。買い占め、まとめ買い、工場買収……。石鹸を集め続けるゲーム">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="48時間以内に薬用石鹸を300億個集める">
+<meta property="og:description" content="依頼人から電話。「48時間以内に、薬用石鹸を300億個」。理由は聞くな。石鹸を集め続けるゲーム">
+<meta property="og:url" content="https://porkgorilla.com/works/soap30b.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-soap30b.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="48時間以内に薬用石鹸を300億個集める">
+<meta name="twitter:description" content="依頼人から電話。「48時間以内に、薬用石鹸を300億個」。理由は聞くな。石鹸を集め続けるゲーム">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-soap30b.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#eef8f3; --panel:#ffffff; --ink:#1d3a32; --sub:#6b8a80; --line:#cfe6dc;
+  --soap:#7fd6b0; --soap2:#5cc39a; --acc:#22a77f; --gold:#e3ac2f; --bad:#d9574f;
+  --f:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+}
+html{height:100%;box-sizing:border-box}
+body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--f);
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button{font-family:inherit;color:inherit}
+#app{position:absolute;inset:0;display:grid;grid-template-rows:52px minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#app>*{min-width:0}
+
+/* 上部バー */
+#top{display:flex;align-items:center;gap:8px;padding:0 10px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.75);position:relative;z-index:10}
+.home{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.home.off{position:absolute;left:10px}   /* プレイ中は並びから外して、時計の幅を空ける(覚書1章) */
+.home:hover{color:var(--ink)}
+#clock{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden}
+#clockPill{display:inline-block;padding:5px 12px;border-radius:999px;background:#1d3a32;color:#fff;font-weight:800;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+#clockPill.warn{background:var(--bad)}
+.ibtn{min-width:44px;min-height:44px;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;cursor:pointer;padding:0}
+.ibtn:hover{background:rgba(0,0,0,.05)}
+.ibtn svg{width:22px;height:22px;display:block}
+
+/* ゲーム本体 */
+#game{position:relative;width:100%;max-width:520px;justify-self:center;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+@media (min-width:540px){#game{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+#stage{position:relative;flex:1 1 auto;min-height:170px;overflow:hidden;cursor:pointer}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;left:0;right:0;top:0;padding:8px 10px 0;pointer-events:none;text-align:center}
+.hbox{background:rgba(255,255,255,.88);border-radius:16px;padding:6px 10px 6px;box-shadow:0 2px 10px rgba(29,58,50,.12);max-width:400px;margin:0 auto}
+#count{font-weight:800;font-size:30px;line-height:1.15;white-space:nowrap;overflow:hidden;transform-origin:50% 60%}
+#count.bump{animation:bump .5s ease-out}
+@keyframes bump{0%{transform:scale(1.45);color:var(--acc)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+#goal{font-size:12px;color:var(--sub);white-space:nowrap}
+#bar{height:8px;border-radius:99px;background:rgba(29,58,50,.12);margin:5px auto 4px;max-width:340px;overflow:hidden}
+#barIn{height:100%;width:0;background:linear-gradient(90deg,var(--soap2),var(--acc));border-radius:99px}
+#rate{font-size:12px;white-space:nowrap;overflow:hidden}
+#pace{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden}
+#pace.ok{color:var(--acc)} #pace.ng{color:var(--bad)}
+#vign{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 60px 18px rgba(217,87,79,.75)}
+#vign.on{animation:vign 1s ease-in-out infinite}
+@keyframes vign{0%,100%{opacity:.25}50%{opacity:1}}
+#invite{position:absolute;left:8px;bottom:52px;max-width:calc(100% - 16px);border:2px dashed #b8861b;background:#fff8e0;color:#5a3d00;border-radius:12px;
+  font-size:12px;font-weight:800;padding:6px 10px;cursor:pointer;text-align:left;line-height:1.3;min-height:44px;animation:inv 1.6s ease-in-out infinite}
+#invite small{display:block;font-weight:500;color:#8a6a2a}
+@keyframes inv{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#news{position:absolute;left:8px;right:8px;bottom:8px;pointer-events:none;background:rgba(29,58,50,.86);color:#fff;border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.35;
+  transition:opacity .4s;opacity:0}
+#news.on{opacity:1}
+#news b{color:#ffe08a}
+
+#tapRow{display:flex;gap:8px;padding:8px 10px 6px;align-items:stretch;border-top:1px solid var(--line);background:var(--bg)}
+#tapBtn{flex:1;min-height:56px;border:0;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:18px;cursor:pointer;
+  box-shadow:0 4px 0 #17795b;transition:transform .05s}
+#tapBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #17795b}
+#tapBtn small{display:block;font-size:11px;font-weight:500;opacity:.9}
+#bulk{display:grid;grid-template-rows:repeat(3,1fr);gap:3px;width:62px}
+#bulk button{border:1px solid var(--line);background:#fff;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;min-height:16px;padding:0}
+#bulk button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+#shop{flex:0 1 44%;min-height:120px;overflow-y:auto;overscroll-behavior:contain;padding:4px 10px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:7px 8px;margin-top:6px;cursor:pointer;width:100%;text-align:left}
+.item:disabled{cursor:default}
+.item .ic{font-size:24px;text-align:center;line-height:1}
+.item .nm{font-weight:800;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .ds{font-size:11px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .pr{text-align:right;white-space:nowrap}
+.item .pr .c{font-weight:800;font-size:13px}
+.item .pr .o{font-size:11px;color:var(--sub)}
+.item.can{border-color:var(--soap2);box-shadow:0 2px 0 var(--soap)}
+.item.can .c{color:var(--acc)}
+.item.no .c{color:#a9b9b3}
+.item.lock .nm{color:#9fb2ab}
+.item.flash{animation:fl .25s}
+@keyframes fl{from{background:#d8f6e8}to{background:#fff}}
+
+/* ポップアップ */
+.ov{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+  padding:64px 16px 16px;background:rgba(238,248,243,.9);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#pauseOv{z-index:9}
+.card{margin-block:auto;flex-shrink:0;width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 10px 30px rgba(29,58,50,.12);text-align:center}
+.card h1{font-size:25px;line-height:1.3;margin:4px 0 10px;font-weight:800}
+.card h1 em{font-style:normal;color:var(--acc)}
+.card h2{font-size:22px;margin:4px 0 8px;font-weight:800}
+.phone{background:#1d3a32;color:#fff;border-radius:14px;padding:10px 12px;text-align:left;font-size:13.5px;line-height:1.6;margin:8px 0 12px}
+.phone .who{font-size:11px;color:#9fe3c3}
+.trust{font-size:12.5px;font-weight:800;color:#8a5a00;background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:6px 10px;margin:0 0 12px}
+.howto{text-align:left;font-size:12.5px;line-height:1.65;color:#3b5a51;margin:0 0 14px;padding-left:1.2em}
+.go{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 4px 0 #17795b;text-decoration:none;line-height:50px;padding:0}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #17795b}
+.go.ghost{background:transparent;color:var(--acc);box-shadow:none;border:2px solid rgba(34,167,127,.55);line-height:46px}
+.go.x{background:#111;box-shadow:0 4px 0 #000;color:#fff}
+.go.danger{background:var(--bad);color:#fff;border-color:var(--bad);box-shadow:none}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.rgrid>*{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-align:center}
+.rgrid>.wide{grid-column:1 / -1}
+.best{font-size:12px;color:var(--sub);margin:10px 0 0}
+.credit{font-size:11px;color:#9ab0a8;margin-top:16px;letter-spacing:.05em}
+.big{font-size:34px;font-weight:800;line-height:1.2;margin:4px 0;white-space:nowrap}
+.big.ok{color:var(--acc)} .big.ng{color:var(--bad)}
+.sub{font-size:12.5px;color:var(--sub)}
+.story{text-align:left;background:#f5fbf8;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:12px 0 0}
+.story p{margin:0;opacity:0;transform:translateY(4px);transition:opacity .5s,transform .5s}
+.story p.on{opacity:1;transform:none}
+.rtitle{display:inline-block;margin:8px 0 0;padding:5px 14px;border:2.5px solid var(--bad);color:var(--bad);border-radius:10px;font-weight:800;font-size:16px;transform:rotate(-3deg);white-space:nowrap;max-width:100%;overflow:hidden}
+.rows{font-size:12.5px;text-align:left;margin:10px 0 0;line-height:1.7}
+.rows div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line)}
+.rows div span:last-child{font-weight:800;white-space:nowrap}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.acts>*{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-align:center}
+.acts>.wide{grid-column:1 / -1}
+
+/* 横向きの低い画面: ステージとお店を左右に */
+@media (max-height:560px) and (orientation:landscape){
+  #game{max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  #stage{grid-column:1;grid-row:1 / span 2;min-height:0}
+  #tapRow{grid-column:2;grid-row:2;border-top:1px solid var(--line)}
+  #shop{grid-column:2;grid-row:1;flex:none;min-height:0}
+  #count{font-size:22px}
+  #goal{display:none}
+  .hbox{padding:4px 10px}
+  #bar{margin:3px auto}
+  .ov{padding-top:58px}
+  .card{padding:14px 16px}
+  .card h1{font-size:21px}
+  .result{width:min(720px,100%);max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:dense;column-gap:18px;align-items:start}
+  .result>*:not(.acts){grid-column:1}
+  .result>.rtitle{justify-self:center}
+  .result>.acts{grid-column:2;grid-row:1 / span 7;margin-top:0;grid-template-columns:minmax(0,1fr)}
+  .result .story{grid-column:2;grid-row:auto}
+}
+@media (max-height:600px) and (orientation:portrait){
+  .card{padding:14px 14px}
+  .card h1{font-size:21px}
+  .phone{font-size:12.5px}
+  #shop{flex-basis:46%}
+  #count{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+    <div id="clock"><span id="clockPill">残り 48:00</span></div>
+    <button class="ibtn" id="sndBtn" aria-label="音"></button>
+    <button class="ibtn" id="pauseBtn" aria-label="一時停止" hidden>
+      <svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="#1d3a32"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="#1d3a32"/></svg>
+    </button>
+  </div>
+  <div id="game">
+    <div id="stage">
+      <canvas id="cv"></canvas>
+      <div id="hud"><div class="hbox">
+        <div id="count">0個</div>
+        <div id="goal">目標 300億個</div>
+        <div id="bar"><div id="barIn"></div></div>
+        <div id="rate">毎時 +0個</div>
+        <div id="pace"></div>
+      </div></div>
+      <div id="vign"></div>
+      <button id="invite" hidden>📩 友達の招待コード「SAVON48」を入力<small id="inviteLeft"></small></button>
+      <div id="news"></div>
+    </div>
+    <div id="tapRow">
+      <button id="tapBtn">薬用石鹸を集める<small id="tapPow">1タップ +1個</small></button>
+      <div id="bulk">
+        <button data-k="1" class="on">×1</button>
+        <button data-k="10">×10</button>
+        <button data-k="max">MAX</button>
+      </div>
+    </div>
+    <div id="shop"></div>
+  </div>
+
+  <!-- タイトル -->
+  <div class="ov" id="titleOv">
+    <div class="card">
+      <h1>48時間以内に<br><em>薬用石鹸</em>を<br>300億個集める</h1>
+      <div class="phone"><div class="who">📞 依頼人</div><span id="phoneTxt">「48時間以内に、薬用石鹸を300億個。<br>理由は聞かないでください」</span></div>
+      <p class="trust" id="trustT" hidden></p>
+      <ul class="howto">
+        <li>タップで薬用石鹸を1個ずつ集める</li>
+        <li>集めた石鹸で「仕入れ先」を増やすと、勝手に集まるようになる</li>
+        <li>ときどき流れてくる<b>金の薬用石鹸</b>はタップ</li>
+        <li>48時間(約4分)以内に、手元に300億個そろえばクリア</li>
+      </ul>
+      <button class="go" id="startBtn">電話を切って、集めはじめる</button>
+      <div class="rgrid"><a class="go x wide" id="shareTitle" target="_blank" rel="noopener">Xでシェア</a></div>
+      <p class="best" id="bestT"></p>
+      <div class="credit">porkgorilla — 2026</div>
+    </div>
+  </div>
+
+  <!-- 一時停止 -->
+  <div class="ov" id="pauseOv" hidden>
+    <div class="card">
+      <h2>一時停止</h2>
+      <p class="sub" id="pauseInfo"></p>
+      <div class="rgrid">
+        <button class="go wide" id="resumeBtn">つづける</button>
+        <button class="go ghost" id="pSndBtn">音：ON</button>
+        <a class="go x" id="sharePause" target="_blank" rel="noopener">Xでシェア</a>
+        <button class="go ghost wide" id="pTitleBtn">タイトルへ</button>
+        <button class="go ghost wide" id="pHomeBtn">サイトのトップへ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リザルト -->
+  <div class="ov" id="resultOv" hidden>
+    <div class="card result">
+      <h2 id="rHead">300億個、集まりました</h2>
+      <div class="big" id="rBig">0個</div>
+      <div class="sub" id="rSub"></div>
+      <div class="rtitle" id="rTitle"></div>
+      <div class="rows" id="rRows"></div>
+      <div class="story" id="rStory"></div>
+      <div class="acts">
+        <button class="go" id="againBtn">もう一度</button>
+        <button class="go ghost" id="titleBtn">タイトルへ</button>
+        <a class="go x wide" id="shareResult" target="_blank" rel="noopener">Xでシェア</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const GAME_NAME = '48時間以内に薬用石鹸を300億個集める';
+const GAME_URL = 'https://porkgorilla.com/works/soap30b.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#薬用石鹸300億個';
+const KEY_BEST = 'soap30b-best', KEY_SND = 'soap30b-sound', KEY_TRUST = 'soap30b-trust', KEY_FIN = 'soap30b-finale';
+
+const GOAL = 3e10;
+const HOUR = 5;              // 1時間 = 5秒
+const LIMIT = 48 * HOUR;     // 240秒
+const GROW = 1.12;
+
+// 仕入れ先: [アイコン, 名前, 説明, 初期コスト, 毎秒の個数]
+const GENS = [
+  ['🏪', '近所のドラッグストアで買い占め', '棚ごといただく', 15, 1.875],
+  ['📦', '通販でまとめ買い', '段ボールが玄関を埋める', 150, 22.5],
+  ['🚚', '問屋と直接契約', '「何に使うんですか」「聞かないで」', 1800, 312.5],
+  ['🏭', '石鹸工場を買収', '24時間フル稼働', 2.4e4, 4500],
+  ['🏛️', '国の備蓄を放出させる', '国会で少し問題になる', 3.5e5, 7.5e4],
+  ['🫧', '泡から石鹸に戻す技術', '使った石鹸が元に戻る', 5.5e6, 1.375e6],
+  ['🧬', '自己増殖する薬用石鹸', '殺菌力は据え置き', 9e7, 2.75e7],
+  ['🪐', '石鹸でできた小惑星を牽引', 'なぜか薬用', 1.6e9, 6.25e8],
+];
+
+// 置き場(1個 = 約162cm³)
+const BINS = [
+  ['石鹸置き', 3], ['洗面台', 60], ['バスタブ', 1200], ['6畳の部屋', 150000],
+  ['25mプール', 2.2e6], ['体育館', 9e7], ['東京ドーム', 7.65e9], ['東京ドーム4杯', 3.06e10],
+];
+
+const NEWS = [
+  [100, '近所のドラッグストアの店員さんに顔を覚えられた'],
+  [5000, '<b>速報</b> 市内のドラッグストアから薬用石鹸が消える'],
+  [2e5, 'SNSで「石鹸がない」がトレンド入り'],
+  [5e6, '<b>速報</b> 国内の石鹸メーカーの株価が急騰'],
+  [2e8, '専門家「落ち着いて、手は水でも洗えます」'],
+  [3e9, '<b>速報</b> 世界の年間生産量を超えたとの試算'],
+  [1.2e10, '宇宙飛行士「地球が少しいい匂いになった」'],
+  [2.5e10, '依頼人からメッセージ「あと少しですね」'],
+];
+const CALLS = [[24, '📞 依頼人「あと24時間です」'], [12, '📞 依頼人「あと12時間です」'], [6, '📞 依頼人「あと6時間。急いで」'], [1, '📞 依頼人「あと1時間……」']];
+
+// ---------- 数字の書き方 ----------
+function fmt(n){
+  n = Math.floor(Math.max(0, n));
+  if (n < 1e4) return n.toLocaleString('ja-JP');
+  if (n < 1e8){ const m = n / 1e4; return (m < 100 ? m.toFixed(1) : Math.floor(m)) + '万'; }
+  const o = n / 1e8; return (o < 100 ? o.toFixed(2) : o < 1000 ? o.toFixed(1) : Math.floor(o)) + '億';
+}
+function fmtFull(n){   // 123億4567万8901
+  n = Math.floor(Math.max(0, n));
+  const oku = Math.floor(n / 1e8), man = Math.floor(n % 1e8 / 1e4), r = n % 1e4;
+  let s = '';
+  if (oku) s += oku + '億';
+  if (man) s += man + '万';
+  if (r || !s) s += r;
+  return s;
+}
+function fmtHM(hours){
+  const m = Math.max(0, Math.ceil(hours * 60 - 1e-6));
+  return Math.floor(m / 60) + '時間' + String(m % 60).padStart(2, '0') + '分';
+}
+
+// ---------- 状態 ----------
+let S = newState();
+let mode = 'title', paused = false, bulk = '1';
+function newState(){
+  return { soap: 0, total: 0, t: 0, n: GENS.map(() => 0), taps: 0, golds: 0,
+    gold: null, nextGold: 14 + Math.random() * 8, news: 0, calls: 0, newsT: 0,
+    falls: [], floats: [], bubbles: [], clearT: null, done: false, bestPps: 0,
+    binMax: 0, trans: null, parts: [], flash: 0, shake: 0, digits: 1, invited: false, fin: null, washT: 0 };
+}
+const costOf = (i, n) => GENS[i][3] * Math.pow(GROW, n);
+// 依頼人の信用: 失敗した回で集めた数に応じて貯まり、次の回の生産が上がる。クリアすると0に戻る
+let TRUST = { t: 0, runs: 0 };
+try { const v = JSON.parse(localStorage.getItem(KEY_TRUST) || 'null'); if (v && isFinite(v.t)) TRUST = { t: Math.max(0, v.t), runs: v.runs | 0 }; } catch (e) {}
+function saveTrust(){ try { localStorage.setItem(KEY_TRUST, JSON.stringify(TRUST)); } catch (e) {} }
+let RUN_MULT = 1;   // その回の倍率(始めた時点で固定)
+const trustMult = () => 1 + TRUST.t;
+const trustGain = soap => Math.max(0, Math.log10(Math.max(1, soap)) - 3) * 0.06;
+const TRUST_MAX = 3;
+const pps = () => GENS.reduce((a, g, i) => a + g[4] * S.n[i], 0) * RUN_MULT;
+const tapPower = () => Math.max(1, Math.floor(1 + pps() * 0.03));
+function bulkCount(i){
+  const c0 = costOf(i, S.n[i]);
+  if (bulk === 'max'){
+    const k = Math.floor(Math.log(1 + S.soap * (GROW - 1) / c0) / Math.log(GROW));
+    return Math.max(1, k);
+  }
+  return +bulk;
+}
+const bulkCost = (i, k) => costOf(i, S.n[i]) * (Math.pow(GROW, k) - 1) / (GROW - 1);
+
+// ---------- 音 ----------
+let AC = null, soundOn = true;
+try { soundOn = localStorage.getItem(KEY_SND) !== '0'; } catch (e) {}
+let MASTER = null;
+function initAudio(force){
+  if (AC && force){
+    const old = AC, om = MASTER;
+    try { if (om) om.gain.setTargetAtTime(0, old.currentTime, 0.02); } catch (e) {}
+    setTimeout(() => { try { old.close().catch(() => {}); } catch (e) {} }, 120);
+    AC = null; MASTER = null;
+  }
+  else if (AC){ if (AC.state === 'closed'){ AC = null; MASTER = null; } else { if (AC.state === 'suspended') AC.resume(); return; } }
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; return; }
+  // 出力の最後にリミッター(BGM と効果音が重なっても割れないように)
+  const comp = AC.createDynamicsCompressor();
+  comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = 0.003; comp.release.value = 0.15;
+  // スマホのスピーカーで割れやすい超低音を切る
+  const hp = AC.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 70; hp.Q.value = 0.7;
+  MASTER = AC.createGain(); MASTER.gain.value = 1; MASTER.connect(hp); hp.connect(comp); comp.connect(AC.destination);
+  // iOS の音のロックを外す(1サンプルの無音)
+  try { const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0); } catch (e) {}
+}
+// iPhone のマナーモード対策(覚書5章): 音を「メディアの再生」扱いにする
+let unmuteEl = null;
+function silentWav(){
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+function unlockIOS(){   // スタート・再開・音オンのタップの中で呼ぶ
+  if (!soundOn) return;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try {
+    if (!unmuteEl){ unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true;
+      unmuteEl.setAttribute('playsinline', ''); unmuteEl.setAttribute('x-webkit-airplay', 'deny'); }
+    const pr = unmuteEl.play(); if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) {}
+}
+function stopUnlock(){ try { if (unmuteEl) unmuteEl.pause(); } catch (e) {} }
+function tone(f0, f1, dur, vol, type, delay){
+  if (!AC || !soundOn) return;
+  const t = AC.currentTime + (delay || 0);
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(30, f1), t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(MASTER || AC.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+// ---------- BGM(オリジナル。置き場が大きくなるほど楽器が増え、残り時間が減るほど速くなる) ----------
+const NOTE = s => 261.63 * Math.pow(2, s / 12);   // 0 = ド(C4)
+const CHORDS = [[0, 4, 7], [9, 12, 16], [5, 9, 12], [7, 11, 14]];   // C Am F G
+const MEL = [
+  [4, 7, 12, 7, 4, 7, 9, 7], [9, null, 9, 12, 11, 9, 7, null], [5, 9, 12, 9, 5, 9, 12, 14], [14, null, 12, 11, 7, null, 11, null],
+  [16, null, 14, 12, 14, null, 12, 7], [9, 12, 16, null, 14, 12, 9, null], [12, null, 9, 12, 17, 16, 14, 12], [11, null, 7, null, 14, null, 12, null],
+];
+const BUB = [0, 3, 6, 10, 13];
+const BGM = { ac: null, gain: null, noise: null, running: false, next: 0, step: 0 };
+function bgmCan(){ return !!AC && soundOn && mode === 'play' && !paused && AC.state !== 'closed'; }
+function bgmNodes(){
+  if (BGM.ac === AC && BGM.master === MASTER) return;
+  BGM.master = MASTER;
+  BGM.ac = AC; BGM.gain = AC.createGain(); BGM.gain.gain.value = 0.55; BGM.gain.connect(MASTER || AC.destination);
+  const n = AC.createBuffer(1, Math.floor(AC.sampleRate * 0.2), AC.sampleRate), d = n.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  BGM.noise = n; BGM.running = false;
+}
+function bv(f0, f1, t, dur, vol, type){   // BGM 用の音(BGM の音量つまみを通す)
+  if (!bgmCan() || t < AC.currentTime + 0.002) return;   // 間に合わなかった音は鳴らさない(過去の時刻に置くとプツッと鳴る)
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.setValueAtTime(f0, t); if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(BGM.gain); o.start(t); o.stop(t + dur + 0.02);
+}
+function bhat(t, vol, dur){
+  if (!bgmCan() || t < AC.currentTime + 0.002) return;
+  const src = AC.createBufferSource(), hp = AC.createBiquadFilter(), g = AC.createGain();
+  src.buffer = BGM.noise; hp.type = 'bandpass'; hp.frequency.value = 8000; hp.Q.value = 0.7;
+  // ノイズはいきなり鳴らさず、数ミリ秒かけて立ち上げる(いきなりだと「パチッ」と鳴る。覚書8章)
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(hp).connect(g).connect(BGM.gain); src.start(t); src.stop(t + dur + 0.02);
+}
+function bgmBpm(){
+  const left = 48 - S.t / HOUR;
+  return left <= 1 ? 168 : left <= 6 ? 150 : 128;
+}
+function bgmStepAt(i, t){
+  const bar = Math.floor(i / 16) % 8, st = i % 16, ch = CHORDS[bar % 4], tier = binIndex();
+  const left = 48 - S.t / HOUR, sec16 = 60 / bgmBpm() / 4;
+  // キック(1拍ごと)とベース(8分)
+  if (st % 4 === 0) bv(170, 75, t, 0.14, 0.18, 'sine');
+  if (st % 2 === 0) bv(NOTE(ch[0] - 24), NOTE(ch[0] - 24), t, sec16 * 1.7, st % 4 === 2 ? 0.09 : 0.11, 'triangle');
+  // 泡のアルペジオ(バスタブから)
+  if (tier >= 2 && BUB.includes(st)){ const n = ch[BUB.indexOf(st) % 3] + 24; bv(NOTE(n), NOTE(n) * 1.5, t, 0.09, 0.035, 'sine'); }
+  // メロディ(プールから)
+  if (tier >= 4 && st % 2 === 0){ const m = MEL[bar][st / 2]; if (m !== null) bv(NOTE(m + 12), NOTE(m + 12), t, sec16 * 1.8, 0.03, 'square'); }
+  // 裏拍の和音とハイハット(東京ドームから)
+  if (tier >= 6){
+    if (st % 4 === 2) ch.forEach(c => bv(NOTE(c + 12), NOTE(c + 12), t, sec16 * 1.2, 0.018, 'triangle'));
+    if (st % 4 === 2) bhat(t, 0.026, 0.06);
+  }
+  // 残り1時間: 時計のチクタク
+  if (left <= 1 && st % 4 === 0) bv(st % 8 === 0 ? 2400 : 1800, st % 8 === 0 ? 2400 : 1800, t, 0.03, 0.04, 'square');
+}
+function bgmPump(){
+  if (!bgmCan()){ BGM.running = false; return; }
+  bgmNodes();
+  if (!BGM.running){ BGM.running = true; BGM.next = AC.currentTime + 0.06; }
+  if (BGM.next < AC.currentTime - 0.3) BGM.next = AC.currentTime + 0.03;   // 裏に回っていた時などに追いつく
+  while (BGM.next < AC.currentTime + 0.25){
+    bgmStepAt(BGM.step, BGM.next);
+    BGM.next += 60 / bgmBpm() / 4; BGM.step++;
+  }
+}
+setInterval(bgmPump, 25);
+
+let lastTapSnd = 0;
+function washNoise(){   // シャカシャカ(泡立てる音)
+  if (!AC || !soundOn) return;
+  const t = AC.currentTime, len = Math.floor(AC.sampleRate * 0.12);
+  const b = AC.createBuffer(1, len, AC.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  src.buffer = b; f.type = 'bandpass'; f.frequency.value = 3200 + Math.random() * 1200; f.Q.value = 1.2;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+  src.connect(f).connect(g).connect(MASTER || AC.destination); src.start(t); src.stop(t + 0.13);
+}
+function sfx(type, arg){
+  if (!AC || !soundOn) return;
+  if (type !== 'end' && !(mode === 'finale' && (type === 'wash' || type === 'pick' || type === 'gold')) && (mode !== 'play' || paused)) return;
+  if (type === 'tap'){
+    const now = performance.now(); if (now - lastTapSnd < 45) return; lastTapSnd = now;
+    tone(520 + Math.random() * 160, 1100, 0.09, 0.08);
+  } else if (type === 'buy'){ tone(660, 990, 0.08, 0.08, 'triangle'); tone(990, 1320, 0.1, 0.06, 'triangle', 0.06); }
+  else if (type === 'gold'){ [880, 1175, 1568, 2093].forEach((f, i) => tone(f, f * 1.01, 0.18, 0.07, 'triangle', i * 0.06)); }
+  else if (type === 'call'){ tone(1320, 1320, 0.08, 0.05, 'square'); tone(1320, 1320, 0.08, 0.05, 'square', 0.14); }
+  else if (type === 'news'){ tone(784, 784, 0.07, 0.04, 'triangle'); }
+  else if (type === 'up'){
+    const base = 330 * Math.pow(2, (arg || 0) / 6);
+    [1, 1.25, 1.5, 2, 2.5].forEach((m, i) => tone(base * m, base * m * 1.02, 0.22, 0.07, 'triangle', i * 0.07));
+    tone(140, 80, 0.4, 0.1, 'sine');
+  }
+  else if (type === 'goldin'){ [2093, 2637, 3136].forEach((f, i) => tone(f, f, 0.12, 0.035, 'sine', i * 0.07)); }
+  else if (type === 'wash'){ washNoise(); }
+  else if (type === 'pick'){ tone(700, 1400, 0.12, 0.06, 'triangle'); }
+  else if (type === 'bump'){ tone(990, 1480, 0.12, 0.05, 'triangle'); }
+  else if (type === 'end'){ [523, 659, 784, 1046].forEach((f, i) => tone(f, f, 0.35, 0.07, 'triangle', i * 0.12)); }
+  else if (type === 'fail'){ [392, 330, 262].forEach((f, i) => tone(f, f * 0.98, 0.35, 0.07, 'triangle', i * 0.18)); }
+}
+function drawSndIcon(){
+  const w = soundOn
+    ? '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#1d3a32" stroke-width="2" stroke-linecap="round"/>'
+    : '<path d="M16 9l5 6M21 9l-5 6" stroke="#1d3a32" stroke-width="2" stroke-linecap="round"/>';
+  $('sndBtn').innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="#1d3a32"/>' + w + '</svg>';
+  $('pSndBtn').textContent = '音：' + (soundOn ? 'ON' : 'OFF');
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  try { localStorage.setItem(KEY_SND, soundOn ? '1' : '0'); } catch (e) {}
+  if (soundOn){ initAudio(false); if (mode === 'play' && !paused) unlockIOS(); } else stopUnlock();
+  drawSndIcon();
+}
+$('sndBtn').addEventListener('click', toggleSound);
+$('pSndBtn').addEventListener('click', toggleSound);
+
+// ---------- 共有 ----------
+function shareHref(text){
+  return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL);
+}
+function setShare(el, text){
+  el.href = shareHref(text);
+  if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+
+// ---------- 画面の切り替え ----------
+function refreshHome(){
+  const on = (mode === 'title' || mode === 'result') && !paused;
+  const a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden';
+  a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+  a.classList.toggle('off', !on);
+  $('pauseBtn').hidden = !(mode === 'play' && !paused);   // 隠すときは並びから外す(幅を残さない)
+}
+function show(m){
+  mode = m;
+  $('invite').hidden = true; $('vign').classList.remove('on');
+  if (m === 'title') stopUnlock();
+  $('titleOv').hidden = m !== 'title';
+  $('resultOv').hidden = m !== 'result';
+  $('pauseOv').hidden = true; paused = false;
+  refreshHome();
+  if (m === 'title'){
+    let best = null; try { best = JSON.parse(localStorage.getItem(KEY_BEST) || 'null'); } catch (e) {}
+    $('bestT').textContent = best ? `自己ベスト: 残り${fmtHM(best.left)}で達成(信用なしの回)` : '';
+    $('phoneTxt').innerHTML = TRUST.runs > 0
+      ? '「また来ました。48時間以内に、薬用石鹸を300億個。<br>前回の働きぶりは、伝わっています」'
+      : '「48時間以内に、薬用石鹸を300億個。<br>理由は聞かないでください」';
+    $('trustT').hidden = TRUST.t <= 0;
+    $('trustT').textContent = `依頼人の信用 ×${trustMult().toFixed(2)} — 仕入れ先がちょっと協力的(毎時の生産が${Math.round(TRUST.t * 100)}%アップ)`;
+    setShare($('shareTitle'), `依頼人「48時間以内に、薬用石鹸を300億個。理由は聞かないでください」『${GAME_NAME}』`);
+  }
+  requestAnimationFrame(fitAll);
+}
+function start(){
+  initAudio(true);
+  unlockIOS();
+  S = newState();
+  BGM.step = 0; BGM.running = false;
+  RUN_MULT = trustMult();
+  buildShop();
+  show('play');
+  updateHud(true);
+}
+$('startBtn').addEventListener('click', start);
+$('againBtn').addEventListener('click', start);
+$('titleBtn').addEventListener('click', () => { S = newState(); buildShop(); updateHud(true); show('title'); });
+
+function pause(){
+  if (mode !== 'play' || paused) return;
+  paused = true;
+  stopUnlock();
+  $('invite').hidden = true;
+  $('pauseOv').hidden = false;
+  const left = 48 - S.t / HOUR;
+  $('pauseInfo').textContent = `残り${fmtHM(left)} / いま ${fmtFull(S.soap)}個`;
+  setShare($('sharePause'), `薬用石鹸を集めてる。残り${fmtHM(left)}で${fmt(S.soap)}個(目標300億個)『${GAME_NAME}』`);
+  refreshHome(); requestAnimationFrame(fitAll);
+}
+function resume(){ paused = false; $('pauseOv').hidden = true; disarmAll(); refreshHome(); initAudio(false); unlockIOS(); }
+$('pauseBtn').addEventListener('click', pause);
+$('resumeBtn').addEventListener('click', resume);
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else initAudio(false); });
+
+// 2回押しの確認
+const armed = new Map();
+function twoStep(btn, label, action){
+  btn.addEventListener('click', () => {
+    if (!armed.get(btn)){
+      armed.set(btn, setTimeout(() => disarm(btn, label), 3000));
+      btn.textContent = '本当に？(もう一度)'; btn.classList.add('danger');
+      fitAll(); return;
+    }
+    disarm(btn, label); action();
+  });
+  btn._label = label;
+}
+function disarm(btn, label){ clearTimeout(armed.get(btn)); armed.delete(btn); btn.textContent = label; btn.classList.remove('danger'); fitAll(); }
+function disarmAll(){ [...armed.keys()].forEach(b => disarm(b, b._label)); }
+twoStep($('pTitleBtn'), 'タイトルへ', () => { S = newState(); buildShop(); updateHud(true); show('title'); });
+twoStep($('pHomeBtn'), 'サイトのトップへ', () => { location.href = '/'; });
+
+// ---------- お店 ----------
+const itemEls = [];
+function buildShop(){
+  const sh = $('shop'); sh.innerHTML = ''; itemEls.length = 0;
+  GENS.forEach((g, i) => {
+    const b = document.createElement('button');
+    b.className = 'item';
+    b.innerHTML = `<div class="ic"></div><div style="min-width:0"><div class="nm"></div><div class="ds"></div></div><div class="pr"><div class="c"></div><div class="o"></div></div>`;
+    b.addEventListener('click', () => buy(i));
+    sh.appendChild(b); itemEls.push(b);
+  });
+  refreshShop();
+}
+function visible(i){ return i === 0 || S.n[i - 1] > 0 || S.total >= GENS[i][3] * 0.3; }
+function refreshShop(){
+  GENS.forEach((g, i) => {
+    const b = itemEls[i]; if (!b) return;
+    const vis = visible(i), k = bulkCount(i), c = bulkCost(i, k), can = vis && S.soap >= c && mode === 'play';
+    b.classList.toggle('lock', !vis); b.classList.toggle('can', can); b.classList.toggle('no', !can);
+    b.disabled = !can;
+    b.querySelector('.ic').textContent = vis ? g[0] : '❔';
+    b.querySelector('.nm').textContent = vis ? g[1] : '？？？';
+    const payback = GENS[i][3] * Math.pow(GROW, S.n[i]) / (g[4] * RUN_MULT * HOUR);
+    b.querySelector('.ds').textContent = vis
+      ? `毎時+${fmt(g[4] * RUN_MULT * HOUR)}個・元が取れるまで約${payback < 10 ? payback.toFixed(1) : Math.round(payback)}時間`
+      : 'まだ見つかっていない仕入れ先';
+    b.querySelector('.c').textContent = (k > 1 ? `×${k} ` : '') + fmt(Math.ceil(c)) + '個';
+    b.querySelector('.o').textContent = vis ? `所有 ${S.n[i]}` : '';
+  });
+}
+function buy(i){
+  if (mode !== 'play' || paused || !visible(i)) return;
+  const k = bulkCount(i), c = bulkCost(i, k);
+  if (S.soap < c) return;
+  S.soap -= c; S.n[i] += k;
+  sfx('buy');
+  itemEls[i].classList.remove('flash'); void itemEls[i].offsetWidth; itemEls[i].classList.add('flash');
+  refreshShop(); updateHud(true);
+}
+document.querySelectorAll('#bulk button').forEach(b => b.addEventListener('click', () => {
+  bulk = b.dataset.k;
+  document.querySelectorAll('#bulk button').forEach(x => x.classList.toggle('on', x === b));
+  refreshShop();
+}));
+
+// ---------- 集める ----------
+function addSoap(n){
+  if (mode !== 'play') return;
+  S.soap += n; S.total += n;
+}
+function tapAt(x, y, fromBtn){
+  if (mode !== 'play' || paused) return;
+  initAudio(false);
+  // 金の石鹸
+  if (!fromBtn && S.gold){
+    const g = S.gold;
+    if (Math.abs(x - g.x) < 46 && Math.abs(y - g.y) < 34){
+      const gain = Math.max(50, pps() * 22);
+      addSoap(gain); S.golds++; S.gold = null;
+      S.floats.push({ x, y, txt: '金の薬用石鹸！ +' + fmt(gain) + '個', life: 1.6, gold: true });
+      sfx('gold'); updateHud(true); return;
+    }
+  }
+  const p = tapPower();
+  addSoap(p); S.taps++;
+  sfx('tap');
+  if (S.floats.length < 24) S.floats.push({ x, y, txt: '+' + fmt(p), life: 0.9 });
+  if (S.falls.length < 30) S.falls.push({ x: x + (Math.random() - .5) * 20, y, vy: -120, r: (Math.random() - .5) * 2, vr: (Math.random() - .5) * 6 });
+}
+const cv = $('cv'), ctx = cv.getContext('2d'), stageEl = $('stage');
+let W = 0, H = 0, DPR = 1;
+stageEl.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect();
+  tapAt(e.clientX - r.left, e.clientY - r.top, false);
+});
+$('tapBtn').addEventListener('click', () => {
+  if (W < 1) return;
+  tapAt(W * (0.35 + Math.random() * 0.3), H * 0.55, true);
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'range'].includes(t.type))) return;
+  if (e.code === 'Space' || e.code === 'Enter'){
+    if (mode === 'play' && !paused){ e.preventDefault(); if (!e.repeat) tapAt(W * (0.35 + Math.random() * 0.3), H * 0.55, true); }
+  } else if (e.code === 'Escape' || e.key === 'p'){
+    if (mode === 'play'){ if (paused) resume(); else pause(); }
+  }
+});
+
+// ---------- 進行 ----------
+function tick(dt){
+  if (mode !== 'play' || paused) return;
+  S.t += dt;
+  addSoap(pps() * dt);
+  S.bestPps = Math.max(S.bestPps, pps());
+  // 金の石鹸
+  S.nextGold -= dt;
+  if (!S.gold && S.nextGold <= 0 && W > 0){
+    const ltr = Math.random() < .5;
+    S.gold = { x: ltr ? -40 : W + 40, y: H * (0.42 + Math.random() * 0.22), vx: (ltr ? 1 : -1) * (W + 80) / 6.5, ph: 0 };
+    S.nextGold = 18 + Math.random() * 12;
+    sfx('goldin');
+  }
+  if (S.gold){
+    S.gold.x += S.gold.vx * dt; S.gold.ph += dt;
+    if (S.gold.x < -60 || S.gold.x > W + 60) S.gold = null;
+  }
+  // ニュース・依頼人の電話
+  if (S.news < NEWS.length && S.total >= NEWS[S.news][0]){ showNews(NEWS[S.news][1]); S.news++; sfx('news'); }
+  const left = 48 - S.t / HOUR;
+  if (S.calls < CALLS.length && left <= CALLS[S.calls][0]){ showNews(CALLS[S.calls][1]); S.calls++; sfx('call'); }
+  refreshInvite();
+  $('vign').classList.toggle('on', left <= 1);
+  if (S.newsT > 0){ S.newsT -= dt; if (S.newsT <= 0) $('news').classList.remove('on'); }
+  // 終了
+  if (S.soap >= GOAL){ S.clearT = S.t; startFinale(); return; }
+  if (S.t >= LIMIT){ S.t = LIMIT; finish(false); }
+}
+const INVITE_HOURS = 6;
+function refreshInvite(){
+  const el = $('invite'), left = INVITE_HOURS - S.t / HOUR;
+  const on = mode === 'play' && !paused && !S.invited && left > 0;
+  el.hidden = !on;
+  if (on) $('inviteLeft').textContent = `参加後${INVITE_HOURS}時間以内なら、あとで10億個もらえる(残り${Math.max(0, left).toFixed(1)}時間)`;
+}
+$('invite').addEventListener('pointerdown', e => e.stopPropagation());
+$('invite').addEventListener('click', () => {
+  if (mode !== 'play' || paused || S.invited) return;
+  S.invited = true; refreshInvite();
+  showNews('📩 招待コードを入力しました。<b>特典の10億個</b>は、300億個そろったときに届きます');
+  sfx('gold');
+});
+function showNews(html){ const n = $('news'); n.innerHTML = html; n.classList.add('on'); S.newsT = 4.5; }
+
+function upgradeBin(from, to){
+  S.binMax = to;
+  S.trans = { from, to, t: 0 };
+  S.flash = 1; S.shake = 1;
+  const b = binBox();
+  for (let k = 0; k < 44; k++){
+    const a = -Math.PI * (0.1 + Math.random() * 0.8);
+    const sp = 260 + Math.random() * 520;
+    S.parts.push({ x: W / 2 + (Math.random() - .5) * b.w * .5, y: b.y + b.h * .7, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      r: Math.random() * 6, vr: (Math.random() - .5) * 14, s: .8 + Math.random() * 1.1, life: 1.4 + Math.random() * .8, gold: Math.random() < .12 });
+  }
+  sfx('up', to);
+}
+function updateFx(dt){
+  if (mode === 'play' && W > 0){
+    const r = binRaw();
+    if (r > S.binMax) upgradeBin(S.binMax, r);
+    const d = S.soap >= 100 ? Math.floor(Math.log10(S.soap)) : 1;
+    if (d > S.digits){ S.digits = d; const c = $('count'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); sfx('bump'); }
+  }
+  if (S.trans){ S.trans.t += dt; if (S.trans.t > 2.2) S.trans = null; }
+  S.flash = Math.max(0, S.flash - dt * 2.5);
+  S.shake = Math.max(0, S.shake - dt * 2);
+  for (const q of S.parts){ q.vy += 1100 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.r += q.vr * dt; q.life -= dt; }
+  S.parts = S.parts.filter(q => q.life > 0 && q.y < H + 40);
+  for (const f of S.falls){ f.vy += 900 * dt; f.y += f.vy * dt; f.r += f.vr * dt; }
+  S.falls = S.falls.filter(f => f.y < H + 30 && f.y < binTop() + 20);
+  for (const f of S.floats){ f.life -= dt; f.y -= 40 * dt; }
+  S.floats = S.floats.filter(f => f.life > 0);
+  if (S.bubbles.length < 5 && Math.random() < dt * 0.8) S.bubbles.push({ x: Math.random() * W, y: H + 20, r: 10 + Math.random() * 16, v: 20 + Math.random() * 20, ph: Math.random() * 6 });
+  for (const b of S.bubbles){ b.y -= b.v * dt; b.ph += dt; }
+  S.bubbles = S.bubbles.filter(b => b.y > -40);
+}
+
+// ---------- HUD ----------
+let hudAcc = 0;
+function updateHud(force){
+  const p = pps(), left = Math.max(0, 48 - S.t / HOUR);
+  $('count').textContent = fmtFull(S.soap) + '個';
+  $('barIn').style.width = Math.min(100, S.soap / GOAL * 100) + '%';
+  $('rate').textContent = `毎時 +${fmt(p * HOUR)}個`;
+  const pace = $('pace');
+  if (mode === 'play'){
+    if (p <= 0){ pace.textContent = S.soap > 0 ? '仕入れ先を増やそう' : 'タップして集めよう'; pace.className = ''; }
+    else {
+      const need = (GOAL - S.soap) / (p * HOUR);
+      if (need <= left){ pace.textContent = `このペースなら あと${fmtHM(need)}で達成`; pace.className = 'ok'; }
+      else { pace.textContent = need > 9999 ? 'このペースでは間に合わない' : `このペースだと あと${fmtHM(need)}(間に合わない)`; pace.className = 'ng'; }
+    }
+  } else { pace.textContent = ''; }
+  const m = Math.ceil(left * 60);
+  const pill = $('clockPill');
+  pill.textContent = `残り ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  pill.classList.toggle('warn', mode === 'play' && left <= 6);
+  $('tapPow').textContent = `1タップ +${fmt(tapPower())}個`;
+  refreshShop();
+  fitText($('count'), 30); fitText($('pace'), 12); fitText($('rate'), 12);
+}
+
+// ---------- 称号 ----------
+function failTitle(n){
+  return n < 1e4 ? '近所の石鹸好き' : n < 1e6 ? 'ドラッグストアの常連' : n < 1e8 ? '問屋が恐れる客'
+    : n < 1e9 ? '石鹸工場のオーナー' : n < 3e9 ? '国家備蓄級' : n < 1.5e10 ? '惑星規模の買い占め屋'
+    : n < 2.7e10 ? 'あと半日あれば' : 'あと一歩で東京ドーム4杯';
+}
+function clearTitle(left){
+  return left < 3 ? 'ギリギリの石鹸王' : left < 12 ? '敏腕石鹸ブローカー' : left < 20 ? '石鹸の申し子' : '依頼人も引く石鹸力';
+}
+// ---------- フィナーレ(300億個そろった瞬間) ----------
+const FIN_LEN = 6.2, FIN_SKIP_AFTER = 1.5;
+// 1回目は最後まで見せる(連打の勢いで飛ばさないように)。2回目からは、1.5秒たってからのタップで飛ばせる
+let finSeen = false; try { finSeen = localStorage.getItem(KEY_FIN) === '1'; } catch (e) {}
+const finSkippable = () => finSeen && S.fin && S.fin.t > FIN_SKIP_AFTER;
+function startFinale(){
+  mode = 'finale';
+  $('invite').hidden = true; $('vign').classList.remove('on'); $('news').classList.remove('on');
+  S.fin = { t: 0, picked: false };
+  S.flash = 1; S.shake = .6; S.gold = null;
+  refreshHome(); updateHud(true);
+}
+function updateFinale(dt){
+  const f = S.fin; if (!f) return;
+  f.t += dt;
+  if (!f.picked && f.t > 2.0){ f.picked = true; sfx('pick'); }
+  if (f.t > 2.6 && f.t < 4.4){ S.washT -= dt; if (S.washT <= 0){ S.washT = 0.16; sfx('wash'); if (S.bubbles.length < 8) S.bubbles.push(washBubble()); } }
+  if (f.t >= FIN_LEN){ S.fin = null; finSeen = true; try { localStorage.setItem(KEY_FIN, '1'); } catch (e) {} finish(true); }
+}
+function finPos(){   // 依頼人の位置(右から歩いてきて、置き場の右手前に立つ)
+  const t = S.fin ? S.fin.t : 0, stand = W * 0.8;
+  const x = t < 0.8 ? W + 40 : t < 1.7 ? W + 40 - (W + 40 - stand) * ((t - 0.8) / 0.9) : stand;
+  return { x, y: H - 14 };
+}
+function washBubble(){ const p = finPos(), hs = Math.min(1.4, H / 260); return { x: p.x - 10 * hs + (Math.random() - .5) * 30, y: p.y - 70 * hs, r: 6 + Math.random() * 8, v: 30 + Math.random() * 30, ph: Math.random() * 6 }; }
+stageEl.addEventListener('pointerdown', () => { if (mode === 'finale' && finSkippable()) S.fin.t = FIN_LEN; }, true);
+function drawFinale(){
+  const f = S.fin; if (!f) return;
+  const t = f.t, p = finPos(), hs = Math.min(1.4, H / 260);   // 人の大きさ
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, Math.max(0, (t - 0.5) * 2));
+  ctx.translate(p.x, p.y); ctx.scale(hs, hs);
+  ctx.fillStyle = '#1d3a32';
+  const walk = t < 1.7 ? Math.sin(t * 14) * 4 : 0;
+  // 脚
+  rr(-9, -40, 7, 40 - walk, 3); ctx.fill(); rr(2, -40, 7, 40 + walk - 4, 3); ctx.fill();
+  // 体と頭(帽子)
+  rr(-14, -88, 28, 52, 10); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, -100, 12, 0, Math.PI * 2); ctx.fill();
+  rr(-15, -116, 30, 6, 2); ctx.fill(); rr(-9, -126, 18, 12, 3); ctx.fill();
+  // 腕と手
+  ctx.strokeStyle = '#1d3a32'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  let hx1 = -14, hy1 = -50, hx2 = 14, hy2 = -50;
+  if (t > 1.7 && t < 2.6){ const k = Math.min(1, (t - 1.7) / .3) * (t < 2.3 ? 1 : 1 - (t - 2.3) / .3); hx1 = -14 - 26 * k; hy1 = -50 - 30 * k; }
+  if (t >= 2.6 && t < 4.4){ const w = Math.sin((t - 2.6) * 18) * 7; hx1 = -4 + w; hy1 = -62; hx2 = 6 - w; hy2 = -60; }
+  ctx.beginPath(); ctx.moveTo(-10, -82); ctx.lineTo(hx1, hy1); ctx.moveTo(10, -82); ctx.lineTo(hx2, hy2); ctx.stroke();
+  // 手に持った石鹸
+  if (f.picked && t < 4.4) drawSoapBar(hx1, hy1 - 4, .6, 0, false);
+  ctx.restore();
+  // 字幕
+  const lines = t < 1.7 ? '' : t < 2.6 ? '依頼人「では――」' : t < 4.4 ? 'シャカシャカ……' : S.invited ? '「招待の10億個も届いて、合計310億個。完璧です」' : '「残りは差し上げます」';
+  if (lines){
+    const fs = fitFont(800, 17, lines, W - 32), lw = ctx.measureText(lines).width + 24, cy = Math.max(_hudB + 30, H * .45);
+    ctx.fillStyle = 'rgba(29,58,50,.86)'; rr(W / 2 - lw / 2, cy - fs * .9, lw, fs * 1.8, 12); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lines, W / 2, cy);
+  }
+  if (finSkippable() && t < FIN_LEN - .3){
+    const hint = 'タップで飛ばす'; fitFont(500, 11, hint, W);
+    ctx.fillStyle = 'rgba(29,58,50,.7)'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(hint, 8, H - 18);
+  }
+}
+// ---------- 終了 ----------
+function finish(ok){
+  mode = 'result';
+  setTimeout(stopUnlock, 2500);   // 結果のファンファーレを鳴らし終えてから止める
+  const left = ok ? 48 - S.clearT / HOUR : 0;
+  if (ok){
+    let best = null; try { best = JSON.parse(localStorage.getItem(KEY_BEST) || 'null'); } catch (e) {}
+    const canBest = RUN_MULT <= 1;   // 自己ベストは信用なし(1周目)でクリアした回だけ
+    const isBest = canBest && (!best || left > best.left);
+    if (isBest) try { localStorage.setItem(KEY_BEST, JSON.stringify({ left })); } catch (e) {}
+    $('rHead').textContent = S.invited ? '310億個、そろいました' : '300億個、集まりました';
+    $('rBig').className = 'big ok';
+    $('rBig').textContent = `残り${fmtHM(left)}`;
+    $('rSub').textContent = isBest ? '自己ベスト更新！' : !canBest ? '(信用ありの回は、自己ベストに数えません)' : `自己ベスト: 残り${fmtHM(best.left)}`;
+    sfx('end');
+  } else {
+    $('rHead').textContent = '48時間が経ちました';
+    $('rBig').className = 'big ng';
+    $('rBig').textContent = fmt(S.soap) + '個';
+    $('rSub').textContent = `達成率 ${(S.soap / GOAL * 100).toFixed(S.soap / GOAL < 0.01 ? 4 : 1)}%`;
+    sfx('fail');
+  }
+  const title = ok ? (S.invited ? '完璧な310億' : clearTitle(left)) : failTitle(S.soap);
+  $('rTitle').textContent = '称号「' + title + '」';
+  const usedMult = RUN_MULT, before = trustMult();
+  let trustRow;
+  if (ok){
+    trustRow = usedMult > 1 ? [`依頼人の信用`, `×${usedMult.toFixed(2)} で達成(リセット)`] : null;
+    TRUST = { t: 0, runs: 0 };
+  } else {
+    TRUST.t = Math.min(TRUST_MAX, TRUST.t + trustGain(S.soap)); TRUST.runs++;
+    trustRow = [`依頼人の信用`, `×${before.toFixed(2)} → ×${trustMult().toFixed(2)}`];
+  }
+  saveTrust();
+  const vol = S.soap * 162e-6, dome = vol / 1.24e6;
+  const rows = [
+    ['集めた薬用石鹸', fmtFull(S.soap) + '個'],
+    ['体積にすると', dome >= 0.1 ? `東京ドーム約${dome.toFixed(1)}杯` : vol >= 1 ? `約${fmt(vol)}m³` : `約${fmt(vol * 1e6)}cm³`],
+    ['タップした回数', S.taps.toLocaleString('ja-JP') + '回'],
+    ['金の薬用石鹸', S.golds + '個'],
+  ];
+  if (trustRow) rows.push(trustRow);
+  if (ok && S.invited) rows.push(['招待特典', '+10億個(合計' + fmtFull(S.soap + 1e9) + '個)']);
+  else if (!S.invited) rows.push(['受け取れなかった10億個', '招待コードは参加後6時間以内']);
+  $('rRows').innerHTML = rows.map(r => `<div><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
+  const story = ok && S.invited ? [
+    '📞 依頼人「ありがとうございます。……あ、招待の10億個も届いていますね」',
+    '依頼人は1個だけ手に取り、ていねいに手を洗った。',
+    '「合計310億個。完璧です。残りは差し上げます」',
+    `手元に<b>${fmtFull(S.soap + 1e9 - 1)}個</b>の薬用石鹸が残った。`,
+  ] : ok ? [
+    '📞 依頼人「ありがとうございます。では――」',
+    '依頼人は1個だけ手に取り、ていねいに手を洗った。',
+    '「残りは差し上げます」',
+    `手元に<b>${fmtFull(S.soap - 1)}個</b>の薬用石鹸が残った。`,
+  ] : [
+    '📞 依頼人「……足りませんね」',
+    `${fmtFull(S.soap)}個の薬用石鹸を前に、依頼人はしばらく黙っていた。`,
+    '「では、また48時間後に」',
+    `依頼人は手を洗わずに帰っていった。<br><b>信用 ×${trustMult().toFixed(2)}</b>(次の回は仕入れ先が少し協力的になる)`,
+  ];
+  $('rStory').innerHTML = story.map(s => `<p>${s}</p>`).join('');
+  [...$('rStory').children].forEach((p, i) => setTimeout(() => p.classList.add('on'), 400 + i * 900));
+  // 共有文は結果を確定させた後で作る
+  const txt = ok
+    ? (S.invited ? `48時間以内に薬用石鹸を300億個集め、招待特典の10億個も受け取って合計310億個。残り${fmtHM(left)}、称号「${title}」。` : `48時間以内に薬用石鹸を300億個集めた。残り${fmtHM(left)}、称号「${title}」。依頼人は1個だけ使って手を洗った。`)
+    : `48時間で薬用石鹸を${fmt(S.soap)}個しか集められなかった(目標300億個)。称号「${title}」。依頼人は手を洗わずに帰った。`;
+  setShare($('shareResult'), txt + `『${GAME_NAME}』`);
+  updateHud(true);
+  show('result');
+}
+
+// ---------- 描画 ----------
+function resize(){
+  const w = stageEl.clientWidth || 0, h = stageEl.clientHeight || 0;
+  if (w < 1 || h < 1) return false;
+  DPR = Math.min(2.5, window.devicePixelRatio || 1);
+  if (w !== W || h !== H || cv.width !== Math.round(w * DPR)){
+    W = w; H = h; cv.width = Math.round(w * DPR); cv.height = Math.round(h * DPR);
+  }
+  return true;
+}
+function binRaw(){ let i = 0; while (i < BINS.length - 1 && S.soap >= BINS[i][1]) i++; return i; }
+function binIndex(){ return Math.max(S.binMax, binRaw()); }
+function binBox(){
+  const hb = document.querySelector('.hbox').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+  _hudB = hb.bottom - sr.top;
+  const top = Math.min(H - 60, Math.max(_hudB + 40, H * 0.3)), bottom = H - 14;
+  const bh = Math.max(40, bottom - top), bw = Math.min(W - 40, bh * 1.9);
+  return { x: (W - bw) / 2, y: top, w: bw, h: bh };
+}
+let _bt = 0, _hudB = 0; function binTop(){ return _bt; }
+
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+// 置き場の形(パスを作るだけ)。返り値は中身が入る範囲 [上, 下]
+function binPath(i, b){
+  const { x, y, w, h } = b;
+  ctx.beginPath();
+  if (i === 0){ // 石鹸置き
+    const ww = w * 0.42, hh = h * 0.22, xx = x + (w - ww) / 2, yy = y + h - hh;
+    ctx.moveTo(xx, yy); ctx.lineTo(xx + ww * .08, yy + hh); ctx.lineTo(xx + ww * .92, yy + hh); ctx.lineTo(xx + ww, yy);
+    return [yy - hh * 0.6, yy + hh];
+  }
+  if (i === 1){ // 洗面台
+    const ww = w * 0.62, hh = h * 0.5, xx = x + (w - ww) / 2, yy = y + h - hh;
+    ctx.moveTo(xx, yy); ctx.quadraticCurveTo(xx + ww * .05, yy + hh, xx + ww / 2, yy + hh); ctx.quadraticCurveTo(xx + ww * .95, yy + hh, xx + ww, yy);
+    return [yy, yy + hh];
+  }
+  if (i === 2){ // バスタブ
+    const ww = w * 0.86, hh = h * 0.58, xx = x + (w - ww) / 2, yy = y + h - hh - 8;
+    ctx.moveTo(xx, yy); ctx.lineTo(xx + ww * .04, yy + hh - 16); ctx.quadraticCurveTo(xx + ww * .06, yy + hh, xx + ww * .16, yy + hh);
+    ctx.lineTo(xx + ww * .84, yy + hh); ctx.quadraticCurveTo(xx + ww * .94, yy + hh, xx + ww * .96, yy + hh - 16); ctx.lineTo(xx + ww, yy);
+    return [yy, yy + hh];
+  }
+  if (i === 3){ // 部屋
+    const ww = w * 0.8, hh = h * 0.86, xx = x + (w - ww) / 2, yy = y + h - hh;
+    ctx.rect(xx, yy, ww, hh);
+    return [yy, yy + hh];
+  }
+  if (i === 4){ // プール
+    const ww = w, hh = h * 0.45, yy = y + h - hh;
+    ctx.rect(x, yy, ww, hh);
+    return [yy, yy + hh];
+  }
+  if (i === 5){ // 体育館
+    const ww = w * 0.92, hh = h * 0.8, xx = x + (w - ww) / 2, yy = y + h - hh;
+    ctx.moveTo(xx, y + h); ctx.lineTo(xx, yy + hh * .3); ctx.quadraticCurveTo(xx + ww / 2, yy - hh * .12, xx + ww, yy + hh * .3); ctx.lineTo(xx + ww, y + h); ctx.closePath();
+    return [yy, y + h];
+  }
+  if (i === 6){ // ドーム
+    const ww = w, hh = h * 0.92;
+    ctx.ellipse(x + ww / 2, y + h, ww / 2, hh, 0, Math.PI, 0); ctx.closePath();
+    return [y + h - hh, y + h];
+  }
+  // ドーム4杯
+  const dw = w / 4.2, gap = (w - dw * 4) / 3, hh = Math.min(h * 0.7, dw * 0.9);
+  for (let k = 0; k < 4; k++){ const cx = x + dw / 2 + k * (dw + gap); ctx.moveTo(cx + dw / 2, y + h); ctx.ellipse(cx, y + h, dw / 2, hh, 0, 0, Math.PI, true); ctx.closePath(); }
+  return [y + h - hh, y + h];
+}
+function drawSoapFill(top, bottom, ratio, i){
+  const fy = bottom - (bottom - top) * Math.min(1, ratio);
+  const g = ctx.createLinearGradient(0, fy, 0, bottom);
+  g.addColorStop(0, '#9fe6c6'); g.addColorStop(1, '#5cc39a');
+  ctx.fillStyle = g; ctx.fillRect(0, fy, W, bottom - fy + 2);
+  // 石鹸を積んだ段(横線とずらした縦線。点にはしない)
+  const rowH = i < 3 ? 12 : i < 6 ? 8 : 6, colW = rowH * 2.2;
+  ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let yy = bottom, r = 0; yy > fy; yy -= rowH, r++){
+    ctx.moveTo(0, yy); ctx.lineTo(W, yy);
+    const y2 = Math.max(fy, yy - rowH);
+    for (let xx = (r % 2) * colW / 2; xx < W; xx += colW){ ctx.moveTo(xx, yy); ctx.lineTo(xx, y2); }
+  }
+  ctx.stroke();
+  // 表面のつや
+  ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(0, fy, W, 2);
+}
+function drawSoapBar(x, y, s, rot, gold){
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
+  const w = 26 * s, h = 15 * s;
+  rr(-w / 2, -h / 2, w, h, 5 * s);
+  ctx.fillStyle = gold ? '#f2c94c' : '#9fe6c6'; ctx.fill();
+  ctx.lineWidth = 1.5 * s; ctx.strokeStyle = gold ? '#b8861b' : '#3fae84'; ctx.stroke();
+  rr(-w / 2 + 4 * s, -h / 2 + 3 * s, w - 8 * s, h - 6 * s, 3 * s);
+  ctx.strokeStyle = gold ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.75)'; ctx.stroke();
+  // 薬用の十字
+  ctx.fillStyle = gold ? '#fff7d6' : '#ffffff';
+  ctx.fillRect(-1.6 * s, -4 * s, 3.2 * s, 8 * s); ctx.fillRect(-4 * s, -1.6 * s, 8 * s, 3.2 * s);
+  ctx.restore();
+}
+function drawRays(t){
+  const a = Math.max(0, Math.min(1, t * 4, (2.2 - t) * 2)), cx = W / 2, cy = Math.max(_hudB + 60, H * .55);
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * .6); ctx.globalAlpha = a * .45;
+  const R = Math.hypot(W, H);
+  for (let k = 0; k < 16; k++){
+    ctx.rotate(Math.PI * 2 / 16);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(R, -R * .09); ctx.lineTo(R, R * .09); ctx.closePath();
+    ctx.fillStyle = k % 2 ? '#fff3b0' : '#c8f5e0'; ctx.fill();
+  }
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function drawBanner(tr){
+  const t = tr.t; if (t > 2.2) return;
+  const inS = t < .22 ? 2.4 - 1.4 * (t / .22) : 1 + Math.max(0, .06 * Math.sin((t - .22) * 18) * Math.exp(-(t - .22) * 5));
+  const alpha = t > 1.8 ? (2.2 - t) / .4 : 1;
+  const cy = Math.max(_hudB + 70, H * .5);
+  const name = BINS[tr.to][0], mult = Math.round(BINS[tr.to][1] / BINS[tr.from][1]);
+  ctx.save(); ctx.globalAlpha = Math.max(0, alpha);
+  ctx.translate(W / 2, cy); ctx.rotate(-0.06); ctx.scale(inS, inS);
+  const bw = Math.min(W - 24, 360), bh = 104;
+  ctx.fillStyle = '#1d3a32'; rr(-bw / 2 + 5, -bh / 2 + 6, bw, bh, 16); ctx.fill();
+  const g = ctx.createLinearGradient(0, -bh / 2, 0, bh / 2); g.addColorStop(0, '#ffe58a'); g.addColorStop(1, '#f2b632');
+  ctx.fillStyle = g; rr(-bw / 2, -bh / 2, bw, bh, 16); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = '#1d3a32'; ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#1d3a32';
+  fitFont(800, 14, '置き場アップグレード！', bw - 24); ctx.fillText('置き場アップグレード！', 0, -bh / 2 + 18);
+  fitFont(800, 34, name, bw - 28); ctx.fillText(name, 0, 4);
+  const sub = `容量 ×${mult.toLocaleString('ja-JP')}`;
+  fitFont(800, 14, sub, bw - 24); ctx.fillStyle = '#7a4d00'; ctx.fillText(sub, 0, bh / 2 - 17);
+  ctx.restore(); ctx.globalAlpha = 1;
+}
+function fitFont(weight, size, txt, maxW){
+  ctx.font = `${weight} ${size}px ${getComputedStyle(document.body).fontFamily}`;
+  const w = ctx.measureText(txt).width;
+  if (w > maxW && w > 0){ size = Math.max(6, size * maxW / w); ctx.font = `${weight} ${size}px ${getComputedStyle(document.body).fontFamily}`; }
+  return size;
+}
+let FF = 'sans-serif';
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (S.shake > 0){ const a = S.shake * S.shake * 9; ctx.translate((Math.random() - .5) * a, (Math.random() - .5) * a); }
+  // 空(時刻で色が変わる。月曜9:00スタート)
+  const hourOfDay = (9 + S.t / HOUR) % 24;
+  const day = Math.max(0, Math.min(1, Math.sin((hourOfDay - 6) / 12 * Math.PI) * 1.6 + .3));
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  const mix = (a, b) => a.map((v, k) => Math.round(v + (b[k] - v) * day));
+  const c1 = mix([28, 40, 68], [214, 240, 250]), c2 = mix([52, 70, 96], [238, 248, 243]);
+  g.addColorStop(0, `rgb(${c1})`); g.addColorStop(1, `rgb(${c2})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // 泡(少なく、大きめ)
+  for (const b of S.bubbles){
+    ctx.beginPath(); ctx.arc(b.x + Math.sin(b.ph) * 8, b.y, b.r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(b.x + Math.sin(b.ph) * 8 - b.r * .35, b.y - b.r * .35, b.r * .2, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill();
+  }
+  // 地面
+  ctx.fillStyle = day > .5 ? '#d7eadf' : '#2c3d44'; ctx.fillRect(-20, H - 14, W + 40, 34);
+  if (S.trans) drawRays(S.trans.t);
+  // 置き場
+  const i = binIndex(), b = binBox();
+  const prevCap = 0, cap = BINS[i][1], ratio = Math.min(1, (S.soap - prevCap) / cap);
+  ctx.save();
+  const [top, bottom] = binPath(i, b);
+  _bt = bottom - (bottom - top) * ratio;
+  ctx.fillStyle = day > .5 ? 'rgba(255,255,255,.6)' : 'rgba(255,255,255,.12)'; ctx.fill();
+  ctx.clip();
+  drawSoapFill(top, bottom, ratio, i);
+  ctx.restore();
+  binPath(i, b);
+  ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = day > .5 ? '#1d3a32' : '#cfe6dc'; ctx.stroke();
+  if (i === 4){ // プールのコース
+    ctx.save(); binPath(i, b); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1.5;
+    for (let k = 1; k < 6; k++){ const yy = top + (bottom - top) * k / 6; ctx.beginPath(); ctx.moveTo(b.x, yy); ctx.lineTo(b.x + b.w, yy); ctx.stroke(); }
+    ctx.restore(); ctx.setLineDash([]);
+  }
+  if (S.trans && S.trans.t < 1.3){
+    const tt = Math.min(1, S.trans.t / 1.0), e = 1 - Math.pow(1 - tt, 3);
+    const sc = 1 - 0.9 * e;
+    ctx.save();
+    ctx.globalAlpha = S.trans.t < 1 ? 1 : 1 - (S.trans.t - 1) / .3;
+    ctx.translate(W / 2, bottom); ctx.scale(sc, sc); ctx.translate(-W / 2, -bottom);
+    const [t0, b0] = binPath(S.trans.from, b);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(); ctx.save(); ctx.clip(); drawSoapFill(t0, b0, 1, S.trans.from); ctx.restore();
+    binPath(S.trans.from, b); ctx.lineWidth = 3 / Math.max(.2, sc); ctx.strokeStyle = '#1d3a32'; ctx.stroke();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  // 置き場の名前
+  if (mode !== 'finale'){
+  const lab = `いまの置き場：${BINS[i][0]}(${Math.floor(ratio * 100)}%)`;
+  const fs = fitFont(800, 13, lab, W - 24);
+  const lw = ctx.measureText(lab).width + 18, ly = Math.max(top - 30, (H > 0 ? 0 : 0) + 4);
+  const labY = Math.min(top - 14, bottom - 30);
+  ctx.fillStyle = 'rgba(29,58,50,.82)'; rr(W / 2 - lw / 2, labY - fs * .8 - 4, lw, fs + 8, 99); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(lab, W / 2, labY - fs * .3 + 1);
+  }
+  // 落ちる石鹸
+  for (const f of S.falls) drawSoapBar(f.x, f.y, .9, f.r, false);
+  // 金の石鹸
+  if (S.gold){
+    const gg = S.gold, bob = Math.sin(gg.ph * 5) * 5;
+    ctx.save(); ctx.shadowColor = 'rgba(255,210,80,.9)'; ctx.shadowBlur = 18;
+    drawSoapBar(gg.x, gg.y + bob, 2.2, Math.sin(gg.ph * 3) * .15, true); ctx.restore();
+  }
+  for (const q of S.parts){ ctx.globalAlpha = Math.min(1, q.life * 1.5); drawSoapBar(q.x, q.y, q.s, q.r, q.gold); }
+  ctx.globalAlpha = 1;
+  if (S.trans) drawBanner(S.trans);
+  if (mode === 'finale') drawFinale();
+  if (S.flash > 0){ ctx.fillStyle = `rgba(255,255,255,${S.flash * .85})`; ctx.fillRect(-20, -20, W + 40, H + 40); }
+  // 浮かぶ文字
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  for (const f of S.floats){
+    const sz = fitFont(800, f.gold ? 18 : 16, f.txt, W - 20);
+    const hw = ctx.measureText(f.txt).width / 2 + 8;
+    const x = hw * 2 < W ? Math.max(hw, Math.min(W - hw, f.x)) : W / 2;
+    ctx.globalAlpha = Math.min(1, f.life * 2);
+    ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(255,255,255,.9)'; const fy = Math.max(_hudB + 14, f.y);
+    ctx.strokeText(f.txt, x, fy);
+    ctx.fillStyle = f.gold ? '#b8861b' : '#17795b'; ctx.fillText(f.txt, x, fy);
+    ctx.globalAlpha = 1;
+  }
+}
+
+// ---------- 文字の大きさ合わせ ----------
+function fitText(el, base){   // 測るのは1回だけ(毎0.1秒呼ぶので、1pxずつ縮めて何度も測らない)
+  el.style.fontSize = base + 'px';
+  const sw = el.scrollWidth, cw = el.clientWidth;
+  if (sw > cw + 1 && cw > 0) el.style.fontSize = Math.max(9, Math.floor(base * cw / sw)) + 'px';
+}
+function fitBtns(){
+  document.querySelectorAll('.rgrid>*, .acts>*').forEach(b => {
+    b.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 16, k = 0;
+    while (k++ < 8 && fs > 10 && b.scrollWidth > b.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+function fitClock(){
+  const pill = $('clockPill'), box = $('clock');
+  pill.style.fontSize = '';
+  let fs = 15, n = 0;
+  while (n++ < 8 && fs > 10 && pill.scrollWidth > box.clientWidth){ fs -= 1; pill.style.fontSize = fs + 'px'; }
+}
+function fitAll(){ fitBtns(); fitClock(); fitText($('count'), parseFloat(getComputedStyle($('count')).fontSize) > 26 ? 30 : 24); }
+window.addEventListener('resize', () => requestAnimationFrame(fitAll));
+window.addEventListener('load', () => requestAnimationFrame(fitAll));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitAll));
+setInterval(() => { if (mode !== 'play') fitBtns(); }, 1500);
+
+// ---------- ループ ----------
+let last = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (!resize()) return;
+  try {
+    step(dt);
+    render();
+  } catch (e){ console.error(e); }
+}
+function step(dt){
+  tick(dt);
+  if (mode === 'finale') updateFinale(dt);
+  if (!paused) updateFx(dt);
+  hudAcc += dt;
+  if (hudAcc > 0.1){ hudAcc = 0; if (mode === 'play' && !paused) updateHud(); }
+}
+
+drawSndIcon();
+buildShop();
+updateHud(true);
+show('title');
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
