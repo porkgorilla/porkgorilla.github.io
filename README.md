@@ -125,6 +125,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [ピッキング通勤](https://porkgorilla.com/works/pickingtsukin.html) | APP | 駅のロボットアームが、人を車両の棚に積み込んで運ぶ。人が自分で乗り降りしない、理想の通勤電車を眺めるシミュレーター |
 | [48時間以内に薬用石鹸を300億個集める](https://porkgorilla.com/works/soap30b.html) | GAME | 依頼人から電話。「48時間以内に、薬用石鹸を300億個」。タップと仕入れで石鹸を集めまくる、制限時間つきのクリッカーゲーム |
 | [汝、あんぱんを愛せよ](https://porkgorilla.com/works/anpanaiseyo.html) | GAME | 天から降ってくるパンの中から、あんぱんだけを長押しで愛して天に還すゲーム |
+| [ダイナマイト千利休](https://porkgorilla.com/works/dynarikyu.html) | GAME | 秀吉が茶室に着く前に、庭の朝顔をダイナマイトで吹き飛ばし、名花を一輪だけ残すゲーム |
 
 ## 構成
 
@@ -253,7 +254,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── bbqsimulator.html
     ├── pickingtsukin.html
     ├── soap30b.html
-    └── anpanaiseyo.html
+    ├── anpanaiseyo.html
+    └── dynarikyu.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
