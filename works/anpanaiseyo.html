@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>汝、あんぱんを愛せよ | porkgorilla://</title>
+<meta name="description" content="天から降ってくるパンの中から、あんぱんだけを長押しで愛して天に還すゲーム。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="汝、あんぱんを愛せよ">
+<meta property="og:description" content="天から降ってくるパンの中から、あんぱんだけを長押しで愛して天に還すゲーム。">
+<meta property="og:url" content="https://porkgorilla.com/works/anpanaiseyo.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-anpanaiseyo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="汝、あんぱんを愛せよ">
+<meta name="twitter:description" content="天から降ってくるパンの中から、あんぱんだけを長押しで愛して天に還すゲーム。">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-anpanaiseyo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{
+  --ink:#f6ead2; --sub:#c9b48f; --gold:#f2c65a; --deep:#120d1c; --rose:#e9789a; --red:#d8463c;
+  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --sans:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+html{height:100%;box-sizing:border-box;background:var(--deep)}
+body{margin:0;height:100%;position:relative;overflow:hidden;color:var(--ink);font-family:var(--sans);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#app{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#top{position:relative;display:flex;align-items:center;gap:8px;padding:6px 10px;min-width:0;
+  background:linear-gradient(#1c1428,#140f1f);border-bottom:1px solid #3a2c4a;z-index:5}
+.home{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap}
+.home:hover{color:var(--ink)}
+.home.off{position:absolute;left:10px}
+#hud{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;overflow:hidden}
+#hudText{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--gold);display:inline-block;transform-origin:center}
+#candles{display:flex;gap:4px;align-items:flex-end;height:26px}
+#candles svg{width:14px;height:26px;display:block}
+.ib{min-width:44px;height:44px;border-radius:10px;border:1px solid #4a3a5c;background:#21182e;color:var(--ink);
+  font-size:18px;display:grid;place-items:center;cursor:pointer;padding:0}
+.ib:active{transform:scale(.96)}
+#stageWrap{position:relative;min-height:0;display:flex;justify-content:center;background:#0c0814}
+#stage{position:relative;width:100%;max-width:520px;height:100%;overflow:hidden;isolation:isolate;touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;overflow-y:auto;
+  padding:18px 16px 22px;background:rgba(12,8,20,.72);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.card{margin:auto 0;width:100%;max-width:400px;text-align:center;padding:20px 18px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(40,28,54,.94),rgba(24,17,34,.96));border:1px solid #5a4670;
+  box-shadow:0 0 0 4px rgba(242,198,90,.08),0 20px 50px rgba(0,0,0,.5)}
+h1{font-family:var(--serif);font-weight:800;font-size:clamp(28px,8.4vmin,40px);line-height:1.25;margin:4px 0 6px;color:var(--gold);
+  text-shadow:0 0 18px rgba(242,198,90,.45)}
+h2{font-family:var(--serif);font-weight:800;font-size:26px;margin:2px 0 8px;color:var(--gold)}
+.lead{font-family:var(--serif);font-size:15px;line-height:1.7;margin:4px 0 12px;color:var(--ink)}
+.rules{text-align:left;font-size:13.5px;line-height:1.65;margin:0 0 14px;padding:10px 12px 10px 28px;border-radius:12px;background:rgba(0,0,0,.25);color:#eadcc0}
+.rules li{margin:2px 0}
+.btn{display:block;width:100%;min-height:48px;border-radius:14px;border:0;font-weight:800;font-size:17px;cursor:pointer;
+  font-family:var(--serif);letter-spacing:.06em;text-decoration:none;display:grid;place-items:center;padding:8px}
+.btn.main{background:linear-gradient(180deg,#f7d57a,#d9a53a);color:#3a2205;box-shadow:0 4px 0 #8a6114}
+.btn.main:active{transform:translateY(2px);box-shadow:0 2px 0 #8a6114}
+.btn.sub{white-space:nowrap;background:#2c213b;color:var(--ink);border:1px solid #5a4670;font-size:15px}
+.btn.x{background:#000;color:#fff;border:1px solid #444;font-family:var(--sans);font-size:14px;font-weight:700}
+.row2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-top:10px}
+.col{display:grid;gap:8px;margin-top:10px}
+.best{font-size:13px;color:var(--sub);margin:10px 0 0}
+.credit{font-size:11px;color:#8d7b9e;margin-top:12px;letter-spacing:.06em}
+.big{font-family:var(--serif);font-weight:800;font-size:52px;color:var(--gold);line-height:1.1;margin:4px 0}
+.big small{font-size:18px;color:var(--ink);margin-left:4px;white-space:nowrap}
+.rank{font-family:var(--serif);font-weight:700;font-size:20px;margin:4px 0 2px;color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0 4px}
+.stats div{background:rgba(0,0,0,.28);border-radius:10px;padding:6px 4px;font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden}
+.stats b{display:block;font-size:19px;color:var(--ink);font-family:var(--serif)}
+.verdict{font-family:var(--serif);font-size:14px;color:#eadcc0;margin:8px 0 0;line-height:1.6}
+#zukanOv{z-index:30}
+.zk-head{display:flex;align-items:baseline;justify-content:center;gap:10px;margin-bottom:4px}
+.zk-count{font-size:13px;color:var(--sub);white-space:nowrap}
+.zk-list{display:grid;gap:8px;margin:10px 0 12px;text-align:left}
+.zk-row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.28)}
+.zk-row canvas{width:64px;height:56px;display:block}
+.zk-name{font-family:var(--serif);font-weight:800;font-size:16px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.zk-name small{font-family:var(--sans);font-weight:600;font-size:12px;color:var(--rose);white-space:nowrap}
+.zk-word{font-family:var(--serif);font-size:13px;color:#d9c9ab;line-height:1.5;margin-top:2px}
+.zk-row.unk .zk-name{color:#7d6c8e}
+.zk-row.unk .zk-word{color:#6c5c7c}
+.newrec{color:var(--rose);font-weight:800;font-size:13px;min-height:18px}
+/* 2つ並びのボタン(シェアと図鑑) */
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.pair .btn{font-size:14px;padding:8px 4px;white-space:nowrap}
+#zkClose{position:sticky;bottom:0;box-shadow:0 4px 0 #8a6114,0 -10px 18px rgba(24,17,34,.9)}
+@media (max-height:560px) and (orientation:portrait){ .t-lead{display:none} }
+/* 低い画面: 詰める */
+@media (max-height:640px){
+  .ov{padding:8px 10px}
+  .card{padding:14px 14px}
+  h1{font-size:28px;margin:0 0 4px} .t3{display:none}
+  .lead{font-size:13px;line-height:1.55;margin:2px 0 8px}
+  .rules{font-size:12px;line-height:1.5;margin:0 0 10px;padding:8px 10px 8px 24px}
+  .btn{min-height:44px;font-size:15px}
+  .big{font-size:40px} .stats{margin:6px 0 2px} .stats b{font-size:16px} .rank{font-size:18px}
+  .col{gap:6px;margin-top:6px} .best{margin:6px 0 0} .credit{margin-top:6px} .verdict{margin-top:4px}
+  h2{font-size:22px;margin:0 0 4px}
+}
+@media (orientation:landscape) and (max-height:500px){
+  .ov{padding:8px 12px}
+  .card{max-width:640px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;text-align:left;padding:14px 16px}
+  .card > .left{min-width:0} .card > .right{min-width:0;display:flex;flex-direction:column;justify-content:center}
+  h1{font-size:22px;white-space:nowrap} .t3,.t2{display:none}
+  .ov{padding:4px 12px} .card{padding:10px 14px} h1{margin:0 0 4px}
+  .rules{line-height:1.4;padding:6px 8px 6px 20px} .t-lead{display:none} .lead{font-size:13px;margin:2px 0 6px} .rules{font-size:12px;margin:0}
+  .card > .left .col{margin-top:6px}
+  .big{font-size:38px} .big small{font-size:14px} .stats div{font-size:10px} .stats b{font-size:16px} .row2 .btn.sub{font-size:13px;padding:8px 2px;letter-spacing:0}
+  .card > .left, .card > .right{text-align:center}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+    <div id="hud"><span id="hudText">愛 0</span><span id="candles" aria-label="ろうそく"></span></div>
+    <button class="ib" id="soundBtn" aria-label="音のオン・オフ">🔔</button>
+    <button class="ib" id="pauseBtn" aria-label="一時停止" hidden>Ⅱ</button>
+  </div>
+  <div id="stageWrap">
+    <div id="stage">
+      <canvas id="cv"></canvas>
+
+      <div class="ov" id="titleOv">
+        <div class="card">
+          <div class="left">
+            <h1>汝、<br class="t3">あんぱんを<br class="t2">愛せよ</h1>
+            <p class="lead t-lead">天から降るパンのうち、<br>あんぱんだけを愛し、天に還せ。</p>
+            <ul class="rules">
+              <li><b>あんぱんを長押し</b>すると愛がたまる。満ちると天に還る。</li>
+              <li>あんぱんでない物を愛しきると<b>神罰</b>が下る。途中で離せば許される。</li>
+              <li>あんぱんを床に落とすと、ろうそくが1本消える。3本消えたら終わり。</li>
+            </ul>
+          </div>
+          <div class="right">
+            <button class="btn main" id="startBtn">愛しはじめる</button>
+            <div class="pair">
+              <a class="btn x" id="titleShare" target="_blank" rel="noopener">𝕏 でシェア</a>
+              <button class="btn sub" id="titleZukan">罪のパン図鑑</button>
+            </div>
+            <p class="best" id="bestLine"></p>
+            <p class="credit">porkgorilla — 2026</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="ov" id="resultOv" hidden>
+        <div class="card">
+          <div class="left">
+            <p class="verdict" id="verdictTop">汝の愛は、ここまでであった。</p>
+            <div class="big"><span id="resCount">0</span><small>個のあんぱんを愛した</small></div>
+            <div class="newrec" id="newRec"></div>
+            <div class="rank" id="resRank"></div>
+            <div class="stats">
+              <div>金のあんぱん<b id="resGold">0</b></div>
+              <div>神罰<b id="resPunish">0</b></div>
+              <div>愛した時間<b id="resTime">0秒</b></div>
+            </div>
+          </div>
+          <div class="right">
+            <p class="verdict" id="verdictLine"></p>
+            <div class="row2">
+              <button class="btn main" id="againBtn">もう一度</button>
+              <button class="btn sub" id="toTitleBtn">タイトルへ</button>
+            </div>
+            <div class="pair">
+              <a class="btn x" id="resultShare" target="_blank" rel="noopener">𝕏 で結果をシェア</a>
+              <button class="btn sub" id="resultZukan">罪のパン図鑑</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ov" id="zukanOv" hidden>
+        <div class="card" style="display:block;text-align:center">
+          <div class="zk-head"><h2>罪のパン図鑑</h2><span class="zk-count" id="zkCount"></span></div>
+          <p class="lead" style="margin:0;font-size:13.5px">あんぱんと思い、愛してしまったパンの記録。</p>
+          <div class="zk-list" id="zkList"></div>
+          <button class="btn main" id="zkClose">閉じる</button>
+        </div>
+      </div>
+
+      <div class="ov" id="pauseOv" hidden>
+        <div class="card">
+          <div class="left">
+            <h2>祈りの小休止</h2>
+            <p class="lead" id="pauseInfo"></p>
+            <div class="col">
+              <button class="btn main" id="resumeBtn">続ける</button>
+              <a class="btn x" id="pauseShare" target="_blank" rel="noopener">𝕏 でシェア</a>
+            </div>
+          </div>
+          <div class="right">
+            <div class="col">
+              <button class="btn sub" id="quitBtn">ここで終える</button>
+              <button class="btn sub" id="pTitleBtn">タイトルへ</button>
+              <button class="btn sub" id="pHomeBtn">サイトのトップへ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const GAME_NAME = '汝、あんぱんを愛せよ';
+const GAME_URL = 'https://porkgorilla.com/works/anpanaiseyo.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#汝あんぱんを愛せよ';
+const KEY_BEST = 'anpanaiseyo-best', KEY_SOUND = 'anpanaiseyo-sound', KEY_SINS = 'anpanaiseyo-sins';
+const $ = id => document.getElementById(id);
+
+function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : v; }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+/* ---------- 画面サイズ ---------- */
+const stage = $('stage'), cv = $('cv'), mainCtx = cv.getContext('2d');
+let ctx = mainCtx;
+let W = 0, H = 0, DPR = 1, R = 36;
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(1, w); H = Math.max(1, h);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  R = Math.max(28, Math.min(46, Math.min(W * 0.105, H * 0.062)));
+  fitHud();
+}
+new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize', resize);
+
+/* ---------- 音 ---------- */
+let soundOn = lsGet(KEY_SOUND, '1') === '1';
+let AC = null, master = null, lastSfx = {};
+const silentAudio = new Audio();
+(function makeSilent(){
+  const sr = 8000, n = sr / 2, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const ws = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  ws(0,'RIFF'); v.setUint32(4, 36 + n*2, true); ws(8,'WAVE'); ws(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true); ws(36,'data'); v.setUint32(40,n*2,true);
+  silentAudio.src = URL.createObjectURL(new Blob([buf], {type:'audio/wav'}));
+  silentAudio.loop = true;
+})();
+function audioUnlock(){
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  if (soundOn){ silentAudio.play().catch(()=>{}); }
+  try{
+    const old = AC, oldMaster = master;
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = 0.003; comp.release.value = 0.2;
+    master = AC.createGain(); master.gain.value = soundOn ? 0.55 : 0;
+    master.connect(comp); comp.connect(AC.destination);
+    if (old){
+      try{ if (oldMaster) oldMaster.gain.value = 0; }catch(e){}
+      setTimeout(() => { try{ old.close(); }catch(e){} }, 80);   // 音量を下げてから閉じる
+    }
+    lastSfx = {};
+  }catch(e){ AC = null; }
+  stopHum();
+}
+function canPlay(name, gap){
+  if (!AC || !soundOn || mode !== 'play' || paused) return false;
+  const now = performance.now();
+  if (lastSfx[name] && now - lastSfx[name] < gap) return false;
+  lastSfx[name] = now; return true;
+}
+function tone(freq, t0, dur, type, vol, dest){
+  if (!AC || !soundOn || mode !== 'play' || paused) return {detune: {value: 0}};   // 遊んでいる間だけ鳴らす
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = type; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(vol, t0 + Math.min(0.08, dur * 0.3));
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(dest || master); o.start(t0); o.stop(t0 + dur + 0.05);
+  return o;
+}
+function sfxLoved(gold){
+  if (!canPlay('loved', 70)) return;
+  const t = AC.currentTime;
+  const base = gold ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [392, 493.88, 587.33, 783.99];
+  const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; f.connect(master);
+  base.forEach((fr, i) => {
+    [-5, 5].forEach(det => {
+      const o = tone(fr, t + i * 0.015, gold ? 1.6 : 1.1, 'sawtooth', 0.035, f);
+      o.detune.value = det;
+    });
+  });
+  tone(base[base.length-1] * 2, t + 0.05, 1.2, 'sine', 0.09);
+}
+function sfxPunish(){
+  if (!canPlay('punish', 150)) return;
+  const t = AC.currentTime, len = 1.4;
+  const b = AC.createBuffer(1, Math.floor(AC.sampleRate * len), AC.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++){ const k = i / d.length; d[i] = (Math.random()*2-1) * Math.pow(1-k, 1.6) * Math.min(1, i / (AC.sampleRate*0.004)); }
+  const s = AC.createBufferSource(); s.buffer = b;
+  const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(3200, t); f.frequency.exponentialRampToValueAtTime(160, t + len);
+  const g = AC.createGain(); g.gain.value = 0.9;
+  s.connect(f); f.connect(g); g.connect(master); s.start(t);
+  tone(73.4, t, 1.1, 'sawtooth', 0.12); tone(77.8, t, 1.1, 'sawtooth', 0.1);
+}
+function sfxMiss(){
+  if (!canPlay('miss', 150)) return;
+  const t = AC.currentTime;
+  tone(98, t, 0.9, 'triangle', 0.22); tone(92.5, t, 0.9, 'triangle', 0.18);
+  tone(146.8, t + 0.18, 0.8, 'sine', 0.1);
+}
+function sfxStart(){
+  if (!canPlay('start', 300)) return;
+  const t = AC.currentTime;
+  const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1800; f.connect(master);
+  [261.63, 329.63, 392, 523.25].forEach(fr => [-6, 6].forEach(det => { const o = tone(fr, t, 1.8, 'sawtooth', 0.03, f); o.detune.value = det; }));
+}
+function sfxCommand(){
+  if (!canPlay('cmd', 400)) return;
+  const t = AC.currentTime;
+  [659.25, 880, 1318.5].forEach((fr, i) => tone(fr, t + i * 0.12, 1.4, 'sine', 0.07));
+}
+/* 長押し中のハミング(1本だけ) */
+let hum = null;
+function updateHum(level){
+  if (!AC || !soundOn || mode !== 'play' || paused || level <= 0){ stopHum(); return; }
+  if (!hum){
+    const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o2.type = 'triangle'; g.gain.value = 0;
+    o.connect(g); o2.connect(g); g.connect(master); o.start(); o2.start();
+    hum = {o, o2, g};
+  }
+  const t = AC.currentTime;
+  const fr = 330 + level * 330;
+  hum.o.frequency.setTargetAtTime(fr, t, 0.03);
+  hum.o2.frequency.setTargetAtTime(fr * 1.5, t, 0.03);
+  hum.g.gain.setTargetAtTime(0.045, t, 0.05);
+}
+function stopHum(){
+  if (!hum) return;
+  const h = hum; hum = null;
+  try{
+    const t = h.g.context.currentTime;
+    h.g.gain.setTargetAtTime(0, t, 0.03);
+    h.o.stop(t + 0.2); h.o2.stop(t + 0.2);
+  }catch(e){}
+}
+function applySound(){
+  $('soundBtn').textContent = soundOn ? '🔔' : '🔕';
+  if (master) master.gain.value = soundOn ? 0.55 : 0;
+  if (!soundOn){ stopHum(); silentAudio.pause(); }
+  else if (mode === 'play' && !paused){ silentAudio.play().catch(()=>{}); }
+}
+$('soundBtn').addEventListener('click', () => { soundOn = !soundOn; lsSet(KEY_SOUND, soundOn ? '1' : '0'); applySound(); });
+
+/* ---------- パンの種類 ---------- */
+const ANPAN_TOPS = ['goma', 'kurogoma', 'sakura', 'heso', 'goma', 'sakura'];
+const DECOYS = {
+  maru:    {name:'テーブルロール', from:0},
+  melon:   {name:'メロンパン',     from:0},
+  buns:    {name:'バンズ',         from:8},
+  nikuman: {name:'肉まん',         from:16},
+  cha:     {name:'茶まんじゅう',   from:26},
+  cream:   {name:'クリームパン',   from:36},
+  kohaku:  {name:'紅白まんじゅう', from:46},
+  dora:    {name:'どら焼き',       from:58},
+};
+const SIN_WORDS = {
+  maru:    'へそが無い。それだけで、あんぱんではない。',
+  melon:   '網目に、心を奪われた。',
+  buns:    'ごまは多ければ良いというものではない。',
+  nikuman: '白く、ひだがある。中身は肉である。',
+  cha:     'その輪は、へそではない。焼き印である。',
+  cream:   '指のような形を、なぜ愛した。',
+  kohaku:  '赤い点は、桜ではない。',
+  dora:    '「ど」と書いてある。',
+};
+let sins = {};
+try{ sins = JSON.parse(lsGet(KEY_SINS, '{}')) || {}; }catch(e){ sins = {}; }
+const COMMANDS = [
+  [10,  '第二の掟', '汝、まんじゅうに惑わされるなかれ。'],
+  [25,  '第三の掟', '汝、隣人のメロンパンを欲するなかれ。'],
+  [40,  '第四の掟', 'つぶあんも、こしあんも、等しく愛せよ。'],
+  [60,  '第五の掟', '汝、牛乳とともにあれ。'],
+  [80,  '第六の掟', '愛は、焼きたてのうちに。'],
+  [100, '最後の掟', '汝、あんぱんを愛せよ。（大事なので二度言う）'],
+];
+const RANKS = [
+  [0,   '異端者'],
+  [1,   '迷える子羊'],
+  [5,   'あんぱん見習い修道士'],
+  [15,  'あんぱん修道士'],
+  [30,  'あんぱん司祭'],
+  [50,  'あんぱん大司教'],
+  [80,  'あんぱん枢機卿'],
+  [120, '聖あんぱん'],
+];
+function rankOf(n){ let r = RANKS[0][1]; for (const [k, s] of RANKS) if (n >= k) r = s; return r; }
+
+/* ---------- 状態 ---------- */
+let mode = 'title', paused = false;
+let breads = [], parts = [], bolts = [], holds = new Map();
+let elapsed = 0, spawnT = 0, loved = 0, goldN = 0, punishN = 0, lives = 3, cmdIdx = 0, endT = -1;
+let msg = null, flash = 0, shake = 0, demoT = 0, demo = [];
+let best = parseInt(lsGet(KEY_BEST, '0'), 10) || 0;
+let uid = 1;
+
+function rnd(a, b){ return a + Math.random() * (b - a); }
+function pick(a){ return a[(Math.random() * a.length) | 0]; }
+
+function difficulty(){
+  const e = elapsed;
+  return {
+    travel: Math.max(2.5, 7.2 - e * 0.05),          // 上から下まで落ちる秒数
+    gap:    Math.max(0.5, 1.45 - e * 0.0105),       // 出てくる間隔
+    decoy:  Math.min(0.55, 0.30 + e * 0.004),       // 偽物の割合
+    pair:   e < 70 ? 0 : Math.min(0.35, (e - 70) * 0.006), // 2つ同時
+  };
+}
+function spawnBread(){
+  const d = difficulty();
+  const isDecoy = Math.random() < d.decoy;
+  let kind, top = null, gold = false;
+  if (isDecoy){
+    const avail = Object.keys(DECOYS).filter(k => DECOYS[k].from <= elapsed);
+    // 新しく解禁された偽物は少し出やすく
+    const newest = avail.filter(k => elapsed - DECOYS[k].from < 14);
+    kind = (newest.length && Math.random() < 0.45) ? pick(newest) : pick(avail);
+  } else {
+    kind = 'anpan'; top = pick(ANPAN_TOPS);
+    if (elapsed > 20 && Math.random() < 0.05){ gold = true; top = 'gold'; }
+  }
+  const r = R * (gold ? 1.12 : rnd(0.94, 1.06));
+  // 他のパンと重ならない x を探す
+  let x = 0, tries = 0;
+  do{
+    x = rnd(r + 8, W - r - 8);
+    tries++;
+  } while (tries < 8 && breads.some(b => b.state === 'fall' && b.y < r * 3 && Math.abs(b.x - x) < r * 2.2));
+  breads.push({
+    id: uid++, kind, top, gold, x, y: -r * 1.2, r, love: 0, held: null,
+    state: 'fall', t: 0, rot: rnd(-0.25, 0.25), wob: rnd(0, 6.28),
+    speed: (H + r * 2.4) / d.travel * rnd(0.92, 1.08), seed: Math.random() * 1000,
+  });
+}
+
+/* ---------- 入力 ---------- */
+function stagePos(e){ const r = stage.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+function findBread(x, y){
+  let bestB = null, bd = 1e9;
+  for (const b of breads){
+    if (b.state !== 'fall' || b.held !== null) continue;
+    const d = Math.hypot(b.x - x, (b.y - y) * 1.1);
+    if (d < b.r * 1.35 && d < bd){ bd = d; bestB = b; }
+  }
+  return bestB;
+}
+function grab(b, pid){ b.held = pid; holds.set(pid, b); }
+function release(pid){
+  const b = holds.get(pid);
+  if (b){ if (b.held === pid) b.held = null; holds.delete(pid); }
+}
+stage.addEventListener('pointerdown', e => {
+  if (mode !== 'play' || paused || endT >= 0) return;
+  const p = stagePos(e), b = findBread(p.x, p.y);
+  if (!b) return;
+  e.preventDefault();
+  try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+  grab(b, e.pointerId);
+});
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => stage.addEventListener(t, e => release(e.pointerId)));
+stage.addEventListener('contextmenu', e => e.preventDefault());
+
+/* ---------- 進行 ---------- */
+function say(big, small, dur, color){
+  msg = {big, small: small || '', t: 0, dur: dur || 2.2, color: color || '#f6ead2'};
+}
+function burst(x, y, n, kind){
+  for (let i = 0; i < n; i++){
+    const a = rnd(0, Math.PI * 2), s = rnd(40, 160);
+    parts.push({x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40, life: rnd(0.6, 1.2), t: 0, kind, size: rnd(5, 10)});
+  }
+}
+function loseLife(){
+  lives = Math.max(0, lives - 1);
+  updateHud();
+  if (lives <= 0 && endT < 0){
+    endT = 0;
+    for (const pid of [...holds.keys()]) release(pid);
+    stopHum();
+    say('汝の愛は、ここまでか。', '', 2.4, '#f2c65a');
+  }
+}
+function completeLove(b){
+  for (const [pid, hb] of holds) if (hb === b) holds.delete(pid);
+  b.held = null;
+  if (b.kind === 'anpan'){
+    b.state = 'ascend'; b.t = 0;
+    loved += 1; if (b.gold){ goldN += 1; loved += 4; }
+    burst(b.x, b.y, b.gold ? 18 : 9, 'heart');
+    sfxLoved(b.gold);
+    if (b.gold) say('金のあんぱん', '愛 ＋5', 1.4, '#f2c65a');
+    updateHud(true);
+    while (cmdIdx < COMMANDS.length && loved >= COMMANDS[cmdIdx][0]){
+      const c = COMMANDS[cmdIdx++];
+      say(c[1], c[2], 2.8, '#f2c65a'); sfxCommand();
+    }
+  } else {
+    b.state = 'burnt'; b.t = 0;
+    punishN += 1;
+    bolts.push({x: b.x, y: b.y, t: 0, segs: makeBolt(b.x, b.y)});
+    flash = 1; shake = 0.35;
+    burst(b.x, b.y, 10, 'smoke');
+    sfxPunish();
+    const first = !sins[b.kind];
+    sins[b.kind] = (sins[b.kind] || 0) + 1; lsSet(KEY_SINS, JSON.stringify(sins));
+    say('それは、' + DECOYS[b.kind].name + 'だ。', first ? '神罰 ― 罪のパン図鑑に記された' : '神罰', 2.0, '#ff9a8a');
+    loseLife();
+  }
+}
+function makeBolt(x, y){
+  const segs = [[x + rnd(-40, 40), -10]];
+  const n = 9;
+  for (let i = 1; i <= n; i++){
+    const k = i / n;
+    segs.push([x + (segs[0][0] - x) * (1 - k) + (i < n ? rnd(-22, 22) : 0), -10 + (y + 10) * k]);
+  }
+  return segs;
+}
+function tick(dt){
+  if (mode === 'play'){
+    if (endT >= 0){
+      endT += dt;
+      if (endT > 2.3){ endGame(); return; }
+    } else {
+      elapsed += dt;
+      const d = difficulty();
+      spawnT -= dt;
+      if (spawnT <= 0){
+        spawnBread();
+        if (Math.random() < d.pair) spawnBread();
+        spawnT = d.gap * rnd(0.8, 1.2);
+      }
+    }
+    let humLevel = 0;
+    const floorY = H - Math.max(18, H * 0.05);
+    for (const b of breads){
+      b.t += dt;
+      if (b.state === 'fall'){
+        const need = b.gold ? 1.5 : 0.55;
+        if (b.held !== null && endT < 0){
+          b.love = Math.min(1, b.love + dt / need);
+          humLevel = Math.max(humLevel, b.love);
+          if (Math.random() < dt * 9) parts.push({x: b.x + rnd(-b.r, b.r) * 0.6, y: b.y - b.r * 0.6, vx: rnd(-15, 15), vy: rnd(-70, -40), life: 0.9, t: 0, kind: 'heart', size: rnd(5, 8)});
+          if (b.love >= 1) completeLove(b);
+        } else {
+          b.love = Math.max(0, b.love - dt * 1.4);
+          b.y += b.speed * dt;
+          if (b.y - b.r * 0.4 > floorY){
+            b.state = 'fallen'; b.t = 0; b.y = floorY + b.r * 0.4;
+            if (b.kind === 'anpan' && endT < 0){
+              shake = 0.2; sfxMiss();
+              say('愛が、足りぬ。', b.gold ? '金のあんぱんを落とした' : '', 1.6, '#c9b48f');
+              loseLife();
+            }
+          }
+        }
+      } else if (b.state === 'ascend'){
+        b.y -= (60 + b.t * b.t * 520) * dt;
+      } else if (b.state === 'burnt'){
+        b.y += (80 + b.t * 600) * dt;
+      }
+    }
+    breads = breads.filter(b => !(b.state === 'ascend' && b.y < -b.r * 3) && !(b.state === 'burnt' && b.y > H + b.r * 2) && !(b.state === 'fallen' && b.t > 0.9));
+    updateHum(humLevel);
+  } else {
+    // タイトル・結果の後ろ: 飾りのあんぱんがゆっくり昇る(音・記録なし)
+    demoT -= dt;
+    if (demoT <= 0 && W > 1){
+      demo.push({x: rnd(30, W - 30), y: H + 50, r: R * rnd(0.8, 1.1), sp: rnd(28, 46), t: 0, top: pick(ANPAN_TOPS), seed: Math.random() * 1000});
+      demoT = rnd(1.1, 2.0);
+    }
+    for (const d of demo){ d.y -= d.sp * dt; d.t += dt; }
+    demo = demo.filter(d => d.y > -d.r * 3);
+  }
+  for (const p of parts){ p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += (p.kind === 'smoke' ? -30 : 30) * dt; }
+  parts = parts.filter(p => p.t < p.life);
+  for (const bo of bolts) bo.t += dt;
+  bolts = bolts.filter(bo => bo.t < 0.45);
+  if (msg){ msg.t += dt; if (msg.t > msg.dur) msg = null; }
+  flash = Math.max(0, flash - dt * 3);
+  shake = Math.max(0, shake - dt);
+}
+
+/* ---------- 描画 ---------- */
+let bgCache = null, bgKey = '';
+function drawBackground(){
+  const key = W + 'x' + H + '@' + DPR;
+  if (bgKey !== key){
+    bgKey = key;
+    bgCache = document.createElement('canvas');
+    bgCache.width = Math.max(1, Math.round(W * DPR)); bgCache.height = Math.max(1, Math.round(H * DPR));
+    const g = bgCache.getContext('2d'); g.scale(DPR, DPR);
+    const sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, '#2a1d3a'); sky.addColorStop(0.55, '#170f22'); sky.addColorStop(1, '#0d0915');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    // 柱
+    for (const sx of [0.04, 0.96]){
+      const px = W * sx, pw = Math.max(16, W * 0.06);
+      const pg = g.createLinearGradient(px - pw, 0, px + pw, 0);
+      pg.addColorStop(0, 'rgba(0,0,0,0)'); pg.addColorStop(0.5, 'rgba(90,70,110,.35)'); pg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = pg; g.fillRect(px - pw, 0, pw * 2, H);
+    }
+    // バラ窓
+    const cx = W / 2, rr = Math.min(W * 0.36, H * 0.17), cy = rr * 0.1;
+    const cols = ['#c23b5a', '#3b6fc2', '#e0a63a', '#4aa36b', '#8a4ac2', '#3bb0c2'];
+    g.save(); g.translate(cx, cy);
+    g.fillStyle = '#0a0610'; g.beginPath(); g.arc(0, 0, rr * 1.06, 0, Math.PI * 2); g.fill();
+    const N = 12;
+    for (let ring = 0; ring < 3; ring++){
+      const r0 = rr * [0.18, 0.5, 0.78][ring], r1 = rr * [0.48, 0.76, 1][ring];
+      for (let i = 0; i < N; i++){
+        const a0 = (i / N) * Math.PI * 2 + ring * 0.13, a1 = ((i + 1) / N) * Math.PI * 2 + ring * 0.13;
+        g.beginPath(); g.arc(0, 0, r1, a0 + 0.03, a1 - 0.03); g.arc(0, 0, r0, a1 - 0.03, a0 + 0.03, true); g.closePath();
+        g.fillStyle = cols[(i + ring * 2) % cols.length]; g.globalAlpha = 0.85; g.fill();
+      }
+    }
+    g.globalAlpha = 1;
+    // 真ん中にあんぱんの紋章
+    g.fillStyle = '#f2c65a'; g.beginPath(); g.arc(0, 0, rr * 0.16, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#7a3a10'; g.beginPath(); g.arc(0, 0, rr * 0.12, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#2a1004'; g.beginPath(); g.arc(0, 0, rr * 0.035, 0, Math.PI * 2); g.fill();
+    g.restore();
+    // 光の筋
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 5; i++){
+      const a = -0.5 + i * 0.25, x2 = cx + Math.sin(a) * H * 1.3, w2 = W * 0.18;
+      const lg = g.createLinearGradient(cx, cy, cx, H);
+      lg.addColorStop(0, 'rgba(255,220,150,.075)'); lg.addColorStop(1, 'rgba(255,220,150,0)');
+      g.fillStyle = lg;
+      g.beginPath(); g.moveTo(cx - rr * 0.3, cy); g.lineTo(cx + rr * 0.3, cy); g.lineTo(x2 + w2, H); g.lineTo(x2 - w2, H); g.closePath(); g.fill();
+    }
+    g.globalCompositeOperation = 'source-over';
+    // 床
+    const fh = Math.max(18, H * 0.05), fy = H - fh;
+    const fg = g.createLinearGradient(0, fy, 0, H);
+    fg.addColorStop(0, '#3a2c34'); fg.addColorStop(1, '#1a1218');
+    g.fillStyle = fg; g.fillRect(0, fy, W, fh);
+    g.strokeStyle = 'rgba(255,255,255,.07)'; g.lineWidth = 1;
+    for (let x = 0; x < W; x += 46){ g.beginPath(); g.moveTo(x, fy); g.lineTo(x - 20, H); g.stroke(); }
+    g.strokeStyle = 'rgba(242,198,90,.25)'; g.beginPath(); g.moveTo(0, fy + 0.5); g.lineTo(W, fy + 0.5); g.stroke();
+  }
+  ctx.drawImage(bgCache, 0, 0, W, H);
+}
+function ell(x, y, rx, ry){ ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, Math.PI * 2); }
+function seeded(seed){ let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
+function heartPath(x, y, s){
+  ctx.beginPath();
+  ctx.moveTo(x, y + s * 0.35);
+  ctx.bezierCurveTo(x - s * 1.1, y - s * 0.35, x - s * 0.45, y - s * 1.05, x, y - s * 0.45);
+  ctx.bezierCurveTo(x + s * 0.45, y - s * 1.05, x + s * 1.1, y - s * 0.35, x, y + s * 0.35);
+  ctx.closePath();
+}
+function bodyGrad(x, y, r, c0, c1, c2){
+  const g = ctx.createRadialGradient(x - r * 0.32, y - r * 0.38, r * 0.1, x, y, r * 1.05);
+  g.addColorStop(0, c0); g.addColorStop(0.55, c1); g.addColorStop(1, c2);
+  return g;
+}
+function gloss(x, y, r, a){
+  ctx.fillStyle = 'rgba(255,255,255,' + a + ')';
+  ell(x - r * 0.35, y - r * 0.38, r * 0.32, r * 0.16); ctx.fill();
+}
+function drawBread(b, x, y, r, opts){
+  opts = opts || {};
+  const rn = seeded(b.seed | 0);
+  // 影
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; ell(x + r * 0.08, y + r * 0.72, r * 0.9, r * 0.22); ctx.fill();
+  const ry = r * 0.84;
+  const k = b.kind;
+  if (k === 'anpan'){
+    if (b.top === 'gold'){
+      ctx.fillStyle = bodyGrad(x, y, r, '#fff3b0', '#e6b02a', '#8a5a08'); ell(x, y, r, ry); ctx.fill();
+    } else {
+      ctx.fillStyle = bodyGrad(x, y, r, '#e39a48', '#a8571a', '#5a2808'); ell(x, y, r, ry); ctx.fill();
+    }
+    gloss(x, y, r, b.top === 'gold' ? 0.55 : 0.38);
+    // へそ
+    const hr = r * 0.17;
+    const hg = ctx.createRadialGradient(x, y - r * 0.05, 0, x, y - r * 0.05, hr);
+    hg.addColorStop(0, b.top === 'gold' ? '#8a5a08' : '#3a1504'); hg.addColorStop(1, b.top === 'gold' ? 'rgba(138,90,8,.0)' : 'rgba(58,21,4,.0)');
+    ctx.fillStyle = hg; ell(x, y - r * 0.05, hr * 1.4, hr * 1.1); ctx.fill();
+    ctx.fillStyle = b.top === 'gold' ? '#a8740f' : '#4a1c06'; ell(x, y - r * 0.05, hr, hr * 0.75); ctx.fill();
+    if (b.top === 'goma' || b.top === 'kurogoma'){
+      ctx.fillStyle = b.top === 'goma' ? '#f6ecd0' : '#1a1210';
+      for (let i = 0; i < 7; i++){
+        const a = rn() * 6.28, d = rn() * hr * 0.75;
+        ctx.save(); ctx.translate(x + Math.cos(a) * d, y - r * 0.05 + Math.sin(a) * d * 0.7); ctx.rotate(rn() * 3);
+        ell(0, 0, r * 0.05, r * 0.025); ctx.fill(); ctx.restore();
+      }
+    } else if (b.top === 'sakura'){
+      const cx = x, cy = y - r * 0.07;
+      ctx.fillStyle = '#f19ab0';
+      for (let i = 0; i < 5; i++){ const a = i / 5 * 6.28 - 1.57; ell(cx + Math.cos(a) * r * 0.08, cy + Math.sin(a) * r * 0.065, r * 0.075, r * 0.06); ctx.fill(); }
+      ctx.fillStyle = '#c95776'; ell(cx, cy, r * 0.045, r * 0.04); ctx.fill();
+    } else if (b.top === 'gold'){
+      ctx.strokeStyle = 'rgba(255,255,220,.9)'; ctx.lineWidth = 2;
+      const sp = (b.t || 0) * 3;
+      for (let i = 0; i < 2; i++){
+        const sx = x + Math.cos(sp + i * 3) * r * 0.55, sy = y + Math.sin(sp * 1.3 + i * 2) * r * 0.4, s = r * 0.14;
+        ctx.beginPath(); ctx.moveTo(sx - s, sy); ctx.lineTo(sx + s, sy); ctx.moveTo(sx, sy - s); ctx.lineTo(sx, sy + s); ctx.stroke();
+      }
+    }
+  } else if (k === 'maru'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#f1c27a', '#c88a3e', '#7a4a18'); ell(x, y, r * 0.95, ry * 0.95); ctx.fill();
+    gloss(x, y, r, 0.32);
+  } else if (k === 'buns'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#eeb15c', '#bd7428', '#6e3c10'); ell(x, y, r * 1.1, ry * 0.88); ctx.fill();
+    gloss(x, y, r, 0.3);
+    ctx.fillStyle = '#f7eed6';
+    for (let i = 0; i < 13; i++){
+      const a = rn() * 6.28, d = Math.sqrt(rn()) * r * 0.78;
+      ctx.save(); ctx.translate(x + Math.cos(a) * d * 1.1, y + Math.sin(a) * d * 0.78); ctx.rotate(rn() * 3);
+      ell(0, 0, r * 0.06, r * 0.03); ctx.fill(); ctx.restore();
+    }
+  } else if (k === 'melon'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#fff0a8', '#ecc45a', '#a27a1c'); ell(x, y, r, ry); ctx.fill();
+    ctx.save(); ell(x, y, r, ry); ctx.clip();
+    ctx.strokeStyle = 'rgba(150,100,20,.55)'; ctx.lineWidth = Math.max(1.5, r * 0.05);
+    for (let i = -3; i <= 3; i++){
+      ctx.beginPath(); ctx.moveTo(x + i * r * 0.32 - r, y - r); ctx.lineTo(x + i * r * 0.32 + r, y + r); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + i * r * 0.32 + r, y - r); ctx.lineTo(x + i * r * 0.32 - r, y + r); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    for (let i = 0; i < 9; i++){ ell(x + (rn() - 0.5) * r * 1.4, y + (rn() - 0.5) * ry * 1.3, r * 0.035, r * 0.035); ctx.fill(); }
+  } else if (k === 'nikuman'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#ffffff', '#f2ece0', '#bfb4a2'); ell(x, y, r, ry); ctx.fill();
+    ctx.strokeStyle = 'rgba(150,135,115,.6)'; ctx.lineWidth = Math.max(1.2, r * 0.04);
+    for (let i = 0; i < 9; i++){
+      const a = i / 9 * 6.28;
+      ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r * 0.08, y - r * 0.08 + Math.sin(a) * r * 0.06);
+      ctx.quadraticCurveTo(x + Math.cos(a + 0.5) * r * 0.45, y - r * 0.08 + Math.sin(a + 0.5) * r * 0.35, x + Math.cos(a + 0.3) * r * 0.62, y - r * 0.05 + Math.sin(a + 0.3) * r * 0.48);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#e8dfcf'; ell(x, y - r * 0.08, r * 0.1, r * 0.07); ctx.fill();
+  } else if (k === 'cha'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#b98552', '#8a5a30', '#4e3016'); ell(x, y, r * 0.96, ry * 0.92); ctx.fill();
+    // つやの無い粉っぽさ
+    ctx.fillStyle = 'rgba(255,240,220,.07)'; ell(x - r * 0.2, y - r * 0.25, r * 0.6, r * 0.35); ctx.fill();
+    // 焼き印(輪)
+    ctx.strokeStyle = '#3a200c'; ctx.lineWidth = Math.max(2, r * 0.06);
+    ell(x, y - r * 0.04, r * 0.24, r * 0.19); ctx.stroke();
+    ctx.lineWidth = Math.max(1.5, r * 0.04);
+    ctx.beginPath(); ctx.moveTo(x - r * 0.1, y - r * 0.04); ctx.lineTo(x + r * 0.1, y - r * 0.04); ctx.moveTo(x, y - r * 0.15); ctx.lineTo(x, y + r * 0.07); ctx.stroke();
+  } else if (k === 'kohaku'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#ffffff', '#f6efe4', '#c9bba4'); ell(x, y, r * 0.96, ry * 0.92); ctx.fill();
+    ctx.fillStyle = '#e0485e'; ell(x, y - r * 0.05, r * 0.13, r * 0.1); ctx.fill();
+  } else if (k === 'dora'){
+    ctx.fillStyle = '#f2d08a'; ell(x, y, r * 1.04, ry * 0.95); ctx.fill();
+    ctx.fillStyle = bodyGrad(x, y, r * 0.86, '#b06a28', '#8a4a18', '#5e2e0c'); ell(x, y, r * 0.86, ry * 0.78); ctx.fill();
+    ctx.fillStyle = 'rgba(40,16,4,.55)';
+    ctx.font = '800 ' + Math.round(r * 0.48) + 'px ' + getComputedStyle(document.body).getPropertyValue('--serif');
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ど', x, y + r * 0.02);
+  } else if (k === 'cream'){
+    ctx.fillStyle = bodyGrad(x, y, r, '#f4c47e', '#cf8d3c', '#7c4612');
+    ctx.beginPath();
+    ctx.moveTo(x - r * 1.0, y + r * 0.45);
+    ctx.quadraticCurveTo(x - r * 1.05, y - r * 0.75, x, y - r * 0.8);
+    ctx.quadraticCurveTo(x + r * 1.05, y - r * 0.75, x + r * 1.0, y + r * 0.45);
+    // ぎざぎざ(グローブ形の切れ込み)
+    for (let i = 4; i >= 0; i--){
+      const px = x - r * 1.0 + r * 2.0 * (i / 4);
+      ctx.lineTo(px + (i < 4 ? r * 0.22 : 0), y + r * 0.62);
+      ctx.lineTo(px, y + r * 0.45);
+    }
+    ctx.closePath(); ctx.fill();
+    gloss(x, y, r, 0.3);
+    ctx.strokeStyle = 'rgba(90,45,10,.6)'; ctx.lineWidth = Math.max(1.5, r * 0.05);
+    for (let i = 1; i <= 3; i++){ const px = x - r + r * 2 * (i / 4); ctx.beginPath(); ctx.moveTo(px, y + r * 0.5); ctx.lineTo(px, y + r * 0.15); ctx.stroke(); }
+  }
+  // 愛の輪
+  if (opts.ring && b.love > 0){
+    ctx.lineWidth = Math.max(3, r * 0.1);
+    ctx.strokeStyle = 'rgba(255,255,255,.15)';
+    ell(x, y, r * 1.25, r * 1.25); ctx.stroke();
+    ctx.strokeStyle = b.gold ? '#ffe27a' : '#ff8fb0';
+    ctx.beginPath(); ctx.arc(x, y, r * 1.25, -Math.PI / 2, -Math.PI / 2 + b.love * Math.PI * 2); ctx.stroke();
+  }
+}
+function drawHalo(x, y, r, a){
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.strokeStyle = '#ffe58a'; ctx.lineWidth = Math.max(3, r * 0.09);
+  ctx.shadowColor = '#ffd84a'; ctx.shadowBlur = 12;
+  ell(x, y - r * 1.05, r * 0.55, r * 0.15); ctx.stroke();
+  ctx.restore();
+}
+function drawWings(x, y, r, t, a){
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#ffffff';
+  const flap = Math.sin(t * 18) * 0.35;
+  for (const s of [-1, 1]){
+    ctx.save(); ctx.translate(x + s * r * 0.85, y - r * 0.1); ctx.rotate(s * (-0.5 + flap)); ctx.scale(s, 1);
+    ctx.beginPath(); ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(r * 0.3, -r * 0.6, r * 0.9, -r * 0.7, r * 1.0, -r * 0.35);
+    ctx.bezierCurveTo(r * 0.75, -r * 0.25, r * 0.85, -r * 0.05, r * 0.6, 0.05 * r);
+    ctx.bezierCurveTo(r * 0.5, r * 0.15, r * 0.25, r * 0.2, 0, 0);
+    ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+function fitText(text, maxW, size, weight){
+  let s = size;
+  ctx.font = weight + ' ' + s + 'px "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif';
+  const w = ctx.measureText(text).width;
+  if (w > maxW){ s = Math.max(10, Math.floor(s * maxW / w)); ctx.font = weight + ' ' + s + 'px "Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif'; }
+  return s;
+}
+function render(){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  if (shake > 0){ ctx.translate(rnd(-1, 1) * shake * 18, rnd(-1, 1) * shake * 18); }
+  drawBackground();
+  if (mode !== 'play'){
+    for (const d of demo){
+      const fake = {kind: 'anpan', top: d.top, seed: d.seed, t: d.t, love: 0};
+      ctx.globalAlpha = 0.55; drawBread(fake, d.x, d.y, d.r); ctx.globalAlpha = 1;
+      drawHalo(d.x, d.y, d.r, 0.45); drawWings(d.x, d.y, d.r, d.t * 0.35, 0.35);
+    }
+  }
+  for (const b of breads){
+    let x = b.x, y = b.y, r = b.r;
+    if (b.state === 'fall'){
+      x += Math.sin(b.t * 2 + b.wob) * 3;
+      if (b.held !== null){ r *= 1.08 + Math.sin(b.t * 20) * 0.02; }
+      if (b.held !== null){
+        const gg = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * 1.8);
+        gg.addColorStop(0, 'rgba(255,170,200,.35)'); gg.addColorStop(1, 'rgba(255,170,200,0)');
+        ctx.fillStyle = gg; ell(x, y, r * 1.8, r * 1.8); ctx.fill();
+      }
+      drawBread(b, x, y, r, {ring: true});
+    } else if (b.state === 'ascend'){
+      const a = Math.max(0, 1 - b.t * 0.5);
+      const gg = ctx.createRadialGradient(x, y, 0, x, y, r * 2);
+      gg.addColorStop(0, 'rgba(255,230,150,.5)'); gg.addColorStop(1, 'rgba(255,230,150,0)');
+      ctx.fillStyle = gg; ell(x, y, r * 2, r * 2); ctx.fill();
+      drawWings(x, y, r, b.t, 1);
+      drawBread(b, x, y, r);
+      drawHalo(x, y, r, Math.min(1, b.t * 4) * a + 0.3);
+    } else if (b.state === 'burnt'){
+      drawBread(b, x, y, r);
+      ctx.fillStyle = 'rgba(20,10,10,' + Math.min(0.75, b.t * 3) + ')';
+      ell(x, y, r, r * 0.84); ctx.fill();
+    } else if (b.state === 'fallen'){
+      ctx.globalAlpha = Math.max(0, 1 - b.t / 0.9);
+      ctx.save(); ctx.translate(x, y); ctx.scale(1.15, 0.7); ctx.translate(-x, -y);
+      drawBread(b, x, y, r); ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+  }
+  for (const bo of bolts){
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,230,' + (1 - bo.t / 0.45) + ')';
+    ctx.shadowColor = '#bfe0ff'; ctx.shadowBlur = 18; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+    ctx.beginPath(); bo.segs.forEach((s, i) => i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1])); ctx.stroke();
+    ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
+    ctx.restore();
+  }
+  for (const p of parts){
+    const a = 1 - p.t / p.life;
+    if (p.kind === 'heart'){ ctx.fillStyle = 'rgba(255,130,170,' + a + ')'; heartPath(p.x, p.y, p.size); ctx.fill(); }
+    else { ctx.fillStyle = 'rgba(70,60,70,' + a * 0.6 + ')'; ell(p.x, p.y, p.size * (1 + p.t), p.size * (1 + p.t)); ctx.fill(); }
+  }
+  ctx.restore();
+  if (flash > 0){ ctx.fillStyle = 'rgba(230,240,255,' + flash * 0.55 + ')'; ctx.fillRect(0, 0, W, H); }
+  if (msg && mode === 'play'){
+    const a = Math.min(1, msg.t * 4, (msg.dur - msg.t) * 3);
+    const cy = H * 0.36;
+    ctx.save(); ctx.globalAlpha = Math.max(0, a);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const pad = 16, maxW = W - pad * 2;
+    if (msg.small){
+      const s2 = fitText(msg.small, maxW, Math.round(Math.min(26, W * 0.06)), 700);
+      ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, cy - s2 * 1.4, W, s2 * 3.6 + 10);
+      ctx.fillStyle = '#f6ead2'; ctx.shadowColor = '#000'; ctx.shadowBlur = 8;
+      ctx.fillText(msg.small, W / 2, cy + s2 * 1.2);
+      fitText(msg.big, maxW, Math.round(Math.min(20, W * 0.045)), 800);
+      ctx.fillStyle = msg.color; ctx.fillText(msg.big, W / 2, cy - s2 * 0.35);
+    } else {
+      const s = fitText(msg.big, maxW, Math.round(Math.min(34, W * 0.08)), 800);
+      ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, cy - s, W, s * 2);
+      ctx.fillStyle = msg.color; ctx.shadowColor = '#000'; ctx.shadowBlur = 10;
+      ctx.fillText(msg.big, W / 2, cy);
+    }
+    ctx.restore();
+  }
+}
+
+/* ---------- ループ ---------- */
+let lastT = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  try{
+    let dt = (now - lastT) / 1000; lastT = now;
+    if (!isFinite(dt) || dt < 0) dt = 0;
+    dt = Math.min(dt, 0.05);
+    if (W < 2 || H < 2){ resize(); return; }
+    if (!paused) tick(dt);
+    render();
+  }catch(e){ console.error(e); }
+}
+
+/* ---------- HUD ---------- */
+function candleSvg(lit){
+  return '<svg viewBox="0 0 14 26">' + (lit ? '<path d="M7 1 C10 5 10 8 7 10 C4 8 4 5 7 1Z" fill="#ffc84a"/><path d="M7 4 C8.5 6 8.5 8 7 9 C5.5 8 5.5 6 7 4Z" fill="#fff4c0"/>' : '<path d="M7 9 C6 7 8 5 7 3" stroke="#6a6070" stroke-width="1" fill="none"/>') +
+    '<rect x="4" y="11" width="6" height="14" rx="1.5" fill="' + (lit ? '#f4ead8' : '#8a8090') + '"/></svg>';
+}
+function updateHud(pop){
+  $('hudText').textContent = '愛 ' + loved;
+  $('candles').innerHTML = [0, 1, 2].map(i => candleSvg(i < lives)).join('');
+  fitHud();
+  if (pop){ const el = $('hudText'); el.animate([{transform:'scale(1.3)'}, {transform:'scale(1)'}], {duration: 220}); }
+}
+function fitHud(){
+  const hud = $('hud'), t = $('hudText');
+  t.style.fontSize = '17px';
+  const avail = hud.clientWidth - $('candles').offsetWidth - 16;
+  if (avail > 0 && t.scrollWidth > avail){ t.style.fontSize = Math.max(11, Math.floor(17 * avail / t.scrollWidth)) + 'px'; }
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHud);
+
+/* ---------- 画面 ---------- */
+function refreshHome(){
+  const on = (mode === 'title' || mode === 'result') && !paused;
+  const a = $('homeLink');
+  a.style.visibility = on ? '' : 'hidden';
+  a.classList.toggle('off', !on);
+  a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+}
+function show(m){
+  mode = m;
+  $('titleOv').hidden = m !== 'title';
+  $('resultOv').hidden = m !== 'result';
+  $('pauseOv').hidden = true;
+  $('zukanOv').hidden = true;
+  $('pauseBtn').hidden = m !== 'play';
+  $('candles').style.visibility = m === 'title' ? 'hidden' : '';
+  $('hudText').style.visibility = m === 'title' ? 'hidden' : '';
+  refreshHome();
+  resetTwice();
+}
+function shareHref(text){
+  return 'https://x.com/intent/post?text=' + encodeURIComponent(text + '\n' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL);
+}
+function setShare(el, text){
+  el.href = shareHref(text);
+  if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+function refreshTitle(){
+  $('bestLine').textContent = best > 0 ? 'これまでの最高: あんぱん ' + best + '個(' + rankOf(best) + ')' : '';
+  setShare($('titleShare'), GAME_NAME + '\n天から降るパンのうち、あんぱんだけを愛せ。');
+}
+function startGame(){
+  audioUnlock();
+  breads = []; parts = []; bolts = []; holds.clear(); demo = [];
+  elapsed = 0; spawnT = 0.6; loved = 0; goldN = 0; punishN = 0; lives = 3; cmdIdx = 0; endT = -1;
+  msg = null; flash = 0; shake = 0; paused = false;
+  show('play');
+  updateHud();
+  say('汝、あんぱんを愛せよ。', 'あんぱんを長押しして、愛せ', 3.0, '#f2c65a');
+  sfxStart();
+}
+function endGame(){
+  stopHum(); silentAudio.pause();
+  for (const pid of [...holds.keys()]) release(pid);
+  const isNew = loved > best;
+  if (isNew){ best = loved; lsSet(KEY_BEST, String(best)); }
+  const rank = rankOf(loved);
+  $('resCount').textContent = loved;
+  $('resRank').textContent = '称号「' + rank + '」';
+  $('resGold').textContent = goldN;
+  $('resPunish').textContent = punishN;
+  $('resTime').textContent = Math.floor(elapsed) + '秒';
+  $('newRec').textContent = isNew && loved > 0 ? '― 新記録 ―' : '';
+  $('verdictTop').textContent = loved === 0 ? '汝は、あんぱんを愛さなかった。' : '汝の愛は、ここまでであった。';
+  let v;
+  if (loved === 0) v = '一つも愛さなかった。神は黙っておられる。';
+  else if (punishN === 0) v = '一度も惑わされなかった。汝の愛は清い。';
+  else if (punishN >= 2) v = 'まんじゅうに心を許しすぎた。';
+  else v = 'あんぱんは、汝の愛を忘れない。';
+  $('verdictLine').textContent = v;
+  show('result'); updateHud(); zukanLabel();
+  setShare($('resultShare'), GAME_NAME + '\nあんぱんを' + loved + '個愛した。称号「' + rank + '」' + (goldN ? '(金のあんぱん ' + goldN + '個)' : ''));
+}
+function goTitle(){
+  stopHum(); silentAudio.pause();
+  breads = []; parts = []; bolts = []; holds.clear(); msg = null;
+  paused = false;
+  show('title'); refreshTitle(); zukanLabel();
+}
+function pause(){
+  if (mode !== 'play' || paused) return;
+  paused = true;
+  for (const pid of [...holds.keys()]) release(pid);
+  stopHum(); silentAudio.pause();
+  $('pauseInfo').textContent = 'いま、あんぱんを ' + loved + '個 愛した。ろうそく ' + lives + '本。';
+  setShare($('pauseShare'), GAME_NAME + 'で祈りの途中(あんぱん ' + loved + '個を愛した)');
+  $('pauseOv').hidden = false;
+  refreshHome(); resetTwice();
+}
+function resume(){
+  if (!paused) return;
+  paused = false; $('pauseOv').hidden = true;
+  if (soundOn) silentAudio.play().catch(()=>{});
+  if (AC && AC.state === 'suspended') AC.resume().catch(()=>{});
+  lastT = performance.now();
+  refreshHome();
+}
+/* 罪のパン図鑑 */
+function sinsTotal(){ return Object.keys(DECOYS).filter(k => sins[k]).length; }
+function zukanLabel(){
+  const n = sinsTotal(), t = Object.keys(DECOYS).length;
+  const label = n ? '罪のパン図鑑(' + n + '/' + t + ')' : '罪のパン図鑑';
+  $('titleZukan').textContent = label; $('resultZukan').textContent = label;
+}
+function openZukan(){
+  const keys = Object.keys(DECOYS);
+  $('zkCount').textContent = sinsTotal() + ' / ' + keys.length;
+  const list = $('zkList'); list.innerHTML = '';
+  for (const k of keys){
+    const known = !!sins[k];
+    const row = document.createElement('div'); row.className = 'zk-row' + (known ? '' : ' unk');
+    const c = document.createElement('canvas'); c.width = 128; c.height = 112;
+    const info = document.createElement('div');
+    const nm = document.createElement('div'); nm.className = 'zk-name';
+    nm.textContent = known ? DECOYS[k].name : '？？？';
+    if (known){ const sm = document.createElement('small'); sm.textContent = '惑わされた ' + sins[k] + '回'; nm.appendChild(sm); }
+    const wd = document.createElement('div'); wd.className = 'zk-word';
+    wd.textContent = known ? SIN_WORDS[k] : 'まだ、愛していない。';
+    info.appendChild(nm); info.appendChild(wd);
+    row.appendChild(c); row.appendChild(info); list.appendChild(row);
+    const g = c.getContext('2d');
+    ctx = g;
+    try{
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      if (known){ drawBread({kind: k, seed: 7, t: 0, love: 0}, 32, 26, 22); }
+      else {
+        g.fillStyle = '#2a2036'; g.beginPath(); g.arc(32, 28, 20, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#6c5c7c'; g.font = '800 20px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('？', 32, 29);
+      }
+    } finally { ctx = mainCtx; }
+  }
+  $('zukanOv').hidden = false; $('zukanOv').scrollTop = 0;
+}
+function closeZukan(){ $('zukanOv').hidden = true; }
+
+/* 2回押し */
+const twice = new Map();
+function setupTwice(btn, label2, fn){
+  const label1 = btn.textContent;
+  twice.set(btn, {label1, timer: null});
+  btn.addEventListener('click', () => {
+    const s = twice.get(btn);
+    if (s.armed){ clearTimeout(s.timer); s.armed = false; btn.textContent = label1; fn(); return; }
+    s.armed = true; btn.textContent = label2;
+    s.timer = setTimeout(() => { s.armed = false; btn.textContent = label1; }, 3000);
+  });
+}
+function resetTwice(){ for (const [btn, s] of twice){ clearTimeout(s.timer); s.armed = false; btn.textContent = s.label1; } }
+
+$('startBtn').addEventListener('click', startGame);
+$('titleZukan').addEventListener('click', openZukan);
+$('resultZukan').addEventListener('click', openZukan);
+$('zkClose').addEventListener('click', closeZukan);
+$('againBtn').addEventListener('click', startGame);
+$('toTitleBtn').addEventListener('click', goTitle);
+$('pauseBtn').addEventListener('click', pause);
+$('resumeBtn').addEventListener('click', resume);
+setupTwice($('quitBtn'), 'もう一度押すと終える', () => { paused = false; $('pauseOv').hidden = true; endGame(); });
+setupTwice($('pTitleBtn'), 'もう一度押すとタイトルへ', goTitle);
+setupTwice($('pHomeBtn'), 'もう一度押すとトップへ', () => { location.href = '/'; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'p'){ if (mode === 'play'){ paused ? resume() : pause(); } }
+});
+
+show('title'); refreshTitle(); zukanLabel(); applySound(); updateHud(); resize();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
