@@ -104,6 +104,19 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Zen
 .pm:active{background:#dcc193;transform:translateY(1px)}
 .evt{margin-top:10px;padding:9px 11px;border-radius:12px;background:#fff1c9;border:2px dashed #d9a441;font-size:13px;line-height:1.55}
 .evt b{display:block;font-size:15px;color:#7a3c18}
+/* 決算の報告は1行の要約にたたみ、タップで開く(スライダーを最初から見せるため) */
+.repd summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;justify-content:space-between;background:#f3e6cd;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.5;-webkit-user-select:none;user-select:none}
+.repd summary::-webkit-details-marker,.evt summary::-webkit-details-marker{display:none}
+.repd .sm{display:flex;flex-wrap:wrap;gap:0 10px}
+.repd .sm span{white-space:nowrap}
+.repd .sm b{font-size:15px}
+.repd .more,.evt .more{color:#8a5a2b;font-weight:700;white-space:nowrap;font-size:12px}
+.repd .more::after,.evt .more::after{content:" ▾"}
+.repd[open] .more::after,.evt[open] .more::after{content:" ▴"}
+.repd[open] summary{margin-bottom:8px}
+.repd[open] .sm{display:none}                /* 開いているときは数字が下の表と重なるので、見出しだけ */
+.evt summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.evt[open] summary{margin-bottom:2px}
 .warn{margin-top:8px;font-size:13px;line-height:1.55;padding:8px 10px;border-radius:10px;background:#efe2c8}
 .warn.bad{background:#fbd9cf;color:#8f1f10;font-weight:700}
 .bar{height:10px;border-radius:6px;background:#e1d0b0;overflow:hidden;margin-top:4px}
@@ -126,7 +139,39 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Zen
 #pauseScr{z-index:50;background:rgba(15,9,4,.72)}
 #pauseScr h2{margin-bottom:4px}
 .toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:8px 14px;border-radius:20px;font-size:14px;z-index:40;pointer-events:none;white-space:nowrap}
+/* 高さが足りない画面では、スライダーを1段にまとめる(名前と値を左、−・つまみ・＋を右) */
+@media (max-height:700px){
+  #policyScr .card{padding:10px 12px 10px}
+  #policyScr .card h2{font-size:17px;margin-bottom:5px}
+  #policyScr .repd summary{padding:5px 10px}
+  #policyScr .repd[open] summary{margin-bottom:6px}
+  #policyScr .dock{margin:8px -12px -10px;padding:8px 12px 10px}
+  #policyScr .dock .btn{padding-top:10px;padding-bottom:10px;font-size:17px}
+  #policyScr .pol{gap:6px}
+  #policyScr .sl{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:8px;align-items:center;padding:4px 8px}
+  #policyScr .sl .h{flex-direction:column;align-items:flex-start;gap:0;line-height:1.15}
+  #policyScr .sl .n{font-size:13px}
+  #policyScr .sl .v{font-size:18px}
+  #policyScr .srow{margin-top:0;grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}
+  #policyScr .pm{height:38px;font-size:21px}
+  #policyScr .sl input{height:30px}
+  #policyScr .sl .u{white-space:normal;overflow-wrap:anywhere;grid-column:1/-1;font-size:11px;margin-top:1px;min-height:0;line-height:1.35}
+  #policyScr .sl .ux{display:none}
+  #policyScr .evt{margin-top:8px;padding:6px 10px;font-size:12px}
+  #policyScr .evt b{font-size:14px}
+  #policyScr .mono{font-size:13px;margin-top:8px}
+}
+@media (max-height:700px) and (max-width:380px){
+  #policyScr .repd .more,#policyScr .evt .more{font-size:0}
+  #policyScr .repd .more::after,#policyScr .evt .more::after{font-size:13px}
+  #policyScr .repd .sm{gap:0 8px}
+  #policyScr .repd .sm b{font-size:14px}
+  #policyScr .evw{display:none}
+}
 @media (max-height:520px) and (orientation:landscape){
+  /* 横向きの方針画面は左右2列(左に決算・出来事・営業ボタン、右にスライダー) */
+  #policyScr .card{max-width:820px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:14px;align-items:start;grid-template-areas:"h p" "r p" "e p" "m p" "w p" "d p";grid-template-rows:auto auto auto auto auto 1fr}
+  #pHead{grid-area:h} #pRepD{grid-area:r} #pEvent{grid-area:e} #policyScr .pol{grid-area:p;margin-top:0} #pMono{grid-area:m} #pWarn{grid-area:w} #policyScr .dock{grid-area:d;align-self:end;margin:8px 0 -10px;padding:8px 0 10px;border-radius:0;box-shadow:none}
   #titleScr{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center}
   #titleScr .poster{max-width:360px;margin:auto 0}
   #titleScr .card{max-width:380px;margin:auto 0}
@@ -184,9 +229,8 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Zen
   <div class="ovl dim" id="policyScr" hidden>
     <div class="card">
       <h2 id="pHead">開店準備</h2>
-      <div class="rep" id="pReport"></div>
+      <details class="repd" id="pRepD"><summary id="pSum"></summary><div class="rep" id="pReport"></div></details>
       <div id="pEvent"></div>
-      <div class="mono" id="pMono"></div>
       <div class="pol">
         <div class="sl"><div class="h"><span class="n">⚔️ 冒険者の剣</span><span class="v"><span id="vSword">50</span><small> 回</small></span></div>
           <div class="srow"><button class="pm" data-k="Sword" data-d="-1" aria-label="剣の耐久値を1下げる">−</button><input type="range" id="rSword" min="1" max="99" step="1"><button class="pm" data-k="Sword" data-d="1" aria-label="剣の耐久値を1上げる">＋</button></div><div class="u" id="uSword"></div></div>
@@ -195,6 +239,7 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Zen
         <div class="sl"><div class="h"><span class="n">👑 勇者の剣</span><span class="v"><span id="vHero">80</span><small> 回</small></span></div>
           <div class="srow"><button class="pm" data-k="Hero" data-d="-1" aria-label="勇者の剣の耐久値を1下げる">−</button><input type="range" id="rHero" min="1" max="99" step="1"><button class="pm" data-k="Hero" data-d="1" aria-label="勇者の剣の耐久値を1上げる">＋</button></div><div class="u" id="uHero"></div></div>
       </div>
+      <div class="mono" id="pMono"></div>
       <div id="pWarn"></div>
       <div class="dock"><button class="btn main" id="openBtn" style="width:100%">この方針で営業する</button></div>
     </div>
@@ -657,7 +702,7 @@ function heroText(R) {
 function openPolicy() {
   const nextY = st.year + 1;
   $('pHead').textContent = st.year === 0 ? '開店準備' : `${st.year}年目の決算`;
-  let html = '';
+  let html = '', sum = '';
   if (lastR) {
     const R = lastR;
     const sale = R.sales.sword + R.sales.spear + R.sales.hero;
@@ -671,24 +716,32 @@ function openPolicy() {
     </div><div class="sub2">売上−原価 ${fmt(R.revenue - R.cost)}G − 家賃 ${fmt(R.rent)}G（勇者の剣${R.sales.hero}本を含む）</div>`;
     html += `<div class="voices">${voicesOf(R).map(s => `<div>${s}</div>`).join('')}</div>`;
     html += `<div class="hero">👑 ${heroText(R)}</div>`;
+    const dead = R.deadAdv + R.deadSol;
+    sum = `<span class="sm"><span>利益 <b class="${R.profit < 0 ? 'neg' : 'pos'}">${R.profit < 0 ? '' : '+'}${fmt(R.profit)}G</b></span><span>所持金 <b>${fmt(R.gold)}G</b></span><span>🪦 <b class="${dead ? 'neg' : ''}">+${dead}</b></span></span><span class="more">決算と町の声</span>`;
   } else {
     html += `<div class="voices"><div>家賃は1年で${fmt(CFG.rent)}G。所持金は${fmt(st.gold)}G。</div><div>冒険者${st.adv.length}人と、兵士${st.sol.length}人が住む町。旅に出ている勇者からは、毎年1本、剣の注文書が届く。</div></div>`;
+    sum = `<span class="sm"><span>所持金 <b>${fmt(st.gold)}G</b></span><span>家賃 <b>${fmt(CFG.rent)}G</b>/年</span></span><span class="more">町のこと</span>`;
   }
   $('pReport').innerHTML = html;
+  $('pSum').innerHTML = sum;
+  repSet = true; $('pRepD').open = store.get('report', true); repSet = false;   // 最初は開いておく。閉じたら次の年からも閉じたまま
+  evOpen = true;
   for (const k of ['sword', 'spear', 'hero']) { const r = $('r' + cap(k)); r.min = CFG[k].min; r.max = CFG[k].max; r.value = pol[k]; }
   refreshPolicy();
   $('openBtn').textContent = `この方針で${nextY}年目を営業する`;
   show('policy');
   $('policyScr').scrollTop = 0;
 }
+let evOpen = true, repSet = false;
+$('pRepD').addEventListener('toggle', () => { if (!repSet) store.set('report', $('pRepD').open); });
 function cap(s) { return s[0].toUpperCase() + s.slice(1); }
 function refreshPolicy() {
   for (const k of ['sword', 'spear', 'hero']) { pol[k] = +$('r' + cap(k)).value; $('v' + cap(k)).textContent = pol[k]; }
   const nextY = st.year + 1;
-  $('uSword').innerHTML = unitText('sword', pol.sword) + '　冒険1回で何度も戦う';
-  $('uSpear').innerHTML = unitText('spear', pol.spear) + '　兵士が減ると町が危ない';
+  $('uSword').innerHTML = unitText('sword', pol.sword) + '<span class="ux">　冒険1回で何度も戦う</span>';
+  $('uSpear').innerHTML = unitText('spear', pol.spear) + '<span class="ux">　兵士が減ると町が危ない</span>';
   const arrive = nextY >= CFG.heroArriveYear;
-  $('uHero').innerHTML = unitText('hero', pol.hero) + (arrive ? `　<b class="neg">魔王は${CFG.bossHP}回斬れば倒せるらしい</b>` : `　魔王に挑むのは${CFG.heroArriveYear}年目から`);
+  $('uHero').innerHTML = unitText('hero', pol.hero) + (arrive ? `　<b class="neg">魔王は${CFG.bossHP}回斬れば倒せるらしい</b>` : `<span class="ux">　魔王に挑むのは${CFG.heroArriveYear}年目から</span>`);
   // ひとりごと
   const ps = unitProfit('sword', pol.sword), pp = unitProfit('spear', pol.spear);
   let mono;
@@ -708,7 +761,9 @@ function refreshPolicy() {
   }
   $('pWarn').innerHTML = warn;
   const E = EVENTS[st.events[nextY] || 'none'];
-  $('pEvent').innerHTML = `<div class="evt"><b>📅 ${nextY}年目の出来事：${E.icon} ${E.name}</b>${E.desc}</div>`;
+  const ed = $('pEvent').querySelector('details');
+  if (ed && ed.dataset.y == nextY) evOpen = ed.open;
+  $('pEvent').innerHTML = `<details class="evt" data-y="${nextY}"${evOpen ? ' open' : ''}><summary><b>📅 ${nextY}年目<span class="evw">の出来事</span>：${E.icon} ${E.name}</b><span class="more">${evOpen ? '' : 'くわしく'}</span></summary>${E.desc}</details>`;
   nobori = pol.sword < CFG.sword.def || pol.spear < CFG.spear.def;
 }
 // ＋−ボタン(押し続けると連続して動く)
