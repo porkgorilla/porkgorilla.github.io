@@ -168,10 +168,13 @@ body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:'Zen
   #policyScr .repd .sm b{font-size:14px}
   #policyScr .evw{display:none}
 }
-@media (max-height:520px) and (orientation:landscape){
-  /* 横向きの方針画面は左右2列(左に決算・出来事・営業ボタン、右にスライダー) */
+/* 横向きの低い画面と、幅の広い横長の画面(PC)では、方針画面を左右2列(左に出来事・決算・営業ボタン、右にスライダー) */
+@media (max-height:520px) and (orientation:landscape),(min-width:900px) and (orientation:landscape){
   #policyScr .card{max-width:820px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);column-gap:14px;align-items:start;grid-template-areas:"h p" "e p" "r p" "m p" "w p" "d p";grid-template-rows:auto auto auto auto auto 1fr}
-  #pHead{grid-area:h} #pRepD{grid-area:r;margin-top:8px} #pEvent{grid-area:e} #policyScr .pol{grid-area:p;margin-top:0} #pMono{grid-area:m} #pWarn{grid-area:w} #policyScr .dock{grid-area:d;align-self:end;margin:8px 0 -10px;padding:8px 0 10px;border-radius:0;box-shadow:none}
+  #pHead{grid-area:h} #pRepD{grid-area:r;margin-top:8px} #pEvent{grid-area:e} #policyScr .pol{grid-area:p;margin-top:0} #pMono{grid-area:m} #pWarn{grid-area:w} #policyScr .dock{grid-area:d;align-self:end;margin:8px 0 -14px;padding:8px 0 14px;border-radius:0;box-shadow:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+  #policyScr .dock{margin:8px 0 -10px;padding:8px 0 10px}
   #titleScr{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center}
   #titleScr .poster{max-width:360px;margin:auto 0}
   #titleScr .card{max-width:380px;margin:auto 0}
