@@ -232,6 +232,9 @@ body.fever #hudCombo{animation:blink 1.4s ease-in-out infinite alternate}
 #rList .q{color:#d8cfee;line-height:1.35;overflow-wrap:anywhere}
 #rList .q span{display:block;color:var(--sub);font-size:11px}
 #rList .e{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;white-space:nowrap}
+/* 縦長・PC: ボタンを10問の一覧より上に出す(一覧が長くても、スクロールせずに押せるように) */
+#resultOv .rright{display:flex;flex-direction:column}
+#resultOv .rbtns{order:-1;margin:0 0 12px}
 .ptitle{font-size:30px;margin:4px 0 14px}
 .stack{display:flex;flex-direction:column;gap:10px}
 .stack .btn{width:100%}
@@ -244,6 +247,7 @@ body.paused #fx,body.paused #stamp,body.paused #banner,body.paused .float,body.p
 @media (orientation:landscape) and (max-height:560px){
   #resultOv .rcard{max-width:760px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:16px;align-items:center;padding:14px 16px}
   #resultOv .rright{display:flex;flex-direction:column;min-height:0}
+  #resultOv .rbtns{order:0}   /* 横向き: 一覧の下に戻す(一覧は中だけスクロール) */
   #rList{max-height:calc(100vh - 230px);min-height:60px;overflow-y:auto}
   #rScore{font-size:48px} #rTitle{font-size:22px}
   #resultOv{padding-top:8px;padding-bottom:8px}
@@ -300,6 +304,7 @@ body.paused #fx,body.paused #stamp,body.paused #banner,body.paused .float,body.p
 }
 @media (orientation:portrait) and (max-height:560px){
   .k{min-height:33px} #pad{gap:3px} #disp{min-height:40px}
+  #rScore{font-size:46px;margin-top:0} #rTitle{font-size:22px;margin:4px 0 0} #rStats{margin:4px 0 6px} #rStats b{font-size:18px} #resultOv .rbtns{margin-bottom:8px}
 }
 </style>
 </head>
