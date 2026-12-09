@@ -129,6 +129,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [近いの数値](https://porkgorilla.com/works/chikainosuchi.html) | GAME | 答えに近い数字を言うほど、ドーパミンがドパドパ出る数値当てクイズ |
 | [武器耐久値、下げます！](https://porkgorilla.com/works/taikyusage.html) | GAME | 武器の耐久値を決めて売る武器屋のゲーム。丈夫に作ると一度しか売れず、もろく作るとお客が帰ってこない |
 | [パスタ警察24時](https://porkgorilla.com/works/pastapolice.html) | GAME | パスタを作る工程でわざとNG行為をすると、イタリアからパスタ警察がやってくる調理シミュレーター |
+| [スペースゴリラ](https://porkgorilla.com/works/spacegorilla.html) | GAME | 電車の座席を詰めない・荷物を置く・足を組む人たちにゴリラを投げてぶつけ、座れないおばあさんのためにスペースを開けさせるゲーム |
 
 ## 構成
 
@@ -261,7 +262,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── dynarikyu.html
     ├── chikainosuchi.html
     ├── taikyusage.html
-    └── pastapolice.html
+    ├── pastapolice.html
+    └── spacegorilla.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
