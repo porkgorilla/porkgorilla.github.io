@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>お父さん娘さんをください | porkgorilla://</title>
+<meta name="claude:search" content="結婚の挨拶に来た相手として、腕を組んで目を閉じた頑固なお父さんの口へ、チョコレートを引っぱって投げて食べさせる2Dゲーム。口が開く一瞬を狙い、顔に当てれば怒られて終わり。箱のどれかはウィスキーボンボンで、食べさせると酔って暴れ出すロシアンルーレット。和室とちゃぶ台の手描き風の絵。">
+<meta name="description" content="腕を組んで目を閉じたお父さんの口に、チョコレートを引っぱって投げて食べさせる。どれかはウィスキーボンボンのロシアンルーレット。結婚の挨拶ゲーム。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="お父さん娘さんをください">
+<meta property="og:description" content="腕を組んで目を閉じたお父さんの口に、チョコレートを引っぱって投げて食べさせる。どれかはウィスキーボンボンのロシアンルーレット。結婚の挨拶ゲーム。">
+<meta property="og:url" content="https://porkgorilla.com/works/musumesan.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-musumesan.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="お父さん娘さんをください">
+<meta name="twitter:description" content="腕を組んで目を閉じたお父さんの口に、チョコレートを引っぱって投げて食べさせる。どれかはウィスキーボンボンのロシアンルーレット。結婚の挨拶ゲーム。">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-musumesan.jpg?v=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 緊張の和室コメディ。IDEA: 結婚の挨拶の席(ちゃぶ台・贈答のチョコの箱)。
+   PICTURE: 正面の頑固おやじ。COLOUR/TYPE: 漆喰と畳、藍の着物、金の箱。明朝の題字+丸ゴシック。LAYOUT: 上にバー、場面、下に決め台詞のボタン */
+[hidden]{display:none!important}
+html{height:100%;box-sizing:border-box;touch-action:manipulation;-webkit-text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;height:100%;position:relative;overflow:hidden;background:#2a1d14;color:#2b2118;
+  font-family:'Zen Maru Gothic',system-ui,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center}
+button{font-family:inherit;touch-action:manipulation}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#bar{flex:none;width:100%;max-width:560px;height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 6px 0;
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px;background:#2a1d14;color:#f3e6c8;z-index:20;position:relative}
+#home.off{position:absolute;left:6px}   /* 遊んでいる間は並びから外して、帯の幅を空ける */
+#home{color:#f3e6c8;text-decoration:none;font-size:14px;padding:0 8px;min-height:44px;display:flex;align-items:center;white-space:nowrap;opacity:.9}
+#hud{min-width:0;overflow:hidden;white-space:nowrap;font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.08);text-align:center;width:100%}
+#home{grid-column:1}#hud{grid-column:2}#pauseBtn{grid-column:3}#sndBtn{grid-column:4}
+.ib{width:44px;height:44px;min-width:44px;min-height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#f3e6c8;display:grid;place-items:center;cursor:pointer;padding:0}
+.ib:active{background:rgba(255,255,255,.2)}
+.pz{display:block;width:14px;height:16px;border-left:5px solid currentColor;border-right:5px solid currentColor}
+.ib svg{width:22px;height:22px}
+
+#stage{position:relative;flex:1 1 auto;width:100%;max-width:560px;isolation:isolate;overflow:hidden;background:#e3d5b3}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#decl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(92%,360px);height:54px;
+  border:0;border-radius:14px;background:#b3283c;color:#fff;font-size:18px;font-weight:700;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 4px 0 #6e1424,0 8px 18px rgba(0,0,0,.35);z-index:3;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap}
+#decl small{font-size:13px;font-weight:500;background:rgba(255,255,255,.18);padding:2px 8px;border-radius:99px}
+#decl:disabled{background:#7d6a5d;box-shadow:0 4px 0 #4b3e35;opacity:.8;cursor:default}
+#decl:not(:disabled):active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #6e1424}
+#toast{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:4;pointer-events:none;background:rgba(36,24,14,.85);color:#fff3d6;
+  font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;white-space:nowrap;max-width:94%;overflow:hidden;transition:opacity .25s}
+#toast.off{opacity:0}
+
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:14px 14px calc(14px + env(safe-area-inset-bottom));background:rgba(34,22,12,.5);z-index:10}
+#pauseOv{z-index:60;background:rgba(20,13,8,.72)}
+.card{flex:none;margin:auto 0;width:100%;max-width:370px;background:#f8f1e1;border-radius:18px;padding:20px 20px 18px;color:#2b2118;
+  box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(120,80,40,.18)}
+.ttl{font-family:'Shippori Mincho B1',serif;font-weight:800;text-align:center;line-height:1.1;margin:2px 0 6px}
+.ttl .a{display:block;font-size:20px;color:#7a5634;letter-spacing:.1em}
+.ttl .b{display:block;font-size:38px;color:#2b2118;letter-spacing:.02em;white-space:nowrap}
+.sub{text-align:center;font-size:13px;color:#7a5634;margin:0 0 12px}
+.how{margin:0 0 14px;padding:9px 12px;background:#efe3c9;border-radius:12px;font-size:13.5px;line-height:1.55}
+.how li{margin:2px 0 2px 1.1em}
+.how ul{margin:0;padding:0}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{min-height:48px;border-radius:12px;border:0;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:6px 10px;text-align:center}
+.btn.main{background:#b3283c;color:#fff;box-shadow:0 3px 0 #6e1424}
+.btn.ghost{background:transparent;color:#8a3a2a;border:2px solid rgba(138,58,42,.45)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.x{background:#1d1d1f;color:#fff;font-size:14px}
+.btn.wide{grid-column:1 / -1}
+#titleOv,#resultOv{background:linear-gradient(rgba(34,22,12,0) 0%,rgba(34,22,12,.25) 35%,rgba(34,22,12,.6))}
+#titleOv .card,#resultOv .card{margin:auto 0 0}
+.credit{text-align:center;font-size:11px;color:#9b8a72;margin-top:12px;letter-spacing:.05em}
+.best{text-align:center;font-size:13px;color:#7a5634;margin:10px 0 0}
+.rt{font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:34px;text-align:center;margin:4px 0 4px;color:#2b2118}
+.rs{text-align:center;font-size:14px;color:#5b4632;margin:0 0 12px;line-height:1.55}
+.rnew{text-align:center;font-size:14px;font-weight:700;color:#b3283c;margin:-6px 0 12px}
+#zukanOv{z-index:30}
+.zgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.zc{background:#efe3c9;border-radius:12px;padding:10px 8px;text-align:center;min-height:132px}
+.zc .zs{width:52px;height:52px;margin:0 auto 6px;border:3px solid #c22a3a;border-radius:50%;color:#c22a3a;display:grid;place-items:center;
+  font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:17px;transform:rotate(-10deg)}
+.zc.iw .zs{background:#c22a3a;color:#fff}
+.zc b{display:block;font-size:14px}
+.zc small{display:block;font-size:12px;color:#6b5641;line-height:1.45;margin-top:3px}
+.zc.lock{background:#e4dccb;color:#9b8a72}
+.zc.lock .zs{border-color:#b9ab93;color:#b9ab93;transform:none}
+.stamp.iwai{background:#c22a3a;color:#fff}
+.stamp{width:84px;height:84px;margin:0 auto 10px;border:4px solid #c22a3a;border-radius:50%;color:#c22a3a;display:grid;place-items:center;
+  font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:24px;transform:rotate(-12deg);animation:stamp .45s cubic-bezier(.2,1.6,.4,1) both .15s}
+@keyframes stamp{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0 0 14px;padding:10px 12px;background:#efe3c9;border-radius:12px}
+.stats b{text-align:right;overflow-wrap:anywhere}
+.ptitle{font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:26px;text-align:center;margin:0 0 14px}
+.pbtns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.line{font-family:'Shippori Mincho B1',serif;font-weight:800;font-size:20px;text-align:center;margin:4px 0 12px}
+@media (max-height:520px) and (orientation:landscape){
+  .card.two{max-width:640px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+  .ttl .b{font-size:32px}
+  .how{font-size:13px;margin-bottom:0}
+  #bar,#stage{max-width:900px}
+  #decl{left:auto;right:calc(10px + env(safe-area-inset-right));transform:none;width:180px;height:auto;min-height:64px;flex-direction:column;gap:4px;font-size:15px;white-space:nowrap;line-height:1.25;padding:8px}
+  #decl:not(:disabled):active{transform:translateY(3px)}
+  .pbtns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #pauseOv .card{max-width:560px}
+  #resumeBtn{grid-column:1 / -1}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar">
+    <a id="home" href="/">&lt; porkgorilla</a>
+    <div id="hud">お父さん娘さんをください</div>
+    <button class="ib" id="pauseBtn" aria-label="一時停止" hidden><span class="pz"></span></button>
+    <button class="ib" id="sndBtn" aria-label="音"></button>
+  </div>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <button id="decl" hidden>娘さんをください！<small id="rate">成功率 5%</small></button>
+    <div id="toast" class="off"></div>
+
+    <div class="ov" id="titleOv">
+      <div class="card two">
+        <div>
+          <h1 class="ttl"><span class="a">お父さん</span><span class="b">娘さんをください</span></h1>
+          <p class="sub">― 結婚の挨拶とロシアンルーレット ―</p>
+          <div class="how"><ul>
+            <li><b>お父さんの気持ちを上げて、娘さんをもらう</b>（挨拶・両家顔合わせ・結納の3段）</li>
+            <li>チョコを<b>下へ引っぱって離す</b>と投げる（口の近くを狙えば吸い込まれる）</li>
+            <li><b>口が開いた一瞬</b>に食べさせる</li>
+            <li>閉じた顔に当てたら、怒られて終わり</li>
+            <li>どれかは<b>ウィスキーボンボン</b>。お父さんは…</li>
+            <li>「娘さんをください！」は<b>一発勝負</b>。成功率は気持ちの%（100%なら必ず通る）</li>
+          </ul></div>
+        </div>
+        <div>
+          <div class="btns">
+            <button class="btn main wide" id="startBtn">挨拶にうかがう</button>
+            <button class="btn ghost wide" id="endlessStart" disabled>無限モード（結婚すると開く）</button>
+            <button class="btn ghost" id="zukanBtn">エンド図鑑 0/6</button>
+            <a class="btn x" id="xTitle" target="_blank" rel="noopener">Xでシェア</a>
+          </div>
+          <p class="best" id="bestT"></p>
+          <div class="credit">porkgorilla — 2026</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov" id="clearOv" hidden>
+      <div class="card two">
+        <div>
+          <p class="sub" id="cStage"></p>
+          <div class="line" id="cLine">「…娘を、よろしく頼む」</div>
+          <div class="stats" id="cStats"></div>
+        </div>
+        <div class="btns"><button class="btn main wide" id="nextBtn">次へ</button></div>
+      </div>
+    </div>
+
+    <div class="ov" id="resultOv" hidden>
+      <div class="card two">
+        <div>
+          <div class="stamp" id="rStamp">酒乱</div>
+          <div class="rt" id="rTitle"></div>
+          <p class="rs" id="rSub"></p>
+          <p class="rnew" id="rNew" hidden></p>
+        </div>
+        <div>
+          <div class="stats" id="rStats"></div>
+          <div class="btns">
+            <button class="btn main" id="againBtn">もう一度</button>
+            <button class="btn ghost" id="toTitleBtn">タイトルへ</button>
+            <button class="btn main wide" id="endlessBtn" hidden>無限モードへ（孫と正月）</button>
+            <a class="btn x wide" id="xResult" target="_blank" rel="noopener">結果をXでシェア</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov" id="zukanOv" hidden>
+      <div class="card">
+        <div class="ptitle">エンド図鑑 <span id="zCount"></span></div>
+        <div class="zgrid" id="zGrid"></div>
+        <div class="pbtns" style="margin-top:14px"><button class="btn main" id="zClose">閉じる</button></div>
+      </div>
+    </div>
+
+    <div class="ov" id="pauseOv" hidden>
+      <div class="card">
+        <div class="ptitle">一時停止</div>
+        <div class="pbtns">
+          <button class="btn main" id="resumeBtn">続ける</button>
+          <button class="btn ghost" id="pTitleBtn">タイトルへ（記録は残らない）</button>
+          <button class="btn ghost" id="pHomeBtn">サイトのトップへ</button>
+          <button class="btn ghost" id="pSndBtn">音：ON</button>
+          <a class="btn x" id="xPause" target="_blank" rel="noopener">Xでシェア</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+'use strict';
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d'), stage = $('stage');
+const KEY = 'musumesan-';
+const SHARE_URL = 'https://porkgorilla.com/works/musumesan.html?ogv=1';
+const TAG = '#お父さん娘さんをください';
+function load(k, d){ try { const v = localStorage.getItem(KEY + k); return v == null ? d : v; } catch (e) { return d; } }
+function save(k, v){ try { localStorage.setItem(KEY + k, v); } catch (e) {} }
+let soundOn = load('sound', '1') === '1';
+const ENDS = [
+  { k: 'happy',  name: '結婚エンド',   st: '祝',   iw: 1, d: '結納で許しをもらう。' },
+  { k: 'ikioi',  name: '勢い婚エンド', st: '酔',   iw: 1, d: '酔った勢いで、結納の許しをもらう。', hint: 'お酒も、ほどほどなら…？' },
+  { k: 'drunk',  name: '酒乱エンド',   st: '酒乱', d: 'ウィスキーボンボンで、お父さんが暴れる。' },
+  { k: 'reject', name: '玉砕エンド',   st: '却下', d: '「娘さんをください！」に失敗する。' },
+  { k: 'angry',  name: '門前払い',     st: '退場', d: '閉じた顔にチョコを当てる。' },
+  { k: 'bye',    name: '出直しエンド', st: '保留', d: '黙って座ったまま帰される。' },
+];
+let seen = []; try { seen = JSON.parse(load('ends', '[]')) || []; } catch (e) { seen = []; }
+let best = +load('best', '0') || 0, bestE = +load('best-endless', '0') || 0, cleared = load('cleared', '0') === '1';
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const KD = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function kan(n){ if (n < 10) return KD[n]; const t = Math.floor(n / 10), o = n % 10; return (t > 1 ? KD[t] : '') + '十' + KD[o]; }
+
+/* ---------- 段 ---------- */
+const STAGES = [
+  { name: 'はじめての挨拶', assist: 1.15, w: 1, open: 1.15, idle: [1.8, 3.4], gain: [30, 38], sway: 2 },
+  { name: '両家顔合わせ',   assist: 1,    w: 1, open: 0.95, idle: [1.6, 3.1], gain: [28, 36], sway: 4 },
+  { name: '結納',           assist: .95,  w: 2, open: 0.85, idle: [1.5, 3.0], gain: [32, 40], sway: 6 },
+];
+function stageInfo(i){
+  if (!G || !G.endless) return Object.assign({ n: '其の' + kan(i + 1) }, STAGES[Math.min(i, STAGES.length - 1)]);
+  const w = i < 1 ? 1 : i < 4 ? 2 : 3;
+  return { n: '無限 其の' + kan(Math.min(i + 1, 99)), name: '孫と迎える' + kan(Math.min(i + 1, 99)) + '度目の正月', w,
+    open: Math.max(.6, 1 - i * .06), idle: [1.3, 2.8], gain: w === 3 ? [42, 52] : [32, 40],
+    sway: Math.min(10, 3 + i * 1.2), assist: Math.max(.8, 1.05 - i * .04) };
+}
+
+/* ---------- 状態 ---------- */
+var G = null;
+G = { mode: 'title', paused: false, stage: 0, endless: false, info: null, approval: 5, choc: [], proj: null, drag: null,
+  score: 0, sweet: 0, idleT: 0, shake: 0, parts: [], floats: [], t: 0, endKind: '', flipT: -1, autoDecl: false };
+G.info = stageInfo(0);
+const F = { st: 'idle', t: 0, dur: 2, line: '', lineT: 0, x: 200, mouth: 0, eyes: 0, smile: 0, brow: 0, red: 0, yawn: false, drunkT: 0, cause: '' };
+const BASE = { idle: 1, tell: 1, open: 1 };
+function resetBox(w){
+  const ws = [0, 1, 2, 3, 4].sort(() => Math.random() - .5).slice(0, w);
+  G.choc = [0, 1, 2, 3, 4].map(i => ({ whisky: ws.includes(i), st: 'box' }));
+}
+resetBox(1);
+const restPos = i => ({ x: 120 + 40 * i, y: 604 });
+const left = () => G.choc.filter(c => c.st === 'box');
+const leftWhisky = () => G.choc.filter(c => c.whisky && (c.st === 'box' || c.st === 'fly' || (c.st === 'eaten' && F.st === 'chew'))).length;
+
+function setF(st, dur, line){
+  F.st = st; F.t = 0; F.dur = dur; if (line !== undefined){ F.line = line; F.lineT = 0; }
+}
+function idleNext(){ setF('idle', rnd(...G.info.idle), ''); }
+
+/* ---------- 音 ---------- */
+let AC = null, master = null, bgmBus = null, sfxBus = null, noiseBuf = null;
+let unmuteEl = null;
+function silentWav(){
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+try {
+  unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true; unmuteEl.preload = 'auto';
+  unmuteEl.setAttribute('playsinline',''); unmuteEl.setAttribute('x-webkit-airplay','deny');
+} catch (e) { unmuteEl = null; }
+function unlockIOS(){
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  try { if (unmuteEl){ const p = unmuteEl.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {}
+}
+function stopUnlock(){ try { if (unmuteEl) unmuteEl.pause(); } catch (e) {} }
+function initAudio(){
+  try {
+    if (AC){ const old = AC, og = master; try { og.gain.setTargetAtTime(0, old.currentTime, .02); } catch (e) {} setTimeout(() => { try { old.close(); } catch (e) {} }, 80); }
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);
+    if (AC.state === 'suspended') AC.resume().catch(() => {});
+    const comp = AC.createDynamicsCompressor();
+    comp.threshold.value = -10; comp.knee.value = 6; comp.ratio.value = 12; comp.attack.value = .003; comp.release.value = .15;
+    master = AC.createGain(); master.gain.value = soundOn ? .36 : 0;
+    master.connect(comp); comp.connect(AC.destination);
+    bgmBus = AC.createGain(); bgmBus.gain.value = .2; bgmBus.connect(master);
+    sfxBus = AC.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    BGM.next = 0;
+  } catch (e) { AC = null; }
+}
+const lastSnd = {};
+function canSnd(kind, gap){
+  if (!soundOn || !AC || !sfxBus || G.mode === 'title' || G.paused) return false;
+  const now = performance.now();
+  if (kind && lastSnd[kind] && now - lastSnd[kind] < (gap || 40)) return false;
+  if (kind) lastSnd[kind] = now;
+  return true;
+}
+function tone(f, d, o = {}){
+  if (!canSnd(o.kind, o.gap)) return;
+  const t = AC.currentTime + (o.at || 0), g = AC.createGain(), os = AC.createOscillator();
+  os.type = o.type || 'triangle'; os.frequency.setValueAtTime(f, t);
+  if (o.slide) os.frequency.exponentialRampToValueAtTime(o.slide, t + d);
+  if (o.vib){ const l = AC.createOscillator(), lg = AC.createGain(); l.frequency.value = o.vib; lg.gain.value = f * .04; l.connect(lg); lg.connect(os.frequency); l.start(t); l.stop(t + d + .05); }
+  const v = o.v || .3;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + (o.atk || .006));
+  g.gain.exponentialRampToValueAtTime(.0008, t + d);
+  os.connect(g); g.connect(o.bus || sfxBus); os.start(t); os.stop(t + d + .05);
+}
+function noise(d, o = {}){
+  if (!canSnd(o.kind, o.gap)) return;
+  const t = AC.currentTime + (o.at || 0), s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+  s.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.value = o.lp || 1200;
+  const v = o.v || .25; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0008, t + d);
+  s.connect(f); f.connect(g); g.connect(sfxBus); s.start(t, Math.random() * .5); s.stop(t + d + .05);
+}
+const SFX = {
+  throw(){ tone(700, .16, { slide: 300, v: .18, kind: 'th' }); noise(.12, { lp: 900, v: .08 }); },
+  grunt(){ tone(170, .26, { slide: 140, v: .16, kind: 'gr', gap: 200 }); tone(340, .22, { slide: 290, v: .06 }); },
+  eat(){ tone(520, .09, { slide: 260, v: .26, kind: 'eat' }); noise(.07, { lp: 1400, v: .14 }); },
+  chew(){ noise(.05, { lp: 700, v: .1, kind: 'chew', gap: 120 }); },
+  sweet(){ [523.3, 659.3, 784].forEach((f, i) => tone(f, .5, { v: .16, at: i * .09 })); },
+  hmm(){ tone(260, .6, { slide: 200, v: .2, vib: 7 }); },
+  hic(){ tone(620, .12, { slide: 900, v: .2 }); },
+  laugh(){ for (let i = 0; i < 6; i++){ tone(300 + i * 14, .1, { slide: 230, v: .24, at: i * .13, type: 'square' }); noise(.06, { lp: 1000, v: .06, at: i * .13 }); } },
+  taiko(at){ tone(150, .32, { slide: 90, v: .5, at }); tone(230, .18, { slide: 160, v: .25, at }); noise(.1, { lp: 500, v: .2, at }); },
+  crash(){ noise(.5, { lp: 1600, v: .4 }); tone(260, .2, { slide: 140, v: .35 }); tone(190, .3, { slide: 110, v: .3, at: .08 }); },
+  slap(){ noise(.08, { lp: 2000, v: .3 }); tone(330, .08, { slide: 200, v: .2 }); },
+  angry(){ SFX.taiko(0); tone(180, .45, { type: 'square', v: .16, slide: 150, at: .05 }); },
+  miss(){ tone(760, .08, { v: .14 }); tone(560, .12, { v: .12, at: .1 }); },
+  roll(){ for (let i = 0; i < 14; i++) noise(.05, { lp: 800, v: .05 + i * .012, at: i * .08 }); },
+  wedding(){ [523.3, 659.3, 784, 1046.5, 784, 1046.5, 1318.5].forEach((f, i) => tone(f, i > 3 ? 1.2 : .3, { v: .2, at: i * .18 })); SFX.taiko(1.3); },
+  yes(){ [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone(f, i === 3 ? .8 : .22, { v: .2, at: i * .12 })); },
+  no(){ tone(330, .25, { v: .22 }); tone(240, .45, { v: .22, at: .26 }); },
+  end(){ [392, 311.1, 261.6].forEach((f, i) => tone(f, .5, { v: .16, at: i * .16 })); },
+};
+/* BGM: 都節の音階で、ゆっくり琴っぽく */
+const BGM = { on: false, next: 0, step: 0 };
+const SC = [329.63, 349.23, 440, 493.88, 523.25, 659.25, 698.46, 880];
+const MEL = [
+  4,-1,3,-1, 2,-1,1,0,  -1,-1,2,-1, 3,-1,-1,-1,
+  5,-1,4,3,  2,-1,-1,-1, 1,-1,2,-1, 0,-1,-1,-1,
+  2,-1,3,4,  5,-1,7,-1,  6,-1,5,-1, 4,-1,-1,-1,
+  3,-1,2,-1, 1,-1,2,3,   2,-1,-1,1, 0,-1,-1,-1];
+function bgmTick(){
+  if (!BGM.on || !AC || !soundOn || G.paused) return;
+  const spb = 60 / 84 / 2, now = AC.currentTime;
+  if (BGM.next < now) BGM.next = now + .05;
+  while (BGM.next < now + .3){
+    const s = BGM.step % MEL.length, n = MEL[s], at = BGM.next;
+    if (n >= 0){
+      const t = at, os = AC.createOscillator(), g = AC.createGain();
+      os.type = 'triangle'; os.frequency.value = SC[n];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .005); g.gain.exponentialRampToValueAtTime(.001, t + .9);
+      os.connect(g); g.connect(bgmBus); os.start(t); os.stop(t + .95);
+      const o2 = AC.createOscillator(), g2 = AC.createGain(); o2.type = 'sine'; o2.frequency.value = SC[n] * 2;
+      g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.12, t + .004); g2.gain.exponentialRampToValueAtTime(.001, t + .35);
+      o2.connect(g2); g2.connect(bgmBus); o2.start(t); o2.stop(t + .4);
+    }
+    if (s % 16 === 0 || s % 16 === 10){
+      const os = AC.createOscillator(), g = AC.createGain(); os.type = 'triangle'; os.frequency.value = s % 32 < 16 ? 220 : 246.94;
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(.35, at + .01); g.gain.exponentialRampToValueAtTime(.001, at + 1.4);
+      os.connect(g); g.connect(bgmBus); os.start(at); os.stop(at + 1.5);
+    }
+    BGM.next += spb; BGM.step++;
+  }
+}
+function bgmStart(){ BGM.on = true; BGM.step = 0; BGM.next = 0; if (bgmBus && AC) bgmBus.gain.setTargetAtTime(.2, AC.currentTime, .05); }
+function bgmStop(){ BGM.on = false; if (bgmBus && AC) bgmBus.gain.setTargetAtTime(0, AC.currentTime, .05); }
+function bgmDuck(v){ if (bgmBus && AC && BGM.on) bgmBus.gain.setTargetAtTime(v, AC.currentTime, .1); }
+
+/* ---------- 画面・HUD ---------- */
+let W = 1, H = 1, DPR = 1, S = 1, OX = 0, OY = 0;
+const toastEl = $('toast'); let toastT = 0;
+const BTN_H = 74;
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight;
+  if (!w || !h) return;
+  W = Math.max(1, w); H = Math.max(1, h); DPR = Math.min(3, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  const side = matchMedia('(max-height:520px) and (orientation:landscape)').matches;
+  const avail = Math.max(1, H - (G.mode === 'title' || side ? 0 : BTN_H));
+  S = Math.min(W / 400, avail / 700);
+  OX = (W - 400 * S) / 2; OY = avail - 700 * S;
+  toastEl.style.top = Math.round(OY + 64 * S + 4) + 'px';
+  fitTitle();
+  fitHud();
+}
+const hud = $('hud');
+let hudText = '';
+function setHud(t){ if (t !== hudText){ hudText = t; hud.textContent = t; fitHud(); } }
+function fitTitle(){
+  for (const el of document.querySelectorAll('.ttl .b')){
+    let fs = 38; el.style.fontSize = fs + 'px';
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 18){ fs -= 1; el.style.fontSize = fs + 'px'; }
+  }
+}
+function fitHud(){
+  let fs = 14; hud.style.fontSize = fs + 'px';
+  while (hud.scrollWidth > hud.clientWidth + 1 && fs > 9){ fs -= .5; hud.style.fontSize = fs + 'px'; }
+}
+
+let toastNext = null;
+function toast(t, sec, next){ toastEl.textContent = t; toastEl.classList.remove('off'); toastT = sec || 2; toastNext = next || null; }
+function hideToast(){ toastT = 0; toastNext = null; toastEl.classList.add('off'); }
+
+function setScreen(m){
+  G.mode = m;
+  $('titleOv').hidden = m !== 'title';
+  $('resultOv').hidden = m !== 'result';
+  $('clearOv').hidden = m !== 'clear';
+  $('decl').hidden = m !== 'play';
+  $('pauseBtn').hidden = m !== 'play';
+  const on = m === 'title' || m === 'result', a = $('home');
+  a.style.visibility = on ? '' : 'hidden'; a.classList.toggle('off', !on); a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true');
+  if (m === 'title'){ setHud('お父さん娘さんをください'); updateBest(); setShare($('xTitle'), 'お父さんの口に、チョコを投げて食べさせる結婚の挨拶ゲーム。どれかはウィスキーボンボン。'); }
+  resize();
+}
+function renderZukan(){
+  $('zCount').textContent = seen.length + '/' + ENDS.length;
+  $('zukanBtn').textContent = 'エンド図鑑 ' + seen.length + '/' + ENDS.length;
+  $('zGrid').innerHTML = ENDS.map(e => seen.includes(e.k)
+    ? `<div class="zc${e.iw ? ' iw' : ''}"><div class="zs">${e.st}</div><b>${e.name}</b><small>${e.d}</small></div>`
+    : `<div class="zc lock"><div class="zs">？</div><b>？？？</b><small>${e.hint || 'まだ見ていない'}</small></div>`).join('');
+}
+function updateBest(){
+  renderZukan();
+  const t = []; if (best > 0) t.push('最高記録 ' + best.toLocaleString() + '点'); if (bestE > 0) t.push('無限 ' + bestE.toLocaleString() + '点');
+  $('bestT').textContent = t.join('　／　');
+  const b = $('endlessStart'); b.disabled = !cleared; b.textContent = cleared ? '無限モード（孫と正月）' : '無限モード（結婚すると開く）';
+}
+function hudPlay(){ setHud(G.info.n + '　' + G.info.name + '　' + G.score.toLocaleString() + '点'); }
+function setShare(a, text){
+  a.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + TAG) + '&url=' + encodeURIComponent(SHARE_URL);
+  if (matchMedia('(pointer:coarse)').matches) a.removeAttribute('target'); else a.target = '_blank';
+}
+function sndIcon(){
+  $('sndBtn').innerHTML = soundOn
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+  $('sndBtn').setAttribute('aria-label', soundOn ? '音：ON' : '音：OFF');
+  $('pSndBtn').textContent = '音：' + (soundOn ? 'ON' : 'OFF');
+}
+function toggleSound(){
+  soundOn = !soundOn; save('sound', soundOn ? '1' : '0'); sndIcon();
+  if (master && AC) master.gain.setTargetAtTime(soundOn ? .36 : 0, AC.currentTime, .02);
+  if (soundOn && G.mode === 'play' && !G.paused){ unlockIOS(); if (!AC) initAudio(); }
+}
+
+/* ---------- 遊びの流れ ---------- */
+function startGame(endless){
+  initAudio(); unlockIOS();
+  G.endless = !!endless; G.score = 0; G.sweet = 0; G.stage = 0; G.thrown = false;
+  startStage(0);
+  bgmStart();
+}
+function startStage(i){
+  G.stage = i; G.info = stageInfo(i); G.approval = 5; G.proj = null; G.drag = null; G.parts = []; G.floats = [];
+  G.flipT = -1; G.autoDecl = false; G.shake = 0; G.idleT = 0;
+  resetBox(G.info.w);
+  F.red = 0; F.drunkT = 0; idleNext(); F.dur = 1.4;
+  setScreen('play'); hudPlay();
+  toast(G.info.n + '　' + G.info.name, 1.8, ['気持ちを上げて「娘さんをください！」', 2.8]);
+  bgmDuck(.2);
+}
+function canAct(){ return G.mode === 'play' && !G.paused && BASE[F.st] && !G.proj && !G.autoDecl; }
+
+function target(i, dx, dy){
+  const r = restPos(i), MAXP = 140;
+  const L = Math.hypot(dx, dy); if (L > MAXP){ dx *= MAXP / L; dy *= MAXP / L; }
+  const farX = 200 + (r.x - 200) * .4;
+  // 一番引いても、頭の少し上まで(通り越しすぎない)。口は引く長さの真ん中より少し先
+  return { x: farX - dx * 1.2, y: 470 - (clamp(dy, -40, MAXP) / MAXP) * 320, dx, dy };
+}
+function projPos(p, u){
+  const e = u;
+  return { x: p.sx + (p.tx - p.sx) * e, y: p.sy + (p.ty - p.sy) * e - p.h * 4 * u * (1 - u), s: 1 / (1 + 1.5 * u) };
+}
+function launch(i, dx, dy){
+  const r = restPos(i), T = target(i, dx, dy), c = G.choc[i];
+  c.st = 'fly'; G.idleT = 0; G.thrown = true;
+  // 口の近くを狙えていれば、飛んでいる途中で口へ吸い寄せる(狙いは助け、タイミングで勝負)
+  const h = headPos(), ax = 48 * G.info.assist, ay = 44 * G.info.assist;
+  const assist = ((T.x - h.x) / ax) ** 2 + ((T.y - (h.y + 31)) / ay) ** 2 <= 1;
+  G.proj = { i, whisky: c.whisky, sx: r.x + T.dx, sy: r.y + T.dy, tx: T.x, ty: T.y, h: 120, u: 0, dur: .55, rot: 0, assist };
+  SFX.throw();
+}
+function lift(){ return F.st === 'drunk' ? 80 * clamp((F.drunkT - 1.2) / .6, 0, 1) : 0; }
+function headPos(){ return { x: F.x, y: 230 + bob() - lift() }; }
+function bob(){ return F.st === 'drunk' ? Math.sin(G.t * 9) * 6 : 0; }
+function resolve(p){
+  const h = headPos(), mx = h.x, my = h.y + 31;
+  const dm = ((p.tx - mx) / 24) ** 2 + ((p.ty - my) / 18) ** 2;
+  const dh = ((p.tx - h.x) / 42) ** 2 + ((p.ty - h.y) / 55) ** 2;
+  if (F.st === 'open' && F.mouth > .45 && dm <= 1){
+    G.proj = null; G.choc[p.i].st = 'eaten';
+    SFX.eat(); crumbs(mx, my, 6);
+    F.cause = p.whisky ? 'whisky' : 'sweet';
+    setF('chew', 1.0, 'もぐ…もぐ…');
+  } else if (dh <= 1){
+    drop(p.tx, p.ty, (p.tx - h.x) * 2, -60, 520, false);
+    G.proj = null; G.choc[p.i].st = 'gone'; SFX.slap(); G.shake = 8;
+    setF('angry', 2.6, '食べ物を投げるなっ！！'); SFX.angry(); bgmDuck(0);
+  } else {
+    const body = Math.abs(p.tx - h.x) < 85 && p.ty > h.y + 50 && p.ty < 480;
+    const behind = !body && p.ty < h.y + 50;
+    drop(p.tx, p.ty, body ? rnd(-30, 30) : (p.tx - h.x) * .4, body ? -40 : 30, body ? 478 : (behind ? 440 : 520), behind);
+    G.proj = null; G.choc[p.i].st = 'gone';
+    SFX.miss();
+    setF('frown', 1.1, pick(['…', '…行儀が悪い', '…もったいない']));
+    addApproval(-5);
+  }
+}
+function drop(x, y, vx, vy, floor, behind){
+  G.parts.push({ k: 'd', x, y, vx, vy, floor, behind, t: 0, life: 1.8, r: 0, vr: 6 });
+}
+function addApproval(d){
+  G.approval = clamp(G.approval + d, 0, 100);
+  G.floats.push({ x: 330, y: 70, t: 0, text: (d > 0 ? '+' : '') + d, c: d > 0 ? '#ff7d98' : '#9db3c8' });
+}
+function afterReaction(){
+  if (!left().length && !G.proj){
+    G.autoDecl = true; toast('チョコが尽きた。…言うしかない！', 2); setF('judgeWait', 1.4, '');
+  } else idleNext();
+}
+function declare(){
+  if (!canAct()) return;
+  G.idleT = 0;
+  setF('judge', 1.5, '…'); SFX.roll(); bgmDuck(.05);
+  toast('「娘さんを、ください！」', 1.6);
+}
+function judgeResult(){
+  const a = G.approval, ok = Math.random() * 100 < a;
+  if (ok){
+    G.declBonus = a < 100 ? Math.round((100 - a) * 5) : 0;
+    G.clearLine = '「…娘を、よろしく頼む」'; setF('approve', 2.6, '…娘を、よろしく頼む'); SFX.yes(); sparkle(F.x, 200, 14);
+  } else {
+    G.rejectLine = pick(['百年早い！', 'まだ早い！', '娘はやらん！', '帰りたまえ！']);
+    setF('reject', 2.4, G.rejectLine); SFX.no(); SFX.taiko(.25); G.shake = 9; bgmDuck(0);
+  }
+}
+function addClearScore(){
+  const n = G.stage + 1, clearB = 300 * n, gift = left().length * 50, decl = G.declBonus || 0;
+  G.score += clearB + gift + decl; hudPlay();
+  return { clearB, gift, decl };
+}
+function stageClear(){
+  const { clearB, gift, decl } = addClearScore();
+  $('cStage').textContent = G.info.n + '　' + G.info.name + '　クリア';
+  $('cLine').textContent = G.clearLine || '「…娘を、よろしく頼む」';
+  $('cStats').innerHTML =
+    `<span>段のクリア</span><b>+${clearB}</b>` +
+    (decl ? `<span>度胸ボーナス</span><b>+${decl}</b>` : '') +
+    (gift ? `<span>お土産（残りのチョコ）</span><b>+${gift}</b>` : '') +
+    `<span>合計</span><b>${G.score.toLocaleString()}点</b>`;
+  const nx = stageInfo(G.stage + 1);
+  $('nextBtn').textContent = '次へ：' + nx.n + '　' + nx.name;
+  hideToast(); setScreen('clear'); hudPlay();
+}
+function endGame(kind){
+  G.endKind = kind; G.proj = null; G.drag = null; hideToast();
+  let newBest;
+  if (G.endless){ newBest = G.score > bestE; if (newBest){ bestE = G.score; save('best-endless', String(bestE)); } }
+  else { newBest = G.score > best; if (newBest){ best = G.score; save('best', String(best)); } }
+  const win = kind === 'happy' || kind === 'ikioi';
+  if (win && !cleared){ cleared = true; save('cleared', '1'); }
+  const isNew = !seen.includes(kind);
+  if (isNew){ seen.push(kind); save('ends', JSON.stringify(seen)); }
+  const bestNow = G.endless ? bestE : best;
+  if (kind !== 'happy') SFX.end(); bgmStop(); stopUnlock();
+  const D = {
+    ikioi: ['勢い婚エンド', '酔', '「…持ってけ泥棒！！」。翌朝、お父さんは何も覚えていなかったが、娘さんはもう嫁いでいた。'],
+    happy: ['結婚エンド', '祝', '「…娘を、幸せにしてやってくれ」。お父さんが、初めて目を開けて笑った。'],
+    drunk: ['酒乱エンド', '酒乱', 'お父さんはウィスキーボンボン一粒で、朝まで笑いながら暴れた。'],
+    angry: ['門前払い', '退場', '「食べ物を投げるな」。ごもっともです。'],
+    reject: ['玉砕エンド', '却下', `「娘さんをください！」「${G.rejectLine || '百年早い！'}」 気持ち${Math.round(G.approval)}%での玉砕。`],
+    bye:   ['出直しエンド', '保留', left().length ? '黙って座っていたら、帰された。' : 'チョコは尽きた。返事は「…出直してきなさい」。'],
+  }[kind];
+  setHud(G.score.toLocaleString() + '点');
+  $('rTitle').textContent = D[0]; $('rStamp').textContent = D[1]; $('rSub').textContent = D[2];
+  $('rStats').innerHTML = `<span>たどり着いた所</span><b>${G.info.n}　${G.info.name}</b>` +
+    `<span>食べさせた甘いチョコ</span><b>${G.sweet}個</b>` +
+    `<span>点数</span><b>${G.score.toLocaleString()}点</b>` +
+    `<span>${G.endless ? '無限モードの最高' : '最高記録'}</span><b>${bestNow.toLocaleString()}点${newBest && G.score > 0 ? '（更新！）' : ''}</b>`;
+  $('endlessBtn').hidden = !win;
+  $('rStamp').classList.toggle('iwai', win);
+  $('rNew').hidden = !isNew; $('rNew').textContent = `新しいエンドを見つけた！（エンド図鑑 ${seen.length}/${ENDS.length}）`;
+  const s = $('rStamp'); s.style.animation = 'none'; void s.offsetWidth; s.style.animation = '';
+  setShare($('xResult'), kind === 'ikioi' ? `「お父さん娘さんをください」で、酔った勢いで娘さんをもらえました！${G.score.toLocaleString()}点`
+    : kind === 'happy' ? `「お父さん娘さんをください」で、娘さんをもらえました！${G.score.toLocaleString()}点`
+    : `「お父さん娘さんをください」${G.info.n}（${G.info.name}）で${D[0]}。${G.score.toLocaleString()}点`);
+  setScreen('result');
+}
+function backToTitle(){
+  G.paused = false; $('pauseOv').hidden = true; bgmStop(); stopUnlock(); hideToast();
+  G.proj = null; G.drag = null; G.parts = []; G.floats = []; G.flipT = -1; G.shake = 0;
+  G.endless = false; G.stage = 0; G.info = stageInfo(0); resetBox(1); G.approval = 5;
+  F.red = 0; F.drunkT = 0; idleNext();
+  setScreen('title');
+}
+
+/* ---------- お父さんの状態 ---------- */
+const OPEN_LINES = ['うむ。', '…で？', 'ふむ…', 'それで。', '…続けたまえ', 'ほう。', 'ゴホン', '…ふわぁ'];
+function fNext(){
+  if (G.mode !== 'play' && G.mode !== 'title') return;
+  switch (F.st){
+    case 'idle': setF('tell', .45, ''); break;
+    case 'tell': {
+      const l = pick(OPEN_LINES); F.yawn = l === '…ふわぁ';
+      setF('open', G.info.open * (F.yawn ? 1.3 : 1), l); SFX.grunt(); break; }
+    case 'open': idleNext(); break;
+    case 'chew':
+      if (F.cause === 'whisky'){ F.tipsy = G.approval >= 90 && Math.random() < .5; setF('hmm', 1.0, '…ん？'); SFX.hmm(); bgmDuck(0); }
+      else {
+        G.sweet++; G.score += 100; hudPlay();
+        const g = Math.round(rnd(...G.info.gain)); addApproval(g);
+        setF('smile', 1.5, pick(['…うまい', 'ほう、甘いな', '悪くない', '…もう一つ'])); SFX.sweet(); sparkle(F.x, 230, 8);
+      }
+      break;
+    case 'smile':
+      if (G.approval >= 100){ setF('judge', .6, '…'); bgmDuck(.05); }
+      else afterReaction();
+      break;
+    case 'hmm':
+      if (F.tipsy){ setF('tipsy', 3.2, 'ヒック'); F.drunkT = 0; SFX.hic(); }
+      else { setF('drunk', 5.0, 'ヒック'); F.drunkT = 0; SFX.hic(); }
+      break;
+    case 'tipsy':
+      if (!G.endless && G.stage === STAGES.length - 1){ G.declBonus = 0; addClearScore(); endGame('ikioi'); }
+      else { G.declBonus = 0; G.clearLine = '「…持ってけ泥棒！」'; stageClear(); }
+      break;
+    case 'drunk': endGame('drunk'); break;
+    case 'angry': endGame('angry'); break;
+    case 'frown': afterReaction(); break;
+    case 'judgeWait': setF('judge', 1.2, '…'); SFX.roll(); bgmDuck(.05); break;
+    case 'judge': judgeResult(); break;
+    case 'approve':
+      if (!G.endless && G.stage === STAGES.length - 1){ addClearScore(); setF('wedding', 5.2, '…娘を、幸せにしてやってくれ'); SFX.wedding(); bgmDuck(0); }
+      else stageClear();
+      break;
+    case 'wedding': endGame('happy'); break;
+    case 'reject': endGame('reject'); break;
+    case 'bye': endGame('bye'); break;
+  }
+}
+const DRUNK = [[0.5, 'ヒック'], [1.0, 'ガハハハハ！'], [2.2, '娘はやらーん！'], [3.2, 'でも飲め飲めぇ！'], [4.1, 'わっはっは！']];
+function tickDrunk(dt){
+  const t0 = F.drunkT; F.drunkT += dt; const t = F.drunkT, at = x => t0 < x && t >= x;
+  for (const [x, l] of DRUNK) if (at(x)){ F.line = l; F.lineT = 0; }
+  if (at(.5)) SFX.hic();
+  if (at(1.0)) SFX.laugh();
+  if (at(1.5)){ G.flipT = 0; SFX.crash(); G.shake = 16; flyStuff(); }
+  if (at(2.2) || at(3.2) || at(4.1)) SFX.laugh();
+  for (const x of [1.6, 2.0, 2.4, 2.6, 3.0, 3.4, 3.6, 4.0, 4.4]) if (at(x)) SFX.taiko(0);
+  if (t > 1.5 && Math.random() < dt * 2) G.shake = Math.max(G.shake, 5);
+}
+
+/* ---------- 粒・浮く文字 ---------- */
+function crumbs(x, y, n){ for (let i = 0; i < n; i++) G.parts.push({ k: 'c', x, y, vx: rnd(-60, 60), vy: rnd(-90, -20), t: 0, life: .6 }); }
+function sparkle(x, y, n){ for (let i = 0; i < n; i++) G.parts.push({ k: 's', x: x + rnd(-60, 60), y: y + rnd(-50, 30), vx: 0, vy: -20, t: 0, life: 1 + Math.random() * .4 }); }
+function flyStuff(){
+  G.choc.forEach((c, i) => { if (c.st === 'box'){ c.st = 'gone'; const r = restPos(i);
+    G.parts.push({ k: 'ch', x: r.x, y: r.y, vx: rnd(-160, 160), vy: rnd(-700, -480), t: 0, life: 2.4, r: rnd(0, 6), vr: rnd(-12, 12) }); } });
+  G.parts.push({ k: 'cup', x: 305, y: 505, vx: 140, vy: -620, t: 0, life: 2.4, r: 0, vr: 9 });
+  for (let i = 0; i < 4; i++) G.parts.push({ k: 'z', x: rnd(80, 320), y: rnd(480, 560), vx: rnd(-200, 200), vy: rnd(-760, -540), t: 0, life: 2.4, r: 0, vr: rnd(-8, 8), c: pick(['#e6a23c', '#c94f6d', '#4c8fb8']) });
+}
+
+/* ---------- 1フレーム進める ---------- */
+function tick(dt){
+  G.t += dt;
+  if (toastT > 0){ toastT -= dt; if (toastT <= 0){ if (toastNext){ const n = toastNext; toast(n[0], n[1]); } else toastEl.classList.add('off'); } }
+  F.t += dt; F.lineT += dt;
+  const sw = G.info.sway;
+  F.x = 200 + Math.sin(G.t * .8) * sw + Math.sin(G.t * 1.9) * sw * .3 + (F.st === 'drunk' ? Math.sin(G.t * 2.6) * 26 * clamp(F.drunkT - 1.2, 0, 1) : 0);
+  if (F.st === 'drunk') tickDrunk(dt);
+  if (F.st === 'tipsy'){
+    const t0 = F.drunkT; F.drunkT += dt; const at = x => t0 < x && F.drunkT >= x;
+    if (at(.8)){ F.line = 'ガハハハ！'; F.lineT = 0; SFX.laugh(); }
+    if (at(1.8)){ F.line = '…持ってけ泥棒！！'; F.lineT = 0; SFX.yes(); sparkle(F.x, 200, 14); toast('酔った勢いで、許された…！', 1.6); }
+  }
+  if (F.st === 'wedding' && Math.random() < dt * 30) G.parts.push({ k: 'p', x: rnd(-40, 440), y: -20, vx: rnd(-20, 20), vy: rnd(50, 110), t: 0, life: 9, r: rnd(0, 6), vr: rnd(-3, 3) });
+  if (F.st === 'chew' && Math.floor(F.t * 5) !== Math.floor((F.t - dt) * 5)) SFX.chew();
+  if (F.t >= F.dur) fNext();
+  // 表情
+  const T = { mouth: 0, eyes: 0, smile: 0, brow: 0, red: F.red * .985 };
+  switch (F.st){
+    case 'tell': T.brow = .7; T.mouth = .08; break;
+    case 'open': T.mouth = F.t < F.dur - .12 ? (F.yawn ? 1 : .8) : 0; break;
+    case 'chew': T.mouth = .15 + .2 * Math.abs(Math.sin(F.t * 14)); break;
+    case 'smile': T.smile = 1; T.red = Math.max(T.red, .15); break;
+    case 'hmm': T.eyes = .5; T.brow = -.4; T.red = Math.min(1, F.t * .8); break;
+    case 'tipsy': T.smile = 1; T.mouth = F.drunkT > .8 ? .7 + .3 * Math.abs(Math.sin(G.t * 12)) : .2; T.red = 1; break;
+    case 'drunk': T.smile = 1; T.mouth = .7 + .3 * Math.abs(Math.sin(G.t * 12)); T.red = 1; break;
+    case 'angry': T.eyes = 1; T.brow = -1; T.red = .75; T.mouth = .85; break;
+    case 'frown': T.eyes = .45; T.brow = -.5; break;
+    case 'judge': case 'judgeWait': T.brow = .2; break;
+    case 'approve': T.eyes = .55; T.smile = .9; T.red = .15; break;
+    case 'wedding': T.eyes = .85; T.smile = .9; T.red = .2; break;
+    case 'reject': T.eyes = 1; T.brow = -.9; T.mouth = .6; T.red = .4; break;
+    case 'bye': T.eyes = .35; T.mouth = .25; T.brow = -.2; break;
+  }
+  const k = 1 - Math.exp(-dt * 16), k2 = 1 - Math.exp(-dt * 5);
+  F.mouth += (T.mouth - F.mouth) * k; F.eyes += (T.eyes - F.eyes) * k;
+  F.smile += (T.smile - F.smile) * k2; F.brow += (T.brow - F.brow) * k; F.red += (T.red - F.red) * k2;
+  // 投げたチョコ
+  const p = G.proj;
+  if (p){
+    p.u += dt / p.dur; p.rot += dt * 9;
+    if (p.assist && p.u > .35){ const h = headPos(), k = 1 - Math.exp(-dt * 14); p.tx += (h.x - p.tx) * k; p.ty += (h.y + 31 - p.ty) * k; }
+    if (p.u >= 1){ p.u = 1; resolve(p); }
+  }
+  // 粒
+  for (const q of G.parts){ q.t += dt; q.vy += (q.k === 's' || q.k === 'p' ? 0 : 1100) * dt; if (q.k === 'p') q.vx = Math.sin(q.t * 2 + q.r) * 30; q.x += q.vx * dt; q.y += q.vy * dt; if (q.vr) q.r += q.vr * dt;
+    if (q.k === 'd' && q.y > q.floor){ q.y = q.floor; q.vy *= -.35; q.vx *= .6; q.vr *= .5; } }
+  // 箱が空で、何も飛んでいなければ、言うしかない
+  if (G.mode === 'play' && BASE[F.st] && !left().length && !G.proj && !G.autoDecl && !G.drag) afterReaction();
+  // 何もしないで黙っていると、帰される
+  if (G.mode === 'play' && BASE[F.st] && !G.proj && !G.drag){
+    G.idleT += dt;
+    if (G.idleT > 20 && G.idleT - dt <= 20) toast('お父さんが、しびれを切らしかけている…', 2.5);
+    if (G.idleT > 30){ G.idleT = 0; setF('bye', 2.6, '…用が無いなら、帰りたまえ'); SFX.no(); bgmDuck(0); }
+  }
+  G.parts = G.parts.filter(q => q.t < q.life);
+  for (const f of G.floats) f.t += dt;
+  G.floats = G.floats.filter(f => f.t < 1.2);
+  if (G.flipT >= 0) G.flipT += dt;
+  G.shake = Math.max(0, G.shake - dt * 30);
+}
+
+/* ---------- 描く ---------- */
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function ell(x, y, rx, ry, fill){ ctx.beginPath(); ctx.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), 0, 0, Math.PI * 2); if (fill){ ctx.fillStyle = fill; ctx.fill(); } }
+function line(pts, color, w){ ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (let i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); }
+const MIN = "'Shippori Mincho B1', serif", GOTH = "'Zen Maru Gothic', sans-serif";
+
+function drawRoom(){
+  ctx.fillStyle = '#e3d5b3'; ctx.fillRect(-800, -600, 2000, 1040);
+  // 漆喰の陰
+  const g = ctx.createLinearGradient(0, 0, 0, 430); g.addColorStop(0, '#d6c59e'); g.addColorStop(1, '#e8dbbb');
+  ctx.fillStyle = g; ctx.fillRect(-800, 0, 2000, 430);
+  ctx.fillStyle = '#6b4a2e'; ctx.fillRect(-800, 36, 2000, 14);
+  ctx.fillStyle = '#5a3d25'; ctx.fillRect(-800, 50, 2000, 3);
+  for (const x of [14, 372]){ ctx.fillStyle = '#7a5634'; ctx.fillRect(x, -600, 14, 1030); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(x + 2, -600, 3, 1030); }
+  // 掛け軸
+  ctx.fillStyle = '#56653f'; ctx.fillRect(42, 66, 62, 236);
+  ctx.fillStyle = '#f3ead6'; ctx.fillRect(50, 86, 46, 196);
+  ctx.fillStyle = '#3a2a1a'; ctx.fillRect(38, 300, 70, 7); ctx.fillRect(44, 62, 58, 5);
+  ctx.fillStyle = '#1e1712'; ctx.font = `800 40px ${MIN}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('誠', 73, 150); ctx.font = `600 13px ${MIN}`; ctx.fillText('一', 73, 220); ctx.fillText('徹', 73, 238);
+  ctx.fillStyle = '#b0302c'; ctx.fillRect(68, 258, 10, 10);
+  // 障子
+  ctx.fillStyle = '#f7f0dc'; ctx.fillRect(276, 64, 90, 352);
+  ctx.strokeStyle = '#8a6a45'; ctx.lineWidth = 2.2; ctx.strokeRect(276, 64, 90, 352);
+  ctx.lineWidth = 1.4; ctx.beginPath();
+  for (let i = 1; i < 3; i++){ ctx.moveTo(276 + i * 30, 64); ctx.lineTo(276 + i * 30, 416); }
+  for (let j = 1; j < 8; j++){ ctx.moveTo(276, 64 + j * 44); ctx.lineTo(366, 64 + j * 44); }
+  ctx.stroke();
+  // 畳
+  const t = ctx.createLinearGradient(0, 430, 0, 900); t.addColorStop(0, '#b7b177'); t.addColorStop(1, '#cfc893');
+  ctx.fillStyle = t; ctx.fillRect(-800, 428, 2000, 800);
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(-800, 428, 2000, 6);
+  ctx.strokeStyle = '#3e4a35'; ctx.lineWidth = 5; ctx.beginPath();
+  for (const x of [-500, -60, 460, 900]){ ctx.moveTo(200 + (x - 200) * .5, 434); ctx.lineTo(x, 1200); }
+  ctx.stroke();
+  ctx.strokeStyle = 'rgba(80,70,30,.12)'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let y = 444; y < 1000; y += 9 + (y - 430) * .03){ ctx.moveTo(-800, y); ctx.lineTo(1200, y); }
+  ctx.stroke();
+}
+
+const SKIN = '#e2bf98', SKIN_D = '#c79a72', HAIR = '#efeee9', KIMONO = '#343a4e', KIMONO_L = '#424a62', HAORI = '#23262f';
+function drawFather(){
+  const drunk = F.st === 'drunk' || F.st === 'tipsy', dt = F.drunkT, L = lift();
+  const hx = F.x, hy = 230 + bob();
+  const lean = F.st === 'angry' ? Math.sin(G.t * 40) * 1.5 : 0;
+  if (L > 2) drawLegs(200 + (hx - 200) * .5, 488 - L, L / 80);
+  ctx.save(); ctx.translate(lean, -L);
+  // 膝(袴)。立ち上がったら脚に替わる
+  if (L <= 2){
+    ell(200 + (hx - 200) * .3, 492, 128, 40, '#2a2e3d');
+    ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(200, 462); ctx.lineTo(200, 528); ctx.stroke();
+  }
+  // 胴
+  const bx = 200 + (hx - 200) * .5;
+  ctx.beginPath(); ctx.moveTo(bx - 100, 488); ctx.lineTo(bx - 84, 322);
+  ctx.quadraticCurveTo(bx - 76, 296, bx - 30, 292 + bob()); ctx.lineTo(bx + 30, 292 + bob());
+  ctx.quadraticCurveTo(bx + 76, 296, bx + 84, 322); ctx.lineTo(bx + 100, 488); ctx.closePath();
+  ctx.fillStyle = HAORI; ctx.fill();
+  // 着物の前と襟
+  ctx.beginPath(); ctx.moveTo(bx - 34, 294 + bob()); ctx.lineTo(bx + 34, 294 + bob()); ctx.lineTo(bx + 18, 488); ctx.lineTo(bx - 18, 488); ctx.closePath();
+  ctx.fillStyle = KIMONO; ctx.fill();
+  line([bx - 24, 294 + bob(), bx + 4, 346, bx + 10, 360], '#f2efe6', 7);
+  line([bx + 24, 294 + bob(), bx - 4, 346], '#f2efe6', 7);
+  line([bx - 16, 296 + bob(), bx + 4, 338], KIMONO_L, 3);
+  // 紋
+  for (const sx of [-52, 52]){ ell(bx + sx, 330, 7, 7, null); ctx.strokeStyle = '#ece6d6'; ctx.lineWidth = 1.6; ctx.stroke(); ell(bx + sx, 330, 2.4, 2.4, '#ece6d6'); }
+  // 首
+  ctx.fillStyle = SKIN; ctx.fillRect(hx - 13, hy + 34, 26, 30);
+  line([hx - 6, hy + 44, hx - 8, hy + 62], SKIN_D, 1.4); line([hx + 6, hy + 44, hx + 8, hy + 62], SKIN_D, 1.4);
+  // 腕
+  if (drunk && dt > .9) drawArmsUp(bx, dt); else drawArmsCrossed(bx);
+  // 耳
+  for (const s of [-1, 1]){ ell(hx + s * 37, hy + 2, 8, 13, SKIN); ell(hx + s * 37, hy + 2, 4, 8, SKIN_D); }
+  // 顔
+  ell(hx, hy, 37, 48, SKIN);
+  if (F.red > .02){ ctx.globalAlpha = F.red * .55; ell(hx, hy + 6, 36, 44, '#e2564f'); ctx.globalAlpha = 1; }
+  if (F.red > .3){ ctx.globalAlpha = (F.red - .3) * .8; ell(hx - 22, hy + 14, 9, 6, '#e0443c'); ell(hx + 22, hy + 14, 9, 6, '#e0443c'); ctx.globalAlpha = 1; }
+  // こけた頬
+  ctx.strokeStyle = 'rgba(150,100,70,.45)'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.arc(hx - 34, hy + 18, 14, -.6, .7); ctx.stroke();
+  ctx.beginPath(); ctx.arc(hx + 34, hy + 18, 14, Math.PI - .7, Math.PI + .6); ctx.stroke();
+  // 髪(白髪の短髪)
+  ctx.beginPath(); ctx.ellipse(hx, hy - 8, 39, 46, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.quadraticCurveTo(hx + 30, hy - 40, hx, hy - 42); ctx.quadraticCurveTo(hx - 30, hy - 40, hx - 37, hy - 22); ctx.closePath();
+  ctx.fillStyle = HAIR; ctx.fill();
+  ctx.strokeStyle = 'rgba(150,150,150,.6)'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let i = -3; i <= 3; i++){ ctx.moveTo(hx + i * 9, hy - 48); ctx.lineTo(hx + i * 10, hy - 38); }
+  ctx.stroke();
+  for (const s of [-1, 1]){ ctx.beginPath(); ctx.moveTo(hx + s * 36, hy - 18); ctx.quadraticCurveTo(hx + s * 42, hy - 6, hx + s * 37, hy + 4); ctx.lineTo(hx + s * 33, hy - 10); ctx.closePath(); ctx.fillStyle = HAIR; ctx.fill(); }
+  // 額のしわ
+  for (let i = 0; i < 3; i++) line([hx - 18 + i * 2, hy - 30 + i * 5, hx, hy - 32 + i * 5, hx + 18 - i * 2, hy - 30 + i * 5], 'rgba(140,95,65,.5)', 1.2);
+  // 怒りの筋
+  if (F.st === 'angry' || F.st === 'reject'){
+    ctx.strokeStyle = '#d0242f'; ctx.lineWidth = 2.4; const vx = hx + 20, vy = hy - 30;
+    ctx.beginPath(); for (const [a, b, c, d] of [[-7,-2,-2,-2],[2,-2,7,-2],[-7,3,-2,3],[2,3,7,3]]){ ctx.moveTo(vx + a, vy + b); ctx.quadraticCurveTo(vx, vy, vx + c, vy + d); } ctx.stroke();
+  }
+  // 鉢巻(酔い)
+  if (drunk && dt > .6){
+    ctx.fillStyle = '#f4f1e8'; ctx.beginPath(); ctx.ellipse(hx, hy - 24, 39, 10, 0, Math.PI, 0); ctx.lineTo(hx + 39, hy - 16); ctx.ellipse(hx, hy - 16, 39, 10, 0, 0, Math.PI, true); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#c33'; ctx.lineWidth = 1.4; ctx.stroke();
+    const sw = Math.sin(G.t * 12) * 6;
+    ctx.fillStyle = '#f4f1e8'; ctx.beginPath(); ctx.moveTo(hx + 34, hy - 22); ctx.lineTo(hx + 56, hy - 34 + sw); ctx.lineTo(hx + 52, hy - 22 + sw); ctx.lineTo(hx + 58, hy - 14 + sw * .6); ctx.lineTo(hx + 36, hy - 16); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  // 眉(太い白)
+  const b = F.brow, bh = hy - 14 - Math.max(0, b) * 4;
+  for (const s of [-1, 1]){
+    const inner = bh + (b < 0 ? -b * 7 : 3), outer = bh - (b < 0 ? -b * 4 : 0) - 2 + Math.max(0, b) * 2;
+    ctx.beginPath(); ctx.moveTo(hx + s * 6, inner); ctx.quadraticCurveTo(hx + s * 16, Math.min(inner, outer) - 4, hx + s * 30, outer + 2);
+    ctx.lineTo(hx + s * 29, outer + 7); ctx.quadraticCurveTo(hx + s * 16, Math.min(inner, outer) + 3, hx + s * 6, inner + 5); ctx.closePath();
+    ctx.fillStyle = '#f4f3ee'; ctx.fill(); ctx.strokeStyle = 'rgba(120,110,100,.5)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  // 目
+  const ey = hy - 1;
+  for (const s of [-1, 1]){
+    const ex = hx + s * 15;
+    if (F.smile > .5 && F.eyes < .7){
+      line([ex - 8, ey + 2, ex, ey - 4, ex + 8, ey + 2], '#3a2618', 2.4);
+    } else if (F.eyes < .15){
+      ctx.beginPath(); ctx.moveTo(ex - 9, ey); ctx.quadraticCurveTo(ex, ey + 5, ex + 9, ey); ctx.strokeStyle = '#3a2618'; ctx.lineWidth = 2.4; ctx.stroke();
+    } else {
+      const e = F.eyes;
+      if (F.st === 'frown' && s < 0){ ctx.beginPath(); ctx.moveTo(ex - 9, ey); ctx.quadraticCurveTo(ex, ey + 5, ex + 9, ey); ctx.strokeStyle = '#3a2618'; ctx.lineWidth = 2.4; ctx.stroke(); continue; }
+      ell(ex, ey, 9, 1 + 5.5 * e, '#fbf7ee');
+      ell(ex + (F.st === 'angry' ? 0 : -s * 1), ey, F.st === 'angry' ? 1.8 : 3, Math.min(1 + 5 * e, F.st === 'angry' ? 1.8 : 3.4), '#2a1a10');
+      ctx.strokeStyle = '#3a2618'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(ex, ey, 9, 1 + 5.5 * e, 0, Math.PI, 0); ctx.stroke();
+    }
+    line([ex - 6, ey + 7, ex + 6, ey + 7], 'rgba(150,100,70,.45)', 1);
+    line([ex + s * 10, ey - 1, ex + s * 14, ey - 3], 'rgba(150,100,70,.5)', 1); line([ex + s * 10, ey + 2, ex + s * 14, ey + 3], 'rgba(150,100,70,.5)', 1);
+  }
+  if (F.st === 'wedding'){
+    for (const sx of [-15, 15]){ ctx.globalAlpha = .75; ctx.fillStyle = '#8fd0f0';
+      const len = Math.min(34, F.t * 14); rr(hx + sx - 2, ey + 6, 4, len, 2); ctx.fill(); ell(hx + sx, ey + 8 + len, 2.6, 3.6, '#8fd0f0'); }
+    ctx.globalAlpha = 1;
+  }
+  if (F.st === 'approve' && F.t > .8){ ctx.globalAlpha = Math.min(1, (F.t - .8) * 2); ell(hx - 17, ey + 10 + (F.t - .8) * 8, 2.2, 3.4, '#8fd0f0'); ctx.globalAlpha = 1; }
+  // 鼻
+  line([hx - 1, hy - 8, hx + 4, hy + 14, hx - 2, hy + 17], SKIN_D, 1.8);
+  ell(hx - 5, hy + 17, 2, 1.4, '#9c6f4c'); ell(hx + 4, hy + 17, 2, 1.4, '#9c6f4c');
+  if (F.st === 'tell'){ ctx.globalAlpha = .6; line([hx - 10, hy + 20, hx - 16, hy + 24], '#9aa', 1.2); line([hx + 10, hy + 20, hx + 16, hy + 24], '#9aa', 1.2); ctx.globalAlpha = 1; }
+  // ほうれい線
+  line([hx - 9, hy + 18, hx - 15, hy + 30, hx - 14, hy + 38], 'rgba(140,95,65,.55)', 1.4);
+  line([hx + 9, hy + 18, hx + 15, hy + 30, hx + 14, hy + 38], 'rgba(140,95,65,.55)', 1.4);
+  // 口
+  const my = hy + 31, m = F.mouth;
+  if (m < .1){
+    ctx.beginPath(); const c = F.smile > .3 ? -5 * F.smile : 3;
+    ctx.moveTo(hx - 11, my + 1); ctx.quadraticCurveTo(hx, my + 1 + c * -1 - (F.smile > .3 ? 0 : 6), hx + 11, my + 1);
+    ctx.strokeStyle = '#6e3a28'; ctx.lineWidth = 2.6; ctx.stroke();
+  } else {
+    const rx = 8 + m * 5 + (drunk ? 4 : 0), ry = 2 + m * 10;
+    ctx.beginPath();
+    if (drunk){ ctx.moveTo(hx - rx, my - 2); ctx.lineTo(hx + rx, my - 2); ctx.quadraticCurveTo(hx + rx, my + ry * 1.4, hx, my + ry * 1.4); ctx.quadraticCurveTo(hx - rx, my + ry * 1.4, hx - rx, my - 2); }
+    else ctx.ellipse(hx, my + ry * .3, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#4a1d18'; ctx.fill(); ctx.strokeStyle = '#6e3a28'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = '#f3ece0'; ctx.fillRect(hx - rx, my - 4, rx * 2, 4 + Math.min(4, ry * .25));
+    ell(hx, my + ry * 1.1, rx * .6, ry * .45, '#b4474b');
+    ctx.restore();
+  }
+  line([hx - 6, hy + 44, hx, hy + 45, hx + 6, hy + 44], 'rgba(140,95,65,.45)', 1.2);
+  ctx.restore();
+}
+function drawLegs(bx, hipY, k){
+  // 袴の脚。酔って、足を踏み鳴らして踊る
+  const floor = 640;
+  for (const s of [-1, 1]){
+    const ph = G.t * 9 + (s > 0 ? Math.PI : 0), up = Math.max(0, Math.sin(ph)) * 34 * k;
+    const fx = bx + s * (44 + Math.sin(G.t * 3) * 6), fy = floor - up;
+    const kx = bx + s * (40 + up * .5), ky = (hipY + fy) / 2 - up * .3;
+    ctx.beginPath();
+    ctx.moveTo(bx + s * 6, hipY); ctx.lineTo(bx + s * 58, hipY + 6);
+    ctx.quadraticCurveTo(kx + s * 26, ky, fx + s * 30, fy - 14);
+    ctx.lineTo(fx - s * 24, fy - 14);
+    ctx.quadraticCurveTo(kx - s * 18, ky, bx + s * 6, hipY);
+    ctx.closePath(); ctx.fillStyle = s < 0 ? '#2a2e3d' : '#323748'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.lineWidth = 1.5;
+    for (const t of [.3, .6]){ ctx.beginPath(); ctx.moveTo(bx + s * (16 + t * 30), hipY + 4); ctx.lineTo(fx + s * (-10 + t * 30), fy - 16); ctx.stroke(); }
+    ell(fx, fy - 7, 20, 9, '#f6f3ec');   // 足袋
+    ctx.strokeStyle = '#bdb6a6'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(fx + s * 8, fy - 15); ctx.lineTo(fx + s * 10, fy); ctx.stroke();
+    if (up < 2){ ctx.globalAlpha = .5; ell(fx, fy + 2, 26, 5, 'rgba(0,0,0,.35)'); ctx.globalAlpha = 1; }
+  }
+}
+function sleeve(x0, y0, x1, y1, w, flip){
+  ctx.save(); ctx.translate(x0, y0); ctx.rotate(Math.atan2(y1 - y0, x1 - x0));
+  const L = Math.hypot(x1 - x0, y1 - y0);
+  ctx.beginPath(); ctx.moveTo(0, -w * .5); ctx.lineTo(L, -w * .38); ctx.quadraticCurveTo(L + 6, 0, L, w * .38); ctx.lineTo(0, w * .6); ctx.closePath();
+  ctx.fillStyle = flip ? '#2b2f3b' : HAORI; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.restore();
+}
+function drawArmsCrossed(bx){
+  // 腕組み: 左の袖を下に、右の袖を上に
+  sleeve(bx - 84, 352, bx + 58, 398, 44, false);
+  ell(bx + 60, 396, 10, 9, SKIN); line([bx + 56, 390, bx + 66, 392], SKIN_D, 1);
+  sleeve(bx + 86, 356, bx - 60, 384, 46, true);
+  ell(bx - 62, 380, 10, 9, SKIN); line([bx - 66, 375, bx - 56, 378], SKIN_D, 1);
+  line([bx - 70, 372, bx + 50, 392], 'rgba(0,0,0,.25)', 2);
+}
+function drawArmsUp(bx, t){
+  for (const s of [-1, 1]){
+    const ph = G.t * 10 + (s > 0 ? Math.PI : 0), hxp = bx + s * (96 + Math.sin(ph) * 18), hyp = 190 + Math.cos(ph) * 26;
+    sleeve(bx + s * 70, 330, hxp, hyp, 40, s > 0);
+    ell(hxp, hyp, 11, 11, SKIN);
+    line([hxp - 6, hyp - 8, hxp - 7, hyp - 16], SKIN, 4); line([hxp + 1, hyp - 10, hxp + 1, hyp - 18], SKIN, 4); line([hxp + 7, hyp - 8, hxp + 8, hyp - 15], SKIN, 4);
+  }
+}
+function drawBubble(){
+  if (!F.line) return;
+  const show = { open: 1, smile: 1, hmm: 1, drunk: 1, angry: 1, frown: 1, chew: 1, judge: 1, judgeWait: 0, approve: 1, reject: 1, bye: 1, wedding: 1, tipsy: 1 }[F.st];
+  if (!show) return;
+  const h = headPos(), big = F.st === 'angry' || F.st === 'reject' || ((F.st === 'drunk' || F.st === 'tipsy') && F.drunkT > .7);
+  const fs = big ? 21 : 17;
+  ctx.font = `800 ${fs}px ${MIN}`;
+  const tw = ctx.measureText(F.line).width;
+  let w = tw + 24, hh = fs + 18; const maxW = 380;
+  let sc = 1; if (w > maxW){ sc = maxW / w; w = maxW; }
+  let x = h.x + 34, y = Math.max(62, h.y - 96);
+  if (x + w > 394) x = 394 - w; if (x < 6) x = 6;
+  const pop = Math.min(1, F.lineT * 8);
+  ctx.save(); ctx.globalAlpha = pop;
+  rr(x, y, w, hh, 12); ctx.fillStyle = big ? '#fff4e8' : '#fffdf6'; ctx.fill();
+  ctx.strokeStyle = big ? '#c0392b' : '#4a3a2a'; ctx.lineWidth = 2; ctx.stroke();
+  const tx = clamp(h.x + 26, x + 14, x + w - 14);
+  ctx.beginPath(); ctx.moveTo(tx - 8, y + hh - 1); ctx.lineTo(h.x + 16, h.y + 14); ctx.lineTo(tx + 6, y + hh - 1); ctx.closePath();
+  ctx.fillStyle = big ? '#fff4e8' : '#fffdf6'; ctx.fill(); ctx.stroke();
+  ctx.fillRect(tx - 7, y + hh - 4, 12, 4);
+  ctx.fillStyle = big ? '#b3202c' : '#2b2118'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `800 ${fs * sc}px ${MIN}`; ctx.fillText(F.line, x + w / 2, y + hh / 2 + 1);
+  ctx.restore();
+}
+function drawChoc(x, y, s, rot, alpha){
+  ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.translate(x, y); ctx.scale(s, s);
+  ell(0, 9, 16, 6, 'rgba(0,0,0,.25)');
+  ctx.beginPath(); ctx.moveTo(-17, 0); ctx.lineTo(17, 0); ctx.lineTo(13, 11); ctx.lineTo(-13, 11); ctx.closePath(); ctx.fillStyle = '#c9a14a'; ctx.fill();
+  ctx.strokeStyle = '#8d6c26'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = -12; i <= 12; i += 4){ ctx.moveTo(i * 1.25, 0); ctx.lineTo(i, 11); } ctx.stroke();
+  ctx.rotate(rot || 0);
+  const g = ctx.createRadialGradient(-5, -9, 2, 0, -3, 16); g.addColorStop(0, '#7a4a2c'); g.addColorStop(1, '#3a1e10');
+  ell(0, -3, 15, 13, g);
+  line([-9, -8, -4, -11, 1, -8, 6, -11, 10, -8], 'rgba(230,200,160,.7)', 1.6);
+  ctx.restore();
+}
+function drawTableGroup(){
+  let offY = 0, rot = 0;
+  if (G.flipT >= 0){ const k = Math.min(1, G.flipT / .55); offY = -k * 520 - k * k * 200; rot = -k * 2.6; if (G.flipT > 1.2) return; }
+  ctx.save(); ctx.translate(200, 575 + offY); ctx.rotate(rot); ctx.translate(-200, -575);
+  // ちゃぶ台
+  ell(200, 590, 238, 108, '#3e2412');
+  ell(200, 576, 238, 106, '#6e3f1f');
+  const g = ctx.createLinearGradient(0, 470, 0, 682); g.addColorStop(0, 'rgba(255,220,170,.18)'); g.addColorStop(1, 'rgba(0,0,0,.12)');
+  ell(200, 576, 230, 100, g);
+  ctx.strokeStyle = 'rgba(255,230,190,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(200, 576, 214, 92, 0, Math.PI * 1.1, Math.PI * 1.6); ctx.stroke();
+  // 湯呑み
+  if (G.flipT < 0){
+    ell(305, 518, 18, 6, 'rgba(0,0,0,.25)');
+    ctx.fillStyle = '#5c6e64'; ctx.fillRect(291, 494, 28, 22); ell(305, 516, 14, 5, '#5c6e64'); ell(305, 494, 14, 5, '#7d9186'); ell(305, 494, 11, 3.5, '#5a7a3a');
+    ctx.globalAlpha = .35; for (let i = 0; i < 2; i++) line([300 + i * 8, 486, 296 + i * 8 + Math.sin(G.t * 2 + i) * 3, 476, 302 + i * 8, 466], '#fff', 1.6); ctx.globalAlpha = 1;
+  }
+  // 箱
+  ctx.fillStyle = '#b8862e'; ctx.beginPath(); ctx.moveTo(96, 586); ctx.lineTo(304, 586); ctx.lineTo(296, 540); ctx.lineTo(104, 540); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#d9b154'; ctx.beginPath(); ctx.moveTo(110, 582); ctx.lineTo(290, 582); ctx.lineTo(284, 546); ctx.lineTo(116, 546); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#7a1f2c'; ctx.fillRect(196, 540, 8, 46);
+  rr(128, 551, 144, 26, 4); ctx.fillStyle = '#fbf6ea'; ctx.fill();
+  const wl = G.mode === 'title' ? 1 : leftWhisky(), n = left().length;
+  ctx.fillStyle = '#5b2a1a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `700 12px ${GOTH}`;
+  const txt = G.mode === 'title' ? 'ウィスキーボンボン入り' : `残り${n}個　うちウィスキー入り${wl}個`;
+  let fs = 12; while (ctx.measureText(txt).width > 136 && fs > 8){ fs -= .5; ctx.font = `700 ${fs}px ${GOTH}`; }
+  ctx.fillText(txt, 200, 564.5);
+  rr(92, 586, 216, 44, 6); ctx.fillStyle = '#2e1a10'; ctx.fill();
+  ctx.strokeStyle = '#c9a14a'; ctx.lineWidth = 3; ctx.stroke();
+  for (let i = 0; i < 5; i++){ const r = restPos(i); ell(r.x, r.y + 6, 17, 7, '#1d100a'); }
+  for (let i = 0; i < 5; i++){
+    const c = G.choc[i]; if (!c || c.st !== 'box') continue;
+    if (G.drag && G.drag.i === i) continue;
+    const r = restPos(i);
+    const glow = canAct() && G.mode === 'play' ? .5 + .5 * Math.sin(G.t * 4 + i) : 0;
+    if (glow > 0 && !G.drag){ ctx.globalAlpha = .18 * glow; ell(r.x, r.y - 2, 22, 20, '#fff3b0'); ctx.globalAlpha = 1; }
+    drawChoc(r.x, r.y, 1, 0);
+  }
+  ctx.restore();
+}
+function drawHint(){
+  // 物語の最初の1投までだけ、指の絵で「下へ引っぱって離す」を見せる
+  if (G.mode !== 'play' || G.endless || G.stage !== 0 || G.thrown || G.drag || G.paused) return;
+  const i = G.choc.findIndex(c => c.st === 'box'); if (i < 0) return;
+  const r = restPos(i), T = (G.t % 1.8) / 1.8;
+  const pull = T < .15 ? 0 : T < .65 ? (T - .15) / .5 : 1, e = 1 - (1 - pull) ** 2;
+  const a = T > .8 ? Math.max(0, 1 - (T - .8) / .2) : 1;
+  const fx = r.x, fy = r.y + e * 62;
+  ctx.save(); ctx.globalAlpha = a;
+  if (pull > 0){ ctx.setLineDash([5, 6]); line([r.x, r.y, fx, fy], 'rgba(255,255,255,.8)', 2.5); ctx.setLineDash([]);
+    drawChoc(fx, fy, 1.05, 0, .85); }
+  // 指(人さし指で押さえる手)
+  ctx.translate(fx + 10, fy + 8); ctx.rotate(-.35);
+  rr(-4, -2, 13, 34, 6.5); ctx.fillStyle = '#ffe2c4'; ctx.fill(); ctx.strokeStyle = '#7a5634'; ctx.lineWidth = 2; ctx.stroke();
+  rr(-7, 18, 32, 30, 11); ctx.fill(); ctx.stroke();
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = Math.max(a, .6);
+  ctx.font = `800 15px ${GOTH}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const txt = '下へ引っぱって、離す！', tw = ctx.measureText(txt).width;
+  rr(200 - tw / 2 - 12, 506, tw + 24, 26, 13); ctx.fillStyle = 'rgba(42,29,20,.85)'; ctx.fill();
+  ctx.fillStyle = '#fff3d6'; ctx.fillText(txt, 200, 519.5);
+  ctx.restore();
+}
+function drawDrag(){
+  const d = G.drag; if (!d) return;
+  const r = restPos(d.i), T = target(d.i, d.x - r.x, d.y - r.y);
+  const sx = r.x + T.dx, sy = r.y + T.dy;
+  line([r.x, r.y, sx, sy], 'rgba(255,240,200,.5)', 3);
+  const L = Math.hypot(T.dx, T.dy);
+  if (L > 14){
+    const p = { sx, sy, tx: T.x, ty: T.y, h: 120 };
+    ctx.setLineDash([6, 7]); ctx.beginPath();
+    for (let u = 0; u <= .72; u += .03){ const q = projPos(p, u); if (u === 0) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.setLineDash([]);
+  }
+  drawChoc(sx, sy, 1.08, 0);
+}
+function drawProj(behind){
+  for (const q of G.parts) if (q.k === 'd' && !!q.behind === behind) drawChoc(q.x, q.y, .42, q.r, Math.min(1, (q.life - q.t) * 2));
+  const p = G.proj; if (!p || behind) return;
+  const q = projPos(p, p.u); drawChoc(q.x, q.y, q.s, p.rot);
+}
+function drawParts(){
+  for (const q of G.parts){
+    const a = 1 - q.t / q.life;
+    if (q.k === 'c'){ ctx.globalAlpha = a; ell(q.x, q.y, 2.4, 2, '#4a2a17'); }
+    else if (q.k === 'p'){ ctx.globalAlpha = 1; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ell(0, 0, 6, 3.6, '#ffc2d1'); ctx.restore(); }
+    else if (q.k === 's'){ ctx.globalAlpha = a; ctx.fillStyle = '#ffd7e0'; ctx.font = `700 16px ${GOTH}`; ctx.textAlign = 'center'; ctx.fillText('♥', q.x, q.y); }
+    else if (q.k === 'ch'){ ctx.globalAlpha = 1; drawChoc(q.x, q.y, 1, q.r); }
+    else if (q.k === 'cup'){ ctx.globalAlpha = 1; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); ctx.fillStyle = '#5c6e64'; ctx.fillRect(-14, -11, 28, 22); ctx.restore(); }
+    else if (q.k === 'z'){ ctx.globalAlpha = 1; ctx.save(); ctx.translate(q.x, q.y); ctx.rotate(q.r); rr(-26, -18, 52, 36, 8); ctx.fillStyle = q.c; ctx.fill(); ctx.restore(); }
+  }
+  ctx.globalAlpha = 1;
+  for (const f of G.floats){
+    ctx.globalAlpha = 1 - f.t / 1.2; ctx.fillStyle = f.c; ctx.font = `800 20px ${GOTH}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = 'rgba(40,20,10,.6)'; ctx.lineWidth = 3; ctx.strokeText(f.text, f.x, f.y - f.t * 30); ctx.fillText(f.text, f.x, f.y - f.t * 30);
+  }
+  ctx.globalAlpha = 1;
+  if (F.st === 'wedding' && F.t > .6){
+    const a = Math.min(1, (F.t - .6) * 2), sc = .8 + .2 * a;
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(200, 390); ctx.scale(sc, sc);
+    rr(-120, -34, 240, 68, 14); ctx.fillStyle = '#c22a3a'; ctx.fill(); ctx.strokeStyle = '#e8c56a'; ctx.lineWidth = 4; ctx.stroke();
+    ctx.fillStyle = '#fff7e0'; ctx.font = `800 34px ${MIN}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('祝　ご結婚', 0, 2);
+    ctx.restore();
+  }
+  if (F.st === 'drunk' && F.drunkT > 1.5){
+    ctx.save(); ctx.globalAlpha = .9; ctx.font = `800 26px ${MIN}`; ctx.textAlign = 'center'; ctx.fillStyle = '#c0392b';
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 5;
+    for (const [x, y, t, ph] of [[70, 330, 'ドンドン', 0], [330, 360, 'ドンッ', 1.5], [90, 440, 'わっはっは', 3]]){
+      const yy = y + Math.sin(G.t * 6 + ph) * 6; ctx.strokeText(t, x, yy); ctx.fillText(t, x, yy);
+    }
+    ctx.restore();
+  }
+}
+function drawGauge(){
+  if (G.mode === 'title') return;
+  rr(14, 10, 372, 46, 12); ctx.fillStyle = 'rgba(42,29,20,.78)'; ctx.fill();
+  ctx.fillStyle = '#f3e6c8'; ctx.font = `700 13px ${GOTH}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('お父さんの気持ち', 26, 25);
+  rr(26, 37, 278, 10, 5); ctx.fillStyle = '#5a4636'; ctx.fill();
+  const a = G.approval / 100;
+  if (a > 0){ const g = ctx.createLinearGradient(26, 0, 304, 0); g.addColorStop(0, '#9fb6c9'); g.addColorStop(1, '#ff7d98'); rr(26, 37, Math.max(10, 278 * a), 10, 5); ctx.fillStyle = g; ctx.fill(); }
+  // 100% の所に「許」の印(届いたら朱で塗る)
+  const full = a >= 1, pulse = full ? 1 + .08 * Math.sin(G.t * 8) : 1;
+  ctx.save(); ctx.translate(313, 33); ctx.scale(pulse, pulse); ctx.rotate(-.15);
+  ell(0, 0, 13, 13, full ? '#c22a3a' : 'rgba(42,29,20,.9)');
+  ctx.strokeStyle = full ? '#ffd6dc' : '#c22a3a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = full ? '#fff' : '#e0505e'; ctx.font = `800 14px ${MIN}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('許', 0, 1);
+  ctx.restore();
+  ctx.fillStyle = 'rgba(243,230,200,.75)'; ctx.font = `500 10px ${GOTH}`; ctx.textAlign = 'right'; ctx.fillText('100%で許す', 295, 25);
+  ctx.textAlign = 'right'; ctx.font = `800 18px ${GOTH}`; ctx.fillStyle = '#fff'; ctx.fillText(Math.round(G.approval) + '%', 378, 38);
+}
+function render(){
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  const sh = G.shake, sx = sh ? rnd(-sh, sh) : 0, sy = sh ? rnd(-sh, sh) : 0;
+  ctx.setTransform(DPR * S, 0, 0, DPR * S, DPR * (OX + sx * S), DPR * (OY + sy * S));
+  drawRoom();
+  drawProj(true);
+  drawFather();
+  drawTableGroup();
+  drawBubble();
+  drawHint();
+  drawDrag();
+  drawProj(false);
+  drawParts();
+  drawGauge();
+}
+
+/* ---------- 入力 ---------- */
+function toLogical(e){ const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left - OX) / S, y: (e.clientY - r.top - OY) / S }; }
+cv.addEventListener('pointerdown', e => {
+  if (!canAct() || G.drag) return;
+  const p = toLogical(e); let bi = -1, bd = 34;
+  G.choc.forEach((c, i) => { if (c.st !== 'box') return; const r = restPos(i), d = Math.hypot(p.x - r.x, p.y - r.y); if (d < bd){ bd = d; bi = i; } });
+  if (bi < 0) return;
+  try { cv.setPointerCapture(e.pointerId); } catch (er) {}
+  const r = restPos(bi);
+  G.drag = { i: bi, id: e.pointerId, ox: p.x - r.x, oy: p.y - r.y, x: r.x, y: r.y };
+  e.preventDefault();
+});
+cv.addEventListener('pointermove', e => {
+  const d = G.drag; if (!d || d.id !== e.pointerId) return;
+  const p = toLogical(e); d.x = p.x - d.ox; d.y = p.y - d.oy;
+});
+function endDrag(e){
+  const d = G.drag; if (!d || (e && d.id !== e.pointerId)) return;
+  G.drag = null;
+  if (!canAct()) return;
+  const r = restPos(d.i), dx = d.x - r.x, dy = d.y - r.y;
+  if (Math.hypot(dx, dy) < 18) return;
+  launch(d.i, dx, dy);
+}
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', e => { if (G.drag && G.drag.id === e.pointerId) G.drag = null; });
+cv.addEventListener('lostpointercapture', e => { if (G.drag && G.drag.id === e.pointerId) endDrag(e); });
+
+function twoPress(btn, first, act){
+  btn.dataset.label = btn.textContent;
+  btn.addEventListener('click', () => {
+    if (btn.dataset.armed){ disarm(btn); act(); return; }
+    btn.dataset.armed = '1'; btn.textContent = first; clearTimeout(btn._t); btn._t = setTimeout(() => disarm(btn), 3000);
+  });
+}
+function disarm(btn){ delete btn.dataset.armed; clearTimeout(btn._t); btn.textContent = btn.dataset.label; }
+function pause(){
+  if (G.mode !== 'play' || G.paused) return;
+  G.paused = true; G.drag = null; bgmStop(); stopUnlock();
+  ['pTitleBtn', 'pHomeBtn'].forEach(id => disarm($(id)));
+  setShare($('xPause'), `「お父さん娘さんをください」${G.info.n}（${G.info.name}）で、お父さんの口にチョコを投げています。`);
+  $('pauseOv').hidden = false;
+}
+function resume(){
+  if (!G.paused) return;
+  G.paused = false; $('pauseOv').hidden = true; unlockIOS();
+  if (AC && AC.state === 'suspended') AC.resume().catch(() => {});
+  bgmStart(); last = performance.now();
+}
+$('startBtn').addEventListener('click', () => startGame(false));
+$('zukanBtn').addEventListener('click', () => { renderZukan(); $('zukanOv').hidden = false; });
+$('zClose').addEventListener('click', () => { $('zukanOv').hidden = true; });
+$('endlessStart').addEventListener('click', () => { if (cleared) startGame(true); });
+$('endlessBtn').addEventListener('click', () => startGame(true));
+$('againBtn').addEventListener('click', () => startGame(G.endless));
+$('toTitleBtn').addEventListener('click', backToTitle);
+$('nextBtn').addEventListener('click', () => { unlockIOS(); startStage(G.stage + 1); });
+$('decl').addEventListener('click', declare);
+$('pauseBtn').addEventListener('click', pause);
+$('resumeBtn').addEventListener('click', resume);
+$('sndBtn').addEventListener('click', toggleSound);
+$('pSndBtn').addEventListener('click', toggleSound);
+twoPress($('pTitleBtn'), 'もう一度押すとタイトルへ', backToTitle);
+twoPress($('pHomeBtn'), 'もう一度押すとトップへ', () => { location.href = '/'; });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+document.addEventListener('keydown', e => {
+  const t = e.target; if (t && (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox','radio','button','range'].includes(t.type)))) return;
+  if (e.key === 'Escape' || e.key === 'p'){ if (G.paused) resume(); else pause(); }
+});
+
+/* ---------- ループ ---------- */
+let last = performance.now(), declTxt = '';
+function frame(now){
+  requestAnimationFrame(frame);
+  try {
+    if (!cv.width || cv.width !== Math.round(W * DPR) || stage.clientWidth !== W || stage.clientHeight !== H) resize();
+    let dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+    if (!isFinite(dt)) dt = 0;
+    if (!G.paused && G.mode !== 'clear' && G.mode !== 'result') tick(dt);
+    else if (G.mode === 'clear' || G.mode === 'result'){ G.t += dt; }
+    bgmTick();
+    if (G.mode === 'play'){
+      const dis = !canAct(); if ($('decl').disabled !== dis) $('decl').disabled = dis;
+      const t = '成功率 ' + Math.round(G.approval) + '%'; if (t !== declTxt){ declTxt = t; $('rate').textContent = t; }
+    }
+    render();
+  } catch (err) { console.error(err); }
+}
+window.addEventListener('resize', resize);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHud(); fitTitle(); });
+sndIcon();
+setScreen('title');
+resize();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
