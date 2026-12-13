@@ -64,10 +64,14 @@ body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg)
 .go.ghost{background:transparent;color:var(--acc2);box-shadow:none;border:2px solid rgba(184,98,26,.5)}
 .go.ghost:hover{background:rgba(217,130,43,.1)}
 .go.x{background:#222;box-shadow:0 4px 0 #000;font-size:16px}
-.go.danger{background:#c0392b;color:#fff;border-color:#c0392b}
+.go.danger,.go.danger:hover{background:#c0392b;color:#fff;border-color:#c0392b}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .grid2>*{width:100%;min-width:0}
 .grid2>.wide{grid-column:1 / -1}
+/* 一時停止画面: 音・BGM・Xでシェアは1行に3つ並べる(縦に長くしない) */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio>*{min-width:0}
+.trio .go{font-size:15px;padding-inline:4px}
 .credit{font-size:11px;color:#a8977f;margin-top:14px;letter-spacing:.05em}
 .rows{margin:6px 0 4px;text-align:left;font-size:15px}
 .rows div{display:flex;justify-content:space-between;gap:10px;padding:7px 4px;border-bottom:1px dashed var(--line)}
@@ -127,7 +131,13 @@ body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg)
   .card .yomi{display:none}
   .card .lead br{display:none}
   .card ul li:nth-child(n+2){display:none}
+  .card.pause{padding:12px 14px}
+  .pause h2{font-size:20px;margin:0 0 2px}
+  .pause .rows{margin:2px 0}
+  .pause .grid2{gap:8px;margin-top:8px}
+  .pause .go{min-height:42px;padding:8px 8px}
 }
+@media (max-height:540px){ .pause>h2{display:none} }
 @media (max-height:560px) and (orientation:landscape){
   #game{max-width:none}
   #bottomBar{left:auto;right:12px;bottom:8px;transform:none;width:min(320px,42%)}
@@ -153,6 +163,18 @@ body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg)
   .title>.lead,.title>ul{grid-column:2}
   .title>.acts{grid-column:1;grid-row:2 / span 2}
   .title>.credit{grid-column:1 / -1}
+  /* 一時停止画面は左右2列(左: 記録・つづける・ごちそうさま、右: 音とシェア・タイトルへ・トップへ) */
+  .card.pause{max-width:680px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:14px;row-gap:8px;align-items:center;padding:10px 14px}
+  .pause>h2{display:none}
+  .pause>.grid2{display:contents}
+  .pause>.rows{grid-column:1;grid-row:1;margin:0}
+  .pause #resumeBtn{grid-column:1;grid-row:2}
+  .pause #doneBtn{grid-column:1;grid-row:3}
+  .pause .trio{grid-column:2;grid-row:1}
+  .pause #pTitleBtn{grid-column:2;grid-row:2}
+  .pause #pTopBtn{grid-column:2;grid-row:3}
+  .pause .go{min-height:40px;padding:7px 8px;font-size:16px}
+  .pause .trio .go{font-size:14px}
 }
 </style>
 </head>
@@ -196,15 +218,17 @@ body{height:100%;margin:0;position:relative;overflow:hidden;background:var(--bg)
     </div>
 
     <div class="ov" id="pauseOv" hidden>
-      <div class="card">
+      <div class="card pause">
         <h2>ひと休み</h2>
         <div class="rows" id="pauseRows"></div>
         <div class="grid2">
           <button class="go wide" id="resumeBtn">つづける</button>
           <button class="go ghost wide" id="doneBtn">ごちそうさまにする</button>
-          <button class="go ghost" id="pSndBtn">音：ON</button>
-          <button class="go ghost" id="pBgmBtn">BGM：ON</button>
-          <a class="go x wide" id="sharePause" target="_blank" rel="noopener">Xでシェア</a>
+          <div class="trio wide">
+            <button class="go ghost" id="pSndBtn">音：ON</button>
+            <button class="go ghost" id="pBgmBtn">BGM：ON</button>
+            <a class="go x" id="sharePause" target="_blank" rel="noopener">Xでシェア</a>
+          </div>
           <button class="go ghost wide" id="pTitleBtn">タイトルへ</button>
           <button class="go ghost wide" id="pTopBtn">サイトのトップへ</button>
         </div>
