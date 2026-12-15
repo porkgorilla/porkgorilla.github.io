@@ -134,6 +134,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [お父さん娘さんをください](https://porkgorilla.com/works/musumesan.html) | GAME | 腕を組んで目を閉じた頑固なお父さんの口に、チョコを引っぱって投げて食べさせ、娘さんをもらう。どれかはウィスキーボンボンのロシアンルーレット |
 | [近いの土](https://porkgorilla.com/works/chikainotsuchi.html) | GAME | イシアタマ族の成人の儀式。ツルのバンジーを長押しのブレーキで、地面ギリギリに止めるゲーム |
 | [紐パン](https://porkgorilla.com/works/himopan.html) | GAME | 紐のように細くてフニャフニャのパンを、ちゅるちゅる吸い込み続ける無限シミュレーター |
+| [塩梅相撲](https://porkgorilla.com/works/anbaizumo.html) | GAME | 腕だけの腕相撲。力が釣り合うほど拳から塩がこぼれ、下の肉料理にかかる。ちょうどいい塩加減で押し切る3Dゲーム |
 
 ## 構成
 
@@ -271,7 +272,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── kikokiko-pesan2.html
     ├── musumesan.html
     ├── chikainotsuchi.html
-    └── himopan.html
+    ├── himopan.html
+    └── anbaizumo.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
