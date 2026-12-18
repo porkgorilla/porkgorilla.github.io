@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>スーパーリアルジャーマン | porkgorilla://</title>
+<meta name="description" content="ビアガーデンにいる、めっちゃリアルなドイツ人のおじさんの3Dシミュレーター。羽付きの帽子でビールを飲み、ソーセージを食べる。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="スーパーリアルジャーマン">
+<meta property="og:description" content="ビアガーデンにいる、めっちゃリアルなドイツ人のおじさんの3Dシミュレーター。羽付きの帽子でビールを飲み、ソーセージを食べる。">
+<meta property="og:url" content="https://porkgorilla.com/works/superrealgerman.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-superrealgerman.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="スーパーリアルジャーマン">
+<meta name="twitter:description" content="ビアガーデンにいる、めっちゃリアルなドイツ人のおじさんの3Dシミュレーター。羽付きの帽子でビールを飲み、ソーセージを食べる。">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-superrealgerman.jpg">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --paper:#f7f0e1; --ink:#2b2117; --sub:#7d6c58; --green:#1f4d36; --green2:#2c6a4a;
+  --blue:#2463ad; --line:rgba(43,33,23,.18); --gold:#c9962b; --red:#b8322a;
+  --f-head:"Georgia","Times New Roman","Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --f-body:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+}
+html{height:100%;box-sizing:border-box}
+body{height:100%;margin:0;background:#1c2a20;color:var(--ink);font-family:var(--f-body);overflow:hidden;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#app>*{min-width:0}
+#top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;
+  background:linear-gradient(#173a28,#1f4d36);color:#f4ead6;border-bottom:3px solid transparent;
+  border-image:repeating-linear-gradient(45deg,#2463ad 0 8px,#f4f6fb 8px 16px) 3;position:relative;z-index:6}
+.home{color:#cfe2d4;text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+.home:hover{color:#fff}
+.home.off{visibility:hidden;width:0;overflow:hidden;margin-right:-8px}
+.pill{flex:1;min-width:0;display:flex;justify-content:center}
+#stats{display:inline-block;white-space:pre;max-width:100%;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.28);
+  border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700;letter-spacing:.02em}
+.ic{min-width:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;color:#f4ead6;
+  border-radius:12px;cursor:pointer;padding:0;flex-shrink:0}
+.ic:hover{background:rgba(255,255,255,.1)}
+.ic svg{width:24px;height:24px}
+#game{position:relative;overflow:hidden;background:#9fc0d8;isolation:isolate}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#cv.drag{cursor:grabbing}
+#bubble{position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:calc(100% - 132px);z-index:3;
+  background:var(--paper);border-radius:18px;padding:10px 18px 9px;text-align:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);pointer-events:none;animation:pop .28s ease-out}
+#bubble b{display:block;font-family:var(--f-head);font-size:24px;line-height:1.15;color:var(--green);white-space:nowrap}
+#bubble span{display:block;font-size:12px;color:var(--sub);margin-top:3px;white-space:nowrap}
+@keyframes pop{from{transform:translateX(-50%) scale(.7);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+#hint{position:absolute;left:0;right:0;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);text-align:center;
+  font-size:11px;color:rgba(255,255,255,.85);text-shadow:0 1px 3px rgba(0,0,0,.6);pointer-events:none;transition:opacity .6s}
+#acts{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:2;
+  width:calc(100% - 20px);max-width:560px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.act{min-height:58px;border:0;border-radius:16px;background:rgba(247,240,225,.95);color:var(--ink);cursor:pointer;
+  font-family:var(--f-body);font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;box-shadow:0 4px 0 #b9a888,0 6px 14px rgba(0,0,0,.25);padding:4px 2px;
+  white-space:nowrap;overflow:hidden;transition:transform .08s,opacity .2s}
+.act .em{font-size:22px;line-height:1}
+.act:active{transform:translateY(3px);box-shadow:0 1px 0 #b9a888,0 3px 8px rgba(0,0,0,.25)}
+.act:disabled{opacity:.55;cursor:default}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;
+  padding:16px 14px max(16px,env(safe-area-inset-bottom));z-index:5}
+#titleOv{background:linear-gradient(rgba(20,40,28,0) 30%,rgba(20,40,28,.55))}
+#menuOv{z-index:9;background:rgba(12,22,16,.55);backdrop-filter:blur(2px)}
+.card{margin-top:auto;flex-shrink:0;width:100%;max-width:460px;background:var(--paper);border-radius:20px;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);overflow:hidden}
+#menuOv .card{margin-block:auto}
+.rauten{height:14px;background:
+  linear-gradient(135deg,#2463ad 25%,transparent 25%) -7px 0/14px 14px,
+  linear-gradient(225deg,#2463ad 25%,transparent 25%) -7px 0/14px 14px,
+  linear-gradient(315deg,#2463ad 25%,transparent 25%) 0 0/14px 14px,
+  linear-gradient(45deg,#2463ad 25%,#eef2f9 25%) 0 0/14px 14px}
+.inner{padding:18px 20px 16px}
+.kick{font-size:11px;letter-spacing:.22em;color:var(--green2);font-weight:800}
+h1{font-family:var(--f-head);font-size:34px;line-height:1.1;margin:6px 0 2px;color:var(--ink);letter-spacing:.01em}
+.en{font-family:var(--f-head);font-style:italic;color:var(--red);font-size:15px;letter-spacing:.12em}
+.desc{font-size:14px;line-height:1.7;color:#4a3d2e;margin:10px 0 14px}
+h2{font-family:var(--f-head);font-size:24px;margin:0 0 10px}
+.go{appearance:none;border:0;border-radius:14px;min-height:50px;padding:10px 14px;font-weight:800;font-size:16px;
+  font-family:var(--f-body);cursor:pointer;background:var(--green);color:#fff;box-shadow:0 4px 0 #0f2a1d;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-align:center}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #0f2a1d}
+.go.ghost{background:transparent;color:var(--green);box-shadow:none;border:2px solid rgba(31,77,54,.45)}
+.go.ghost:hover{background:rgba(31,77,54,.08)}
+.go.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2>*{width:100%;min-width:0}
+.grid2>.wide{grid-column:1 / -1}
+.credit{font-size:11px;color:#9c8b74;margin-top:14px;letter-spacing:.05em;text-align:center}
+.rec{font-size:13px;color:#4a3d2e;background:rgba(31,77,54,.07);border-radius:12px;padding:10px 12px;margin:0 0 12px;line-height:1.7}
+@media (max-height:600px){ .inner{padding:12px 16px 12px} h1{font-size:28px} .desc{margin:6px 0 10px;font-size:13px} }
+@media (max-height:480px){ .act{min-height:44px;flex-direction:row;gap:6px;font-size:13px} .act .em{font-size:18px}
+  #bubble{left:10px;top:8px;transform:none;animation:none;padding:6px 12px 5px;max-width:45%} #bubble b{font-size:17px} #hint{display:none} }
+#hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+@media (max-width:360px){ #top{gap:3px;padding-left:6px;padding-right:6px} .home{font-size:10px;letter-spacing:0} #stats{padding:5px 8px;font-size:12px} .ic{min-width:44px} .act{font-size:12px;min-height:54px} .act .em{font-size:20px} #bubble b{font-size:20px} }
+#camBtn{position:absolute;right:10px;top:10px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;padding:0;cursor:pointer;background:rgba(247,240,225,.95);color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 0 #b9a888,0 5px 12px rgba(0,0,0,.25)}
+#camBtn svg{width:26px;height:26px}
+#camBtn:active{transform:translateY(2px)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
+#flash.go{animation:flash .35s ease-out}
+@keyframes flash{from{opacity:.85}to{opacity:0}}
+#shotOv{z-index:8;background:rgba(12,22,16,.6)}
+#shotOv .card{margin-block:auto}
+#shotImg{display:block;width:100%;max-height:44vh;object-fit:contain;background:#111;border-radius:12px;margin-bottom:12px}
+#shotOv.bill #shotImg{max-height:50vh;background:transparent}
+#shotOv.bill .grid2>.wide{grid-column:auto}
+@media (max-height:620px){ #shotOv.bill #shotImg, #shotImg{max-height:36vh} #shotOv h2{font-size:19px;margin-bottom:6px} }
+.note{font-size:12px;color:var(--sub);min-height:1.2em;margin-top:8px;text-align:center}
+.segl{font-size:12px;font-weight:800;color:var(--green2);letter-spacing:.1em;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{min-height:44px;border-radius:12px;border:2px solid rgba(31,77,54,.35);background:transparent;color:var(--green);font-weight:800;font-size:14px;font-family:var(--f-body);cursor:pointer;white-space:nowrap;overflow:hidden;padding:0 2px}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+@media (min-aspect-ratio:1/1) and (min-width:620px){ #acts{grid-template-columns:repeat(6,minmax(0,1fr));max-width:800px} }
+@media (max-height:620px) and (max-aspect-ratio:1/1){ .act{min-height:46px;font-size:12px} .act .em{font-size:18px} }
+:root[data-skin="night"] .act, :root[data-skin="night"] #camBtn{background:rgba(54,46,37,.94);color:#f4ead6;box-shadow:0 4px 0 #17130f,0 6px 14px rgba(0,0,0,.45)}
+:root[data-skin="night"] #bubble{background:#2f2921}
+:root[data-skin="night"] #bubble b{color:#e9c46a}
+:root[data-skin="night"] #bubble span{color:#cdbfa6}
+#menuOv .go{min-height:46px}
+.sndn{font-size:11px;color:var(--sub);text-align:center;margin-top:10px}
+@media (max-height:480px) and (orientation:landscape){
+  .ov{padding-top:6px;padding-bottom:6px}
+  #titleOv .card{max-width:720px}
+  #titleOv .inner{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:16px;align-items:center;padding:10px 16px}
+  #titleOv .kick{grid-column:1;grid-row:1}
+  #titleOv h1{grid-column:1;grid-row:2;font-size:24px;margin:2px 0}
+  #titleOv .en{grid-column:1;grid-row:3}
+  #titleOv .credit{grid-column:1;grid-row:4;margin-top:4px;text-align:left}
+  #titleOv .desc{grid-column:2;grid-row:1 / span 2;font-size:12px;line-height:1.5;margin:0 0 6px}
+  #titleOv .grid2{grid-column:2;grid-row:3 / span 2}
+  #titleOv .grid2>.wide{grid-column:auto}
+  #titleOv .go{min-height:44px;font-size:14px}
+  .sndn{display:none}
+}
+@media (max-height:340px) and (orientation:landscape){
+  .rauten{height:8px}
+  #titleOv .inner{padding:6px 14px}
+  #titleOv .en{display:none}
+  #titleOv h1{font-size:20px}
+  #titleOv .desc{font-size:11px;line-height:1.4;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <a class="home" id="homeLink" href="/">&lt; porkgorilla</a>
+    <div class="pill"><span id="stats">🙂 🍺 0.0L  🌭 0本</span></div>
+    <button class="ic" id="sndBtn" aria-label="音のオン・オフ"></button>
+    <button class="ic" id="menuBtn" aria-label="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </header>
+  <main id="game">
+    <canvas id="cv"></canvas>
+    <div id="bubble" hidden><b id="bDe"></b><span id="bJa"></span></div>
+    <button id="camBtn" hidden aria-label="写真を撮る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
+    <div id="flash"></div>
+    <div id="hint">ドラッグで視点 ・ ピンチで寄る ・ ジョッキや皿もタップできる</div>
+    <nav id="acts" hidden>
+      <button class="act" data-a="drink"><span class="em">🍺</span>飲む</button>
+      <button class="act" data-a="eat"><span class="em">🌭</span>食べる</button>
+      <button class="act" data-a="pretzel"><span class="em">🥨</span>プレッツェル</button>
+      <button class="act" data-a="schnaps"><span class="em">🥃</span>シュナップス</button>
+      <button class="act" data-a="prost"><span class="em">🍻</span>プロースト</button>
+      <button class="act" data-a="yodel"><span class="em">🎵</span>ヨーデル</button>
+    </nav>
+    <section class="ov" id="titleOv">
+      <div class="card">
+        <div class="rauten"></div>
+        <div class="inner">
+          <div class="kick">BIERGARTEN SIMULATOR</div>
+          <h1>スーパーリアル<br>ジャーマン</h1>
+          <div class="en">Super Real German</div>
+          <p class="desc">ミュンヘンのビアガーデンにいる、めっちゃリアルなドイツ人のおじさん。羽の付いた帽子をかぶって、1リットルのジョッキでビールを飲み、焼きたてのソーセージを食べます。プレッツェルとシュナップスもあります。飲むほど陽気になり、歌い出し、やがて居眠りします。右上のカメラで写真も撮れます。帰るときは、メニューの「お会計」から。</p>
+          <div class="grid2">
+            <button class="go wide" id="startBtn">Servus! はじめる</button>
+            <a class="go ghost wide" id="shareTitle" target="_blank" rel="noopener">Xでシェア</a>
+          </div>
+          <div class="sndn" id="sndNote">♪ 音が出ます(右上のボタンで消せます)</div>
+          <div class="credit">porkgorilla — 2026</div>
+        </div>
+      </div>
+    </section>
+    <section class="ov" id="shotOv" hidden>
+      <div class="card">
+        <div class="rauten"></div>
+        <div class="inner">
+          <h2 id="shotH">パシャッ</h2>
+          <img id="shotImg" alt="撮った写真">
+          <div class="grid2">
+            <button class="go wide" id="saveShot">画像を保存</button>
+            <a class="go ghost" id="shareShot" target="_blank" rel="noopener">Xでシェア</a>
+            <button class="go ghost" id="closeShot">とじる</button>
+            <button class="go ghost wide" id="leaveBtn" hidden aria-label="ごちそうさま(タイトルへ戻る)">ごちそうさま</button>
+          </div>
+          <div class="note" id="shotMsg"></div>
+        </div>
+      </div>
+    </section>
+    <section class="ov" id="menuOv" hidden>
+      <div class="card">
+        <div class="rauten"></div>
+        <div class="inner">
+          <h2>ひと休み</h2>
+          <div class="rec" id="recBox"></div>
+          <div class="grid2">
+            <button class="go wide" id="resumeBtn">つづける</button>
+            <button class="go ghost wide" id="billBtn">🧾 お会計</button>
+            <div class="wide segw"><div class="segl">時間</div><div class="seg" id="timeSeg"><button data-t="auto">自動</button><button data-t="day">昼</button><button data-t="eve">夕方</button><button data-t="night">夜</button></div></div>
+            <a class="go ghost wide" id="shareMenu" target="_blank" rel="noopener">Xでシェア</a>
+            <button class="go ghost wide" id="resetBtn">記録を消す</button>
+            <button class="go ghost wide" id="toTitleBtn">タイトルへ</button>
+            <button class="go ghost" id="siteBtn">サイトのトップへ</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+const GAME_NAME = 'スーパーリアルジャーマン';
+const GAME_URL = 'https://porkgorilla.com/works/superrealgerman.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#スーパーリアルジャーマン';
+const KEY = 'superrealgerman-';
+const $ = id => document.getElementById(id);
+
+/* ---------- 保存 ---------- */
+function load(k, d){ try{ const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(KEY + k, JSON.stringify(v)); }catch(e){} }
+const REC = Object.assign({ liters:0, sausages:0, mass:0, prost:0, yodel:0, pretzel:0, schnaps:0, bills:0 }, load('stats', {}));
+const REC0 = Object.assign({}, REC);   // 席についたときの記録(伝票は、ここからの差で作る)
+let soundOn = load('sound', true);
+
+/* ---------- 便利関数 ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const smooth = (a, b, v) => ease((v - a) / (b - a));
+const seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+let seed = 1234567;
+function rnd(){ seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+const rr = (a, b) => a + (b - a) * rnd();
+function hash2(x, y, s){ let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967295; }
+function vnoise(x, y, s){ const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi; const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = hash2(xi, yi, s), b = hash2(xi + 1, yi, s), c = hash2(xi, yi + 1, s), d = hash2(xi + 1, yi + 1, s);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; }
+function fbm(x, y, s, o){ o = o || 4; let v = 0, a = .5, f = 1; for (let i = 0; i < o; i++){ v += a * vnoise(x * f, y * f, s + i * 17); f *= 2; a *= .5; } return v; }
+const C = hex => new THREE.Color(hex).convertSRGBToLinear();
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function canvasTex(w, h, draw, opt){ opt = opt || {}; const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h, c);
+  const t = new THREE.CanvasTexture(c); if (opt.srgb !== false) t.encoding = THREE.sRGBEncoding; t.anisotropy = 4;
+  if (opt.repeat){ t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(opt.repeat[0], opt.repeat[1]); }
+  return t; }
+function pixTex(w, h, fn, opt){ // fn(x,y) -> [r,g,b,a]
+  return canvasTex(w, h, (g) => { const im = g.createImageData(w, h), d = im.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++){ const p = fn(x, y), i = (y * w + x) * 4; d[i] = p[0]; d[i+1] = p[1]; d[i+2] = p[2]; d[i+3] = p.length > 3 ? p[3] : 255; }
+    g.putImageData(im, 0, 0); if (opt && opt.after) opt.after(g, w, h); }, opt); }
+
+/* ---------- three 基本 ---------- */
+const cv = $('cv');
+function webglOK(){ try{ const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }catch(e){ return false; } }
+function showNoGL(){   // 黙って止まらず、理由と対処を出す
+  document.querySelector('#titleOv .desc').textContent = 'この環境では、3D表示(WebGL)が使えないため遊べません。Chrome の場合は、設定 → システム →「グラフィック アクセラレーションが使用可能な場合は使用する」をオンにして、Chrome を再起動してください。それでも動かないときは、Firefox など別のブラウザか、別の端末でお試しください。';
+  ['startBtn', 'shareTitle', 'sndNote'].forEach(id => { $(id).hidden = true; });
+  ['sndBtn', 'menuBtn', 'stats'].forEach(id => { $(id).style.visibility = 'hidden'; });
+  $('game').style.background = '#1c2a20';
+}
+let renderer = null;
+try{ if (webglOK()) renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }catch(e){ renderer = null; }
+if (!renderer){ showNoGL(); throw new Error('WebGL が使えないため、ここで止めます'); }
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = .96;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(36, 1, 0.03, 200);
+
+function makeEnv(stops){
+  const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+  const tex = canvasTex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); stops.forEach(s => gr.addColorStop(s[0], s[1])); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,250,235,.9)'; g.beginPath(); g.ellipse(48, 40, 10, 8, 0, 0, 7); g.fill(); });
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide })));
+  const t = pm.fromScene(es, .04).texture; pm.dispose(); return t;
+}
+scene.environment = makeEnv([[0,'#cfe3f5'],[.42,'#e9eef0'],[.5,'#8f8a72'],[.7,'#5d6a45'],[1,'#3a3326']]);
+
+/* 空 */
+const skyTex = canvasTex(1024, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#5d93c9'); gr.addColorStop(.42, '#a9cbe6'); gr.addColorStop(.5, '#dfe9ee'); gr.addColorStop(1, '#dfe9ee');
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++){ const x = rr(0, w), y = rr(h * .12, h * .44), s = rr(20, 70);
+    for (let k = 0; k < 9; k++){ const r = g.createRadialGradient(x + rr(-s, s), y + rr(-s * .3, s * .3), 0, x, y, s * rr(.5, 1));
+      r.addColorStop(0, 'rgba(255,255,255,.35)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(x - s * 2, y - s, s * 4, s * 2); } }
+});
+const sky = new THREE.Mesh(new THREE.SphereGeometry(90, 32, 16), new THREE.MeshBasicMaterial({ map: skyTex, side: THREE.BackSide, fog: false }));
+scene.add(sky);
+scene.fog = new THREE.Fog(C('#b9c8bc'), 7, 42);
+
+/* 光 */
+const hemi = new THREE.HemisphereLight(C('#cfe0f0'), C('#6b5a3e'), .55); scene.add(hemi);
+const sun = new THREE.DirectionalLight(C('#fff1d6'), 2.3);
+sun.position.set(2.4, 5.2, 3.6); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.012;
+const sc = sun.shadow.camera; sc.left = -1.3; sc.right = 1.3; sc.top = 1.6; sc.bottom = -1.0; sc.near = 1; sc.far = 14;
+sun.target.position.set(0, 0.9, -0.3); scene.add(sun, sun.target);
+const rim = new THREE.DirectionalLight(C('#d8e8ff'), .7); rim.position.set(-2.5, 3, -3); scene.add(rim);
+
+function std(o){ const m = new THREE.MeshStandardMaterial(o); return m; }
+
+/* ---------- ビアガーデン ---------- */
+const woodTex = pixTex(512, 256, (x, y) => {
+  const plank = Math.floor(y / 64), py = y % 64;
+  const grain = fbm(x * .02, y * .35 + plank * 9, 3 + plank, 4), ring = Math.sin((x * .03 + grain * 9 + plank) * 2.2) * .5 + .5;
+  let r = 168 + grain * 50 - ring * 18, g = 124 + grain * 38 - ring * 14, b = 82 + grain * 22 - ring * 10;
+  if (py < 2 || py > 61){ r *= .45; g *= .45; b *= .45; }
+  const k = .9 + hash2(plank, 1, 2) * .2; return [r * k, g * k, b * k];
+}, { repeat: [2, 1] });
+const tableMat = std({ map: woodTex, roughness: .72 });
+function makeTable(len, z, x){
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(len, .035, .62), tableMat); top.position.y = .742; top.castShadow = top.receiveShadow = true; g.add(top);
+  const legMat = std({ color: C('#3c3c3a'), metalness: .6, roughness: .5 });
+  [-len / 2 + .3, len / 2 - .3].forEach(lx => { for (const s of [-1, 1]){ const leg = new THREE.Mesh(new THREE.BoxGeometry(.03, .8, .03), legMat); leg.position.set(lx, .37, s * .18); leg.rotation.x = s * .38; leg.castShadow = true; g.add(leg); } });
+  g.position.set(x || 0, 0, z); return g;
+}
+function makeBench(len, z, x){
+  const g = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.BoxGeometry(len, .03, .25), tableMat); top.position.y = .45; top.castShadow = top.receiveShadow = true; g.add(top);
+  const legMat = std({ color: C('#3c3c3a'), metalness: .6, roughness: .5 });
+  [-len / 2 + .25, len / 2 - .25].forEach(lx => { const leg = new THREE.Mesh(new THREE.BoxGeometry(.03, .45, .2), legMat); leg.position.set(lx, .225, 0); g.add(leg); });
+  g.position.set(x || 0, 0, z); return g;
+}
+const mainTable = makeTable(2.2, .08); scene.add(mainTable);
+scene.add(makeBench(2.2, -.5));
+// 地面(砂利)
+const gravelTex = pixTex(512, 512, (x, y) => { const n = fbm(x * .08, y * .08, 7, 3), c = hash2(x >> 1, y >> 1, 9);
+  const v = 118 + n * 46 + (c > .85 ? 34 : c < .12 ? -40 : 0); return [v * 1.03, v * .95, v * .83]; }, { repeat: [50, 50] });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), std({ map: gravelTex, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+// 奥のテーブル
+for (let i = 0; i < 9; i++){
+  const z = -2.2 - (i % 3) * 2.1 - Math.floor(i / 3) * .4, x = (Math.floor(i / 3) - 1) * 3.2 + rr(-.3, .3);
+  const t = makeTable(2.4, z, x); scene.add(t); scene.add(makeBench(2.4, z - .5, x)); scene.add(makeBench(2.4, z + .5, x));
+}
+// 栗の木
+const barkTex = pixTex(128, 256, (x, y) => { const n = fbm(x * .1, y * .025, 11, 4), r = Math.abs(Math.sin(x * .25 + n * 6)); const v = 70 + n * 50 - r * 25; return [v, v * .9, v * .78]; }, { repeat: [3, 2] });
+const barkMat = std({ map: barkTex, roughness: .95 });
+const leafTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#3d6330'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 1600; i++){ const l = rr(25, 60); g.fillStyle = `hsl(${rr(85, 112)},${rr(30, 50)}%,${l * .6}%)`; g.beginPath(); g.ellipse(rr(0, w), rr(0, h), rr(3, 7), rr(1.5, 3.5), rr(0, 3.14), 0, 7); g.fill(); } }, { repeat: [4, 3] });
+const leafMat = std({ map: leafTex, bumpMap: leafTex, bumpScale: .05, color: C('#c8e0b8'), roughness: .9 });
+const leafMat2 = std({ map: leafTex, bumpMap: leafTex, bumpScale: .05, color: C('#e8f0c8'), roughness: .9 });
+function blob(r, sd){ const geo = new THREE.IcosahedronGeometry(r, 4), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++){ const v = V(p.getX(i), p.getY(i), p.getZ(i)); const u = v.clone().normalize(); const n = fbm(u.x * 2.2 + sd, u.y * 2.2 + u.z * 1.3, sd * 3, 3); v.multiplyScalar(.82 + n * .36); p.setXYZ(i, v.x, v.y, v.z); }
+  geo.computeVertexNormals(); return geo; }
+const treeSpots = [[-3.2, -3.6], [3.4, -3.2], [-1.2, -7.5], [2.2, -8.8], [-5.8, -8], [6.4, -7.2], [-8, -3], [8.2, -2.6], [0.5, -13], [-4, -13.5], [5, -14]];
+treeSpots.forEach(([x, z], i) => {
+  const h = rr(3.4, 4.4);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.16, .26, h, 12), barkMat); trunk.position.set(x, h / 2, z); trunk.castShadow = true; scene.add(trunk);
+  for (let k = 0; k < 7; k++){ const m = new THREE.Mesh(blob(rr(1.1, 1.8), i * 7 + k), k % 2 ? leafMat : leafMat2);
+    m.position.set(x + rr(-1.6, 1.6), h + rr(-.2, 1.4), z + rr(-1.6, 1.6)); m.scale.y = .75; m.castShadow = true; scene.add(m); }
+});
+// 生け垣
+const hedgeMat = std({ map: leafTex, bumpMap: leafTex, bumpScale: .05, color: C('#a8c898'), roughness: .95 });
+[[0, -15.5, 34, 0], [-14, -4, 23, Math.PI / 2], [14, -4, 23, Math.PI / 2]].forEach(([x, z, L, ry]) => { const h = new THREE.Mesh(new THREE.BoxGeometry(L, 1.7, 1.1), hedgeMat); h.position.set(x, .85, z); h.rotation.y = ry; scene.add(h);
+  for (let k = 0; k < L / 1.6; k++){ const b = new THREE.Mesh(blob(.8, 99 + k + x), k % 2 ? leafMat : leafMat2); const t = (k / (L / 1.6) - .5) * L; b.position.set(x + Math.cos(ry) * t, 1.6, z - Math.sin(ry) * t); b.scale.y = .6; scene.add(b); } });
+// 奥の建物(ビアホール)
+const facadeTex = canvasTex(1024, 512, (g, w, h) => { g.fillStyle = '#efe9dc'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 3000; i++){ g.fillStyle = `rgba(120,100,70,${rr(0, .05)})`; g.fillRect(rr(0, w), rr(0, h), rr(2, 10), rr(2, 10)); }
+  for (let fl = 0; fl < 2; fl++) for (let i = 0; i < 9; i++){ const x = 50 + i * 108, y = 70 + fl * 220;
+    g.fillStyle = '#2f5a3c'; g.fillRect(x - 22, y, 20, 120); g.fillRect(x + 60, y, 20, 120); g.fillStyle = '#3a4048'; g.fillRect(x, y, 58, 120); g.strokeStyle = '#fbf8f0'; g.lineWidth = 5; g.strokeRect(x, y, 58, 120); g.beginPath(); g.moveTo(x + 29, y); g.lineTo(x + 29, y + 120); g.moveTo(x, y + 55); g.lineTo(x + 58, y + 55); g.stroke();
+    g.fillStyle = '#c8433a'; for (let k = 0; k < 6; k++){ g.beginPath(); g.arc(x + 6 + k * 9, y + 128, 6, 0, 7); g.fill(); } g.fillStyle = '#4f7f3a'; g.fillRect(x - 2, y + 122, 62, 10); }
+  g.fillStyle = '#7a4a2a'; g.font = 'bold 54px Georgia, serif'; g.textAlign = 'center'; g.fillText('BIERGARTEN · WIRTSHAUS', w / 2, 40); });
+const hall = new THREE.Mesh(new THREE.BoxGeometry(26, 9, 8), std({ map: facadeTex, roughness: .9 })); hall.position.set(-2, 4.5, -27); scene.add(hall);
+const roofTex = pixTex(256, 128, (x, y) => { const row = Math.floor(y / 10), t = hash2(Math.floor((x + row * 7) / 14), row, 5); const v = 150 + t * 40 - (y % 10 < 2 ? 50 : 0); return [v, v * .45, v * .33]; }, { repeat: [10, 4] });
+const roofG = new THREE.CylinderGeometry(.01, 5.6, 4.2, 4, 1).rotateY(Math.PI / 4); const roof = new THREE.Mesh(roofG, std({ map: roofTex, roughness: .85 })); roof.scale.set(3.3, 1, 1.02); roof.position.set(-2, 11.1, -27); scene.add(roof);
+// ガーランド(白青の旗)と電球
+function catenary(a, b, sag, n){ const pts = []; for (let i = 0; i <= n; i++){ const t = i / n; const p = a.clone().lerp(b, t); p.y -= sag * 4 * t * (1 - t); pts.push(p); } return pts; }
+const flagMatB = std({ color: C('#2463ad'), roughness: .8, side: THREE.DoubleSide }), flagMatW = std({ color: C('#f2f4f8'), roughness: .8, side: THREE.DoubleSide });
+const bulbMat = new THREE.MeshStandardMaterial({ color: C('#fff3c8'), emissive: C('#ffd27a'), emissiveIntensity: .9 });
+const wireMat = new THREE.LineBasicMaterial({ color: 0x333333 });
+[[V(-3.2, 3.1, -3.6), V(3.4, 3.0, -3.2)], [V(-3.2, 2.8, -3.6), V(-1.2, 2.7, -7.5)], [V(3.4, 2.7, -3.2), V(2.2, 2.9, -8.8)], [V(-8, 3, -3), V(-3.2, 2.9, -3.6)], [V(3.4, 2.9, -3.2), V(8.2, 3, -2.6)]].forEach(([a, b], j) => {
+  const pts = catenary(a, b, .45, 40);
+  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), wireMat));
+  for (let i = 1; i < pts.length - 1; i++){
+    if (j % 2 === 0){ const f = new THREE.Mesh(new THREE.ConeGeometry(.07, .18, 4, 1, true), i % 2 ? flagMatB : flagMatW); f.position.copy(pts[i]); f.position.y -= .1; f.rotation.x = Math.PI; f.rotation.y = Math.PI / 4; scene.add(f); }
+    else if (i % 2 === 0){ const bb = new THREE.Mesh(new THREE.SphereGeometry(.035, 10, 8), bulbMat); bb.position.copy(pts[i]); bb.position.y -= .05; scene.add(bb); }
+  }
+});
+// マイバウム(白青の柱)
+const mbTex = canvasTex(64, 512, (g, w, h) => { g.fillStyle = '#f3f5f9'; g.fillRect(0, 0, w, h); g.fillStyle = '#2463ad';
+  for (let i = -4; i < 20; i++){ g.beginPath(); g.moveTo(0, i * 40); g.lineTo(w, i * 40 + 40); g.lineTo(w, i * 40 + 60); g.lineTo(0, i * 40 + 20); g.fill(); } }, { repeat: [1, 6] });
+const mb = new THREE.Mesh(new THREE.CylinderGeometry(.12, .2, 22, 16), std({ map: mbTex, roughness: .6 })); mb.position.set(7.5, 11, -20); scene.add(mb);
+const wreath = new THREE.Mesh(new THREE.TorusGeometry(.8, .12, 8, 24), leafMat); wreath.position.set(7.5, 19, -20); wreath.rotation.x = Math.PI / 2; scene.add(wreath);
+for (let k = 0; k < 4; k++){ const sgn = new THREE.Mesh(new THREE.BoxGeometry(.9, .45, .04), std({ color: C(['#d8c8a0', '#c9b48a'][k % 2]), roughness: .8 })); sgn.position.set(7.5 + (k % 2 ? .55 : -.55), 9 + k * 2.2, -20); scene.add(sgn); }
+
+/* ---------- 人体 ---------- */
+const man = new THREE.Group(); scene.add(man);
+const HIP = V(0, .48, -.46);
+const torso = new THREE.Group(); torso.position.copy(HIP); man.add(torso);
+
+// 肌のテクスチャ(正距円筒、頭の球に合わせる)
+function dirOfUV(u, v){ const th = (1 - v) * Math.PI, ph = u * Math.PI * 2; return [-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th)]; }
+const EYE = { x: .37, y: .06, rx: .175, ry: .058, D: .075 };
+function almond(x, y){ const ax = Math.abs(x); const dx = (ax - EYE.x) / EYE.rx; const yy = y - EYE.y + (ax - EYE.x) * .1; const ry = EYE.ry * (yy > 0 ? 1.05 - dx * .15 : .9); return dx * dx + (yy / ry) ** 2; }
+const SKIN = [212, 150, 124];
+const G2 = (dx, dy, s) => Math.exp(-(dx * dx + dy * dy) / s);
+const skinTex = pixTex(1024, 512, (px, py) => {
+  const d = dirOfUV(px / 1024, 1 - py / 512), x = d[0], y = d[1], z = d[2], ax = Math.abs(x);
+  const fr = smooth(0, .5, z);
+  const n = fbm(px * .015, py * .03, 21, 4), m2 = fbm(px * .06, py * .12, 5, 3), m3 = vnoise(px * .45, py * .45, 9);
+  let r = SKIN[0] * (.93 + n * .14), g = SKIN[1] * (.9 + n * .18), b = SKIN[2] * (.9 + n * .18);
+  r += (m2 - .5) * 16; g -= (m2 - .5) * 6; b -= (m2 - .5) * 8;
+  // 日に焼けた額、赤い鼻とほお、細い血管
+  const tan = fr * smooth(.22, .5, y); r *= 1 - tan * .04; g *= 1 - tan * .08; b *= 1 - tan * .15;
+  const red = fr * clamp(G2(ax - .45, y + .17, .035) + 1.1 * Math.exp(-(x * x) / .012 - ((y + .2) ** 2) / .025), 0, 1);
+  g *= 1 - red * .1; b *= 1 - red * .08;
+  if (red > .15 && hash2(px, py, 311) < .1 * red){ g *= .88; b *= .9; }
+  // 目のくぼみ、下まぶた、鼻の穴
+  const sock = fr * G2(ax - EYE.x, (y - .05) * 1.3, .03); r *= 1 - sock * .1; g *= 1 - sock * .15; b *= 1 - sock * .13;
+  const under = fr * G2(ax - EYE.x, (y + .06) * 2.2, .012); r *= 1 - under * .07; g *= 1 - under * .11; b *= 1 - under * .05;
+  const nos = fr * Math.exp(-((ax - .075) ** 2) / .0012 - ((y + .385) ** 2) / .0006); r *= 1 - nos * .55; g *= 1 - nos * .65; b *= 1 - nos * .65;
+  // しみ
+  if (fr > .3 && y > -.4 && m3 > .84){ const k = 1 - (m3 - .84) * 1.1; r *= k; g *= k * .96; b *= k * .93; }
+  // 無精ひげ(あご・ほお下)
+  const beard = smooth(-.18, -.36, y) * smooth(-.25, .2, z) * (ax < .8 ? 1 : 0) * (1 - Math.exp(-((y + .53) ** 2) / .004 - x * x / .05));
+  if (beard > .02){ const h = hash2(px, py, 77); const k = 1 - beard * (.12 + (h < .35 ? .22 : 0)); r *= k; g *= k * .98; b *= k * .97; }
+  return [clamp(r, 0, 255), clamp(g, 0, 255), clamp(b, 0, 255)];
+});
+const skinBump = pixTex(1024, 512, (px, py) => {
+  const d = dirOfUV(px / 1024, 1 - py / 512), y = d[1], z = d[2], x = d[0], ax = Math.abs(x);
+  const pore = 1 + 1.2 * clamp(G2(ax - .4, y + .15, .06) + Math.exp(-(x * x) / .02 - ((y + .15) ** 2) / .06), 0, 1);
+  let v = 150 + (fbm(px * .2, py * .4, 31, 3) - .5) * 26;
+  if (hash2(px, py, 3) < .035 * pore) v -= 24;
+  if (z > .4 && y > .3 && y < .62){ const s = Math.sin((y - .3) * 55 + fbm(px * .02, 0, 4, 2) * 2.5); v -= Math.max(0, s - .6) * 60 * smooth(.4, .7, z); }
+  for (const sx of [-1, 1]){ const dx = (x - sx * .55) * sx, dy = y - .06; if (dx > 0 && dx < .16 && Math.abs(dy) < .12 && z > .2){ const ang = Math.atan2(dy, dx); v -= Math.max(0, Math.sin(ang * 20) - .65) * 70 * (1 - dx / .16); } }
+  for (const sx of [-1, 1]){ const t = (y + .26) / .3; if (t > 0 && t < 1){ const lx = sx * (.2 + .15 * t); const dd = Math.abs(x - lx); if (z > .4 && dd < .035) v -= (1 - dd / .035) * 45; } }
+  // 上まぶたの折れ目、目の下のたるみ、唇の縦じわ
+  if (z > .3 && Math.abs(ax - EYE.x) < .3 && Math.abs(y - EYE.y) < .2){ const al = almond(x, y), up = y - EYE.y + (ax - EYE.x) * .1 > 0;
+    if (up) v -= 55 * Math.exp(-(((al - 1.7) / .3) ** 2)); else v -= 30 * Math.exp(-(((al - 2.6) / .5) ** 2)); }
+  if (z > .5 && ax < .24 && y < -.44 && y > -.63) v += 12 * Math.sin(x * 300);
+  return [v, v, v];
+}, { srgb: false });
+const skinRough = pixTex(512, 256, (px, py) => {
+  const d = dirOfUV(px / 512, 1 - py / 256), x = d[0], y = d[1], z = d[2], fr = smooth(0, .5, z);
+  const tz = fr * clamp(Math.exp(-(x * x) / .08 - ((y - .38) ** 2) / .04) + Math.exp(-(x * x) / .012 - ((y + .15) ** 2) / .05), 0, 1);
+  const bd = smooth(-.2, -.4, y) * fr;
+  const v = clamp(.52 - .16 * tz + .14 * bd + (hash2(px, py, 5) - .5) * .06, .2, 1) * 255; return [v, v, v];
+}, { srgb: false });
+
+const skinMat = new THREE.MeshStandardMaterial({ map: skinTex, bumpMap: skinBump, bumpScale: .003, roughness: 1, roughnessMap: skinRough, vertexColors: true, emissive: C('#4a1608'), emissiveIntensity: .16 });
+const skinPlain = new THREE.MeshStandardMaterial({ color: C('#dc9f84'), roughness: .52, emissive: C('#4a1608'), emissiveIntensity: .16 });
+skinPlain.userData.keep = true;
+
+// 頭の形を削る(方向ベクトル x,y,z → 形)
+function sculpt(x, y, z, noAlmond){
+  const ax = Math.abs(x);
+  let X = x * .72, Y = y, Z = z * .9;
+  if (z < 0) Z *= 1.13;
+  const front = smooth(.1, .8, z);
+  const jt = smooth(-.2, -.95, y);
+  X *= 1 - .2 * jt;
+  X -= Math.sign(x) * .035 * Math.exp(-((y - .28) ** 2) / .04) * smooth(-.2, .4, z) * smooth(.2, .6, ax);
+  Z -= front * .1 * smooth(.32, .78, ax) * (y < .45 ? 1 : smooth(.75, .45, y));
+  Z += front * .09 * Math.exp(-((y + .82) ** 2) / .025 - x * x / .1);
+  X += Math.sign(x) * .04 * Math.exp(-((y + .55) ** 2) / .03) * smooth(-.3, .2, z);
+  if (y < -.72) Z *= 1 - .3 * smooth(-.72, -1, y) * (z < .3 ? 1 : .25);
+  let add = 0;
+  for (const s of [-1, 1]){
+    add -= .08 * Math.exp(-(((x - s * EYE.x) ** 2) * .8 + ((y - .07) ** 2) * 1.6) / .03);
+    add += .045 * Math.exp(-(((x - s * .5) ** 2) + ((y + .05) ** 2) * 1.4) / .02);
+    add -= .03 * Math.exp(-(((x - s * .5) ** 2) + ((y + .3) ** 2)) / .02);
+    add += .04 * Math.exp(-(((x - s * .36) ** 2) + ((y + .38) ** 2)) / .03);
+    add += .06 * Math.exp(-(((x - s * .105) ** 2) / .004 + ((y + .33) ** 2) / .0035));
+  }
+  add += .08 * Math.exp(-((y - .22) ** 2) / .007 - x * x / .2);
+  let ramp = 0;
+  if (y < .2 && y > -.3) ramp = Math.pow((.2 - y) / .5, 1.3); else if (y <= -.3) ramp = Math.exp(-((y + .3) ** 2) / .0028);
+  add += .27 * Math.exp(-x * x / (.0042 + .004 * ramp)) * ramp;
+  for (const s of [-1, 1]) add -= .022 * Math.exp(-((x - s * .15) ** 2) / .004 - ((y + .08) ** 2) / .05);
+  add += .05 * Math.exp(-(x * x + (y + .285) ** 2) / .006);
+  add -= .03 * Math.exp(-((y + .36) ** 2) / .0015 - x * x / .003);
+  add += .05 * Math.exp(-((y + .47) ** 2) / .0016 - x * x / .045);
+  add += .06 * Math.exp(-((y + .585) ** 2) / .0026 - x * x / .04);
+  add -= .035 * Math.exp(-((y + .68) ** 2) / .003 - x * x / .05);
+  if (!noAlmond){ const e = almond(x, y); add -= EYE.D * (1 - smooth(.45, 1.05, e)); }
+  Z += front * add;
+  return [X, Y, Z];
+}
+function surf(x, y, noA){ const zz = Math.sqrt(Math.max(0, 1 - x * x - y * y)); const p = sculpt(x, y, zz, noA); return V(p[0], p[1], p[2]); }
+function surfN(x, y){ const e = .01; const p = surf(x, y), a = surf(x + e, y), b = surf(x, y + e); return a.sub(p).cross(b.sub(p)).normalize(); }
+
+const HW = 240, HH = 180, MOUTH_ROW = Math.round(HH * Math.acos(-.515) / Math.PI);
+function buildHeadGeo(scale, keepFn){
+  const geo = new THREE.BufferGeometry(), pos = [], uv = [], dirs = [];
+  for (let iy = 0; iy <= HH; iy++){ const th = iy / HH * Math.PI;
+    for (let ix = 0; ix <= HW; ix++){ const ph = ix / HW * Math.PI * 2; const x = -Math.cos(ph) * Math.sin(th), y = Math.cos(th), z = Math.sin(ph) * Math.sin(th);
+      const p = sculpt(x, y, z); pos.push(p[0] * scale, p[1] * scale, p[2] * scale); uv.push(ix / HW, 1 - iy / HH); dirs.push(x, y, z); } }
+  const idx = [];
+  for (let iy = 0; iy < HH; iy++) for (let ix = 0; ix < HW; ix++){
+    const a = iy * (HW + 1) + ix + 1, b = iy * (HW + 1) + ix, c = (iy + 1) * (HW + 1) + ix, d = (iy + 1) * (HW + 1) + ix + 1;
+    const th = (iy + .5) / HH * Math.PI, ph = (ix + .5) / HW * Math.PI * 2; const cx = -Math.cos(ph) * Math.sin(th), cy = Math.cos(th), cz = Math.sin(ph) * Math.sin(th);
+    if (!keepFn(cx, cy, cz, iy)) continue;
+    if (iy !== 0) idx.push(a, b, d); if (iy !== HH - 1) idx.push(b, c, d);
+  }
+  geo.setIndex(idx); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.userData.dirs = dirs; geo.computeVertexNormals(); return geo;
+}
+const headGeo = buildHeadGeo(1, (x, y, z, iy) => !(iy === MOUTH_ROW && z > 0 && Math.abs(x) < .3));
+// 頂点色(唇・赤み)と、あごの重み
+const HV = headGeo.attributes.position.count, hdirs = headGeo.userData.dirs;
+const headBase = Float32Array.from(headGeo.attributes.position.array);
+const jawW = new Float32Array(HV), flushW = new Float32Array(HV), lipW = new Float32Array(HV);
+const colArr = new Float32Array(HV * 3);
+const MOUTH_Y = Math.cos(MOUTH_ROW / HH * Math.PI);
+for (let i = 0; i < HV; i++){
+  const x = hdirs[i * 3], y = hdirs[i * 3 + 1], z = hdirs[i * 3 + 2];
+  const fr = smooth(-.3, .3, z);
+  const iy = Math.floor(i / (HW + 1));
+  let w = 0;
+  if (iy > MOUTH_ROW){ w = Math.abs(x) < .3 ? 1 : clamp((MOUTH_Y - y) / .3, 0, 1); }
+  jawW[i] = w * fr;
+  lipW[i] = clamp(Math.exp(-((y + .47) ** 2) / .0014 - x * x / .035) + Math.exp(-((y + .585) ** 2) / .0022 - x * x / .035), 0, 1) * smooth(.4, .8, z);
+  let f = 0; for (const s of [-1, 1]) f += Math.exp(-(((x - s * .45) ** 2) + ((y + .16) ** 2)) / .03);
+  f += 1.1 * Math.exp(-(x * x / .01 + (y + .22) ** 2 / .02)) + .3 * Math.exp(-((x * x) / .2 + ((y - .4) ** 2) / .05));
+  flushW[i] = clamp(f, 0, 1) * smooth(.2, .7, z);
+}
+headGeo.setAttribute('color', new THREE.Float32BufferAttribute(colArr, 3));
+let lastFlush = -1;
+function applyFlush(f){
+  if (Math.abs(f - lastFlush) < .004) return; lastFlush = f;
+  const c = headGeo.attributes.color.array;
+  for (let i = 0; i < HV; i++){
+    const l = lipW[i], fl = flushW[i] * (.3 + f * .9) * .55;
+    c[i * 3] = 1 - l * .1 + fl * .05; c[i * 3 + 1] = 1 - l * .34 - fl * .32; c[i * 3 + 2] = 1 - l * .3 - fl * .3;
+  }
+  headGeo.attributes.color.needsUpdate = true;
+  lidMat.color.copy(C('#dc9f84')).lerp(C('#d47f6a'), f * .5);
+}
+// あごの開きと笑顔(口角を上げ、ほおを盛り上げる)
+const faceIdx = [], smC = new Float32Array(HV), smK = new Float32Array(HV);
+for (let i = 0; i < HV; i++){ const x = hdirs[i * 3], y = hdirs[i * 3 + 1], z = hdirs[i * 3 + 2], ax = Math.abs(x), fr = smooth(.1, .6, z);
+  smC[i] = fr * Math.exp(-((ax - .3) ** 2) / .02 - ((y + .5) ** 2) / .02);
+  smK[i] = fr * Math.exp(-(((ax - .42) ** 2) + ((y + .22) ** 2)) / .03);
+  if (jawW[i] > 0 || smC[i] > .01 || smK[i] > .01) faceIdx.push(i); }
+let lastJaw = -1, lastSmile = -1;
+const JAW_PIV = V(0, -.12, -.05);
+function applyFace(a, sm){
+  if (Math.abs(a - lastJaw) < .002 && Math.abs(sm - lastSmile) < .004) return; lastJaw = a; lastSmile = sm;
+  const p = headGeo.attributes.position.array;
+  for (let n = 0; n < faceIdx.length; n++){ const i = faceIdx[n], w = jawW[i];
+    let bx = headBase[i * 3], by = headBase[i * 3 + 1], bz = headBase[i * 3 + 2];
+    if (w > 0){ const ang = a * w, c2 = Math.cos(ang), s2 = Math.sin(ang), yy = by - JAW_PIV.y, zz = bz - JAW_PIV.z; by = JAW_PIV.y + yy * c2 - zz * s2; bz = JAW_PIV.z + yy * s2 + zz * c2; }
+    const c = smC[i] * sm, k = smK[i] * sm, sg = hdirs[i * 3] < 0 ? -1 : 1;
+    p[i * 3] = bx + sg * c * .05; p[i * 3 + 1] = by + c * .055 + k * .02; p[i * 3 + 2] = bz - c * .03 + k * .035;
+  }
+  headGeo.attributes.position.needsUpdate = true; headGeo.computeVertexNormals();
+  tongue.position.y = -.66 - a * .25; tongue.position.z = .52 - a * .1;
+}
+
+const HEAD_S = .123;
+const neckPivot = new THREE.Group(); neckPivot.position.set(0, 1.0, .03); torso.add(neckPivot);
+const headRoot = new THREE.Group(); headRoot.position.set(0, .105, .02); neckPivot.add(headRoot);
+const headS = new THREE.Group(); headS.scale.setScalar(HEAD_S); headRoot.add(headS);
+const headMesh = new THREE.Mesh(headGeo, skinMat); headMesh.castShadow = true; headMesh.receiveShadow = true; headS.add(headMesh);
+// 口の中
+const mouthIn = new THREE.Mesh(new THREE.SphereGeometry(.3, 20, 14), std({ color: C('#3a100e'), roughness: .6 }));
+mouthIn.position.set(0, -.52, .42); mouthIn.scale.set(.9, .7, .8); headS.add(mouthIn);
+const teeth = new THREE.Mesh(new THREE.CylinderGeometry(.2, .2, .07, 20, 1, true, -Math.PI / 2.6, Math.PI / 1.3), std({ color: C('#e9dfc8'), roughness: .35 }));
+teeth.position.set(0, -.505, .5); headS.add(teeth);
+const tongue = new THREE.Mesh(new THREE.SphereGeometry(.16, 16, 10), std({ color: C('#9c4042'), roughness: .45 }));
+tongue.scale.set(1.1, .4, 1); tongue.position.set(0, -.66, .52); headS.add(tongue);
+
+// 目
+const eyeTex = pixTex(512, 256, (px, py) => {
+  const th = py / 256 * Math.PI, ph = px / 512 * Math.PI * 2;
+  if (th < .19) return [6, 6, 8];
+  if (th < .52){ const t = (th - .19) / .33; const fib = fbm(ph * 10, th * 34, 41, 3); const ring = smooth(.75, 1, t);
+    let r = 92 + fib * 70, g = 122 + fib * 70, b = 140 + fib * 60; if (t < .3){ r = r * .7 + 40; g = g * .7 + 22; b *= .62; }
+    r *= 1 - ring * .65; g *= 1 - ring * .65; b *= 1 - ring * .6; return [r, g, b]; }
+  const t = smooth(.52, 1.5, th); const vein = Math.max(0, Math.sin(ph * 14 + fbm(ph * 4, th * 6, 9, 3) * 8) - .93) * 8 * smooth(.8, 1.5, th);
+  return [232 - t * 16 + vein * 25, 222 - t * 26 - vein * 30, 212 - t * 30 - vein * 30];
+});
+const eyeMat = new THREE.MeshPhysicalMaterial({ map: eyeTex, roughness: .3, clearcoat: 1, clearcoatRoughness: .04 });
+const lidMat = new THREE.MeshStandardMaterial({ color: C('#dc9f84'), roughness: .55, emissive: C('#4a1608'), emissiveIntensity: .16, side: THREE.DoubleSide });
+const lashMat = std({ color: C('#3b2b1f'), roughness: .8 });
+const eyes = [];
+const RE = .105;
+for (const s of [-1, 1]){
+  const sp = surf(s * EYE.x, EYE.y, true);
+  const eg = new THREE.Group(); eg.position.set(sp.x, sp.y, sp.z - RE - .012); headS.add(eg);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(RE, 48, 32).rotateX(Math.PI / 2), eyeMat); eg.add(ball);
+  const up = new THREE.Mesh(new THREE.SphereGeometry(RE * 1.1, 40, 20, 0, Math.PI * 2, 0, 1.25), lidMat); eg.add(up);
+  const lashes = new THREE.InstancedMesh(new THREE.CylinderGeometry(.0015, .004, 1, 3).translate(0, .5, 0), lashMat, 46);
+  const mm = new THREE.Matrix4(), qq = new THREE.Quaternion();
+  for (let i = 0; i < 46; i++){ const dx = lerp(-.92, .92, i / 45); const ax = EYE.x + dx * EYE.rx; const ry = EYE.ry * (1.05 - dx * .15);
+    const y = EYE.y - (ax - EYE.x) * .1 + ry * Math.sqrt(1 - dx * dx) * .97; const pe = surf(s * ax, y), n = surfN(s * ax, y);
+    const d = n.clone().add(V(s * dx * .3, .25, 0)).normalize(); qq.setFromUnitVectors(V(0, 1, 0), d); mm.compose(pe, qq, V(1, .05 * (1 - dx * dx * .4), 1)); lashes.setMatrixAt(i, mm); }
+  headS.add(lashes);
+  eyes.push({ g: eg, ball, up, s });
+}
+function setLids(open, look){
+  eyes.forEach(e => { e.up.rotation.x = lerp(.95, -.42, open); e.ball.rotation.set(-look.y, look.x, 0); });
+}
+// 耳
+for (const s of [-1, 1]){
+  const eg = new THREE.Group(); eg.position.set(s * .7, -.06, -.06); eg.rotation.set(-.1, s * .3, s * .08); headS.add(eg);
+  const outer = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), skinPlain); outer.scale.set(.06, .25, .15); outer.castShadow = true; eg.add(outer);
+  const conc = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), std({ color: C('#b97462'), roughness: .6 })); conc.scale.set(.035, .14, .085); conc.position.set(s * .045, -.02, .02); eg.add(conc);
+  const lobe = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 10), skinPlain); lobe.scale.set(.05, .07, .07); lobe.position.set(s * .01, -.2, .03); eg.add(lobe);
+}
+// 髪(横と後ろ)
+const hairTex = pixTex(1024, 512, (px, py) => {
+  const d = dirOfUV(px / 1024, 1 - py / 512), x = d[0], y = d[1], z = d[2];
+  const nz = (fbm(px * .06, py * .02, 61, 3) - .5) * .1;
+  let hl;
+  if (z > .25) hl = 2; else if (z > .05) hl = Math.abs(x) > .6 ? lerp(-.2, .3, (z - .05) / .2) : 2; else if (z > -.2) hl = .16; else hl = lerp(.16, -.42, smooth(-.2, -.5, z));
+  if (z > -.2 && z <= .05 && Math.abs(y + .06) < .2 && Math.abs(x) > .8) hl = .2;
+  const a = y > hl + nz ? 255 : 0;
+  const st = fbm(px * 1.2, py * .03, 71, 3), grey = fbm(px * .04, py * .05, 81, 2);
+  const g0 = 58 + st * 46, gr = grey > .5 ? (grey - .5) * 300 : 0;
+  return [g0 * 1.05 + gr, g0 * .86 + gr, g0 * .72 + gr, a];
+});
+const hairGeo = buildHeadGeo(1.025, (x, y) => y > -.5);
+const hairMesh = new THREE.Mesh(hairGeo, std({ map: hairTex, alphaTest: .5, roughness: .7 }));
+hairMesh.castShadow = true; headS.add(hairMesh);
+
+// 毛(眉・ひげ)。少し曲がった毛を、曲がる向きを決めて並べる
+const strandGeo = new THREE.CylinderGeometry(.0012, .0055, 1, 4, 5).translate(0, .5, 0);
+{ const p = strandGeo.attributes.position; for (let i = 0; i < p.count; i++){ const y = p.getY(i); p.setX(i, p.getX(i) + y * y * .22); } strandGeo.computeVertexNormals(); }
+function strands(list, mat){
+  const im = new THREE.InstancedMesh(strandGeo, mat, list.length); const m = new THREE.Matrix4(), bx = V(0, 0, 0), bz = V(0, 0, 0);
+  list.forEach((s, i) => { const y = s.d.clone().normalize(); const bend = (s.bend || V(0, -1, 0)).clone(); bx.copy(bend).sub(y.clone().multiplyScalar(bend.dot(y))); if (bx.lengthSq() < 1e-6) bx.set(1, 0, 0); bx.normalize(); bz.crossVectors(bx, y);
+    m.makeBasis(bx, y, bz); m.scale(V(s.w || 1, s.len, s.w || 1)); m.setPosition(s.p); im.setMatrixAt(i, m); im.setColorAt(i, s.c); });
+  im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; return im; }
+const hairMat = std({ color: 0xffffff, roughness: .6 });
+const mustL = [];
+const mustCols = ['#5b3d26', '#6e4a2e', '#4a3222', '#7d5a3a', '#8f8679', '#3f2c1f'].map(C);
+for (let i = 0; i < 2600; i++){
+  const x0 = rr(-.42, .42), yTop = -.26 - Math.abs(x0) * .08, y0 = rr(yTop - .14, yTop);
+  if (Math.abs(x0) < .085 && y0 > -.33) continue;
+  const p = surf(x0, y0), n = surfN(x0, y0);
+  const out = Math.sign(x0) * (.25 + Math.abs(x0) * .9);
+  const d = V(out + rr(-.1, .1), -1, 0).normalize().add(n.clone().multiplyScalar(.75 + rr(-.15, .15))).normalize();
+  const len = rr(.07, .14) * (1.05 - Math.abs(x0) * .3);
+  mustL.push({ p: p.add(n.clone().multiplyScalar(.003)), d, len, w: rr(.8, 1.3), c: mustCols[Math.floor(rnd() * mustCols.length)], bend: V(0, -1, -.6) });
+}
+const mustache = strands(mustL, hairMat); mustache.castShadow = true; headS.add(mustache);
+const brows = [];
+for (const s of [-1, 1]){
+  const L = [];
+  for (let i = 0; i < 320; i++){
+    const t = rnd(), x0 = s * (.17 + t * .36), y0 = .2 + Math.sin(t * Math.PI) * .04 - t * .015 + rr(-.028, .028);
+    const p = surf(x0, y0), n = surfN(x0, y0);
+    const d = V(s * 1, .3 + rr(-.25, .25), 0).normalize().add(n.clone().multiplyScalar(.3)).normalize();
+    L.push({ p: p.add(n.clone().multiplyScalar(.003)), d, len: rr(.045, .085), w: rr(.7, 1.1), c: mustCols[Math.floor(rnd() * 4)], bend: n.clone().negate() });
+  }
+  const g = new THREE.Group(); g.add(strands(L, hairMat)); headS.add(g); brows.push(g);
+}
+// 泡のひげ
+const foamMat = std({ color: C('#f6efdc'), roughness: .9, transparent: true, opacity: 0 });
+const foamStache = new THREE.Group(); headS.add(foamStache);
+for (let i = 0; i < 26; i++){ const x0 = rr(-.36, .36), y0 = -.43 - Math.abs(x0) * .1 + rr(-.03, .03); const p = surf(x0, y0).add(surfN(x0, y0).multiplyScalar(.1));
+  const b = new THREE.Mesh(new THREE.SphereGeometry(rr(.025, .05), 8, 6), foamMat); b.position.copy(p); foamStache.add(b); }
+// 口の位置の目印
+const mouthMark = new THREE.Object3D(); mouthMark.position.copy(surf(0, -.53)).add(V(0, 0, .05)); headS.add(mouthMark);
+const biteMark = new THREE.Object3D(); biteMark.position.copy(surf(0, -.53)).add(V(0, 0, -.12)); headS.add(biteMark);
+
+/* 帽子 */
+const feltTex = pixTex(256, 256, (x, y) => { const n = fbm(x * .2, y * .2, 91, 4); const v = .85 + n * .3; return [62 * v, 88 * v, 58 * v]; }, { repeat: [4, 2] });
+const hatMat = std({ map: feltTex, roughness: 1, side: THREE.DoubleSide });
+const hatProf = [[0, .108], [.03, .111], [.058, .106], [.073, .094], [.082, .06], [.09, .02], [.095, .006], [.12, .002], [.142, .006], [.153, .018], [.150, .02]].map(p => new THREE.Vector2(p[0], p[1]));
+const hatGeo = new THREE.LatheGeometry(hatProf, 48);
+{ const p = hatGeo.attributes.position;
+  for (let i = 0; i < p.count; i++){ let x = p.getX(i), y = p.getY(i), z = p.getZ(i); const r = Math.hypot(x, z);
+    x *= .9;
+    if (y > .05 && r < .09){ const fz = smooth(0, .09, z); x *= 1 - .22 * fz * smooth(.05, .12, y); y -= .012 * fz * smooth(.06, .13, y) * (1 - Math.abs(x) / .09); }
+    if (r > .1){ const back = smooth(.02, -.1, z); y += .03 * back * smooth(.1, .15, r); }
+    p.setXYZ(i, x, y, z); }
+  hatGeo.computeVertexNormals(); }
+const hat = new THREE.Group(); hat.scale.setScalar(1.05); hat.position.set(0, .058, -.008); hat.rotation.x = -.14; hat.rotation.z = .04; headRoot.add(hat);
+const hatMesh = new THREE.Mesh(hatGeo, hatMat); hatMesh.castShadow = true; hatMesh.receiveShadow = true; hat.add(hatMesh);
+// ねじった紐
+function cord(phase, col){
+  const pts = []; for (let i = 0; i <= 360; i++){ const t = i / 360 * Math.PI * 2; const tw = t * 46 + phase; const R = .0915 + .0028 * Math.cos(tw);
+    pts.push(V(Math.sin(t) * R * .9, .02 + .0028 * Math.sin(tw), Math.cos(t) * R)); }
+  return new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 720, .0032, 6, true), std({ color: C(col), roughness: .7 })); }
+hat.add(cord(0, '#2f5130'), cord(Math.PI, '#e9e2cf'));
+// 羽
+const featherTex = canvasTex(64, 512, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  for (let y = 0; y < h; y++){ const t = y / h; const half = (w / 2 - 2) * Math.sin(Math.min(1, t * 1.2) * Math.PI * .5) * (1 - Math.pow(t, 6)) * (t > .02 ? 1 : 0);
+    const band = Math.floor((1 - t) * 15) % 2; const base = band ? [40, 30, 22] : [172, 128, 70];
+    for (const s of [-1, 1]){ g.strokeStyle = `rgba(${base[0] + rr(-10, 10)},${base[1] + rr(-10, 10)},${base[2] + rr(-8, 8)},.95)`; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(w / 2, y); g.lineTo(w / 2 + s * half, y + half * .55); g.stroke(); } }
+  g.fillStyle = '#e8dcc3'; g.fillRect(w / 2 - 1.2, 0, 2.4, h);
+});
+const featherGeo = new THREE.PlaneGeometry(.042, .26, 2, 24).translate(0, .13, 0);
+{ const p = featherGeo.attributes.position; for (let i = 0; i < p.count; i++){ const y = p.getY(i); p.setZ(i, -Math.pow(y / .26, 2) * .06 + Math.abs(p.getX(i)) * -.15); } featherGeo.computeVertexNormals(); }
+const feather = new THREE.Mesh(featherGeo, std({ map: featherTex, alphaTest: .35, side: THREE.DoubleSide, roughness: .8 }));
+feather.position.set(.07, .025, -.05); feather.rotation.set(-.75, .5, -.35); feather.castShadow = true; hat.add(feather);
+const feather2 = feather.clone(); feather2.scale.setScalar(.7); feather2.position.set(.075, .025, -.035); feather2.rotation.set(-.5, .8, -.6); hat.add(feather2);
+const pin = new THREE.Group(); pin.position.set(.072, .03, .055); pin.rotation.y = .9; pin.scale.setScalar(.65); hat.add(pin);
+for (let k = 0; k < 7; k++){ const pt = new THREE.Mesh(new THREE.SphereGeometry(.0055, 8, 6), std({ color: C('#f4f2ea'), roughness: .5 })); pt.scale.set(.6, 1.8, .4); const a = k / 7 * Math.PI * 2; pt.position.set(Math.cos(a) * .008, Math.sin(a) * .008, 0); pt.rotation.z = a - Math.PI / 2; pin.add(pt); }
+pin.add(new THREE.Mesh(new THREE.SphereGeometry(.004, 8, 6), std({ color: C('#d9b13a'), roughness: .4, metalness: .5 })));
+
+/* 首・胴体 */
+const neck = new THREE.Mesh(new THREE.CylinderGeometry(.064, .074, .17, 24), skinPlain); neck.position.set(0, .975, .02); neck.castShadow = true; torso.add(neck);
+const checkTex = pixTex(256, 256, (x, y) => {
+  const bx = (x % 64) < 30, by = (y % 64) < 30; const weave = (hash2(x, y, 5) - .5) * 18 + ((x + y) % 2 ? 6 : -6);
+  let r = 244, g = 240, b = 232; if (bx && by){ r = 168; g = 34; b = 38; } else if (bx || by){ r = 210; g = 132; b = 128; }
+  return [r + weave, g + weave, b + weave];
+}, { repeat: [12, 15] });
+const shirtMat = std({ map: checkTex, roughness: .85 });
+const leatherTex = pixTex(256, 256, (x, y) => { const n = fbm(x * .05, y * .05, 101, 5), c = fbm(x * .4, y * .4, 103, 2); const v = .8 + n * .35 + (c - .5) * .1; return [92 * v, 62 * v, 38 * v]; }, { repeat: [3, 2] });
+const leatherMat = std({ map: leatherTex, roughness: .55, metalness: .05 });
+const TY0 = .45, TY1 = 1.47;
+const rProf = [[.45, .175], [.55, .205], [.68, .222], [.8, .222], [.92, .206], [1.04, .19], [1.16, .196], [1.26, .19], [1.33, .17], [1.39, .13], [1.43, .085], [1.47, .066]];
+function rAt(y){ for (let i = 0; i < rProf.length - 1; i++){ const a = rProf[i], b = rProf[i + 1]; if (y <= b[0]){ const t = (y - a[0]) / (b[0] - a[0]); return lerp(a[1], b[1], ease(t)); } } return rProf[rProf.length - 1][1]; }
+function torsoPt(a, y){ // y はワールド高さ。 a=0 が前(+z)
+  const r = rAt(y), sx = 1.06 + .1 * smooth(1.02, 1.34, y) - .08 * smooth(1.34, 1.44, y), sz = .84 - .1 * smooth(1.2, 1.42, y);
+  const ca = Math.cos(a), sa = Math.sin(a);
+  const belly = .055 * Math.exp(-(((y - .78) / .15) ** 2)) * Math.max(0, ca) ** 2;
+  const chest = .02 * Math.exp(-(((y - 1.2) / .07) ** 2)) * Math.max(0, ca) ** 2;
+  return V(r * sx * sa, y - HIP.y, r * sz * ca + belly + chest);
+}
+// シャツのしわ: サスペンダーと胸の帯の下は押さえ、その間をふくらませる
+function shirtWr(a, y){
+  const as = a > Math.PI ? a - Math.PI * 2 : a, aa = Math.abs(as), front = Math.cos(a) > 0;
+  const sA = .34 + .06 * smooth(1.2, 1.41, y);
+  const press = front ? Math.exp(-(((aa - sA) / .1) ** 2)) : 0;
+  const bar = front && aa < .46 ? Math.exp(-(((y - 1.15) / .04) ** 2)) : 0;
+  const plk = front ? Math.exp(-((as / .05) ** 2)) : 0;
+  let w = .004 * (fbm(Math.cos(a) * 3 + 7, y * 9 + Math.sin(a) * 3, 201, 3) - .5) * 2;
+  w += .0035 * Math.sin(y * 105 + a * 3 + 3 * fbm(Math.cos(a) * 2, y * 4 + Math.sin(a) * 2, 203, 2)) * smooth(1.04, .9, y);
+  w += .003 * Math.sin((aa - 1.2) * 11 + y * 26) * Math.exp(-(((aa - 1.3) / .5) ** 2)) * smooth(.98, 1.25, y);
+  w *= smooth(.89, .94, y) * smooth(1.45, 1.38, y);
+  return w * (1 - .92 * Math.max(press, bar, plk)) - .003 * press - .002 * bar + .0015 * plk;
+}
+function torsoGeo(y0, y1, rows, cols, wr){
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j <= rows; j++){ const y = lerp(y0, y1, j / rows); for (let i = 0; i <= cols; i++){ const a = i / cols * Math.PI * 2; const p = torsoPt(a, y); if (wr){ const w = shirtWr(a % (Math.PI * 2), y); p.x += Math.sin(a) * w; p.z += Math.cos(a) * w; } pos.push(p.x, p.y, p.z); uv.push(i / cols, (y - TY0) / (TY1 - TY0)); } }
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++){ const a = j * (cols + 1) + i, b = a + cols + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  const g = new THREE.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g; }
+const shirt = new THREE.Mesh(torsoGeo(.86, TY1, 130, 150, true), shirtMat); shirt.castShadow = shirt.receiveShadow = true; torso.add(shirt);
+const pants = new THREE.Mesh(torsoGeo(TY0, .9, 20, 64), leatherMat); pants.castShadow = pants.receiveShadow = true; pants.scale.set(1.012, 1, 1.012); torso.add(pants);
+const collar = new THREE.Mesh(new THREE.CylinderGeometry(.075, .082, .04, 32, 1, true, Math.PI * .12, Math.PI * 1.76), std({ map: checkTex, roughness: .85, side: THREE.DoubleSide })); collar.position.set(0, 1.44 - HIP.y, .016); collar.castShadow = true; torso.add(collar);
+// サスペンダー
+const strapTex = canvasTex(64, 512, (g, w, h) => { g.fillStyle = '#3b2616'; g.fillRect(0, 0, w, h); for (let i = 0; i < 2000; i++){ g.fillStyle = `rgba(0,0,0,${rr(0, .15)})`; g.fillRect(rr(0, w), rr(0, h), 2, 2); }
+  g.strokeStyle = '#d8c79c'; g.setLineDash([6, 4]); g.lineWidth = 2; g.beginPath(); g.moveTo(7, 0); g.lineTo(7, h); g.moveTo(w - 7, 0); g.lineTo(w - 7, h); g.stroke();
+  g.setLineDash([]); for (let y = 30; y < h; y += 48){ g.strokeStyle = '#4f8a4a'; g.lineWidth = 3; g.beginPath(); g.moveTo(w / 2, y - 14); g.bezierCurveTo(w / 2 + 14, y - 6, w / 2 + 14, y + 6, w / 2, y + 14); g.bezierCurveTo(w / 2 - 14, y + 6, w / 2 - 14, y - 6, w / 2, y - 14); g.stroke(); } });
+const barTex = canvasTex(512, 96, (g, w, h) => { g.fillStyle = '#3b2616'; g.fillRect(0, 0, w, h); g.strokeStyle = '#d8c79c'; g.setLineDash([6, 4]); g.lineWidth = 2; g.strokeRect(6, 6, w - 12, h - 12); g.setLineDash([]);
+  for (let i = 0; i < 5; i++){ const cx = w / 2 + (i - 2) * 80; g.fillStyle = '#f2efe6'; for (let k = 0; k < 8; k++){ const a = k / 8 * Math.PI * 2; g.beginPath(); g.ellipse(cx + Math.cos(a) * 13, h / 2 + Math.sin(a) * 13, 10, 4.5, a, 0, 7); g.fill(); } g.fillStyle = '#e0b43a'; g.beginPath(); g.arc(cx, h / 2, 6, 0, 7); g.fill();
+    g.strokeStyle = '#4f8a4a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx + 25, h / 2); g.quadraticCurveTo(cx + 40, h / 2 - 22, cx + 55, h / 2); g.quadraticCurveTo(cx + 40, h / 2 + 22, cx + 25, h / 2); g.stroke(); } });
+function ribbon(path, width, mat, vRep){
+  const pos = [], uv = [], idx = []; let L = 0;
+  for (let i = 0; i < path.length; i++){ const p = path[i].p, n = path[i].n; const tgt = (i < path.length - 1 ? path[i + 1].p.clone().sub(p) : p.clone().sub(path[i - 1].p)).normalize(); const side = tgt.clone().cross(n).normalize().multiplyScalar(width / 2);
+    if (i > 0) L += p.distanceTo(path[i - 1].p);
+    pos.push(p.x - side.x, p.y - side.y, p.z - side.z, p.x + side.x, p.y + side.y, p.z + side.z); uv.push(0, L * vRep, 1, L * vRep); }
+  for (let i = 0; i < path.length - 1; i++){ const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+  const g = new THREE.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.castShadow = true; return m; }
+function tNorm(a, y){ const e = .004; const p = torsoPt(a, y), pa = torsoPt(a + e, y), py = torsoPt(a, y + e); return py.sub(p).cross(pa.sub(p)).normalize().negate(); }
+strapTex.wrapT = THREE.RepeatWrapping;
+const strapMat = std({ map: strapTex, roughness: .6, side: THREE.DoubleSide });
+for (const s of [-1, 1]){
+  const path = [];
+  for (let i = 0; i <= 30; i++){ const y = lerp(.86, 1.41, i / 30); const a = s * (.34 + .06 * smooth(1.2, 1.41, y)); const p = torsoPt(a, y), n = tNorm(a, y); path.push({ p: p.add(n.clone().multiplyScalar(.007)), n }); }
+  for (let i = 1; i <= 10; i++){ const a = s * lerp(.4, Math.PI - .4, i / 10), y = 1.41 + Math.sin(i / 10 * Math.PI) * .012; const p = torsoPt(a, y), n = tNorm(a, y); path.push({ p: p.add(n.clone().multiplyScalar(.008)), n }); }
+  torso.add(ribbon(path, .042, strapMat, 2));
+  const btn = new THREE.Mesh(new THREE.CylinderGeometry(.011, .011, .006, 16), std({ color: C('#2a1d14'), roughness: .35 })); const bp = torsoPt(s * .34, .885), bn = tNorm(s * .34, .885);
+  btn.position.copy(bp.add(bn.clone().multiplyScalar(.012))); btn.quaternion.setFromUnitVectors(V(0, 1, 0), bn); torso.add(btn);
+}
+{ const path = []; for (let i = 0; i <= 16; i++){ const a = lerp(-.36, .36, i / 16); const p = torsoPt(a, 1.15), n = tNorm(a, 1.15); path.push({ p: p.add(n.clone().multiplyScalar(.011)), n }); }
+  const bar = ribbon(path, .062, std({ map: barTex, roughness: .6, side: THREE.DoubleSide }), 0); bar.geometry.attributes.uv.array.forEach((v, i, arr) => {}); torso.add(bar);
+  const uvA = bar.geometry.attributes.uv; for (let i = 0; i < uvA.count; i++){ const k = Math.floor(i / 2); uvA.setXY(i, k / 16, i % 2); } uvA.needsUpdate = true; }
+for (let k = 0; k < 4; k++){ const y = 1.0 + k * .095; if (Math.abs(y - 1.15) < .04) continue; const p = torsoPt(0, y), n = tNorm(0, y); const b = new THREE.Mesh(new THREE.SphereGeometry(.007, 10, 8), std({ color: C('#efe9dc'), roughness: .3 })); b.scale.set(1, 1, .5); b.position.copy(p.add(n.multiplyScalar(.004))); torso.add(b); }
+// 脚(テーブルの下)
+for (const s of [-1, 1]){
+  const th = new THREE.Mesh(new THREE.CylinderGeometry(.085, .095, .46, 16).rotateX(Math.PI / 2), leatherMat); th.position.set(s * .12, .5, -.25); th.castShadow = true; man.add(th);
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(.055, .065, .45, 14), std({ color: C('#e6dfcd'), roughness: .9 })); sh.position.set(s * .12, .25, -.03); man.add(sh);
+}
+// 肩・腕
+const SH = [V(-.17, 1.295 - HIP.y, -.005), V(.17, 1.295 - HIP.y, -.005)];
+const shMark = SH.map(p => { const o = new THREE.Object3D(); o.position.copy(p); torso.add(o); return o; });
+const forearmTex = pixTex(256, 512, (x, y) => { const n = fbm(x * .03, y * .03, 121, 4), m = fbm(x * .12, y * .12, 123, 2); let r = SKIN[0] * (.93 + n * .13) + (m - .5) * 10, g = SKIN[1] * (.9 + n * .16), b = SKIN[2] * (.9 + n * .16);
+  if (vnoise(x * .4, y * .4, 9) > .86){ r *= .93; g *= .88; b *= .84; } return [r, g, b]; },
+  { repeat: [2, 1], after: (g, w, h) => { g.lineCap = 'round'; for (let i = 0; i < 2600; i++){ const x = rr(0, w), y = rr(0, h), l = rr(5, 13), a = rr(-.5, .5); g.strokeStyle = `rgba(${150 + rr(-20, 30)},${112 + rr(-15, 25)},${70 + rr(-10, 20)},${rr(.18, .4)})`; g.lineWidth = rr(.5, 1); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.sin(a) * l * .6 + 1.5, y + l * .5, x + Math.sin(a) * l, y + l); g.stroke(); } } });
+const armSkin = std({ map: forearmTex, roughness: .55, emissive: C('#3a1208'), emissiveIntensity: .22 });
+function limbL(prof, mat){ const pts = []; for (let i = 0; i <= 48; i++){ const t = i / 48; pts.push(new THREE.Vector2(Math.max(.001, prof(t)), t)); } const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 28), mat); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m; }
+const SLEEVE_PROF = t => lerp(.056, .048, t) + .0028 * Math.sin(t * 36) * smooth(.4, .8, t) + .002 * Math.sin(t * 13 + 1);   // まくった袖のたるみ
+const FOREARM_PROF = t => .0415 + .0045 * Math.exp(-(((t - .22) / .2) ** 2)) - .0135 * smooth(.35, 1, t);                    // ひじ下の筋肉から手首へ
+function limb(r0, r1, mat){ const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, 1, 22, 6, true).translate(0, .5, 0), mat); m.castShadow = true; m.receiveShadow = true; scene.add(m); return m; }
+const arms = [0, 1].map(i => ({
+  up: limbL(SLEEVE_PROF, shirtMat), fo: limbL(FOREARM_PROF, armSkin),
+  sho: (() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.05, 20, 14), shirtMat); m.castShadow = true; scene.add(m); return m; })(),
+  elb: (() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.044, 16, 12), armSkin); scene.add(m); return m; })(),
+  cuff: (() => { const m = new THREE.Mesh(new THREE.TorusGeometry(.05, .016, 10, 24), shirtMat); m.castShadow = true; scene.add(m); return m; })(),
+  wr: (() => { const m = new THREE.Mesh(new THREE.SphereGeometry(.0295, 14, 10), armSkin); scene.add(m); return m; })(),
+  LU: .31, LF: .28
+}));
+const Yv = V(0, 1, 0), Zv = V(0, 0, 1);
+function placeLimb(m, a, b){ const d = b.clone().sub(a); const L = d.length(); m.position.copy(a); m.quaternion.setFromUnitVectors(Yv, d.multiplyScalar(1 / L)); m.scale.set(1, L, 1); }
+function solveIK(S, T, a, b, pole){
+  const d = T.clone().sub(S); let L = d.length(); L = clamp(L, Math.abs(a - b) + .01, (a + b) * .998); const dir = d.normalize();
+  const cosA = (a * a + L * L - b * b) / (2 * a * L), sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+  const p = pole.clone().sub(dir.clone().multiplyScalar(pole.dot(dir))).normalize();
+  return S.clone().addScaledVector(dir, a * cosA).addScaledVector(p, a * sinA);
+}
+function updateArm(i, wrist, pole){
+  const A = arms[i], S = shMark[i].getWorldPosition(V(0, 0, 0));
+  const E = solveIK(S, wrist, A.LU, A.LF, pole);
+  const W = E.clone().add(wrist.clone().sub(E).normalize().multiplyScalar(A.LF));
+  placeLimb(A.up, S, E); placeLimb(A.fo, E, W); A.sho.position.copy(S); A.elb.position.copy(E); A.wr.position.copy(W);
+  const du = E.clone().sub(S).normalize(); A.cuff.position.copy(S.clone().lerp(E, .86)); A.cuff.quaternion.setFromUnitVectors(Zv, du);
+}
+
+/* 手 */
+const fingerMat = armSkin;
+function tubeFrom(pts, r, mat, taper){
+  const curve = new THREE.CatmullRomCurve3(pts); const g = new THREE.TubeGeometry(curve, 16, r, 10, false);
+  if (taper){ const p = g.attributes.position; for (let i = 0; i <= 16; i++){ const t = i / 16, c = curve.getPointAt(t), f = 1 - taper * t; for (let k = 0; k <= 10; k++){ const id = i * 11 + k; const v = V(p.getX(id), p.getY(id), p.getZ(id)).sub(c).multiplyScalar(f).add(c); p.setXYZ(id, v.x, v.y, v.z); } } g.computeVertexNormals(); }
+  const m = new THREE.Mesh(g, mat); m.castShadow = true;
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(r * (1 - (taper || 0)), 10, 8), mat); cap.position.copy(pts[pts.length - 1]); m.add(cap);
+  const cap0 = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), mat); cap0.position.copy(pts[0]); m.add(cap0);
+  return m; }
+// 指: 関節のふくらみと爪つきの管。pts は付け根から指先までの関節の位置、dorsal は爪の向く方向
+const nailMat = new THREE.MeshPhysicalMaterial({ color: C('#e6b3a2'), roughness: .28, clearcoat: .7, clearcoatRoughness: .2 });
+function fingerMesh(pts, r, dorsal, opt){
+  opt = opt || {}; const grp = new THREE.Group();
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', opt.tension != null ? opt.tension : .32);
+  const N = 30, M = 12, taper = opt.taper != null ? opt.taper : .2;
+  let tot = 0; const cum = [0]; for (let i = 1; i < pts.length; i++){ tot += pts[i].distanceTo(pts[i - 1]); cum.push(tot); }
+  const joints = cum.slice(1, -1).map(c => c / tot);
+  const f = u => (1 - taper * u) * (1 + .11 * joints.reduce((s, j) => s + Math.exp(-(((u - j) / .055) ** 2)), 0));
+  const g = new THREE.TubeGeometry(curve, N, r, M, false), p = g.attributes.position;
+  for (let i = 0; i <= N; i++){ const u = i / N, c = curve.getPointAt(u), k = f(u); for (let j = 0; j <= M; j++){ const id = i * (M + 1) + j; p.setXYZ(id, c.x + (p.getX(id) - c.x) * k, c.y + (p.getY(id) - c.y) * k, c.z + (p.getZ(id) - c.z) * k); } }
+  g.computeVertexNormals(); const m = new THREE.Mesh(g, fingerMat); m.castShadow = true; grp.add(m);
+  const tip = new THREE.Mesh(new THREE.SphereGeometry(r * f(1), 12, 10), fingerMat); tip.position.copy(pts[pts.length - 1]); tip.castShadow = true; grp.add(tip);
+  const base = new THREE.Mesh(new THREE.SphereGeometry(r * 1.14, 12, 10), fingerMat); base.position.copy(pts[0]); base.castShadow = true; grp.add(base);
+  const un = .9, c = curve.getPointAt(un), tg = curve.getTangentAt(un).normalize();
+  const dn = dorsal.clone().sub(tg.clone().multiplyScalar(dorsal.dot(tg))).normalize(), sd = V(0, 0, 0).crossVectors(dn, tg);
+  const nail = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), nailMat); nail.scale.set(r * .68, r * .16, r * .95);
+  nail.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(sd, dn, tg)); nail.position.copy(c).addScaledVector(dn, r * f(un) * .88).addScaledVector(tg, r * .1); grp.add(nail);
+  return grp; }
+function slabGeo(pw){ const g = new THREE.SphereGeometry(1, 26, 20), p = g.attributes.position;
+  for (let i = 0; i < p.count; i++){ const q = [p.getX(i), p.getY(i), p.getZ(i)].map(v => Math.sign(v) * Math.pow(Math.abs(v), pw)); p.setXYZ(i, q[0], q[1], q[2]); }
+  return g; }
+function ball(sx, sy, sz, pos){ const m = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 14), fingerMat); m.scale.set(sx, sy, sz); m.position.copy(pos); m.castShadow = true; return m; }
+// 右手(ジョッキの取っ手を握る) - ジョッキの座標系。取っ手の縦棒は -x 側、本人は -z 側。
+// 手のひらを縦棒の外側(-x)に当て、指を +z 側から輪の内側(+x)へ巻き、親指を上に乗せる。手首は本人側(-z)。
+// 握ったまま縦棒を軸に回せるよう、軸の位置に回転の支点(pivot)を置く。
+const RH_B = V(-.105, .105, 0), RH_WRIST = V(RH_B.x - .036, RH_B.y - .004, RH_B.z - .1);
+const RH_BACK = V(RH_B.x - .052, RH_B.y, RH_B.z - .05);   // 手の甲の中心
+function buildRightHand(){
+  const h = new THREE.Group(), B = RH_B;
+  const pv = new THREE.Group(); pv.position.copy(B); h.add(pv); h.userData.pivot = pv;
+  const g = new THREE.Group(); g.position.copy(B).negate(); pv.add(g); h.userData.inner = g;
+  const P = (bx, y, bz) => V(B.x + bx, B.y + y, B.z + bz);
+  const palmG = slabGeo(.62); { const p = palmG.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) * (.8 + .2 * smooth(-1, .6, p.getZ(i)))); palmG.computeVertexNormals(); }
+  const palm = new THREE.Mesh(palmG, fingerMat); palm.scale.set(.0145, .042, .052); palm.position.copy(P(-.037, 0, -.05)); palm.castShadow = true; g.add(palm);
+  const fy = [.03, .0105, -.009, -.0275], fr = [.0096, .0101, .0096, .0085], fl = [.95, 1, .93, .74];
+  for (let k = 0; k < 4; k++){ const y = fy[k], L = fl[k];
+    g.add(fingerMesh([P(-.036, y, -.004), P(.004, y, .03), P(.027, y - .001, .009), P(.027 - .007 * L, y - .002, .009 - .024 * L)], fr[k], V(1, 0, -.2), { taper: .18 })); }
+  g.add(ball(.015, .022, .03, P(-.027, .024, -.06)));
+  g.add(fingerMesh([P(-.03, .036, -.066), P(-.022, .053, -.038), P(-.008, .056, -.015), P(.01, .052, -.002)], .0112, V(0, 1, 0), { taper: .15 }));
+  const wrist = new THREE.Object3D(); wrist.position.copy(RH_WRIST); g.add(wrist); h.userData.wrist = wrist;
+  return h; }
+// 左手(フォークを握る) - フォークの座標系(+y が柄、先端が原点、-y が先)。
+// ドイツ式: 手の甲が +z、人差し指をフォークの背(+z 側)に伸ばし、残りの指は柄を斜めにまたいで下(-z 側)へ巻く。親指は -x 側。
+function buildLeftHand(){
+  const h = new THREE.Group();
+  const palmG = slabGeo(.62); { const p = palmG.attributes.position; for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (.8 + .2 * smooth(1, -.6, p.getY(i)))); palmG.computeVertexNormals(); }
+  const palm = new THREE.Mesh(palmG, fingerMat); palm.scale.set(.041, .048, .0145); palm.position.set(.006, .204, .028); palm.castShadow = true; h.add(palm);
+  h.add(fingerMesh([V(-.021, .16, .028), V(-.015, .128, .021), V(-.009, .105, .014), V(-.005, .086, .0095)], .0096, V(0, 0, 1), { taper: .18 }));
+  [[-.002, .0101, .158, 1], [.016, .0096, .161, .95], [.032, .0085, .167, .78]].forEach(([x, r, y, L]) => {
+    h.add(fingerMesh([V(x, y, .028), V(x - .012, y - .036, .021), V(x - .026, y - .046, -.004), V(x - .026, y - .046 + .022 * L, -.017)], r, V(-.3, -.5, -1), { taper: .18 })); });
+  h.add(ball(.016, .03, .014, V(-.028, .202, .014)));
+  h.add(fingerMesh([V(-.034, .206, .02), V(-.03, .175, .008), V(-.02, .15, 0), V(-.01, .132, -.003)], .011, V(-1, 0, .3), { taper: .15 }));
+  const wrist = new THREE.Object3D(); wrist.position.set(.006, .254, .03); h.add(wrist); h.userData.wrist = wrist;
+  return h; }
+
+/* ---------- ジョッキ ---------- */
+const dimpleNorm = canvasTex(256, 256, (g, w, h) => { g.fillStyle = 'rgb(128,128,255)'; g.fillRect(0, 0, w, h);
+  for (let j = 0; j < 5; j++) for (let i = 0; i < 8; i++){ const cx = (i + (j % 2) * .5) * w / 8, cy = h * .15 + j * h * .16; const rx = w / 18, ry = h / 14;
+    for (let yy = -ry; yy <= ry; yy++) for (let xx = -rx; xx <= rx; xx++){ const d = (xx / rx) ** 2 + (yy / ry) ** 2; if (d > 1) continue; const nx = xx / rx * 70, ny = yy / ry * 70;
+      g.fillStyle = `rgb(${Math.round(128 - nx)},${Math.round(128 + ny)},${Math.round(230)})`; g.fillRect(((cx + xx) % w + w) % w, cy + yy, 1, 1); } } }, { srgb: false });
+dimpleNorm.wrapS = dimpleNorm.wrapT = THREE.RepeatWrapping; dimpleNorm.repeat.set(2, 1);
+const glassMat = new THREE.MeshPhysicalMaterial({ color: C('#a9c3c8'), metalness: 0, roughness: .04, transparent: true, opacity: .36, envMapIntensity: 2, clearcoat: 1, clearcoatRoughness: .03, normalMap: dimpleNorm, normalScale: new THREE.Vector2(.6, .6), depthWrite: false, side: THREE.DoubleSide });
+const dropMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, transparent: true, opacity: .5, envMapIntensity: 2.4, clearcoat: 1, depthWrite: false });
+const glassThick = new THREE.MeshPhysicalMaterial({ color: C('#c2dde2'), roughness: .05, transparent: true, opacity: .64, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false });
+const beerMat = new THREE.MeshPhysicalMaterial({ color: C('#e0901c'), roughness: .12, transparent: true, opacity: .9, emissive: C('#5a2a00'), emissiveIntensity: .35, clearcoat: .6, side: THREE.DoubleSide });
+const foamTex = pixTex(128, 128, (x, y) => { const n = fbm(x * .15, y * .15, 141, 3); const b = hash2(x, y, 143) < .06 ? -30 : 0; const v = 236 + n * 18 + b; return [v, v * .97, v * .88]; }, { repeat: [3, 2] });
+const foamMatM = std({ map: foamTex, bumpMap: foamTex, bumpScale: .003, roughness: .95, side: THREE.DoubleSide });
+const MUG = { H: .2, rIn: .049, base: .016, fillTop: .182 };
+function buildMug(){
+  const g = new THREE.Group();
+  const outer = new THREE.LatheGeometry([[0, 0], [.052, 0], [.0555, .006], [.057, .2], [.051, .2]].map(p => new THREE.Vector2(p[0], p[1])), 48);
+  const gm = new THREE.Mesh(outer, glassMat); gm.renderOrder = 4; g.add(gm);
+  const bottom = new THREE.Mesh(new THREE.CylinderGeometry(.05, .052, MUG.base, 32), glassThick); bottom.position.y = MUG.base / 2; bottom.renderOrder = 3; g.add(bottom);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.045, .011, 12, 28, Math.PI), glassThick); handle.rotation.z = Math.PI / 2; handle.position.set(-.055, .105, 0); handle.scale.set(1.15, 1, 1); handle.renderOrder = 4; g.add(handle);
+  const beer = new THREE.Mesh(new THREE.CylinderGeometry(MUG.rIn, MUG.rIn, .2, 40, 1, true).translate(0, .1, 0), beerMat.clone()); beer.renderOrder = 1; g.add(beer);
+  const beerBot = new THREE.Mesh(new THREE.CircleGeometry(MUG.rIn, 32).rotateX(-Math.PI / 2), beer.material); beerBot.position.y = MUG.base + .001; beerBot.renderOrder = 1; g.add(beerBot);
+  const foam = new THREE.Mesh(new THREE.CylinderGeometry(MUG.rIn + .0005, MUG.rIn + .0005, .24, 40, 1, true).translate(0, .12, 0), foamMatM.clone()); foam.renderOrder = 2; g.add(foam);
+  const foamCap = new THREE.Mesh(new THREE.CircleGeometry(MUG.rIn, 32), foam.material); foamCap.renderOrder = 2; scene.add(foamCap);
+  const bubN = 60, bg = new THREE.BufferGeometry(), bp = new Float32Array(bubN * 3);
+  for (let i = 0; i < bubN; i++){ const a = rnd() * 6.28, r = Math.sqrt(rnd()) * .045; bp[i * 3] = Math.cos(a) * r; bp[i * 3 + 1] = rr(.02, .18); bp[i * 3 + 2] = Math.sin(a) * r; }
+  bg.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+  const bubbles = new THREE.Points(bg, new THREE.PointsMaterial({ color: 0xfff4d0, size: .0028, transparent: true, opacity: .8, depthWrite: false })); bubbles.renderOrder = 2; g.add(bubbles);
+  const pB = new THREE.Plane(V(0, -1, 0), 0), pF1 = new THREE.Plane(V(0, -1, 0), 0), pF2 = new THREE.Plane(V(0, 1, 0), 0);
+  beer.material.clippingPlanes = [pB]; bubbles.material.clippingPlanes = [pB]; foam.material.clippingPlanes = [pF1, pF2];
+  const rimT = new THREE.Mesh(new THREE.TorusGeometry(.054, .0032, 8, 48).rotateX(Math.PI / 2), glassThick); rimT.position.y = .2; rimT.renderOrder = 4; g.add(rimT);
+  g.traverse(o => { if (o.isMesh){ o.castShadow = true; } });
+  // 結露のしずく
+  const dropN = 190, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 8, 6), dropMat, dropN), dm = new THREE.Matrix4(), dq = new THREE.Quaternion();
+  for (let i = 0; i < dropN; i++){ const a = rnd() * 6.283, y = rr(.02, .17), r0 = rr(.0009, .0022) * (rnd() < .15 ? 1.7 : 1), R = .0563 + (y / .2) * .0012;
+    dq.setFromAxisAngle(V(0, 1, 0), -a); dm.compose(V(Math.cos(a) * R, y, Math.sin(a) * R), dq, V(r0 * .45, r0 * (1.1 + rnd() * .8), r0)); drops.setMatrixAt(i, dm); }
+  drops.renderOrder = 5; g.add(drops);
+  scene.add(g);
+  return { g, beer, beerBot, foam, foamCap, bubbles, pB, pF1, pF2, fill: 1, foamT: .02 };
+}
+const mugA = buildMug(), mugB = buildMug();
+const rightHand = buildRightHand(); scene.add(rightHand);
+let mug = mugA, mugSpare = mugB;
+const MUG_REST = { p: V(-.21, .76, -.05), q: new THREE.Quaternion() };
+mugSpare.g.position.set(-3, .76, -.06); mugSpare.fill = 1;
+const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpV = V(0, 0, 0);
+function updateLiquid(m){
+  m.g.updateMatrixWorld(true);
+  const axis = V(0, 1, 0).applyQuaternion(m.g.quaternion);
+  const hLocal = MUG.base + m.fill * (MUG.fillTop - MUG.base);
+  const ap = m.g.localToWorld(V(0, hLocal, 0));
+  const tilt = Math.acos(clamp(axis.y, -1, 1));
+  const ft = m.fill > .01 ? m.foamT * (.4 + .6 * Math.min(1, m.fill * 3)) : 0;
+  m.pB.constant = ap.y; m.pF1.constant = ap.y + ft; m.pF2.constant = -ap.y;
+  const vis = m.fill > .008; m.beer.visible = m.beerBot.visible = m.bubbles.visible = vis; m.foam.visible = vis && ft > 0;
+  // 泡の上面(水平)
+  m.foamCap.visible = vis && ft > 0 && tilt < .5;
+  if (m.foamCap.visible){ m.foamCap.position.copy(ap).add(V(0, ft, 0)); m.foamCap.quaternion.setFromUnitVectors(Zv, V(0, 1, 0)); const s = 1 / Math.max(.3, Math.cos(tilt)); m.foamCap.scale.set(1, 1, 1);
+    const hz = V(axis.x, 0, axis.z); if (hz.lengthSq() > 1e-6){ hz.normalize(); m.foamCap.quaternion.setFromUnitVectors(Zv, V(0, 1, 0)); const yaw = Math.atan2(hz.x, hz.z); const q2 = new THREE.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw); m.foamCap.quaternion.premultiply(q2); m.foamCap.scale.set(1, s, 1); }
+    const capTop = (MUG.H - .002) ; const capH = m.g.worldToLocal(m.foamCap.position.clone()).y; if (capH > capTop) m.foamCap.visible = false; }
+}
+
+/* ---------- 皿とソーセージ ---------- */
+const wurstTex = pixTex(256, 128, (x, y) => { const n = fbm(x * .06, y * .1, 151, 4); const grill = Math.sin((x * .9 + y * 1.4) * .12) > .86 ? 1 : 0;
+  let r = 168 + n * 50, g = 96 + n * 32, b = 48 + n * 16; if (grill){ r *= .38; g *= .32; b *= .3; } if (hash2(x, y, 157) < .03){ r *= .8; g *= .75; } return [r, g, b]; });
+const wurstMat = new THREE.MeshPhysicalMaterial({ map: wurstTex, roughness: .32, clearcoat: .5, clearcoatRoughness: .3 });
+const meatMat = std({ map: pixTex(64, 64, (x, y) => { const n = fbm(x * .3, y * .3, 161, 3); const fat = hash2(x >> 1, y >> 1, 163) < .1 ? 40 : 0; return [196 + n * 30 + fat, 150 + n * 25 + fat, 130 + n * 20 + fat]; }), roughness: .7 });
+function wurstGeo(L, bitten){
+  const R = .0145, N = 28, M = 18, pos = [], uv = [], idx = [];
+  const bend = y => -Math.pow((y / .15) - .5, 2) * .012;
+  for (let j = 0; j <= N; j++){ const y = j / N * L; let r = R; if (y < R) r = R * Math.sqrt(Math.max(0, 1 - (1 - y / R) ** 2)); if (!bitten && y > L - R) r = R * Math.sqrt(Math.max(0, 1 - (1 - (L - y) / R) ** 2));
+    r = Math.max(r, .0004); for (let i = 0; i <= M; i++){ const a = i / M * Math.PI * 2; pos.push(bend(y) + Math.cos(a) * r, y, Math.sin(a) * r); uv.push(i / M, y / .15); } }
+  for (let j = 0; j < N; j++) for (let i = 0; i < M; i++){ const a = j * (M + 1) + i, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.addGroup(0, idx.length, 0);
+  if (bitten){ const c0 = pos.length / 3; pos.push(bend(L), L - .003, 0); uv.push(.5, .5); const s0 = idx.length;
+    for (let i = 0; i <= M; i++){ const a = i / M * Math.PI * 2, rj = R * (.85 + .15 * hash2(i, Math.round(L * 1000), 5)); pos.push(bend(L) + Math.cos(a) * rj, L + (hash2(i, 3, Math.round(L * 1000)) - .5) * .004, Math.sin(a) * rj); uv.push(.5 + Math.cos(a) * .5, .5 + Math.sin(a) * .5); }
+    for (let i = 0; i < M; i++) idx.push(c0, c0 + 1 + i + 1, c0 + 1 + i); g.addGroup(s0, idx.length - s0, 1); }
+  g.setIndex(idx); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g; }
+const WURST_L = .15;
+const wurstMatW = new THREE.MeshPhysicalMaterial({ map: pixTex(256, 128, (x, y) => { const n = fbm(x * .06, y * .1, 251, 4); let r = 226 + n * 22, g = 218 + n * 22, b = 200 + n * 20; if (hash2(x, y, 257) < .012){ r *= .6; g *= .75; b *= .55; } return [r, g, b]; }), roughness: .3, clearcoat: .6, clearcoatRoughness: .25 });
+const meatMatW = std({ color: C('#efe6d6'), roughness: .7 });
+function makeWurst(kind){ const w = kind === 'weiss'; const m = new THREE.Mesh(wurstGeo(WURST_L, false), w ? [wurstMatW, meatMatW] : [wurstMat, meatMat]); m.castShadow = true; m.receiveShadow = true; m.userData.L = WURST_L; m.userData.bites = 0; m.userData.kind = w ? 'weiss' : 'brat'; return m; }
+const plateMat = new THREE.MeshPhysicalMaterial({ color: C('#f6f3ec'), roughness: .25, clearcoat: .8 });
+const krautMat = std({ color: C('#e3d7a2'), roughness: .6 });
+const mustardMat = new THREE.MeshPhysicalMaterial({ color: C('#a8741e'), roughness: .35, clearcoat: .6 });
+const pretzelTex = pixTex(128, 128, (x, y) => { const n = fbm(x * .08, y * .08, 171, 4); return [120 + n * 60, 62 + n * 34, 26 + n * 14]; });
+const pretzelMat = new THREE.MeshPhysicalMaterial({ map: pretzelTex, roughness: .35, clearcoat: .7 });
+const saltMat = std({ color: C('#ffffff'), roughness: .4 });
+function buildPretzel(){   // 板にのったプレッツェル。ちぎった分だけ短くできる
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body); const P = [];
+  for (let i = 0; i <= 60; i++){ const t = i / 60 * Math.PI * 2; const x = Math.sin(t) * (1 + .3 * Math.cos(2 * t)) * .5, z = -Math.cos(t) * .38 + Math.cos(t * 2) * .22 - .05; P.push(V(x * .13, 0, z * .13)); }
+  const SEG = 120, RAD = 10, curve = new THREE.CatmullRomCurve3(P, true), geo = new THREE.TubeGeometry(curve, SEG, .014, RAD, true);
+  const thick = t => .55 + .45 * Math.pow(Math.cos(t * Math.PI * 2) * .5 + .5, 1.5);
+  const p = geo.attributes.position; for (let i = 0; i <= SEG; i++){ const t = i / SEG, c = curve.getPointAt(t), th = thick(t); for (let k = 0; k <= RAD; k++){ const id = i * (RAD + 1) + k; const v = V(p.getX(id), p.getY(id), p.getZ(id)).sub(c); v.multiplyScalar(th); v.y *= .8; v.add(c); p.setXYZ(id, v.x, v.y + .012, v.z); } }
+  geo.computeVertexNormals(); const m = new THREE.Mesh(geo, pretzelMat); m.castShadow = true; body.add(m);
+  const salt = new THREE.InstancedMesh(new THREE.BoxGeometry(.003, .003, .003), saltMat, 70), saltT = [], saltM = [];
+  for (let i = 0; i < 70; i++){ const t = rnd(), c = curve.getPointAt(t), mm = new THREE.Matrix4(); mm.makeRotationFromEuler(new THREE.Euler(rnd() * 3, rnd() * 3, rnd() * 3)); mm.setPosition(c.x + rr(-.005, .005), .012 + .0115 * thick(t) * .8 + rr(0, .002), c.z + rr(-.005, .005)); salt.setMatrixAt(i, mm); saltT.push(t); saltM.push(mm); }
+  body.add(salt);
+  const crumb = std({ color: C('#ecd9a8'), roughness: .9 });
+  const caps = [0, 1].map(() => { const c = new THREE.Mesh(new THREE.SphereGeometry(.0135, 10, 8), crumb); c.visible = false; body.add(c); return c; });
+  body.position.y = .008;
+  const board = new THREE.Mesh(new THREE.CylinderGeometry(.068, .066, .008, 36), std({ map: woodTex, color: C('#c79a6a'), roughness: .7 })); board.position.y = .004; board.castShadow = board.receiveShadow = true; g.add(board);
+  g.userData = { geo, curve, left: 1, salt, saltT, saltM, caps, body, thick, SEG, RAD };
+  scene.add(g); return g; }
+function cutPretzel(pz, left){   // left: 残りの割合(1 = まるごと)
+  const u = pz.userData; u.left = left; u.geo.setDrawRange(0, Math.round(u.SEG * left) * u.RAD * 6);
+  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+  u.saltT.forEach((t, i) => u.salt.setMatrixAt(i, t > left - .01 ? zero : u.saltM[i])); u.salt.instanceMatrix.needsUpdate = true;
+  const on = left < .999 && left > .01;
+  [0, Math.max(0, left)].forEach((t, i) => { const c = u.curve.getPointAt(Math.min(.9999, t)), k = u.thick(t) * .93; u.caps[i].position.set(c.x, c.y + .012, c.z); u.caps[i].scale.set(k, k * .8, k); u.caps[i].visible = on; });
+  u.body.visible = left > .01;
+}
+const schMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .04, transparent: true, opacity: .3, envMapIntensity: 2, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide });
+const schLiq = new THREE.MeshPhysicalMaterial({ color: C('#c9801c'), roughness: .12, transparent: true, opacity: .92, emissive: C('#5a2a00'), emissiveIntensity: .3, clearcoat: .6 });   // 琥珀色のシュナップス。薄い色だと空に見える
+function buildSchnaps(){   // シュナップスのショットグラス
+  const g = new THREE.Group();
+  const wall = new THREE.Mesh(new THREE.LatheGeometry([[.0138, .004], [.017, .08], [.0155, .08], [.0125, .012]].map(p => new THREE.Vector2(p[0], p[1])), 28), schMat); wall.renderOrder = 4; g.add(wall);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.0138, .013, .012, 24), glassThick); base.position.y = .006; base.renderOrder = 3; g.add(base);
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(.0136, .0116, .05, 24), schLiq); liq.position.y = .037; liq.renderOrder = 1; g.add(liq);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; }); g.userData.liquid = liq; scene.add(g); return g; }
+function buildPlate(kind){
+  const g = new THREE.Group();
+  const pl = new THREE.Mesh(new THREE.LatheGeometry([[0, .002], [.09, .002], [.105, .006], [.13, .016], [.135, .016], [.128, .009], [.1, .0], [0, 0]].map(p => new THREE.Vector2(p[0], p[1])), 48), plateMat);
+  pl.castShadow = pl.receiveShadow = true; g.add(pl);
+  const kraut = new THREE.InstancedMesh(new THREE.CylinderGeometry(.0018, .0018, 1, 4), krautMat, 260); const m = new THREE.Matrix4(), q = new THREE.Quaternion();
+  for (let i = 0; i < 260; i++){ const a = rnd() * 6.28, r = Math.sqrt(rnd()) * .042; const h = .008 + (1 - r / .042) * .022 * rnd(); q.setFromEuler(new THREE.Euler(rr(1.2, 1.9), rnd() * 6.28, rr(-.3, .3))); m.compose(V(.03 + Math.cos(a) * r, h, .055 + Math.sin(a) * r * .8), q, V(1, rr(.02, .05), 1)); kraut.setMatrixAt(i, m); }
+  kraut.castShadow = true; g.add(kraut);
+  const must = new THREE.Mesh(new THREE.SphereGeometry(.02, 16, 10), mustardMat); must.scale.set(1.2, .35, 1); must.position.set(-.06, .007, .06); g.add(must);
+  const ws = [];
+  for (let k = 0; k < 3; k++){ const w = makeWurst(kind); w.position.set(-.03 + k * .034, .018, -.07); w.rotation.set(Math.PI / 2, 0, -.15 + k * .1); g.add(w); ws.push(w); }
+  g.userData.wursts = ws; scene.add(g); return g; }
+let plate = buildPlate(), plateSpare = null;
+const PLATE_REST = V(.23, .76, -.01);
+plate.position.copy(PLATE_REST);
+const PRETZEL_POS = V(0, .76, 0), SCH_POS = V(-.11, .76, .08);
+const pz = buildPretzel(); pz.position.copy(PRETZEL_POS); pz.rotation.y = .5;
+const sch = buildSchnaps(); sch.position.copy(SCH_POS);
+// 手に持つプレッツェルのかけら(右手のこぶしの上に出る)
+const pzPiece = new THREE.Mesh(new THREE.CylinderGeometry(.0105, .012, .042, 10), pretzelMat); pzPiece.position.copy(RH_B).add(V(.004, .047, .014)); pzPiece.rotation.z = .15; pzPiece.visible = false; pzPiece.castShadow = true; rightHand.userData.inner.add(pzPiece);
+{ const top = new THREE.Mesh(new THREE.SphereGeometry(.0102, 10, 8), std({ color: C('#ecd9a8'), roughness: .9 })); top.position.y = .021; top.scale.y = .5; pzPiece.add(top); }
+const PIECE_TOP = RH_B.clone().add(V(.004, .07, .014)), SCH_RIM = RH_B.clone().add(V(0, .045, -.017));
+const GRAB_Q = new THREE.Quaternion().setFromEuler(new THREE.Euler(.5, 0, 0));   // 上からつかみに行く手の向き
+// フォーク
+const steelMat = std({ color: C('#cfd3d6'), metalness: 1, roughness: .22 });
+const forkHandleMat = std({ color: C('#3d2a1c'), roughness: .5 });
+function buildFork(){
+  const g = new THREE.Group();
+  for (let k = 0; k < 4; k++){ const t = new THREE.Mesh(new THREE.CylinderGeometry(.0013, .0009, .04, 6).translate(0, .02, 0), steelMat); t.position.set((k - 1.5) * .0052, 0, 0); g.add(t); }
+  const neckF = new THREE.Mesh(new THREE.BoxGeometry(.021, .012, .0025), steelMat); neckF.position.y = .043; g.add(neckF);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.0025, .003, .05, 8).translate(0, .025, 0), steelMat); shaft.position.y = .048; g.add(shaft);
+  const hd = new THREE.Mesh(new THREE.CylinderGeometry(.0065, .0055, .1, 12).translate(0, .05, 0), forkHandleMat); hd.position.y = .098; hd.scale.z = .55; g.add(hd);
+  g.traverse(o => { if (o.isMesh) o.castShadow = true; });
+  scene.add(g); return g; }
+const fork = buildFork();
+const leftHand = buildLeftHand(); scene.add(leftHand);
+let onFork = null;
+
+/* ---------- 時間(自動/昼/夕方/夜) ---------- */
+function skyCanvas(stops, deco){ return canvasTex(1024, 512, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); stops.forEach(s => gr.addColorStop(s[0], s[1])); g.fillStyle = gr; g.fillRect(0, 0, w, h); if (deco) deco(g, w, h); }); }
+const SKY = { day: skyTex,
+  eve: skyCanvas([[0, '#3d5c90'], [.28, '#b98a86'], [.42, '#f0a868'], [.5, '#f8d39a'], [1, '#f8d39a']], (g, w, h) => {
+    for (let i = 0; i < 46; i++){ const x = rr(0, w), y = rr(h * .16, h * .44), s = rr(24, 80); for (let k = 0; k < 7; k++){ const r = g.createRadialGradient(x + rr(-s, s), y + rr(-s * .2, s * .2), 0, x, y, s * rr(.5, 1)); r.addColorStop(0, 'rgba(255,196,160,.3)'); r.addColorStop(1, 'rgba(255,196,160,0)'); g.fillStyle = r; g.fillRect(x - s * 2, y - s * .6, s * 4, s * 1.2); } } }),
+  night: skyCanvas([[0, '#060a16'], [.38, '#101830'], [.5, '#1a2236'], [1, '#1a2236']], (g, w, h) => {
+    for (let i = 0; i < 700; i++){ g.fillStyle = `rgba(255,255,${rr(210, 255) | 0},${rr(.25, 1)})`; const s = rnd() < .08 ? 2 : 1; g.fillRect(rr(0, w), rr(0, h * .47), s, s); }
+    const mx = w * .68, my = h * .2; const gl = g.createRadialGradient(mx, my, 6, mx, my, 60); gl.addColorStop(0, 'rgba(240,236,210,.35)'); gl.addColorStop(1, 'rgba(240,236,210,0)'); g.fillStyle = gl; g.fillRect(mx - 60, my - 60, 120, 120);
+    g.fillStyle = '#f4f0dc'; g.beginPath(); g.arc(mx, my, 13, 0, 7); g.fill(); }) };
+const ENVS = { day: scene.environment,
+  eve: makeEnv([[0, '#6f86b0'], [.42, '#f0b47a'], [.5, '#8a6a4a'], [.7, '#4a4630'], [1, '#2a2218']]),
+  night: makeEnv([[0, '#141c30'], [.45, '#1c2436'], [.5, '#241e16'], [1, '#080604']]) };
+const winTex = canvasTex(1024, 512, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+  for (let fl = 0; fl < 2; fl++) for (let i = 0; i < 9; i++){ if ((i * 7 + fl * 3) % 5 === 0) continue; const x = 50 + i * 108, y = 70 + fl * 220; g.fillStyle = (i + fl) % 3 ? '#ffd27a' : '#ffb85a'; g.fillRect(x + 3, y + 3, 52, 114); g.fillStyle = '#000'; g.fillRect(x + 27, y, 4, 120); g.fillRect(x, y + 53, 58, 4); } });
+hall.material.emissive = new THREE.Color(0xffffff); hall.material.emissiveMap = winTex; hall.material.emissiveIntensity = 0;
+const lamp1 = new THREE.PointLight(C('#ffc47a'), 0, 6.5, 2); lamp1.position.set(.5, 2.1, .9); scene.add(lamp1);
+const lamp2 = new THREE.PointLight(C('#ffb86a'), 0, 10, 2); lamp2.position.set(-1.8, 2.5, -1.4); scene.add(lamp2);
+const TIMES = {
+  day:   { fog: '#b9c8bc', hemi: ['#cfe0f0', '#6b5a3e', .55], sun: ['#fff1d6', 2.3, [2.4, 5.2, 3.6]], rim: ['#d8e8ff', .7], exp: .96, bulb: .9, lamp: 0, win: 0, skin: .16 },
+  eve:   { fog: '#d6b08a', hemi: ['#e8c8a8', '#5a4630', .42], sun: ['#ffae62', 2.1, [-4.6, 2.0, 2.4]], rim: ['#b8c8ff', .5], exp: .96, bulb: 2.2, lamp: .7, win: .8, skin: .14 },
+  night: { fog: '#141a26', hemi: ['#3a4a70', '#1a140e', .17], sun: ['#8fa4d8', .3, [-2.5, 5, 2.5]], rim: ['#5a6aa0', .3], exp: .92, bulb: 4, lamp: 1.25, win: 1.4, skin: .05 } };
+let timeSet = load('time', 'auto'), timeNow = null;
+if (!['auto', 'day', 'eve', 'night'].includes(timeSet)) timeSet = 'auto';
+function deviceDark(){ const t = document.documentElement.getAttribute('data-theme'); if (t === 'dark') return true; if (t === 'light') return false; return matchMedia('(prefers-color-scheme: dark)').matches; }
+function applyTime(){
+  const k = timeSet === 'auto' ? (deviceDark() ? 'night' : 'day') : timeSet; if (k === timeNow) return; timeNow = k; const T = TIMES[k];
+  sky.material.map = SKY[k]; sky.material.needsUpdate = true; scene.environment = ENVS[k]; scene.fog.color.copy(C(T.fog));
+  hemi.color.copy(C(T.hemi[0])); hemi.groundColor.copy(C(T.hemi[1])); hemi.intensity = T.hemi[2];
+  sun.color.copy(C(T.sun[0])); sun.intensity = T.sun[1]; sun.position.set(T.sun[2][0], T.sun[2][1], T.sun[2][2]);
+  rim.color.copy(C(T.rim[0])); rim.intensity = T.rim[1]; renderer.toneMappingExposure = T.exp;
+  bulbMat.emissiveIntensity = T.bulb; lamp1.intensity = T.lamp; lamp2.intensity = T.lamp * .6; hall.material.emissiveIntensity = T.win;
+  skinMat.emissiveIntensity = skinPlain.emissiveIntensity = lidMat.emissiveIntensity = T.skin; armSkin.emissiveIntensity = T.skin * 1.35;
+  if (k === 'night') document.documentElement.setAttribute('data-skin', 'night'); else document.documentElement.removeAttribute('data-skin');
+}
+function setTime(v){ timeSet = v; save('time', v); applyTime(); refreshSeg(); }
+function refreshSeg(){ document.querySelectorAll('#timeSeg button').forEach(b => { const on = b.dataset.t === timeSet; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+document.querySelectorAll('#timeSeg button').forEach(b => b.addEventListener('click', () => setTime(b.dataset.t)));
+try{ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTime); }catch(e){}
+new MutationObserver(applyTime).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+applyTime(); refreshSeg();
+
+/* ---------- 姿勢 ---------- */
+const P = {}; // 毎フレームの姿勢
+function poseOf(obj){ return { p: obj.position.clone(), q: obj.quaternion.clone() }; }
+function blendPose(a, b, t, arc){ const p = a.p.clone().lerp(b.p, t); if (arc) p.y += Math.sin(t * Math.PI) * arc; return { p, q: a.q.clone().slerp(b.q, t) }; }
+function setPose(obj, ps){ obj.position.copy(ps.p); obj.quaternion.copy(ps.q); }
+function mouthWorld(){ headS.updateMatrixWorld(true); return mouthMark.getWorldPosition(V(0, 0, 0)); }
+function mugDrinkPose(theta){
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-theta, .12, 0, 'YXZ'));
+  const rimL = V(0, MUG.H, -.054); const m = mouthWorld().add(V(0, -.004, .006));
+  return { p: m.sub(rimL.applyQuaternion(q)), q };
+}
+function needTheta(f){ return Math.atan((MUG.H - .016 - f * (MUG.fillTop - MUG.base)) / MUG.rIn); }
+const FORK_REST = (() => { const d = V(-.3, -.55, .78).normalize(); return forkPoseTo(V(.19, .81, -.07), d); })();
+// フォークの向き: 先端の向き dir と、手の甲を向けたい方向 back から決める(手の甲 = フォークの +z)
+function forkPoseTo(tip, dir, back){
+  const d = dir.clone().normalize(), yA = d.clone().negate();
+  let zA = (back || V(.35, 1, .25)).clone().normalize(); zA.sub(d.clone().multiplyScalar(zA.dot(d)));
+  if (zA.lengthSq() < 1e-4){ zA = V(.3, 0, 1); zA.sub(d.clone().multiplyScalar(zA.dot(d))); }
+  zA.normalize(); const xA = V(0, 0, 0).crossVectors(yA, zA);
+  const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA, yA, zA));
+  return { p: tip.clone(), q }; }
+function forkMouthPose(L){ const d = V(-.62, .5, -.6).normalize(); const bite = mouthWorld().add(V(0, -.008, -.01)); return forkPoseTo(bite.sub(d.clone().multiplyScalar(L - .018)), d, V(.15, 1, .1)); }
+
+/* ---------- 音 ---------- */
+// iPhone のマナーモードでも鳴るように、無音の <audio> をループさせて「メディアの再生」扱いにする(覚書5章の一番新しい形)
+let unmuteEl = null;
+function silentWav(){            // 8kHz・8bit・0.1秒の無音を data: URI で作る
+  const n = 800, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true);
+  v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,8000,true);
+  v.setUint16(32,1,true); v.setUint16(34,8,true); w(36,'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);
+  let bin = ''; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+  return 'data:audio/wav;base64,' + btoa(bin);
+}
+try{                                    // ページを開いたときに作っておく(タップの中で作らない)
+  unmuteEl = document.createElement('audio'); unmuteEl.src = silentWav(); unmuteEl.loop = true; unmuteEl.preload = 'auto';
+  unmuteEl.setAttribute('playsinline',''); unmuteEl.setAttribute('x-webkit-airplay','deny');
+}catch(e){ unmuteEl = null; }
+function unlockIOS(){                   // スタート・再開のタップの中で呼ぶ
+  try{ if (navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+  try{ if (unmuteEl){ const p = unmuteEl.play(); if (p && p.catch) p.catch(() => {}); } }catch(e){}
+}
+function stopUnlock(){ try{ if (unmuteEl) unmuteEl.pause(); }catch(e){} }
+let AC = null, master = null, bgmTimer = null, crowdGain = null, bgmGain = null;
+const VOL = .8;
+function initAudio(force){
+  if (AC && force){ const old = AC, oldMaster = master;   // 古いほうは音量を下げてから閉じる
+    try{ oldMaster.gain.setTargetAtTime(0, old.currentTime, .01); }catch(e){}
+    setTimeout(() => { try{ old.close().catch(() => {}); }catch(e){} }, 80);
+    AC = null; clearInterval(bgmTimer); bgmTimer = null; voiceNode = null; }
+  else if (AC){ if (AC.state === 'closed') AC = null; else { if (AC.state === 'suspended') AC.resume(); return; } }
+  try{ AC = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ AC = null; return; }
+  master = AC.createGain(); master.gain.value = soundOn ? VOL : 0;
+  { const lim = AC.createDynamicsCompressor();   // 出力の最後にリミッター
+    lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .2;
+    master.connect(lim); lim.connect(AC.destination);
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);   // iOS の音のロックを外す
+    if (AC.state === 'suspended') AC.resume().catch(() => {}); }
+  // ざわめき
+  const len = AC.sampleRate * 4, buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0); let last = 0;
+  for (let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+  const src = AC.createBufferSource(); src.buffer = buf; src.loop = true; const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 520; bp.Q.value = .6;
+  crowdGain = AC.createGain(); crowdGain.gain.value = 0; src.connect(bp); bp.connect(crowdGain); crowdGain.connect(master); src.start();
+  bgmGain = AC.createGain(); bgmGain.gain.value = 0; bgmGain.connect(master);
+  startBgm();
+}
+function env(g, t, a, peak, dec){ g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+let bgmNext = 0, bgmStep = 0;
+const BASS = [48, 43, 48, 43, 43, 50, 43, 48, 53, 48, 53, 48, 43, 50, 43, 48].map(m => 440 * Math.pow(2, (m - 69 - 12) / 12));
+const CH = [[60, 64, 67], [59, 62, 67], [60, 64, 67], [59, 62, 65], [59, 62, 65], [59, 62, 67], [59, 62, 65], [60, 64, 67], [60, 65, 69], [60, 64, 67], [60, 65, 69], [60, 64, 67], [59, 62, 65], [59, 62, 67], [59, 62, 65], [60, 64, 67]];
+function startBgm(){
+  bgmNext = AC.currentTime + .2; bgmStep = 0;
+  bgmTimer = setInterval(() => { if (!AC) return; while (bgmNext < AC.currentTime + .25){ schedPolka(bgmNext, bgmStep); bgmNext += .25; bgmStep++; } }, 80);
+}
+function schedPolka(t, s){
+  const bar = Math.floor(s / 2) % 16;
+  if (s % 2 === 0){ const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter(); o.type = 'sawtooth'; o2.type = 'sine'; o.frequency.value = BASS[bar]; o2.frequency.value = BASS[bar];
+    lp.type = 'lowpass'; lp.frequency.value = 420; o.connect(lp); o2.connect(g); lp.connect(g); g.connect(bgmGain); env(g, t, .02, .5, .2); o.start(t); o2.start(t); o.stop(t + .3); o2.stop(t + .3); }
+  else { CH[bar].forEach(m => { const f = 440 * Math.pow(2, (m - 69) / 12); for (const det of [-4, 4]){ const o = AC.createOscillator(), g = AC.createGain(), lp = AC.createBiquadFilter(); o.type = 'square'; o.frequency.value = f; o.detune.value = det; lp.type = 'lowpass'; lp.frequency.value = 1700; o.connect(lp); lp.connect(g); g.connect(bgmGain); env(g, t, .01, .045, .12); o.start(t); o.stop(t + .18); } }); }
+}
+function noiseBuf(dur){ const n = Math.floor(AC.sampleRate * dur), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; return b; }
+function sfx(type){
+  if (!AC || !soundOn || mode !== 'play') return;
+  const t = AC.currentTime;
+  if (type === 'gulp'){ const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(260, t); o.frequency.exponentialRampToValueAtTime(95, t + .16); o.connect(g); g.connect(master); env(g, t, .015, .5, .16); o.start(t); o.stop(t + .25);
+    const n = AC.createBufferSource(), lp = AC.createBiquadFilter(), g2 = AC.createGain(); n.buffer = noiseBuf(.15); lp.type = 'lowpass'; lp.frequency.value = 600; n.connect(lp); lp.connect(g2); g2.connect(master); env(g2, t, .01, .25, .1); n.start(t); }
+  else if (type === 'clink'){ [2093, 3322, 5240, 2230, 3520].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.connect(g); g.connect(master); env(g, t + (i > 2 ? .012 : 0), .002, .1 / (1 + i * .4), .7); o.start(t); o.stop(t + 1); }); }
+  else if (type === 'thud'){ { const o3 = AC.createOscillator(), g3 = AC.createGain(); o3.type = 'triangle'; o3.frequency.setValueAtTime(330, t); o3.frequency.exponentialRampToValueAtTime(200, t + .08); o3.connect(g3); g3.connect(master); env(g3, t, .004, .3, .1); o3.start(t); o3.stop(t + .15); }   // 200Hz より上も混ぜる
+    const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(60, t + .1); o.connect(g); g.connect(master); env(g, t, .004, .7, .15); o.start(t); o.stop(t + .2);
+    const n = AC.createBufferSource(), bp = AC.createBiquadFilter(), g2 = AC.createGain(); n.buffer = noiseBuf(.08); bp.type = 'bandpass'; bp.frequency.value = 1800; n.connect(bp); bp.connect(g2); g2.connect(master); env(g2, t, .002, .3, .05); n.start(t); }
+  else if (type === 'bite'){ const n = AC.createBufferSource(), hp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf(.12); hp.type = 'highpass'; hp.frequency.value = 2200; n.connect(hp); hp.connect(g); g.connect(master); env(g, t, .002, .6, .07); n.start(t); }
+  else if (type === 'chew'){ const n = AC.createBufferSource(), lp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf(.15); lp.type = 'bandpass'; lp.frequency.value = 900; lp.Q.value = 1.2; n.connect(lp); lp.connect(g); g.connect(master); env(g, t, .02, .14, .1); n.start(t); }
+  else if (type === 'stab'){ const n = AC.createBufferSource(), hp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf(.06); hp.type = 'highpass'; hp.frequency.value = 3500; n.connect(hp); hp.connect(g); g.connect(master); env(g, t, .002, .35, .04); n.start(t); }
+  else if (type === 'hic'){ const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(320, t); o.frequency.exponentialRampToValueAtTime(720, t + .07); o.connect(g); g.connect(master); env(g, t, .01, .35, .09); o.start(t); o.stop(t + .15); }
+  else if (type === 'slide'){ const n = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf(.9); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = .8; n.connect(bp); bp.connect(g); g.connect(master); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.18, t + .1); g.gain.linearRampToValueAtTime(.0001, t + .85); n.start(t); }
+  else if (type === 'ahh'){ const o = AC.createOscillator(), g = AC.createGain(), f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(), g2 = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(150, t); o.frequency.linearRampToValueAtTime(105, t + .9);
+    f1.type = 'bandpass'; f1.frequency.value = 760; f1.Q.value = 6; f2.type = 'bandpass'; f2.frequency.value = 1220; f2.Q.value = 8; o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g2); g2.gain.value = .6; g2.connect(g); g.connect(master);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.9, t + .08); g.gain.linearRampToValueAtTime(.6, t + .6); g.gain.linearRampToValueAtTime(.0001, t + 1.0); o.start(t); o.stop(t + 1.05); }
+}
+function yodelSound(){
+  if (!AC || !soundOn || mode !== 'play') return;
+  const t0 = AC.currentTime + .05;
+  const notes = [[57, .32], [69, .22], [64, .22], [72, .3], [67, .22], [64, .22], [72, .26], [76, .45], [74, .2], [72, .2], [67, .22], [69, .26], [64, .6]];
+  const o = AC.createOscillator(), vib = AC.createOscillator(), vg = AC.createGain(), g = AC.createGain();
+  const f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(), g2 = AC.createGain();
+  o.type = 'sawtooth'; vib.frequency.value = 5.6; vg.gain.value = 6; vib.connect(vg); vg.connect(o.frequency);
+  f1.type = 'bandpass'; f1.Q.value = 5; f2.type = 'bandpass'; f2.Q.value = 7; o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g2); g2.connect(g); g.connect(master);
+  let t = t0; g.gain.setValueAtTime(.0001, t);
+  notes.forEach(([m, d], i) => { const f = 440 * Math.pow(2, (m - 69) / 12); const hi = m >= 67;
+    o.frequency.setValueAtTime(o.frequency.value || f, t); o.frequency.exponentialRampToValueAtTime(f, t + .035);
+    f1.frequency.setValueAtTime(hi ? 420 : 720, t); f2.frequency.setValueAtTime(hi ? 2200 : 1150, t); g2.gain.setValueAtTime(hi ? .7 : .45, t);
+    g.gain.linearRampToValueAtTime(hi ? .55 : .75, t + .03); g.gain.linearRampToValueAtTime(.35, t + d - .02); t += d; void i; });
+  g.gain.linearRampToValueAtTime(.0001, t + .1); o.start(t0); vib.start(t0); o.stop(t + .2); vib.stop(t + .2);
+}
+// 歌声・鼻歌(途中で止められる)と、仕草の効果音
+let voiceNode = null;
+function stopVoice(){ if (!voiceNode || !AC) return; const v = voiceNode; voiceNode = null; try{ const t = AC.currentTime; v.g.gain.cancelScheduledValues(t); v.g.gain.setTargetAtTime(.0001, t, .04); v.o.stop(t + .3); }catch(e){} }
+function voice(notes, kind){
+  if (!AC || !soundOn || mode !== 'play') return; stopVoice();
+  const t0 = AC.currentTime + .05, hum = kind === 'hum';
+  const o = AC.createOscillator(), vib = AC.createOscillator(), vg = AC.createGain(), g = AC.createGain();
+  o.type = hum ? 'triangle' : 'sawtooth'; vib.frequency.value = 5.2; vg.gain.value = hum ? 2 : 4; vib.connect(vg); vg.connect(o.frequency);
+  if (hum){ const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; o.connect(lp); lp.connect(g); }
+  else { const f1 = AC.createBiquadFilter(), f2 = AC.createBiquadFilter(), g2 = AC.createGain(); f1.type = 'bandpass'; f1.frequency.value = 700; f1.Q.value = 5; f2.type = 'bandpass'; f2.frequency.value = 1150; f2.Q.value = 7; g2.gain.value = .5; o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g2); g2.connect(g); }
+  g.connect(master);
+  let t = t0; const peak = hum ? .45 : .6; g.gain.setValueAtTime(.0001, t);
+  notes.forEach(([m, d]) => { o.frequency.setValueAtTime(440 * Math.pow(2, (m - 69) / 12), t); g.gain.linearRampToValueAtTime(peak, t + .04); g.gain.linearRampToValueAtTime(peak * .45, t + d - .03); t += d; });
+  g.gain.linearRampToValueAtTime(.0001, t + .1); o.start(t0); vib.start(t0); o.stop(t + .2); vib.stop(t + .2);
+  voiceNode = { o, g };
+}
+function sfx2(type){
+  if (!AC || !soundOn || mode !== 'play') return; const t = AC.currentTime;
+  if (type === 'wipe'){ const n = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf(.4); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = .7; n.connect(bp); bp.connect(g); g.connect(master); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.1, t + .08); g.gain.linearRampToValueAtTime(.0001, t + .36); n.start(t); }
+  else if (type === 'tink'){ [1900, 2850].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; o.connect(g); g.connect(master); env(g, t, .002, .07 / (1 + i), .22); o.start(t); o.stop(t + .3); }); }
+  else if (type === 'kasse'){ [[1568, 0], [2093, .1]].forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(master); env(g, t + d, .004, .1, .55); o.start(t + d); o.stop(t + d + .7); }); }
+  else if (type === 'shutter'){ [0, .08].forEach(d => { const n = AC.createBufferSource(), hp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf(.05); hp.type = 'highpass'; hp.frequency.value = 2500; n.connect(hp); hp.connect(g); g.connect(master); env(g, t + d, .002, .3, .035); n.start(t + d); }); }
+  else if (type === 'snore'){ const n = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain(); n.buffer = noiseBuf(1.7); bp.type = 'bandpass'; bp.frequency.value = 250; bp.Q.value = 2.2; n.connect(bp); bp.connect(g); g.connect(master);
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.55, t + .8); g.gain.linearRampToValueAtTime(.0001, t + 1.6);
+    lfo.frequency.value = 27; lg.gain.value = .25; lfo.connect(lg); lg.connect(g.gain); n.start(t); lfo.start(t); lfo.stop(t + 1.7); }
+}
+let deVoice = null;
+let deMale = false, jaVoice = null, jaMale = false;
+const MALE_JA = [/おじいさん|Grandpa/i, /Rocko/i, /Otoya/i, /Hattori/i, /Ichiro|Keita|Daichi|Naoki/i, /Reed/i, /Eddy/i, /x-ja[cd]-|-ja[cd]-|\bmale\b|男性/i];
+const FEMALE_JA = /Kyoko|O-?ren|Haruka|Ayumi|Sayaka|Nanami|Mayu|Shiori|Flo\b|Sandy|Shelley|おばあさん|Grandma|female|女性/i;
+const MALE_DE = [/Gro(ß|ss)vater|Grandpa|Opa/i, /Rocko/i, /Markus/i, /Yannick/i, /Martin/i, /Viktor/i, /Reed/i, /Eddy/i, /Stefan|Conrad|Killian|Florian|Christoph|Klaus|Ralf|Bernd|Kasper|Jonas|Hans|Daniel/i, /x-de[bg]-|-de[bg]-|\bmale\b|männlich/i];
+const FEMALE_DE = /Anna|Helena|Petra|Hedda|Katja|Amala|Marlene|Vicki|Steffi|Flo\b|Sandy|Shelley|Gro(ß|ss)mutter|Grandma|Oma|female|weiblich/i;
+function pickVoice(){ try{ const vs = speechSynthesis.getVoices().filter(v => /^de/i.test(v.lang)); deVoice = null; deMale = false;
+    for (const re of MALE_DE){ const v = vs.find(v => re.test(v.name + ' ' + (v.voiceURI || '')) && !/female|weiblich/i.test(v.name)); if (v){ deVoice = v; deMale = true; break; } }
+    if (!deVoice) deVoice = vs.find(v => !FEMALE_DE.test(v.name)) || vs[0] || null; }catch(e){}
+  try{ const js = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang)); jaVoice = null; jaMale = false;
+    for (const re of MALE_JA){ const v = js.find(v => re.test(v.name + ' ' + (v.voiceURI || ''))); if (v){ jaVoice = v; jaMale = true; break; } }
+    if (!jaVoice) jaVoice = js.find(v => !FEMALE_JA.test(v.name)) || js[0] || null; }catch(e){} }
+if ('speechSynthesis' in window){ pickVoice(); try{ speechSynthesis.onvoiceschanged = pickVoice; }catch(e){} }
+function say(txt, rate, pitch, ja){
+  if (!soundOn || mode !== 'play' || !('speechSynthesis' in window)) return;
+  try{ const synth = speechSynthesis, busy = synth.speaking || synth.pending; synth.cancel(); if (synth.paused) synth.resume(); clearTimeout(speakTimer);
+    const go = () => { if (!soundOn || mode !== 'play' || menuOpen) return;
+      const u = new SpeechSynthesisUtterance(txt); const male = ja ? jaMale : deMale, vo = ja ? jaVoice : deVoice; u.lang = ja ? 'ja-JP' : 'de-DE'; if (vo) u.voice = vo; u.rate = Math.min(rate || .95, 1.4) * (male ? .95 : .88); u.pitch = male ? (pitch || .7) : .5; u.volume = 1;   // 男の声が無い端末では、いちばん低くしてゆっくり
+      u.onend = u.onerror = () => { if (curU === u) curU = null; }; curU = u; synth.speak(u); };
+    if (busy) speakTimer = setTimeout(go, 70); else go(); }catch(e){}
+}
+let curU = null, speakTimer = null, sayLaterT = null;
+function sayLater(txt, ms){ clearTimeout(sayLaterT); sayLaterT = setTimeout(() => say(txt, .95, .7), ms); }   // 合成の「あ〜」と重ならないよう、少しあとに話す
+function talk(l, dur, ms){ bubble(l[0], l[1], dur); if (l[2]){ if (ms) sayLater(l[2], ms); else say(l[2], .95, .7); } }   // l = [画面の文, 日本語, 読み上げる文]
+function unlockSpeech(){ if (!('speechSynthesis' in window)) return; try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }catch(e){} }
+
+/* ---------- 吹き出し ---------- */
+let bubbleT = 0;
+function bubble(de, ja, dur){ $('bDe').textContent = de; $('bJa').textContent = ja; const b = $('bubble'); b.hidden = true; void b.offsetWidth; b.hidden = false; bubbleT = dur || 2.2; fitBubble(); }
+function fitBubble(){ const b = $('bDe'); b.style.fontSize = ''; let fs = parseFloat(getComputedStyle(b).fontSize) || 24, n = 0; const box = $('bubble'); while (n++ < 12 && fs > 12 && box.scrollWidth > box.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; } }
+
+/* ---------- 行動 ---------- */
+let mode = 'title', menuOpen = false;
+let act = null; // {name, t, ...}
+const S = { drunk: 0, sessL: 0, foamT: 0, hicT: 8, blinkT: 2, blink: 0, lookT: 0, look: V(0, 0, 0), lookTarget: V(0, 0, 0), time: 0, browUp: 0, jaw: 0, lidOpen: 1, headQ: new THREE.Quaternion(), sway: 0, stage: 0, smile: .12, idleT: 6, handBack: 1, wakeT: 0 };
+function busy(){ return !!act; }
+function startAct(name, opts){
+  if ((act && !act.idle) || mode !== 'play' || menuOpen) return false;
+  if (act && act.idle){ if (act.name === 'doze') S.wakeT = .7; stopVoice(); }   // 仕草は中断できる
+  act = Object.assign({ name, t: 0, fired: {} }, opts || {});
+  act.mug0 = poseOf(mug.g); act.fork0 = poseOf(fork);
+  refreshActs(); return true;
+}
+function once(k){ if (act.fired[k]) return false; act.fired[k] = true; return true; }
+function refreshActs(){ document.querySelectorAll('.act').forEach(b => { b.disabled = !!act && !act.idle; }); }
+function addLiters(l){ S.sessL += l; REC.liters += l; S.drunk += l; save('stats', REC); updateStats(); }
+function updateStats(){ $('stats').textContent = `${['🙂', '😊', '🥳', '😴'][S.stage]} 🍺 ${S.sessL.toFixed(1)}L  🌭 ${S.sessW}本`; fitHUD(); }
+S.sessW = 0;
+const POLE0 = V(-.45, -1, -.55); S.pole0 = POLE0.clone(); S.lean = 0;
+
+// 各行動は毎フレーム、姿勢の上書き(o)を返す
+const ACTS = {
+  pretzel(a, dt, o){   // プレッツェルを右手でちぎって食べる
+    const t = a.t, u = pz.userData;
+    if (!a.h0){ if (u.left <= .01) return 'refillPretzel'; a.h0 = poseOf(rightHand); a.newLeft = Math.max(0, +(u.left - .2).toFixed(2));
+      pz.updateMatrixWorld(true); a.gp = u.body.localToWorld(u.curve.getPointAt(Math.min(.999, Math.max(.02, u.left - .1))).add(V(0, .012, 0))); }
+    const grab = { p: a.gp.clone().add(V(0, .012, 0)).sub(RH_B.clone().applyQuaternion(GRAB_Q)), q: GRAB_Q };
+    const eatP = () => { const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-.75, .1, 0, 'YXZ')); return { p: mouthWorld().add(V(0, -.008, .012)).sub(PIECE_TOP.clone().applyQuaternion(q)), q }; };
+    if (t < .8){ o.hand = blendPose(a.h0, grab, ease(t / .8), .17); o.lean = .16; o.lookAt = a.gp; }
+    else if (t < 1.1){ o.hand = { p: grab.p.clone().add(V(0, Math.sin((t - .8) * 42) * .004, 0)), q: grab.q }; o.lean = .16; o.lookAt = a.gp;
+      if (t > .98 && once('tear')){ cutPretzel(pz, a.newLeft); pzPiece.visible = true; sfx('bite'); } }
+    else if (t < 1.9){ const k = ease((t - 1.1) / .8); o.hand = blendPose(grab, eatP(), k, .05); o.lean = .16 * (1 - k); o.jaw = .3 * smooth(.6, 1, k); o.lid = .9; }
+    else if (t < 2.15){ o.hand = eatP(); const k = (t - 1.9) / .25; o.jaw = .3 * (1 - ease(k)); if (k > .8 && once('bite')){ pzPiece.visible = false; sfx('bite'); } }
+    else { const c = (t - 2.15) / 1.5; if (c < 1){ o.jaw = .1 * Math.max(0, Math.sin(c * Math.PI * 6)); o.lid = .8; const ci = Math.floor(c * 6); if (Math.sin(c * Math.PI * 6) > .9 && once('c' + ci)) sfx('chew'); }
+      if (c > .9 && once('yum')){ const l = [['Resch!', 'カリッとしてる！', 'Resch!'], ['A guade Brezn!', 'いいプレッツェルだ！', 'Eine gute Breze!']][Math.floor(rnd() * 2)]; talk(l); REC.pretzel++; save('stats', REC); }
+      if (c > 1.25){ pzPiece.visible = false; if (u.left <= .01) return 'refillPretzel'; return 'done'; } }
+  },
+  refillPretzel(a, dt, o){   // 新しいプレッツェルが飛んでくる
+    const t = a.t, u = pz.userData;
+    if (once('call')){ bubble('No a Brezn, bitte!', 'プレッツェルもう1つ！', 2.2); say('Noch eine Breze, bitte!', 1, .7); }
+    if (t < .7) u.body.visible = false;
+    else if (t < 1.5){ if (once('new')) cutPretzel(pz, 1); const k = (t - .7) / .8; u.body.position.set((1 - k) * 1.3, .008 + Math.sin(k * Math.PI) * .45 + (1 - k) * .3, (1 - k) * .5); u.body.rotation.y = (1 - k) * 9; }
+    else { u.body.position.set(0, .008, 0); u.body.rotation.y = 0; if (once('land')){ sfx('thud'); bubble('Dankschön!', 'ありがとう！'); } if (t > 2.1) return 'done'; }
+  },
+  schnaps(a, dt, o){   // シュナップスを一気に
+    const t = a.t; if (!a.h0) a.h0 = poseOf(rightHand);
+    const grab = { p: SCH_POS.clone().add(V(0, .035, 0)).sub(RH_B), q: new THREE.Quaternion() };
+    const tip = th => { const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-th, .12, 0, 'YXZ')); return { p: mouthWorld().add(V(0, -.004, .01)).sub(SCH_RIM.clone().applyQuaternion(q)), q }; };
+    if (t < .8){ o.hand = blendPose(a.h0, grab, ease(t / .8), .17); o.lean = .16; o.lookAt = SCH_POS; }
+    else if (t < 1.6){ if (once('take')){ rightHand.updateMatrixWorld(true); rightHand.userData.inner.attach(sch); } const k = ease((t - .8) / .8); o.hand = blendPose(grab, tip(.35), k, .04); o.lean = .16 * (1 - k); o.jaw = .12 * smooth(.6, 1, k); o.brow = .4; }
+    else if (t < 2.05){ const k = ease((t - 1.6) / .3); o.hand = tip(lerp(.35, 1.75, k)); o.head = V(-.42 * k, 0, 0); o.jaw = .14; o.lid = .1; if (k > .6 && once('gulp')){ sch.userData.liquid.visible = false; sfx('gulp'); } }
+    else if (t < 2.85){ if (!a.p2) a.p2 = poseOf(rightHand); const k = ease((t - 2.05) / .8); o.hand = blendPose(a.p2, grab, k, .05); o.lean = .16 * k; o.head = V(-.42 * (1 - k), 0, 0); o.lid = .15;
+      if (once('burn')){ talk(['Ahh! Des brennt!', 'くぅ〜、効く！', 'Das brennt!'], 0, 650); sfx('ahh'); S.drunk += .45; REC.schnaps++; save('stats', REC); } }
+    else if (t < 3.7){ if (once('put')){ scene.attach(sch); sch.position.copy(SCH_POS); sch.quaternion.identity(); sfx2('tink'); }
+      const k = (t - 2.85) / .85; o.head = V(0, Math.sin(k * 26) * .09 * (1 - k), 0); o.lid = lerp(.1, .9, k); o.brow = 1 - k; o.jaw = .1 * (1 - k); }
+    else if (t < 4.9){ const k = (t - 3.7) / 1.2; if (once('sl')) sfx('slide');
+      if (k < .5) sch.position.set(lerp(SCH_POS.x, -1.5, ease(k * 2)), SCH_POS.y, SCH_POS.z); else { sch.userData.liquid.visible = true; sch.position.set(lerp(-1.5, SCH_POS.x, ease(k * 2 - 1)), SCH_POS.y, SCH_POS.z); } }
+    else { sch.position.copy(SCH_POS); return 'done'; }
+  },
+  // ---- ここから、何もしていない間に勝手にやる仕草(idle)。ボタンを押すと中断できる ----
+  wipe(a, dt, o){   // ひげの泡を手の甲で拭く
+    const t = a.t, T1 = .7, T2 = 1.3; const m = mouthWorld(), off = RH_BACK.clone().applyQuaternion(WIPE_Q);
+    const at = x => ({ p: m.clone().add(V(x, -.012, .034)).sub(off), q: WIPE_Q });
+    if (!a.h0) a.h0 = poseOf(rightHand);
+    o.lid = .75; o.smile = .3; o.pole0 = V(-1, -.25, -.35);
+    if (t < T1) o.hand = blendPose(a.h0, at(.03), ease(t / T1), .03);
+    else if (t < T2){ const k = ease((t - T1) / (T2 - T1)); o.hand = at(lerp(.03, -.07, k)); if (once('w')) sfx2('wipe'); S.foamT = Math.min(S.foamT, (1 - k) * 1.1); }
+    else return 'done';
+  },
+  admire(a, dt, o){   // ジョッキを持ち上げて眺める
+    const t = a.t, T = 3.3, k = smooth(0, .8, t) * (1 - smooth(T - .7, T, t));
+    const up = { p: V(-.15, 1.07, .0), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(.08 * Math.sin(t * 3), .5 * Math.sin(t * 1.7), .1)) };
+    o.mug = blendPose(MUG_REST, up, k); if (k > .3) o.lookAt = mug.g.position.clone().add(V(0, .12, 0));
+    o.smile = .85 * k; o.brow = .4 * k;
+    if (t > 1.1 && once('s')){ const l = [['A scheens Bier!', 'いいビールだなあ', 'Ein schönes Bier!'], ['Schau her!', '見てくれ、これ', 'Schau her!']][Math.floor(rnd() * 2)]; talk(l); }
+    if (t >= T) return 'done';
+  },
+  look(a, dt, o){   // まわりを見わたす
+    const t = a.t, T = 3.4; if (a.dir == null) a.dir = rnd() < .5 ? -1 : 1;
+    if (t > .2 && t < T - .7){ const hp = headRoot.getWorldPosition(V(0, 0, 0)); o.lookAt = hp.add(V(Math.sin(1.15 * a.dir) * 3, .25, Math.cos(1.15) * 3)); }
+    o.smile = .4;
+    if (t >= T) return 'done';
+  },
+  tap(a, dt, o){   // フォークで皿のふちをコツコツ
+    const t = a.t, T = 1.3, u = t / T; const pt = plate.position.clone().add(V(-.098, .02, -.072));
+    const hgt = .028 * Math.abs(Math.cos(u * Math.PI * 2));
+    o.fork = blendPose(a.fork0, forkPoseTo(pt.add(V(0, hgt, 0)), V(-.25, -.75, .55), V(.35, .7, .5)), smooth(0, .25, u));
+    if (u > .25 && once('a')) sfx2('tink'); if (u > .75 && once('b')) sfx2('tink');
+    if (t >= T) return 'done';
+  },
+  hum(a, dt, o){   // 鼻歌
+    const t = a.t, T = 3.4, k = smooth(0, .4, t) * (1 - smooth(T - .5, T, t));
+    if (once('h')){ bubble('♪ Mmh-mh-mh…', '鼻歌', 2.8); voice([[52, .35], [55, .35], [53, .35], [50, .35], [52, .5], [48, .8]], 'hum'); }
+    o.head = V(.05 * Math.sin(t * 9) * k, 0, .06 * Math.sin(t * 4.5) * k); o.smile = .85; o.lid = .7;
+    o.sway = Math.sin(t * 4.5) * .02 * k;
+    if (t >= T) return 'done';
+  },
+  sing(a, dt, o){   // ジョッキを掲げて歌う
+    const t = a.t, T = 5.2, k = smooth(0, .6, t) * (1 - smooth(T - .7, T, t));
+    if (once('s')){ bubble('Oans, zwoa, g’suffa!', 'いち、に、飲め〜！', 4.2); voice([[48, .3], [52, .3], [55, .6], [55, .3], [57, .3], [55, .6], [53, .3], [52, .3], [50, .6], [55, .5], [48, .9]], 'sing'); a.lift = mug.fill > .15; }
+    if (a.lift){ const up = { p: V(-.24 + Math.sin(t * 2.6) * .05, 1.2, .04), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(.1, .2, .12 + Math.sin(t * 2.6) * .1)) }; o.mug = blendPose(MUG_REST, up, k); }
+    o.sway = Math.sin(t * 2.6) * .07 * k; o.head = V(-.15 * k, 0, Math.sin(t * 2.6 + .6) * .08 * k);
+    o.jaw = k * (.1 + .16 * Math.abs(Math.sin(t * 6))); o.smile = 1; o.brow = .6 * k; o.lid = 1 - .5 * k;
+    if (t >= T) return 'done';
+  },
+  doze(a, dt, o){   // うとうと(ボタンや顔のタップで起きる)
+    const t = a.t, T = 9.5, k = smooth(0, 1.8, t), br = Math.sin((t - 1.8) * 1.9);
+    o.lid = 1 - k; o.head = V(.4 * k + .035 * br * k, 0, .1 * k); o.jaw = .05 * k * (.5 + .5 * br); o.smile = .1;
+    if (t > 1.8){ if (once('z')) bubble('Zzz…', 'うとうと…', 6); const ci = Math.floor((t - 1.8) / 3.3); if (once('n' + ci)) sfx2('snore'); }
+    if (t >= T){ S.wakeT = .7; talk(['Hoppla!', 'おっと！', 'Hoppla!'], 1.4); return 'done'; }
+  },
+  mood(a, dt, o){   // 酔いの段階が上がったときのひとこと
+    const t = a.t, l = [null, ['Mei, is des schee!', 'いやあ、いいねえ！'], ['Jetzt sing ma!', 'さあ、歌うぞ！'], ['I bin a bissl müad…', 'ちょっと眠くなってきた…']][a.st];
+    if (once('m')){ bubble(l[0], l[1], 2.4); say(l[0], .95, .7); }
+    const k = Math.sin(Math.min(1, t / 2) * Math.PI);
+    o.smile = a.st < 3 ? 1 : .2; o.brow = a.st < 3 ? .5 * k : 0; o.jaw = .12 * Math.abs(Math.sin(t * 7)) * (t < 1.2 ? 1 : 0); if (a.st === 3) o.lid = .45;
+    if (t >= 2.1){ if (a.st === 2){ S.nextIdle = 'sing'; S.idleT = .5; } if (a.st === 3){ S.nextIdle = 'doze'; S.idleT = .8; } return 'done'; }
+  },
+  drink(a, dt, o){
+    const t = a.t; const startF = a.f0 != null ? a.f0 : (a.f0 = mug.fill);
+    const amt = a.amt != null ? a.amt : (a.amt = Math.min(startF, rr(.24, .34)));
+    const th0 = needTheta(startF) - .22;
+    const T1 = .95, T2 = T1 + 2.4, T3 = T2 + .85, T4 = T3 + 1.3;
+    let mp;
+    if (t < T1){ const k = ease(t / T1); mp = blendPose(a.mug0, mugDrinkPose(th0), k, .04); o.head = V(-.06 * k, 0, 0); o.jaw = .1 * smooth(.6, 1, t / T1); o.lid = 1 - .25 * k; }
+    else if (t < T2){ const u = (t - T1) / (T2 - T1); mug.fill = startF - amt * ease(u); const th = needTheta(mug.fill) + .06 + .08 * Math.sin(u * 9);
+      o.head = V(-.08 - .32 * smooth(.35, 1.2, th) , 0, 0); headPose(o); mp = mugDrinkPose(th); o.jaw = .16; o.lid = .12; o.brow = .7;
+      const gi = Math.floor(u * 6); if (once('g' + gi)) sfx('gulp'); }
+    else if (t < T3){ const k = ease((t - T2) / (T3 - T2)); if (!a.endP) a.endP = poseOf(mug.g); mp = blendPose(a.endP, MUG_REST, k, .05); o.head = V(-.3 * (1 - k), 0, 0); o.lid = lerp(.12, .7, k); o.jaw = .1 * (1 - k);
+      if (k > .97 && once('thud')) sfx('thud'); if (once('foam')){ S.foamT = 4.5; S.wipePlan = rnd() < .8; } }
+    else { mp = MUG_REST; const k = (t - T3) / (T4 - T3); o.lid = .55; o.head = V(.08 * Math.sin(k * Math.PI), 0, 0); o.jaw = .22 * Math.sin(Math.min(1, k * 1.6) * Math.PI);
+      if (once('ahh')){ const lines = [['Ahh!', 'あ〜っ！', 'Gut!'], ['Herrlich!', 'たまらん！', 'Herrlich!'], ['Lecker!', 'うまい！', 'Lecker!'], ['Ahh… a Wahnsinn!', 'あ〜、最高すぎる！', 'Ein Wahnsinn!']]; const l = mug.fill < .04 ? ['Ahh! Leer!', 'あ〜！ 空っぽだ！', 'Leer!'] : lines[Math.floor(rnd() * lines.length)]; talk(l, 0, 750); sfx('ahh'); addLiters(amt); }
+      if (t >= T4){ if (mug.fill < .04) return 'refill'; return 'done'; } }
+    o.mug = mp;
+  },
+  prost(a, dt, o){
+    const t = a.t, T1 = 1.0, T2 = 1.5;
+    const up = { p: V(-.17, 1.24, .1), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(.18, .25, .1)) };
+    if (t < T1){ o.mug = blendPose(a.mug0, up, ease(t / T1), .03); o.brow = .5 * ease(t / T1); o.jaw = .15 * ease(t / T1);
+      if (t > .55 && once('say')){ bubble('Prost!', 'カンパイ！'); say('Prost!', 1, .75); REC.prost++; save('stats', REC); } }
+    else if (t < T2){ const k = (t - T1) / (T2 - T1); const jab = Math.sin(k * Math.PI) * .07; o.mug = { p: up.p.clone().add(V(.02 * Math.sin(k * Math.PI), 0, jab)), q: up.q }; o.jaw = .25; o.brow = .5;
+      if (k > .45 && once('clink')){ sfx('clink'); flash(); } }
+    else { act = Object.assign({ name: 'drink', t: 0, fired: {}, mug0: poseOf(mug.g), fork0: poseOf(fork) }); return 'chain'; }
+  },
+  eat(a, dt, o){
+    let t = a.t;
+    if (a.skip == null){ a.skip = onFork ? 1.8 : 0; if (!onFork){ const ws = plate.userData.wursts; a.target = ws[ws.length - 1]; if (!a.target) return 'refillPlate'; } }
+    t += a.skip; const L = onFork ? onFork.userData.L : WURST_L;
+    let fp;
+    const mouthP = forkMouthPose(L);
+    if (t < .7){ const tp = stabPoint(a.target); const pre = forkPoseTo(tp.clone().add(V(.004, .06, .03)), V(-.05, -1, -.25), V(.35, .3, 1)); fp = blendPose(a.fork0, pre, ease(t / .7), .04); o.lookAt = tp; }
+    else if (t < .95){ const tp = stabPoint(a.target); const k = ease((t - .7) / .25); fp = forkPoseTo(tp.clone().add(V(.004, .06 * (1 - k) + .002, .03 * (1 - k))), V(-.05, -1, -.25), V(.35, .3, 1)); o.lookAt = tp;
+      if (k > .9 && once('stab')){ sfx('stab'); pickWurst(a.target); } }
+    else if (t < 1.8){ if (!a.liftP) a.liftP = poseOf(fork); const k = ease((t - .95) / .85); fp = blendPose(a.skip ? a.fork0 : a.liftP, mouthP, k, .06); o.jaw = .32 * smooth(.6, 1, k); o.lid = .9; alignWurst(k); }
+    else if (t < 1.8 + .9 && a.skip && !a.liftP2){ a.liftP2 = true; }
+    if (t >= 1.8 && t < 2.05){ fp = mouthP; const k = (t - 1.8) / .25; o.jaw = .32 * (1 - ease(k)); alignWurst(1); if (k > .85 && once('bite')){ sfx('bite'); biteWurst(); } }
+    else if (t >= 2.05 && t < 2.8){ if (!a.backP) a.backP = poseOf(fork); fp = blendPose(a.backP, FORK_REST, ease((t - 2.05) / .75), .02); }
+    if (t >= 2.05){ if (!fp) fp = FORK_REST; const c = (t - 2.05) / 1.6; if (c < 1){ o.jaw = .1 * Math.max(0, Math.sin(c * Math.PI * 6)); o.lid = .8; const ci = Math.floor(c * 6); if (Math.sin(c * Math.PI * 6) > .9 && once('c' + ci)) sfx('chew'); }
+      if (c > 1.1 && once('yum')){ const lines = [['Mmh, lecker!', 'ん〜、うまい！', 'Mmh, lecker!'], ['Guad!', 'いいね！', 'Gut!'], S.lastKind === 'weiss' ? ['A Weißwurscht, herrlich!', '白ソーセージ、最高！', 'Eine Weißwurst, herrlich!'] : ['A Bratwurst, herrlich!', '焼きソーセージ、最高！', 'Eine Bratwurst, herrlich!']]; const l = lines[Math.floor(rnd() * lines.length)]; talk(l); }
+      if (c > 1.3){ if (!onFork && plate.userData.wursts.length === 0) return 'refillPlate'; return 'done'; } }
+    o.fork = fp;
+  },
+  yodel(a, dt, o){
+    const t = a.t, T = 4.4;
+    if (once('y')){ bubble('Holla-rä-di-ri-ho!', 'ヨーデル', 3.6); yodelSound(); REC.yodel++; save('stats', REC); }
+    const k = smooth(0, .4, t) * (1 - smooth(T - .5, T, t));
+    o.head = V(-.22 * k, Math.sin(t * 2.4) * .12 * k, Math.sin(t * 2.4 + 1) * .06 * k);
+    o.jaw = k * (.12 + .18 * Math.abs(Math.sin(t * 7.5))); o.lid = 1 - .9 * k; o.brow = .9 * k;
+    o.sway = Math.sin(t * 2.4) * .05 * k;
+    if (t >= T) return 'done';
+  },
+  bill(a, dt, o){
+    const t = a.t, T = 5.3, k = smooth(0, .45, t) * (1 - smooth(T - .5, T, t));
+    if (t > .45 && once('b1')){ bubble('すいませーん、お会計で！', 'Die Rechnung, bitte!', 2.3); say('すいませーん、おかいけいで、おねがいしまーす。', 1.05, .75, true); }
+    if (t > 2.9 && once('b2')){ bubble('あ、領収書ください。上様で', 'Mit Quittung, bitte.', 2.3); say('あ、りょうしゅうしょ、ください。うえさまで。', 1.05, .75, true); }
+    const talking = (t > .45 && t < 2.2) || (t > 2.9 && t < 4.7);
+    o.lookAt = V(-1.9, 1.28, .5); o.head = V(-.05 * k, .42 * k, 0); o.brow = .55 * k; o.smile = .45; o.lid = 1;
+    o.jaw = talking ? .05 + .11 * Math.abs(Math.sin(t * 11.5)) : 0;
+    if (t >= T){ if (once('open')) setTimeout(openBill, 0); return 'done'; }
+  },
+  refill(a, dt, o){
+    const t = a.t; const aside = { p: V(-.42, .76, .05), q: new THREE.Quaternion() };
+    if (t < .8){ const sig = { p: V(-.3, 1.05, -.04), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, .25)) }; o.mug = blendPose(a.mug0, sig, ease(t / .8), .02);
+      if (once('call')){ bubble('Noch a Maß, bitte!', 'もう1杯ちょうだい！', 2.4); say('Noch eine Maß, bitte!', 1, .7); } }
+    else if (t < 1.6){ if (!a.sigP) a.sigP = poseOf(mug.g); o.mug = blendPose(a.sigP, aside, ease((t - .8) / .8), .03); if (t > 1.55 && once('th')) sfx('thud'); }
+    else if (t < 3.6){ o.mug = aside; if (!a.freeFrom){ a.freeFrom = poseOf(rightHand); }
+      const free = { p: V(-.2, .79, -.12), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, .4, 0)) };
+      o.hand = blendPose(a.freeFrom, free, ease((t - 1.6) / .5));
+      const k = ease((t - 1.9) / 1.2); if (once('sl')) sfx('slide');
+      mugSpare.fill = 1; mugSpare.g.position.set(lerp(-1.6, MUG_REST.p.x, k), MUG_REST.p.y, MUG_REST.p.z); mugSpare.g.quaternion.identity();
+      if (t > 3.2 && once('danke')){ bubble('Dankschön!', 'ありがとう！'); say('Danke schön!', 1, .7); } }
+    else if (t < 4.6){ o.mug = { p: V(lerp(-.42, -1.8, ease((t - 3.6) / 1)), .76, .05), q: new THREE.Quaternion() };
+      if (!a.hand2){ a.hand2 = poseOf(rightHand); }
+      const target = handOnMug(mugSpare); o.hand = blendPose(a.hand2, target, ease((t - 3.6) / .6), .02);
+      if (t > 4.2 && !a.swapped){ a.swapped = true; const old = mug; mug = mugSpare; mugSpare = old; REC.mass++; save('stats', REC); o.mug = null; o.mugSpare = { p: V(lerp(-.42, -1.8, ease((t - 3.6) / 1)), .76, .05), q: new THREE.Quaternion() }; }
+      if (a.swapped){ o.mugSpare = { p: V(lerp(-.42, -1.8, ease((t - 3.6) / 1)), .76, .05), q: new THREE.Quaternion() }; o.mug = MUG_REST; o.hand = null; } }
+    else { o.mugSpare = { p: V(-3, .76, .05), q: new THREE.Quaternion() }; o.mug = MUG_REST; return 'done'; }
+  },
+  refillPlate(a, dt, o){
+    const t = a.t;
+    if (once('call')){ bubble('No a Portion, bitte!', 'おかわりちょうだい！', 2.4); say('Noch eine Portion, bitte!', 1, .7); }
+    o.fork = FORK_REST;
+    if (t < 1.1){ const k = ease(t / 1.1); plate.position.set(lerp(PLATE_REST.x, 1.6, k), PLATE_REST.y, PLATE_REST.z); if (once('sl')) sfx('slide'); }
+    else if (t < 2.3){ if (once('newPlate')){ scene.remove(plate); plate.traverse(n => { if (n.geometry) n.geometry.dispose(); }); S.plateN = (S.plateN || 0) + 1; plate = buildPlate(S.plateN % 2 ? 'weiss' : 'brat'); } const k = ease((t - 1.1) / 1.2); plate.position.set(lerp(1.6, PLATE_REST.x, k), PLATE_REST.y, PLATE_REST.z); if (once('sl2')) sfx('slide'); }
+    else { plate.position.copy(PLATE_REST); if (once('dk')){ bubble('Dankschön!', 'ありがとう！'); say('Danke schön!', 1, .7); } if (t > 2.9) return 'done'; }
+  }
+};
+// 泡を拭くときの手の向き: 手の甲(ジョッキ座標の -x)を顔へ向け、指先を本人の左へ。前腕は右横から来る(ひじを横に上げる)
+const WIPE_Q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(.3401, -.9404, 0), V(.9404, .3401, 0)));
+function startIdle(name, extra){ act = Object.assign({ name, t: 0, fired: {}, idle: true, mug0: poseOf(mug.g), fork0: poseOf(fork) }, extra || {}); S.lastIdle = name; }
+function idleTick(dt){
+  if (S.foamT > 0 && S.foamT < 3.3 && S.wipePlan){ S.wipePlan = false; startIdle('wipe'); return; }
+  if (S.stageMsg){ const st = S.stageMsg; S.stageMsg = 0; startIdle('mood', { st }); return; }
+  S.idleT -= dt; if (S.idleT > 0) return;
+  S.idleT = rr(5, 9);
+  let pool = [['look', 'admire', 'tap', 'look'], ['hum', 'admire', 'look', 'tap'], ['sing', 'hum', 'admire', 'look'], ['doze', 'doze', 'hum', 'sing']][S.stage];
+  if (S.nextIdle){ pool = [S.nextIdle]; S.nextIdle = null; }
+  else pool = pool.filter(n => (n !== 'admire' || mug.fill > .15) && (n !== 'tap' || plate.userData.wursts.length > 0) && (n !== S.lastIdle || n === 'doze'));
+  if (pool.length) startIdle(pool[Math.floor(rnd() * pool.length)]);
+}
+function stabPoint(w){ w.updateMatrixWorld(true); return w.localToWorld(V(0, .025, 0)); }
+function pickWurst(w){
+  const ws = plate.userData.wursts; ws.splice(ws.indexOf(w), 1);
+  S.lastKind = w.userData.kind; fork.updateMatrixWorld(true); fork.attach(w); w.userData.from = poseOf(w); onFork = w;
+}
+function wurstOnForkPose(){ return { p: V(0, .028, 0), q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI)) }; }
+function alignWurst(k){ if (!onFork || !onFork.userData.from) return; setPose(onFork, blendPose(onFork.userData.from, wurstOnForkPose(), ease(k))); if (k >= 1) onFork.userData.from = null; }
+function biteWurst(){
+  if (!onFork) return; const w = onFork; w.userData.bites++;
+  const L = w.userData.L - .046;
+  if (L < .03 || w.userData.bites >= 3){ fork.remove(w); w.geometry.dispose(); onFork = null; S.sessW++; S.drunk = Math.max(0, S.drunk - .12); REC.sausages++; save('stats', REC); updateStats(); }
+  else { w.geometry.dispose(); w.userData.L = L; w.geometry = wurstGeo(L, true); }
+}
+function handOnMug(m){ m.g.updateMatrixWorld(true); const p = V(0, 0, 0), q = new THREE.Quaternion(), s = V(0, 0, 0); m.g.matrixWorld.decompose(p, q, s); return { p, q }; }
+let flashT = 0;
+function flash(){ flashT = .25; }
+
+/* ---------- 頭の向き ---------- */
+const headEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+function headPose(o){ void o; }
+
+/* ---------- カメラ ---------- */
+const CAM = { yaw: .12, pitch: .16, dist: 1.4, tYaw: .12, tPitch: .16, tDist: 1.4, target: V(0, 1.22, -.3), userZoom: 1 };
+let baseDist = 1.4;
+function fitCam(){
+  const w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight), asp = w / h;
+  camera.aspect = asp; camera.fov = asp < .8 ? 42 : 34; camera.updateProjectionMatrix();
+  const tv = Math.tan(camera.fov * Math.PI / 360);
+  const barPx = $('acts').hidden ? 0 : ($('acts').offsetHeight + 24); CAM.frac = clamp(barPx / h, 0, .35); CAM.tv = tv; $('hint').style.bottom = (barPx ? barPx - 2 : 86) + 'px';
+  const needH = 1.28 / (1 - CAM.frac), needW = .9;
+  baseDist = Math.max(needH / (2 * tv), needW / (2 * tv * asp)) + .12;
+}
+function updateCam(dt){
+  const k = 1 - Math.pow(.0005, dt);
+  CAM.yaw += (CAM.tYaw - CAM.yaw) * k; CAM.pitch += (CAM.tPitch - CAM.pitch) * k; CAM.userZoom += (CAM.tZoom - CAM.userZoom) * k;
+  if (mode === 'title'){ CAM.tYaw = .12 + Math.sin(S.time * .15) * .32; }
+  const d = baseDist * CAM.userZoom;
+  if (!CAM.lock) CAM.target.set(0, 1.24 - (CAM.frac || 0) * d * (CAM.tv || .3) * 1.1, -.28);
+  camera.position.set(CAM.target.x + Math.sin(CAM.yaw) * Math.cos(CAM.pitch) * d, CAM.target.y + Math.sin(CAM.pitch) * d, CAM.target.z + Math.cos(CAM.yaw) * Math.cos(CAM.pitch) * d);
+  camera.lookAt(CAM.target);
+}
+CAM.tZoom = 1;
+
+/* ---------- 毎フレーム ---------- */
+const look = V(0, 0, 0);
+function frame(dt){
+  S.time += dt;
+  const o = {};
+  if (!act && mode === 'play' && !menuOpen) idleTick(dt);
+  if (act && mode === 'play' && !menuOpen){
+    act.t += dt; const r = ACTS[act.name](act, dt, o);
+    if (r === 'done'){ if (!act.idle) S.idleT = rr(4, 7); act = null; refreshActs(); }
+    else if (typeof r === 'string' && r.indexOf('refill') === 0){ act = { name: r, t: 0, fired: {}, mug0: poseOf(mug.g), fork0: poseOf(fork) }; }
+  }
+  // 体
+  const drunkK = clamp(S.drunk / 3, 0, 1);
+  { const st = S.drunk >= 3 ? 3 : S.drunk >= 2 ? 2 : S.drunk >= 1 ? 1 : 0;   // 酔いの段階: しらふ→ごきげん→歌う→うとうと
+    if (st !== S.stage){ if (st > S.stage && mode === 'play') S.stageMsg = st; S.stage = st; updateStats(); } }
+  if (S.wakeT > 0){ S.wakeT -= dt; o.brow = 1; o.lid = 1; }
+  const breath = Math.sin(S.time * 1.4);
+  const sway = (o.sway || 0) + Math.sin(S.time * .7) * .018 * drunkK + Math.sin(S.time * .37) * .006;
+  S.lean += ((o.lean || 0) - S.lean) * Math.min(1, dt * 5);   // 遠くの物を取るときは前にかがむ
+  torso.rotation.set(.13 + S.lean + breath * .004, 0, sway); shirt.scale.set(1 + breath * .006, 1, 1 + breath * .01);
+  torso.updateMatrixWorld(true);
+  // 視線と頭
+  S.blinkT -= dt; if (S.blinkT < 0){ S.blink = .14; S.blinkT = rr(1.8, 4.5); } S.blink = Math.max(0, S.blink - dt);
+  S.lookT -= dt; if (S.lookT < 0){ S.lookT = rr(.8, 2.6); S.lookTarget.set(rr(-.1, .1), rr(-.05, .06), 0); if (rnd() < .5) S.lookTarget.set(0, 0, 0); }
+  const hp = headRoot.getWorldPosition(V(0, 0, 0));
+  const toCam = camera.position.clone().sub(hp);
+  let yaw = Math.atan2(toCam.x, toCam.z), pitch = Math.atan2(toCam.y, Math.hypot(toCam.x, toCam.z));
+  if (o.lookAt){ const tl = o.lookAt.clone().sub(hp); yaw = Math.atan2(tl.x, tl.z); pitch = Math.atan2(tl.y, Math.hypot(tl.x, tl.z)); }
+  const hy = clamp(yaw * .55, -.45, .45), hpch = clamp(-pitch * .5, -.25, .35) - .1 * (o.lookAt ? -1 : 0);
+  const h = o.head || V(0, 0, 0);
+  const tgt = new THREE.Euler(clamp(hpch + h.x + Math.sin(S.time * .9) * .015 * (1 + drunkK * 3), -.6, .6), clamp(hy + h.y, -.6, .6), h.z + sway * -1.2 + Math.sin(S.time * .53) * .03 * drunkK, 'YXZ');
+  S.headQ.slerp(new THREE.Quaternion().setFromEuler(tgt), 1 - Math.pow(.002, dt));
+  neckPivot.quaternion.copy(S.headQ);
+  torso.updateMatrixWorld(true);
+  // 目
+  const ey = clamp((yaw - hy) * .9, -.35, .35) + S.lookTarget.x, ep = clamp((pitch + hpch) * .7, -.3, .3) + S.lookTarget.y;
+  look.x += (ey - look.x) * Math.min(1, dt * 18); look.y += (-ep - look.y) * Math.min(1, dt * 18);
+  const lidT = (o.lid != null ? o.lid : 1) * (1 - drunkK * .3) * (1 - .16 * S.smile) * (S.blink > 0 ? 0 : 1);
+  S.lidOpen += (lidT - S.lidOpen) * Math.min(1, dt * (S.blink > 0 ? 40 : 10));
+  setLids(clamp(S.lidOpen, 0, 1), { x: look.x, y: -look.y });
+  S.browUp += ((o.brow || 0) - S.browUp) * Math.min(1, dt * 8);
+  brows.forEach(b => { b.position.y = (S.browUp + .3 * S.smile) * .05; });
+  S.jaw += ((o.jaw || 0) - S.jaw) * Math.min(1, dt * 16);
+  S.smile += ((o.smile != null ? o.smile : [.12, .45, .65, .25][S.stage]) - S.smile) * Math.min(1, dt * 6);
+  applyFace(S.jaw, S.smile); mustache.position.y = S.smile * .012;
+  // 赤ら顔
+  applyFlush(clamp(S.drunk / 3.5, 0, 1));
+  if (!act || act.name !== 'drink') S.drunk = Math.max(0, S.drunk - dt * .0025);
+  // 泡ひげ
+  S.foamT = Math.max(0, S.foamT - dt); foamMat.opacity = clamp(S.foamT / 1.2, 0, 1) * .95; foamStache.visible = foamMat.opacity > .01;
+  // しゃっくり
+  if (S.drunk > 1.6 && mode === 'play' && !act && !menuOpen){ S.hicT -= dt; if (S.hicT < 0){ S.hicT = rr(7, 16); S.hic = .35; sfx('hic'); bubble('Hicks!', 'ヒック！', 1.1); } }
+  if (S.hic > 0){ S.hic -= dt; neckPivot.rotateX(-Math.sin((.35 - S.hic) / .35 * Math.PI) * .12); }
+  // ジョッキ
+  const backK = 1 - Math.pow(.0008, dt);   // 途中でやめた動作から、置き場所へなめらかに戻す
+  if (o.mug) setPose(mug.g, o.mug); else { mug.g.position.lerp(MUG_REST.p, backK); mug.g.quaternion.slerp(MUG_REST.q, backK); }
+  if (o.mugSpare) setPose(mugSpare.g, o.mugSpare);
+  if (o.hand){ setPose(rightHand, o.hand); S.handFree = o.hand; S.handBack = 0; }
+  else if (S.handBack < 1){ S.handBack = Math.min(1, S.handBack + dt / .55); setPose(rightHand, blendPose(S.handFree, handOnMug(mug), ease(S.handBack), .1)); }
+  else setPose(rightHand, handOnMug(mug));
+  { const pv = rightHand.userData.pivot; rightHand.updateMatrixWorld(true);
+    const loc = rightHand.worldToLocal(shMark[0].getWorldPosition(V(0, 0, 0))).sub(pv.position);
+    const base = Math.atan2(RH_WRIST.z - RH_B.z, RH_WRIST.x - RH_B.x), target = Math.atan2(loc.z, loc.x);
+    let beta = base - target; while (beta > Math.PI) beta -= Math.PI * 2; while (beta < -Math.PI) beta += Math.PI * 2;
+    beta = (o.hand || S.handBack < 1) ? 0 : clamp(beta, -.8, .8); pv.rotation.y += (beta - pv.rotation.y) * Math.min(1, dt * 12 + (S.time < .1 ? 1 : 0)); }
+  [mug, mugSpare].forEach(m => { updateLiquid(m); });
+  // 泡の動き
+  [mug, mugSpare].forEach(m => { const bp = m.bubbles.geometry.attributes.position; for (let i = 0; i < bp.count; i++){ let y = bp.getY(i) + dt * (.012 + (i % 5) * .004); if (y > .18) y = .02; bp.setY(i, y); } bp.needsUpdate = true; });
+  // フォーク
+  if (o.fork) setPose(fork, o.fork); else { fork.position.lerp(FORK_REST.p, backK); fork.quaternion.slerp(FORK_REST.q, backK); }
+  setPose(leftHand, poseOf(fork));
+  // 腕
+  rightHand.updateMatrixWorld(true); leftHand.updateMatrixWorld(true);
+  S.pole0.lerp(o.pole0 || POLE0, 1 - Math.pow(.002, dt));   // ひじの向きは少しずつ変える
+  updateArm(0, rightHand.userData.wrist.getWorldPosition(V(0, 0, 0)), S.pole0);
+  updateArm(1, leftHand.userData.wrist.getWorldPosition(V(0, 0, 0)), V(.45, -1, -.55));
+  // 吹き出し
+  if (bubbleT > 0){ bubbleT -= dt; if (bubbleT <= 0) $('bubble').hidden = true; }
+  if (flashT > 0) flashT -= dt;
+  updateCam(dt);
+}
+
+/* ---------- 画面 ---------- */
+let W0 = 0, H0 = 0;
+function resize(){
+  const w = cv.clientWidth, h = cv.clientHeight; if (w < 1 || h < 1) return false;
+  if (w === W0 && h === H0) return true; W0 = w; H0 = h;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h, false); fitCam(); fitHUD(); return true;
+}
+let last = performance.now(), frozen = false;
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
+  if (!resize()) return;
+  try{ if (!frozen) frame(menuOpen ? 0 : dt); renderer.render(scene, camera); }catch(e){ console.error(e); }
+}
+requestAnimationFrame(loop);
+
+/* ---------- 入力(視点・タップ) ---------- */
+const ptrs = new Map(); let dragStart = null, pinch0 = 0, zoom0 = 1;
+const ray = new THREE.Raycaster();
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1){ dragStart = { x: e.clientX, y: e.clientY, yaw: CAM.tYaw, pitch: CAM.tPitch, moved: 0 }; cv.classList.add('drag'); }
+  if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = CAM.tZoom; if (dragStart) dragStart.moved = 99; } });
+cv.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) CAM.tZoom = clamp(zoom0 * pinch0 / d, .45, 1.6); return; }
+  if (!dragStart || mode !== 'play') return; const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y; dragStart.moved = Math.max(dragStart.moved, Math.hypot(dx, dy));
+  CAM.tYaw = clamp(dragStart.yaw - dx * .006, -.9, .9); CAM.tPitch = clamp(dragStart.pitch + dy * .004, -.05, .6); hideHint(); });
+function endPtr(e){ if (!ptrs.has(e.pointerId)) return; ptrs.delete(e.pointerId);
+  if (ptrs.size === 0){ cv.classList.remove('drag'); if (dragStart && dragStart.moved < 8 && e.type === 'pointerup') tapAt(e.clientX, e.clientY); dragStart = null; pinch0 = 0; } }
+['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => cv.addEventListener(ev, endPtr));
+cv.addEventListener('wheel', e => { e.preventDefault(); CAM.tZoom = clamp(CAM.tZoom * (1 + Math.sign(e.deltaY) * .08), .45, 1.6); hideHint(); }, { passive: false });
+function tapAt(x, y){
+  if (mode !== 'play' || menuOpen) return;
+  const r = cv.getBoundingClientRect(); ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera);
+  const hits = ray.intersectObjects([mug.g, plate, pz, sch, headMesh, hatMesh], true); if (!hits.length) return;
+  let o = hits[0].object; const isIn = g => { let p = o; while (p){ if (p === g) return true; p = p.parent; } return false; };
+  if (isIn(mug.g)) doAct('drink'); else if (isIn(plate)) doAct('eat'); else if (isIn(pz)) doAct('pretzel'); else if (isIn(sch)) doAct('schnaps');
+  else if (!act || act.idle){ if (act && act.name === 'doze'){ act = null; S.wakeT = .7; talk(['Hoppla!', 'おっと！', 'Hoppla!'], 1.4); return; } const lines = [['Ja, servus!', 'やあ、どうも！'], ['Griaß di!', 'こんにちは！'], ['Wos is?', 'なんだい？'], ['Schee is!', 'いいねえ！']]; const l = lines[Math.floor(rnd() * lines.length)]; bubble(l[0], l[1]); say(l[0].replace(/!/, ''), 1, .7); S.browT = 1; }
+}
+let hintHidden = false; function hideHint(){ if (hintHidden) return; hintHidden = true; $('hint').style.opacity = 0; }
+function doAct(n){ if (n === 'drink' && mug.fill < .04) return startAct('refill'); if (n === 'pretzel' && pz.userData.left <= .01) return startAct('refillPretzel'); if (startAct(n)) hideHint(); }
+document.querySelectorAll('.act').forEach(b => b.addEventListener('click', () => doAct(b.dataset.a)));
+
+/* ---------- UI ---------- */
+function sndIcon(){ $('sndBtn').innerHTML = soundOn ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>'
+  : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'; }
+sndIcon();
+$('sndBtn').addEventListener('click', () => { soundOn = !soundOn; save('sound', soundOn); sndIcon(); initAudio(); if (master) master.gain.value = soundOn ? VOL : 0; if (soundOn && mode === 'play' && !menuOpen) unlockIOS(); else stopUnlock(); if (!soundOn && 'speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} } });
+function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text){ el.href = shareHref(text); if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); } }
+setShare($('shareTitle'), 'ビアガーデンにいる、めっちゃリアルなドイツ人のおじさんの3Dシミュレーター「' + GAME_NAME + '」。Prost!');
+function audioTick(){ if (!AC) return; const on = mode === 'play' && !menuOpen && soundOn; const t = AC.currentTime;
+  if (crowdGain) crowdGain.gain.setTargetAtTime(on ? .05 : 0, t, .3); if (bgmGain) bgmGain.gain.setTargetAtTime(on ? .32 : 0, t, .3); }
+setInterval(audioTick, 200);
+$('startBtn').addEventListener('click', () => {
+  if (soundOn) unlockIOS();
+  initAudio(true); unlockSpeech();
+  mode = 'play'; refreshHome(); $('titleOv').hidden = true; $('acts').hidden = false; $('camBtn').hidden = false; $('hint').style.opacity = 1; hintHidden = false;
+  CAM.tYaw = .12; CAM.tPitch = .16; CAM.tZoom = 1; updateStats(); fitBtns(); W0 = 0;
+  setTimeout(() => { if (mode === 'play'){ bubble('Servus!', 'やあ！'); say('Servus!', 1, .7); } }, 350);
+  audioTick();
+});
+function recText(){ return `これまでに: 🍺 ビール ${REC.liters.toFixed(1)} L(ジョッキ ${REC.mass + 1}杯目)<br>🌭 ソーセージ ${REC.sausages}本 ・ 🍻 乾杯 ${REC.prost}回 ・ 🎵 ヨーデル ${REC.yodel}回<br>🥨 プレッツェル ${REC.pretzel}口 ・ 🥃 シュナップス ${REC.schnaps}杯`; }
+function openMenu(){ menuOpen = true; clearTimeout(sayLaterT); stopVoice(); stopUnlock(); $('menuOv').hidden = false; $('recBox').innerHTML = recText();
+  setShare($('shareMenu'), `「${GAME_NAME}」でビール${S.sessL.toFixed(1)}L、ソーセージ${S.sessW}本いった。Prost!`); disarmAll(); fitBtns(); audioTick(); if ('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} } }
+function closeMenu(){ menuOpen = false; $('menuOv').hidden = true; disarmAll(); last = performance.now(); if (soundOn && mode === 'play') unlockIOS(); audioTick(); }
+$('menuBtn').addEventListener('click', () => { if (!$('shotOv').hidden){ closeShot(); return; } if (menuOpen) closeMenu(); else openMenu(); });
+$('resumeBtn').addEventListener('click', closeMenu);
+function refreshHome(){   // 左上のリンクを押せるのはタイトル画面だけ(遊んでいる間は消して、幅も残さない)
+  const on = mode === 'title', a = $('homeLink'); a.classList.toggle('off', !on); a.tabIndex = on ? 0 : -1;
+  if (on) a.removeAttribute('aria-hidden'); else a.setAttribute('aria-hidden', 'true'); fitHUD(); }
+function toTitle(){ billWant = false; closeMenu(); stopUnlock(); stopVoice(); if ('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} }
+  mode = 'title'; $('titleOv').hidden = false; $('acts').hidden = true; $('camBtn').hidden = true; W0 = 0; $('bubble').hidden = true; $('hint').style.opacity = 0; S.idleT = 6; refreshHome(); audioTick(); }
+const armed = {};
+function twoPress(id, label, fn){ const b = $(id); b.addEventListener('click', () => { if (!armed[id]){ armed[id] = setTimeout(() => disarm(id, label), 3000); b.textContent = '本当に？(もう一度)'; b.classList.add('danger'); fitBtns(); return; } disarm(id, label); fn(); }); b.dataset.label = label; }
+function disarm(id, label){ clearTimeout(armed[id]); armed[id] = null; const b = $(id); b.textContent = label || b.dataset.label; b.classList.remove('danger'); fitBtns(); }
+function disarmAll(){ ['resetBtn', 'siteBtn', 'toTitleBtn'].forEach(id => { if (armed[id]) disarm(id); }); }
+twoPress('siteBtn', 'サイトのトップへ', () => { location.href = '/'; });
+twoPress('toTitleBtn', 'タイトルへ', toTitle);
+twoPress('resetBtn', '記録を消す', () => { Object.assign(REC, { liters: 0, sausages: 0, mass: 0, prost: 0, yodel: 0, pretzel: 0, schnaps: 0, bills: 0 }); Object.assign(REC0, REC); save('stats', REC); $('recBox').innerHTML = recText(); });
+$('siteBtn').classList.add('wide');
+document.addEventListener('keydown', e => { const t = e.target; if (t.isContentEditable || t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'range'].includes(t.type))) return; if (e.repeat) return;
+  if (mode !== 'play') return; if (e.key === 'Escape'){ if (!$('shotOv').hidden) closeShot(); else if (menuOpen) closeMenu(); else openMenu(); return; } if (menuOpen) return;
+  const m = { '1': 'drink', '2': 'eat', '3': 'pretzel', '4': 'schnaps', '5': 'prost', '6': 'yodel' }[e.key]; if (m) doAct(m); else if (e.key === 'p' || e.key === 'P') takeShot(); });
+/* ---------- 写真 ---------- */
+let shotBlob = null, shotUrl = null;
+const dlP = (window.claude && typeof window.claude.use === 'function') ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+function fitFont2(g, weight, size, family, txt, maxW){ g.font = `${weight} ${size}px ${family}`; const w = g.measureText(txt).width; if (w > maxW && w > 0){ size = Math.max(6, size * maxW / w); g.font = `${weight} ${size}px ${family}`; } return size; }
+function takeShot(){
+  if (mode !== 'play' || menuOpen) return;
+  renderer.render(scene, camera);
+  const W = cv.width, H = cv.height; if (W < 2 || H < 2) return;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'); g.drawImage(cv, 0, 0);
+  // 下に、題と記録とURLを焼き込む
+  const gh = H * .3, gr = g.createLinearGradient(0, H - gh, 0, H); gr.addColorStop(0, 'rgba(10,25,16,0)'); gr.addColorStop(1, 'rgba(10,25,16,.86)'); g.fillStyle = gr; g.fillRect(0, H - gh, W, gh);
+  const pad = W * .05, serif = 'Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif', sans = 'system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif';
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  const s3 = fitFont2(g, 400, Math.max(11, W * .033), sans, 'porkgorilla.com/works/superrealgerman.html', W - pad * 2); g.fillStyle = 'rgba(220,228,222,.85)'; g.fillText('porkgorilla.com/works/superrealgerman.html', pad, H - pad * .7);
+  const line = `ビール ${S.sessL.toFixed(1)}L ・ ソーセージ ${S.sessW}本`;
+  const s2 = fitFont2(g, 700, Math.max(13, W * .047), sans, line, W - pad * 2); g.fillStyle = '#fff'; g.fillText(line, pad, H - pad * .7 - s3 * 1.5);
+  fitFont2(g, 700, W * .075, serif, GAME_NAME, W - pad * 2); g.fillStyle = '#fff'; g.fillText(GAME_NAME, pad, H - pad * .7 - s3 * 1.5 - s2 * 1.45);
+  const fl = $('flash'); fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); sfx2('shutter');
+  c.toBlob(b => { if (!b) return; shotBlob = b; if (shotUrl){ try{ URL.revokeObjectURL(shotUrl); }catch(e){} } shotUrl = URL.createObjectURL(b); $('shotImg').src = shotUrl; openShot(); }, 'image/jpeg', .9);
+}
+let billWant = false, billMode = false, billInfo = null;
+function yen(n){ return '¥' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function billData(){
+  const d = k => Math.max(0, (REC[k] || 0) - (REC0[k] || 0)), mugs = d('mass') + 1;
+  const items = [['生ビール マース(1L)', mugs, 1980], ['ソーセージ', S.sessW, 450], ['プレッツェル(ひと口)', d('pretzel'), 110], ['シュナップス', d('schnaps'), 680], ['お通し(枝豆)', 1, 380], ['乾杯', d('prost'), 0], ['ヨーデル', d('yodel'), 0]].filter(x => x[1] > 0);
+  const sub = items.reduce((a, x) => a + x[1] * x[2], 0), tax = Math.floor(sub * .1);
+  return { items, sub, tax, total: sub + tax, mugs };
+}
+function drawBill(info){
+  const W = 720, pad = 64, L = pad, R = W - pad, sans = 'system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif', serif = 'Georgia, "Hiragino Mincho ProN", "Yu Mincho", serif', ink = '#2a231b', sub = '#6b5f50';
+  const rows = [];   // [高さ, 描く関数(g, 下端の y)]
+  const text = (h, weight, size, fam, txt, align, color, maxW) => rows.push([h, (g, y) => { fitFont2(g, weight, size, fam, txt, maxW || (R - L)); g.fillStyle = color || ink; g.textAlign = align; g.fillText(txt, align === 'center' ? W / 2 : align === 'right' ? R : L, y); }]);
+  const pair = (h, weight, size, a, b, color) => rows.push([h, (g, y) => { g.fillStyle = color || ink; fitFont2(g, weight, size, sans, b, 250); g.textAlign = 'right'; g.fillText(b, R, y); const bw = g.measureText(b).width; fitFont2(g, weight, size, sans, a, R - L - bw - 24); g.textAlign = 'left'; g.fillText(a, L, y); }]);
+  const rule = () => rows.push([30, (g, y) => { g.strokeStyle = '#8d806e'; g.lineWidth = 2; g.setLineDash([9, 7]); g.beginPath(); g.moveTo(L, y - 12); g.lineTo(R, y - 12); g.stroke(); g.setLineDash([]); }]);
+  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  text(74, 800, 46, sans, 'ビアガーデン ミュンヘン', 'center');
+  text(42, 600, 27, sans, '駅前ビル屋上店', 'center', sub);
+  text(46, 400, 22, sans, `${now.getFullYear()}/${p2(now.getMonth() + 1)}/${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())} ・ 卓12 ・ 1名様 ・ 担当 たなか`, 'center', sub);
+  rule();
+  info.items.forEach(x => pair(50, 500, 30, `${x[0]} ×${x[1]}`, yen(x[1] * x[2])));
+  rule();
+  pair(42, 400, 25, '小計', yen(info.sub), sub); pair(44, 400, 25, '消費税(10%)', yen(info.tax), sub);
+  pair(78, 800, 54, '合計', yen(info.total));
+  rule();
+  pair(46, 600, 28, '領収書　上 様', '但し 飲食代として', ink);
+  text(52, 400, 23, sans, `いつもありがとうございます(ご来店 ${(1203 + (REC.bills || 0)).toLocaleString('en-US')}回目)`, 'center', sub);
+  text(44, 400, 25, serif, 'Danke schön! またどうぞ', 'center', '#1f4d36');
+  const top = 40, band = 132, bodyH = rows.reduce((a, r) => a + r[0], 0) + 38, H = top + bodyH + band + 26;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#14281c'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(34, top - 12, W - 60, bodyH + band); g.fillStyle = '#fbf7ec'; g.fillRect(28, top - 18, W - 56, bodyH + band);
+  g.textBaseline = 'alphabetic'; let y = top + 10; rows.forEach(r => { y += r[0]; r[1](g, y); });
+  const by = top - 18 + bodyH; g.fillStyle = '#1f4d36'; g.fillRect(28, by, W - 56, band);
+  g.textAlign = 'center'; g.fillStyle = '#fff'; fitFont2(g, 700, 40, serif, GAME_NAME, R - L); g.fillText(GAME_NAME, W / 2, by + 62);
+  g.fillStyle = 'rgba(232,240,234,.9)'; fitFont2(g, 400, 22, sans, 'porkgorilla.com/works/superrealgerman.html', R - L); g.fillText('porkgorilla.com/works/superrealgerman.html', W / 2, by + 102);
+  return c;
+}
+function openBill(){
+  if (mode !== 'play' || menuOpen) return;
+  REC.bills = (REC.bills || 0) + 1; save('stats', REC); billInfo = billData(); sfx2('kasse');
+  drawBill(billInfo).toBlob(b => { if (!b) return; shotBlob = b; if (shotUrl){ try{ URL.revokeObjectURL(shotUrl); }catch(e){} } shotUrl = URL.createObjectURL(b); $('shotImg').src = shotUrl; openShot(true); }, 'image/jpeg', .92);
+}
+function askBill(){ closeMenu(); if (!startAct('bill')) billWant = true; else hideHint(); }   // 動作の途中なら、終わるのを待ってから呼ぶ
+setInterval(() => { if (!billWant) return; if (mode !== 'play'){ billWant = false; return; } if (!menuOpen && startAct('bill')) billWant = false; }, 120);
+function leaveSeat(){ closeShot(); S.sessL = 0; S.sessW = 0; S.drunk = 0; Object.assign(REC0, REC); billWant = false; updateStats(); toTitle(); }
+function canShareFile(){ try{ return !window.claude && matchMedia('(pointer: coarse)').matches && !!navigator.canShare && navigator.canShare({ files: [new File([shotBlob], 'superrealgerman.jpg', { type: 'image/jpeg' })] }); }catch(e){ return false; } }
+function openShot(bill){ billMode = !!bill; menuOpen = true; clearTimeout(sayLaterT); stopVoice(); stopUnlock(); $('shotOv').hidden = false; $('shotMsg').textContent = ''; $('saveShot').textContent = canShareFile() ? '画像を共有' : '画像を保存';
+  $('shotOv').classList.toggle('bill', billMode); $('shotH').textContent = billMode ? 'お会計' : 'パシャッ'; $('closeShot').textContent = billMode ? 'まだ飲む' : 'とじる'; $('leaveBtn').hidden = !billMode; $('shotImg').alt = billMode ? '伝票' : '撮った写真';
+  setShare($('shareShot'), billMode && billInfo ? `「${GAME_NAME}」でお会計 ${yen(billInfo.total)}。ビール${billInfo.mugs}杯、ソーセージ${S.sessW}本。ごちそうさまでした！` : `「${GAME_NAME}」でビール${S.sessL.toFixed(1)}L、ソーセージ${S.sessW}本いった。Prost!`); fitBtns(); audioTick(); }
+function closeShot(){ $('shotOv').hidden = true; menuOpen = false; last = performance.now(); if (soundOn && mode === 'play') unlockIOS(); audioTick(); }
+$('camBtn').addEventListener('click', takeShot);
+$('closeShot').addEventListener('click', closeShot);
+$('billBtn').addEventListener('click', askBill);
+$('leaveBtn').addEventListener('click', leaveSeat);
+$('saveShot').addEventListener('click', async () => {
+  if (!shotBlob) return;
+  const dl = await Promise.race([dlP, new Promise(r => setTimeout(() => r(null), 300))]);
+  if (dl){ try{ await dl.save({ filename: 'superrealgerman.jpg', data: shotBlob }); }catch(e){ if (e && e.code !== 'declined') $('shotMsg').textContent = 'この画面では保存できませんでした'; } return; }
+  if (canShareFile()){ try{ await navigator.share({ files: [new File([shotBlob], 'superrealgerman.jpg', { type: 'image/jpeg' })] }); }catch(e){ if (e && e.name !== 'AbortError') $('shotMsg').textContent = 'もう一度タップしてください'; } return; }
+  try{ const a = document.createElement('a'); a.href = shotUrl; a.download = 'superrealgerman.jpg'; document.body.appendChild(a); a.click(); a.remove(); }catch(e){ $('shotMsg').textContent = 'この画面では保存できませんでした'; }
+});
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopUnlock(); else { initAudio(); last = performance.now(); if (soundOn && mode === 'play' && !menuOpen) unlockIOS(); } });
+
+function fitHUD(){ const pill = $('stats'), box = pill.parentElement; pill.style.fontSize = ''; let fs = parseFloat(getComputedStyle(pill).fontSize) || 14, n = 0;
+  while (n++ < 12 && fs > 9 && (pill.scrollWidth > box.clientWidth || pill.scrollWidth > pill.clientWidth + 1)){ fs -= 1; pill.style.fontSize = fs + 'px'; } }
+function fitBtns(){ document.querySelectorAll('.grid2>*:not(.segw), .act, .seg button').forEach(b => { if (!b.offsetWidth) return; b.style.fontSize = ''; let fs = parseFloat(getComputedStyle(b).fontSize) || 14, k = 0; while (k++ < 8 && fs > 10 && b.scrollWidth > b.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; } }); }
+window.addEventListener('load', () => requestAnimationFrame(() => { fitBtns(); fitHUD(); }));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(() => { fitBtns(); fitHUD(); }));
+window.addEventListener('resize', () => { fitHUD(); fitBtns(); });
+setInterval(() => { if (!$('titleOv').hidden || !$('menuOv').hidden) fitBtns(); }, 1500);
+updateStats();
+
+})();
+</script>
+</body>
+</html>

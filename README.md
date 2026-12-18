@@ -137,6 +137,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [塩梅相撲](https://porkgorilla.com/works/anbaizumo.html) | GAME | 腕だけの腕相撲。力が釣り合うほど拳から塩がこぼれ、下の肉料理にかかる。ちょうどいい塩加減で押し切る3Dゲーム |
 | [近いの命](https://porkgorilla.com/works/chikainonuchi.html) | GAME | 淡く灯る命の光を、ラーメンの油みたいに近づけてくっつけるゲーム。光はだんだん強くなっていく |
 | [ストームフロント](https://porkgorilla.com/works/stormfront.html) | GAME | 山頂の岩の上で腕を組むおじいさんに、連打で嵐を吹きつけて褌を龍にするゲーム |
+| [スーパーリアルジャーマン](https://porkgorilla.com/works/superrealgerman.html) | GAME | ビアガーデンにいる、めっちゃリアルなドイツ人のおじさんの3Dシミュレーター。羽付きの帽子でビールを飲み、ソーセージを食べる |
 
 ## 構成
 
@@ -277,7 +278,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── himopan.html
     ├── anbaizumo.html
     ├── chikainonuchi.html
-    └── stormfront.html
+    ├── stormfront.html
+    └── superrealgerman.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
