@@ -138,6 +138,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [近いの命](https://porkgorilla.com/works/chikainonuchi.html) | GAME | 淡く灯る命の光を、ラーメンの油みたいに近づけてくっつけるゲーム。光はだんだん強くなっていく |
 | [ストームフロント](https://porkgorilla.com/works/stormfront.html) | GAME | 山頂の岩の上で腕を組むおじいさんに、連打で嵐を吹きつけて褌を龍にするゲーム |
 | [スーパーリアルジャーマン](https://porkgorilla.com/works/superrealgerman.html) | GAME | ビアガーデンにいる、めっちゃリアルなドイツ人のおじさんの3Dシミュレーター。羽付きの帽子でビールを飲み、ソーセージを食べる |
+| [ポーランドタワー](https://porkgorilla.com/works/polandtower.html) | GAME | コウノトリが運んでくるポーランドの名物を積み上げて、宇宙をめざすゲーム |
 
 ## 構成
 
@@ -279,7 +280,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── anbaizumo.html
     ├── chikainonuchi.html
     ├── stormfront.html
-    └── superrealgerman.html
+    ├── superrealgerman.html
+    └── polandtower.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
