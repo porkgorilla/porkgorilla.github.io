@@ -141,6 +141,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [ポーランドタワー](https://porkgorilla.com/works/polandtower.html) | GAME | コウノトリが運んでくるポーランドの名物を積み上げて、宇宙をめざすゲーム |
 | [Web99](https://porkgorilla.com/works/web99.html) | GAME | Web1から始めて、Web99までWebをアップデートし続けるクリッカーゲーム |
 | [市中にカツを見出す](https://porkgorilla.com/works/shichunikatsu.html) | GAME | 街の雑踏に落ちているトンカツを、通行人に踏まれる前にタップして拾う3Dゲーム |
+| [近いの縁](https://porkgorilla.com/works/chikainofuchi.html) | GAME | 机の上で硬貨を手のひらで弾いて、向こう側の縁ギリギリで止めるチキンレース |
 
 ## 構成
 
@@ -285,7 +286,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── superrealgerman.html
     ├── polandtower.html
     ├── web99.html
-    └── shichunikatsu.html
+    ├── shichunikatsu.html
+    └── chikainofuchi.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
