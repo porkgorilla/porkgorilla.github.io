@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>近いの鞭 | porkgorilla://</title>
+<meta name="description" content="鞭が長すぎる騎手になって競馬に勝て。ただし振るうと、届く範囲の馬までみんな速くなってしまう。">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MBT4300J0L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-MBT4300J0L');
+</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="近いの鞭(チカイノムチ)">
+<meta property="og:description" content="鞭が長すぎて、振るうと周りの馬まで速くなってしまう競馬ゲーム">
+<meta property="og:url" content="https://porkgorilla.com/works/chikainomuchi.html">
+<meta property="og:image" content="https://porkgorilla.com/assets/og-chikainomuchi.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="近いの鞭(チカイノムチ)">
+<meta name="twitter:description" content="鞭が長すぎて、振るうと周りの馬まで速くなってしまう競馬ゲーム">
+<meta name="twitter:image" content="https://porkgorilla.com/assets/og-chikainomuchi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#13200f;--bar:#0f1a0c;--line:#2d4224;--ink:#fbf6e8;--sub:#a9b89a;--acc:#ff5a3c;--gold:#ffcf3a;--card:#fbf6e8;--cardink:#2a2117;--cardsub:#7a6c58}
+html{height:100%;box-sizing:border-box;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{height:100%;margin:0;position:relative;touch-action:manipulation;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.home.off{visibility:hidden;position:absolute;pointer-events:none}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+#app>*{min-width:0}
+#top{position:relative;z-index:20;display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 4px) max(10px,env(safe-area-inset-right,0px)) 4px max(10px,env(safe-area-inset-left,0px));background:var(--bar);border-bottom:1px solid var(--line)}
+.home{color:var(--sub);text-decoration:none;font-size:12px;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+.home:hover{color:var(--ink)}
+#pill{flex:1;min-width:0;display:flex;justify-content:center}
+#pill span{display:inline-block;max-width:100%;white-space:nowrap;overflow:hidden;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+#pill b{color:var(--gold)}
+.ib{min-width:44px;min-height:44px;display:grid;place-items:center;background:transparent;border:0;border-radius:10px;padding:0;flex-shrink:0}
+.ib:hover{background:rgba(255,255,255,.07)}
+.ib svg{width:22px;height:22px;display:block}
+#game{position:relative;isolation:isolate;overflow:hidden;width:100%;max-width:560px;justify-self:center;background:#3f7a2e}
+@media (min-width:580px){#game{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#ticker{position:absolute;left:10px;right:10px;top:30px;z-index:3;pointer-events:none;display:flex;justify-content:center}
+#ticker span{background:rgba(12,18,8,.72);color:#fff;font-size:13px;font-weight:700;line-height:1.35;padding:5px 12px;border-radius:12px;max-width:100%;text-align:center;transition:opacity .3s}
+#ctrl{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:6px 10px calc(max(10px,env(safe-area-inset-bottom,0px)) + 2px);background:linear-gradient(transparent,rgba(10,18,6,.55) 30%,rgba(10,18,6,.8))}
+#staRow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin-bottom:6px;font-size:12px;font-weight:700}
+#sta{height:10px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+#sta i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffb23a,#ffe066);border-radius:999px;transition:background .2s}
+#sta.low i{background:linear-gradient(90deg,#d83a34,#ff7a5a)}
+#staLbl{color:#fff}
+#maki{white-space:nowrap;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:999px}
+#maki.hot{background:var(--acc)}
+#btns{display:grid;grid-template-columns:72px minmax(0,1fr) 72px;gap:10px}
+.cb{min-height:62px;border-radius:16px;border:0;background:rgba(251,246,232,.92);color:var(--cardink);font-weight:900;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.35);touch-action:manipulation}
+.cb:active,.cb.on{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+.cb svg{width:28px;height:28px}
+#bW{background:var(--acc);color:#fff;font-family:"Dela Gothic One",system-ui,sans-serif;font-size:24px;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+#bW.tired{background:#8a6e62}
+.ov{position:absolute;inset:0;z-index:10;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;overflow-y:auto;overscroll-behavior:contain;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));background:rgba(10,20,6,.5)}
+#pauseOv{z-index:30}
+.card{margin-block:auto;flex:none;width:100%;max-width:440px;background:var(--card);color:var(--cardink);border-radius:20px;padding:20px 18px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ttl{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-weight:900;font-size:46px;line-height:1.05;margin:0;color:var(--cardink);text-align:center;white-space:nowrap}
+.ttl em{font-style:normal;color:var(--acc)}
+.ruby{text-align:center;font-size:13px;letter-spacing:.3em;color:var(--cardsub);margin:4px 0 10px;font-weight:700}
+.lead{font-size:14px;line-height:1.6;margin:0 0 10px}
+.how{font-size:13px;line-height:1.55;margin:0 0 12px;padding:10px 12px;background:#efe6cf;border-radius:12px;list-style:none}
+.how li{margin:2px 0}
+.how b{color:#b8321c}
+.races{display:grid;gap:8px;margin:0 0 12px}
+.rbtn{width:100%;text-align:left;border:2px solid #d9cdb0;background:#fff;border-radius:14px;padding:9px 12px;color:var(--cardink);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:52px}
+.rbtn .rn{font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbtn .rs{font-size:12px;color:var(--cardsub);margin-top:1px}
+.rbtn .rb{font-size:12px;font-weight:900;white-space:nowrap;color:#b8321c}
+.rbtn.sel{border-color:var(--acc);background:#fff1ea}
+.rbtn:disabled{opacity:.45;cursor:not-allowed}
+.go{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:900;font-size:18px;box-shadow:0 4px 0 #a8321d;letter-spacing:.05em}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a8321d}
+.go.ghost{background:transparent;color:#b8321c;box-shadow:none;border:2px solid rgba(184,50,28,.5)}
+.go.ghost:hover{background:rgba(184,50,28,.08)}
+.go.dark{background:#2a2117;box-shadow:0 4px 0 #000}
+.go:disabled{opacity:.4;cursor:not-allowed}
+a.go{text-decoration:none;display:grid;place-items:center}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.rgrid>*{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-align:center;font-size:16px}
+.rgrid>.wide{grid-column:1 / -1}
+.credit{font-size:11px;color:var(--cardsub);margin-top:14px;letter-spacing:.05em;text-align:center}
+.small{font-size:12px;color:var(--cardsub);text-align:center;margin:10px 0 0}
+.rank{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-weight:900;font-size:56px;text-align:center;line-height:1;margin:2px 0 4px;color:var(--cardink);white-space:nowrap}
+.rank.win{color:#d8261a}
+.rsub{text-align:center;font-weight:800;margin:0 0 10px;font-size:14px}
+.badge{display:block;text-align:center;margin:0 auto 10px;padding:7px 12px;background:#2a2117;color:var(--gold);border-radius:999px;font-weight:900;font-size:15px;width:fit-content;max-width:100%}
+.order{list-style:none;margin:0 0 10px;padding:0;font-size:13px;border-top:1px solid #e3d8bd}
+.order li{display:grid;grid-template-columns:28px 22px minmax(0,1fr) auto;gap:6px;align-items:center;padding:5px 2px;border-bottom:1px solid #e3d8bd}
+.order li.me{background:#fff1ea;font-weight:900}
+.order .pos{font-weight:900;text-align:right}
+.order .cap{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.35);display:grid;place-items:center;font-size:10px;font-weight:900}
+.order .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.order .gp{color:var(--cardsub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 6px}
+.stats div{background:#efe6cf;border-radius:10px;padding:6px 4px;text-align:center;font-size:11px;color:var(--cardsub)}
+.stats b{display:block;font-size:18px;color:var(--cardink)}
+.note{font-size:12.5px;line-height:1.5;text-align:center;margin:4px 0 0;color:#5c4f3d}
+.ptitle{font-family:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-weight:900;font-size:30px;text-align:center;margin:0 0 12px}
+.pgrid{display:grid;gap:10px}
+.danger{background:#d83a34!important;color:#fff!important;border-color:#d83a34!important}
+@media (max-height:600px){.card{padding:12px 14px}.ttl{font-size:36px}.how{font-size:12px;padding:8px 10px}.lead{font-size:13px;margin-bottom:6px}.rank{font-size:44px}.rbtn{min-height:44px;padding:6px 10px}}
+@media (max-height:600px) and (orientation:landscape){.cb{min-height:46px}#staRow{margin-bottom:4px}#ctrl{padding-top:4px}}
+.tL,.tR,.rL,.rR{display:contents}
+/* PCでもスマホの縦画面と同じ形(縦横比 9:16 の枠を、画面の高さいっぱいに中央寄せ) */
+@media (min-height:601px) and (min-aspect-ratio:3/4){
+  #app{width:min(100%, calc(100vh * 9 / 16));margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  @supports (height:100dvh){ #app{width:min(100%, calc(100dvh * 9 / 16))} }
+  #game{max-width:none;border-left:0;border-right:0}
+}
+.lShort{display:none}
+@media (max-height:600px) and (orientation:portrait){
+  .ttl{font-size:36px}.ruby{margin:2px 0 6px}
+  .lLong{display:none}.lShort{display:inline}
+  .rbtn{min-height:44px;padding:5px 10px}.rbtn .rn{font-size:14px}.rbtn .rs{font-size:11px}
+  .races{gap:6px;margin-bottom:10px}
+}
+@media (max-height:560px) and (orientation:landscape){
+  #game{max-width:none}
+  .ov{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+  .card{padding:12px 16px}
+  #titleOv .card{max-width:780px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  #titleOv .tL{display:block;grid-column:1;grid-row:1}
+  #titleOv .how{grid-column:1;grid-row:2;margin:6px 0 0!important}
+  #titleOv .tR{display:block;grid-column:2;grid-row:1 / span 2}
+  #titleOv .tS{grid-column:2;grid-row:3;margin-top:8px}
+  #titleOv .tC{grid-column:1;grid-row:3;align-self:end;margin-top:8px}
+  .ttl{font-size:34px}.ruby{margin:2px 0 6px}
+  .lLong{display:none}.lShort{display:inline}
+  .rbtn{min-height:44px;padding:4px 10px}.rbtn .rs{display:none}.races{gap:6px;margin-bottom:8px}
+  #resultOv .card{max-width:780px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:start}
+  #resultOv .rL{display:block;grid-column:1;grid-row:1}
+  #resultOv .rR{display:block;grid-column:1;grid-row:2}
+  #resultOv .rR .order{margin-top:6px!important}
+  #resultOv .rB{grid-column:2;grid-row:1 / span 2;grid-template-columns:minmax(0,1fr);margin-top:0;gap:6px}
+  #resultOv .rB>*{min-height:44px}
+  .rank{font-size:34px}.badge{font-size:13px;margin-bottom:6px;padding:5px 10px}.rsub{margin-bottom:4px}
+  .stats b{font-size:15px}.stats div{padding:4px}
+  #pauseOv .card{max-width:600px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pgrid>*{min-height:46px;font-size:15px}
+  .ptitle{font-size:24px;margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <a class="home" id="home" href="/">&lt; porkgorilla</a>
+    <div id="pill"><span id="pillTxt">近いの鞭</span></div>
+    <button class="ib" id="sndBtn" aria-label="音のオン・オフ"></button>
+    <button class="ib" id="pauseBtn" aria-label="一時停止" hidden><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="#fbf6e8"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#fbf6e8"/></svg></button>
+  </div>
+  <div id="game">
+    <canvas id="cv"></canvas>
+    <div id="ticker" hidden><span id="tickTxt"></span></div>
+    <div id="ctrl" hidden>
+      <div id="staRow"><span id="staLbl">スタミナ</span><div id="sta"><i id="staBar"></i></div><span id="maki">巻き込み 0頭</span></div>
+      <div id="btns">
+        <button class="cb" id="bL" aria-label="内へ"><svg viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" fill="none" stroke="#2a2117" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="cb" id="bW">ムチ！</button>
+        <button class="cb" id="bR" aria-label="外へ"><svg viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" fill="none" stroke="#2a2117" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <div class="ov" id="titleOv">
+      <div class="card">
+        <div class="tL">
+        <h1 class="ttl">近いの<em>鞭</em></h1>
+        <div class="ruby">チカイノムチ</div>
+        <p class="lead"><span class="lLong">あなたの鞭は、長すぎる。振るえば自分の馬は速くなる。でも届く範囲にいる馬も、ぜんぶ速くなる。</span><span class="lShort">長すぎる鞭は、まわりの馬まで速くする。</span></p>
+        </div>
+        <div class="tR">
+        <div class="races" id="races"></div>
+        <button class="go" id="startBtn">出走する</button>
+        </div>
+        <ul class="how" style="margin-top:12px">
+          <li><b>ムチ！</b>(タップ / スペース)で加速。<b>円の中の馬</b>も加速する。しかも先っぽが当たった馬は、あなたより速くなる</li>
+          <li><b>◀ ▶</b>(← →)でコースを変えて、まわりの馬から離れる</li>
+          <li>スタミナが足りないのに振ると<b>バテる</b>。バテている間は、振っても自分の馬は速くならない</li>
+          <li>1着でつぎのレースへ。レースが進むほど鞭が伸びる</li>
+        </ul>
+        <div class="rgrid tS"><a class="go ghost wide" id="shareTitle" href="#" target="_blank" rel="noopener">Xでシェア</a></div>
+        <div class="credit tC">porkgorilla — 2026</div>
+      </div>
+    </div>
+
+    <div class="ov" id="pauseOv" hidden>
+      <div class="card">
+        <div class="ptitle">一時停止</div>
+        <div class="pgrid">
+          <button class="go" id="resumeBtn">レースに戻る</button>
+          <button class="go ghost" id="quitBtn">競走を中止してタイトルへ</button>
+          <button class="go ghost" id="siteBtn">サイトのトップへ</button>
+          <a class="go ghost" id="sharePause" href="#" target="_blank" rel="noopener">Xでシェア</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov" id="resultOv" hidden>
+      <div class="card">
+        <div class="rL">
+        <div class="rsub" id="rRace"></div>
+        <div class="rank" id="rRank"></div>
+        <div class="badge" id="rBadge"></div>
+        <div class="stats">
+          <div>振った鞭<b id="sWhip">0</b></div>
+          <div>ほかの馬へ<b id="sAssist">0</b></div>
+          <div>まとめて最大<b id="sMulti">0</b></div>
+        </div>
+        <p class="note" id="rNote"></p>
+        </div>
+        <div class="rgrid rB">
+          <button class="go" id="againBtn">もう一度</button>
+          <button class="go dark" id="nextBtn">つぎのレースへ</button>
+          <button class="go ghost" id="titleBtn">タイトルへ</button>
+          <a class="go ghost" id="shareRes" href="#" target="_blank" rel="noopener">Xでシェア</a>
+        </div>
+        <div class="rR"><ol class="order" id="rOrder" style="margin-top:12px"></ol></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+'use strict';
+const GAME_NAME = '近いの鞭';
+const GAME_URL = 'https://porkgorilla.com/works/chikainomuchi.html';
+const OG_CACHE_VERSION = 1;
+const SHARE_URL = GAME_URL + '?ogv=' + OG_CACHE_VERSION;
+const HASHTAG = '#チカイノムチ';
+const KEY = 'chikainomuchi';
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+
+// ---------- 定数 ----------
+const LANE_W = 1.6, MARGIN = 1.4;
+const PB = 16.3;          // 自分の馬の素の速さ(m/s)
+const IMP = 2.6;          // 鞭1発で足される速さ
+const TAU = 1.4;          // 加速が消えていく速さ(秒)
+const BMAX = 7;
+const COST = 20, REGEN = 9;
+const WD = 0.6;           // 鞭を振る時間
+const RIMP = 1.3;         // ライバルが自分の短い鞭で足す速さ
+const TIP = 1.25;         // 先っぽが当たった馬は、自分の馬より強く加速する
+const STYLES = [ // 脚質: [名前, 前半の差, 後半の差]
+  ['逃げ', 1.2, -.8], ['先行', .5, -.25], ['差し', -.4, .45], ['追込', -1.1, .9] ];
+const RACES = [
+  { name:'新馬戦', short:'新馬戦', len:800,  n:6,  R:4.5,  lo:15.5, hi:16.3 },
+  { name:'近馬ステークス GⅡ', short:'近馬S', len:1000, n:8,  R:6.5,  lo:15.6, hi:16.4 },
+  { name:'長鞭記念 GⅠ', short:'長鞭記念', len:1200, n:10, R:8, lo:15.6, hi:16.4 },
+];
+const NAMES = ['ソバニイルヨ','チカヨラナイデ','オトナリサン','アトオイカゼ','ハヤクナッチャウ','キガツケバヨコ','ムチノオコボレ','ヨコカラシツレイ','ツイデニハヤイ','タダノリトッキュウ','アリガタヤ','モライモノ'];
+const THANKS = ['どうも！','ありがとう！','いただきます！','おっ速い！','ヒヒーン！','悪いね！','助かる！','えっ私も？'];
+const FRAME = ['#f4f4f0','#222','#d83a34','#2f6fd6','#f2cf2e','#2e9a4a','#f08a24','#f29ac0'];
+const FRAME_INK = ['#222','#fff','#fff','#fff','#222','#fff','#222','#222'];
+const COATS = ['#8a5a33','#b0662e','#3b2a22','#bdb7ae','#5a3a26','#9c6b3c'];
+const SILKS = [['#ffd23a','#7b2fbf'],['#36c7d6','#ffffff'],['#e8402f','#ffe24a'],['#2a3c8f','#ff8fb0'],['#ffffff','#2e9a4a'],['#ff7a1a','#1f1f1f'],['#7ad14a','#183a12'],['#c12a72','#ffffff'],['#1d1d1d','#e6c24a'],['#4a8bff','#ffdf2e']];
+const PSILK = ['#ff5a3c','#fff3c4'];
+
+function frameIdx(i, n){ if (n <= 8) return i; const t = [0,1,2,3,4,5,6,6,7,7]; return t[i] ?? 7; }
+const laneX = l => MARGIN + LANE_W * (l + .5);
+const rand = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+// ---------- 保存 ----------
+function ls(k, v){ try{ if (v === undefined) return localStorage.getItem(KEY + '-' + k); localStorage.setItem(KEY + '-' + k, v); }catch(e){ return null; } }
+let soundOn = ls('sound') !== '0';
+let unlocked = clamp(parseInt(ls('unlocked') || '0', 10) || 0, 0, 2);
+let best = (() => { try{ const b = JSON.parse(ls('best') || '[]'); return Array.isArray(b) ? b : []; }catch(e){ return []; } })();
+let selRace = clamp(parseInt(ls('sel') || '0', 10) || 0, 0, unlocked);
+
+// ---------- 状態 ----------
+const S = {
+  mode:'title', ri:0, horses:[], P:null, t:0, ready:0, camY:0, fx:[], finT:0, startShown:0,
+  stats:{ whips:0, assists:0, multi:0 }, gall:0, lastLead:false, said200:false, said400:false, result:null,
+};
+
+function setupRace(ri){
+  const R = RACES[ri], n = R.n;
+  S.ri = ri;
+  const pg = Math.floor(Math.random() * n);
+  const names = shuffle(NAMES.slice());
+  const silks = shuffle(SILKS.slice());
+  // ライバルの速さはまんべんなく散らしてから混ぜる
+  const bases = []; for (let i = 0; i < n - 1; i++) bases.push(R.lo + (R.hi - R.lo) * (i + Math.random()) / (n - 1));
+  shuffle(bases);
+  S.horses = [];
+  for (let i = 0; i < n; i++){
+    const isP = i === pg, fi = frameIdx(i, n);
+    const h = {
+      no:i + 1, isP, name: isP ? 'チカイノムチ' : names.pop(), tl:i, x:laneX(i), dist:0, v:0,
+      base: isP ? PB : bases.pop(), boost:0, sta:100, tired:false, fin:null, blocked:false,
+      ph:Math.random() * 6.28, pa:rand(.45, .85), pf:rand(.4, .9), pp:Math.random() * 6.28,
+      nextLane:rand(2, 6), laneCd:0, nextWhip:0, selfWhip:0, bub:null, flash:0, got:0,
+      style: isP ? null : STYLES[(i + pg) % STYLES.length], coat:pick(COATS), silk: isP ? PSILK : silks[i % silks.length], cap:FRAME[fi], capInk:FRAME_INK[fi], wh:null,
+    };
+    S.horses.push(h);
+    if (isP) S.P = h;
+  }
+  S.t = 0; S.camY = 0; S.fx = []; S.finT = 0; S.startShown = 0;
+  S.stats = { whips:0, assists:0, multi:0 };
+  S.lastLead = false; S.said200 = false; S.said400 = false; S.result = null; S.gall = 0;
+}
+
+// ---------- 入力 ----------
+function whip(){
+  if (S.mode !== 'race') return;
+  const P = S.P;
+  if (!P || P.wh || P.fin !== null) return;
+  if (P.sta < COST){
+    P.sta = 0;
+    if (!P.tired){ P.tired = true; ticker('チカイノムチ、ここでバテた！鞭だけは元気だが、自分の馬には効かない！'); sfx('tired'); addFx(P.x + .9, P.dist + .6, 'ゼェゼェ…', '#ffe0d0'); }
+  } else P.sta -= COST;
+  const dir = Math.random() < .5 ? 1 : -1;
+  P.wh = { t:0, tired:P.tired, dir, th0: -Math.PI / 2 + rand(-.6, .6) + (dir > 0 ? 0 : Math.PI), hit:new Set(), self:false, cracks:0 };
+  S.stats.whips++;
+  sfx('whoosh');
+}
+function laneMove(d){
+  if (S.mode !== 'race' && S.mode !== 'ready') return;
+  const P = S.P; if (!P || P.fin !== null) return;
+  const nl = P.tl + d, n = RACES[S.ri].n;
+  if (nl < 0 || nl >= n) return;
+  if (!laneFree(P, nl)){ addFx(P.x + d * 1.1, P.dist + .4, 'ふさがってる！', '#fff'); return; }
+  P.tl = nl;
+}
+function laneFree(h, l){
+  const n = RACES[S.ri].n;
+  if (l < 0 || l >= n) return false;
+  const lx = laneX(l);
+  for (const o of S.horses){
+    if (o === h) continue;
+    if (Math.abs(o.dist - h.dist) < 2.6 && (o.tl === l || Math.abs(o.x - lx) < 1.2)) return false;
+  }
+  return true;
+}
+
+// ---------- 実況 ----------
+let tickTimer = 0;
+function ticker(txt){
+  $('tickTxt').textContent = txt;
+  $('ticker').hidden = false;
+  $('tickTxt').style.opacity = 1;
+  tickTimer = 3.2;
+}
+function addFx(x, y, txt, col, big){ S.fx.push({ x, y, txt, col: col || '#fff', t:0, life: big ? 1.4 : 1.1, big:!!big }); }
+
+// ---------- 更新 ----------
+function rankOf(h){ let r = 1; for (const o of S.horses) if (o !== h && o.dist > h.dist) r++; return r; }
+function insideCount(){
+  const P = S.P, R = RACES[S.ri].R; let c = 0;
+  for (const h of S.horses){ if (h.isP) continue; const dx = h.x - P.x, dy = h.dist - P.dist; if (dx * dx + dy * dy <= (R + .5) * (R + .5)) c++; }
+  return c;
+}
+
+function update(dt){
+  if (tickTimer > 0){ tickTimer -= dt; if (tickTimer <= 0) $('tickTxt').style.opacity = 0; }
+  for (const f of S.fx) f.t += dt;
+  S.fx = S.fx.filter(f => f.t < f.life);
+  if (S.mode === 'ready'){
+    const before = Math.ceil(S.ready);
+    S.ready -= dt;
+    const after = Math.ceil(S.ready);
+    if (after !== before && after > 0) sfx('beep');
+    if (S.ready <= 0){ S.mode = 'race'; S.startShown = .9; sfx('gate'); ticker('ゲートが開いた！各馬いっせいにスタート！'); }
+    return;
+  }
+  if (S.mode !== 'race' && S.mode !== 'finish') return;
+  S.t += dt;
+  if (S.startShown > 0) S.startShown -= dt;
+  const R = RACES[S.ri], L = R.len, P = S.P;
+
+  // スタミナ
+  P.sta = Math.min(100, P.sta + REGEN * dt);
+  if (P.tired && P.sta >= 45){ P.tired = false; ticker('チカイノムチ、息を吹き返した！'); }
+
+  // 鞭
+  if (P.wh){
+    const w = P.wh; w.t += dt;
+    const k = Math.min(1, w.t / WD), sw = Math.PI * 2 * 1.15 * easeOut(k);
+    if (!w.self && w.t > .08){ w.self = true; sfx('crack');
+      if (!w.tired) P.boost = Math.min(BMAX, P.boost + IMP);   // バテている間は、自分の馬は速くならない
+      else addFx(P.x + .9, P.dist + .8, '自分には効かない…', '#ffd0c0'); }
+    if (w.cracks < 2 && w.t > (w.cracks ? .42 : .24)){ w.cracks++; const tp = whipTip(P, w); S.fx.push({ x:tp.x, y:tp.y, txt:'', col:'#fff', t:0, life:.25, spark:true }); }
+    for (const h of S.horses){
+      if (h.isP || w.hit.has(h) || h.fin !== null) continue;
+      const dx = h.x - P.x, dy = h.dist - P.dist;
+      if (dx * dx + dy * dy > (R.R + .5) * (R.R + .5)) continue;
+      let a = (w.dir * (Math.atan2(dy, dx) - w.th0)) % (Math.PI * 2); if (a < 0) a += Math.PI * 2;
+      if (sw >= a){
+        w.hit.add(h); h.boost = Math.min(BMAX, h.boost + IMP * TIP); h.got++; S.stats.assists++;
+        h.bub = { t:1.2, txt:pick(THANKS) }; h.flash = .45; sfx('hit');
+        S.fx.push({ x:h.x, y:h.dist, txt:'', col:'#fff', t:0, life:.3, spark:true });
+      }
+    }
+    if (w.t >= WD){
+      const k2 = w.hit.size; S.stats.multi = Math.max(S.stats.multi, k2);
+      if (k2 >= 3) ticker(`長い鞭が${k2}頭まとめて叩いた！みんな速い！`);
+      else if (k2 === 2) ticker('2頭にも当たった！となりの馬も大喜び！');
+      else if (k2 === 1){ const h = [...w.hit][0]; ticker(`${h.no}番${h.name}にも当たった！`); }
+      else if (Math.random() < .35) ticker('誰にも当たっていない！いい鞭だ！');
+      P.wh = null;
+    }
+  }
+
+  // ライバル
+  for (const h of S.horses){
+    if (h.isP) continue;
+    if (h.bub){ h.bub.t -= dt; if (h.bub.t <= 0) h.bub = null; }
+    if (h.flash > 0) h.flash -= dt;
+    if (h.selfWhip > 0) h.selfWhip -= dt;
+    if (h.fin !== null) continue;
+    if (h.dist > L * .68 && S.t > h.nextWhip){ h.boost = Math.min(BMAX, h.boost + RIMP); h.nextWhip = S.t + rand(1.6, 3.1); h.selfWhip = .3; }
+    if (h.blocked && S.t > h.laneCd){
+      const d = Math.random() < .5 ? 1 : -1;
+      if (laneFree(h, h.tl + d)) h.tl += d; else if (laneFree(h, h.tl - d)) h.tl -= d;
+      h.laneCd = S.t + 1.2;
+    } else if (S.t > h.nextLane){
+      const d = Math.random() < .5 ? 1 : -1;
+      if (laneFree(h, h.tl + d)) h.tl += d;
+      h.nextLane = S.t + rand(3, 7);
+    }
+  }
+
+  // 速さ(前の馬から順に。前がつかえていたら合わせる)
+  const order = S.horses.slice().sort((a, b) => b.dist - a.dist);
+  const ramp = Math.min(1, .35 + S.t * .45);
+  for (const h of order){
+    h.boost *= Math.exp(-dt / TAU);
+    let v = h.base + h.boost + (h.isP ? 0 : h.pa * Math.sin(S.t * h.pf + h.pp));
+    if (h.style){ const fr = h.dist / L; v += fr < .45 ? h.style[1] : fr < .6 ? h.style[1] + (h.style[2] - h.style[1]) * (fr - .45) / .15 : h.style[2]; }
+    if (h.isP && h.tired) v *= .86;
+    if (h.fin !== null && h.dist > L + 25) v *= .9;
+    v *= ramp;
+    h.blocked = false;
+    for (const o of order){
+      if (o === h) break;
+      const dy = o.dist - h.dist;
+      if (dy > 0 && dy < 2.7 && Math.abs(o.x - h.x) < 1.05 && o.v < v){ v = o.v; h.blocked = true; }
+    }
+    h.v = v;
+    const tx = laneX(h.tl);
+    h.x += clamp(tx - h.x, -2.4 * dt, 2.4 * dt);
+    const pd = h.dist;
+    h.dist += v * dt;
+    h.ph += dt * v * .55;
+    if (h.fin === null && h.dist >= L){
+      h.fin = S.t - (h.dist - L) / Math.max(1, v);
+      if (h.isP) onPlayerFinish();
+    }
+    if (h.isP && pd < L - 200 && h.dist >= L - 200 && !S.said200){ S.said200 = true; ticker('さあ残り200m！'); }
+    if (h.isP && pd < L - 400 && h.dist >= L - 400 && !S.said400){ S.said400 = true; ticker('残り400m、ここから各馬が自分の鞭を入れる！'); }
+  }
+  if (S.mode === 'race'){
+    const lead = rankOf(P) === 1;
+    if (lead && !S.lastLead && S.t > 4) ticker('チカイノムチ、先頭に立った！');
+    S.lastLead = lead;
+  }
+  if (S.mode === 'finish'){
+    S.finT -= dt;
+    if (S.finT <= 0) showResult();
+  }
+}
+function easeOut(k){ return 1 - Math.pow(1 - k, 2.2); }
+function whipPts(P, w, N){
+  const R = RACES[S.ri].R, pts = [];
+  const k = Math.min(1, w.t / WD), sw = Math.PI * 2 * 1.15 * easeOut(k);
+  const ext = Math.min(1, w.t / .14) * (k > .85 ? 1 - (k - .85) / .15 * .25 : 1);
+  for (let i = 0; i <= N; i++){
+    const f = i / N;
+    const ang = w.th0 + w.dir * (sw - 1.7 * Math.pow(f, 1.25) * (1 - k * .4));
+    const r = R * f * ext * (1 + .04 * Math.sin(f * 9 + w.t * 30));
+    pts.push({ x: P.x + .25 + r * Math.cos(ang), y: P.dist - .1 + r * Math.sin(ang) });
+  }
+  return pts;
+}
+function whipTip(P, w){ const p = whipPts(P, w, 1); return p[1]; }
+
+function onPlayerFinish(){
+  S.mode = 'finish'; S.finT = 2.2;
+  const r = rankOf(S.P);
+  ticker(r === 1 ? 'ゴール！勝ったのはチカイノムチ！長い鞭が勝ちを呼んだ！' : `ゴール！チカイノムチは${r}着か！`);
+  sfx(r === 1 ? 'goal' : 'goalLose');
+  $('ctrl').hidden = true; resize();
+}
+
+// ---------- 結果 ----------
+function showResult(){
+  const R = RACES[S.ri], L = R.len;
+  for (const h of S.horses) if (h.fin === null) h.fin = S.t + (L - h.dist) / Math.max(1, h.v || 1);
+  const ord = S.horses.slice().sort((a, b) => a.fin - b.fin);
+  const rank = ord.indexOf(S.P) + 1;
+  const n = ord.length, a = S.stats.assists;
+  let title;
+  if (rank === 1) title = a <= 3 ? '孤高の鞭' : a >= 12 ? 'みんなを連れて勝った鞭' : '勝ちを呼ぶ鞭';
+  else if (a >= 12) title = '全馬の専属トレーナー';
+  else if (rank === n) title = '最後方の応援団';
+  else if (rank <= 3) title = 'あと一鞭';
+  else title = '長すぎた鞭';
+  let top = null; for (const h of S.horses) if (!h.isP && (!top || h.got > top.got)) top = h;
+  S.result = { rank, n, title, top };
+  S.mode = 'result'; clearFx(); updateChrome();
+  if (soundOn && AC) startBgm();
+  // 記録
+  const prev = best[S.ri];
+  if (!prev || rank < prev){ best[S.ri] = rank; ls('best', JSON.stringify(best)); }
+  if (rank === 1 && S.ri < 2 && unlocked <= S.ri){ unlocked = S.ri + 1; ls('unlocked', String(unlocked)); }
+  // 画面
+  $('rRace').textContent = R.name + '  ' + R.n + '頭立て';
+  $('rRank').textContent = rank + '着';
+  $('rRank').classList.toggle('win', rank === 1);
+  $('rBadge').textContent = '称号「' + title + '」';
+  $('sWhip').textContent = S.stats.whips;
+  $('sAssist').textContent = a;
+  $('sMulti').textContent = S.stats.multi + '頭';
+  let note = '';
+  if (top && top.got > 0) note = `いちばん助けた馬: ${top.no}番${top.name}(${top.got}発)`;
+  else note = 'ほかの馬には一度も当てなかった。';
+  if (rank === 1 && S.ri === 2) note += ' — 長鞭記念を制覇！';
+  else if (rank === 1 && S.ri < 2) note += ' — つぎのレースの鞭はもっと長い。';
+  else note += S.ri < 2 ? ' — 1着でつぎのレースへ。' : ' — 1着で制覇。';
+  $('rNote').textContent = note;
+  const t0 = ord[0].fin;
+  $('rOrder').innerHTML = ord.map((h, i) => {
+    const fi = frameIdx(h.no - 1, n);
+    const gap = i === 0 ? fmtTime(h.fin) : '+' + (h.fin - t0).toFixed(2);
+    return `<li class="${h.isP ? 'me' : ''}"><span class="pos">${i + 1}</span><span class="cap" style="background:${FRAME[fi]};color:${FRAME_INK[fi]}">${h.no}</span><span class="nm">${h.name}${h.isP ? '(あなた)' : ''}</span><span class="gp">${gap}</span></li>`;
+  }).join('');
+  const nb = $('nextBtn');
+  nb.disabled = !(rank === 1 && S.ri < 2);
+  nb.textContent = S.ri < 2 ? 'つぎのレースへ' : (rank === 1 ? '全レース制覇！' : '最終レース');
+  setShare($('shareRes'), `${GAME_NAME}の「${R.name}」で${rank}着！鞭${S.stats.whips}発のうち、ほかの馬への差し入れ${a}発。称号「${title}」`);
+  $('pauseBtn').hidden = true; $('ctrl').hidden = true;
+  $('resultOv').hidden = false; $('resultOv').scrollTop = 0; $('resultOv').querySelector('.rR').scrollTop = 0;
+  updatePill();
+  requestAnimationFrame(fitBtns);
+}
+function fmtTime(t){ const m = Math.floor(t / 60), s = t - m * 60; return (m ? m + ':' : '') + (m ? s.toFixed(1).padStart(4, '0') : s.toFixed(1)) + '秒'; }
+
+// ---------- 画面遷移 ----------
+function buildRaceList(){
+  $('races').innerHTML = RACES.map((R, i) => {
+    const lock = i > unlocked;
+    const b = best[i] ? `最高${best[i]}着` : (lock ? '🔒' : '未出走');
+    return `<button class="rbtn ${i === selRace ? 'sel' : ''}" data-i="${i}" ${lock ? 'disabled' : ''}><span><div class="rn">${R.name}</div><div class="rs">${R.n}頭 / 芝${R.len}m / 鞭の長さ ${R.R}m</div></span><span class="rb">${b}</span></button>`;
+  }).join('');
+  $('races').querySelectorAll('.rbtn').forEach(b => b.addEventListener('click', () => {
+    selRace = +b.dataset.i; ls('sel', String(selRace)); buildRaceList(); previewRace();
+  }));
+}
+function previewRace(){ setupRace(selRace); S.mode = 'title'; }
+function updateChrome(){
+  // 左上のトップへのリンクは、タイトル画面と結果画面だけ押せる
+  $('home').classList.toggle('off', !(S.mode === 'title' || S.mode === 'result'));
+}
+function clearFx(){ S.fx = []; tickTimer = 0; $('ticker').hidden = true; for (const h of S.horses){ h.bub = null; h.flash = 0; } }
+function startRace(ri){
+  stopBgm(); initAudio(true);
+  selRace = ri; ls('sel', String(ri));
+  setupRace(ri);
+  S.mode = 'ready'; S.ready = 3.2;
+  $('titleOv').hidden = true; $('resultOv').hidden = true; $('pauseOv').hidden = true;
+  $('ctrl').hidden = false; $('pauseBtn').hidden = false;
+  ticker(RACES[ri].name + '、まもなく発走。鞭の長さは' + RACES[ri].R + 'm…長い！');
+  sfx('fanfare');
+  resize(); updatePill(); updateChrome();
+}
+function backToTitle(){
+  S.mode = 'title'; clearFx();
+  if (soundOn && AC) startBgm();
+  $('resultOv').hidden = true; $('pauseOv').hidden = true; $('ctrl').hidden = true; $('pauseBtn').hidden = true;
+  disarmAll();
+  selRace = Math.min(selRace, unlocked);
+  buildRaceList(); previewRace();
+  $('titleOv').hidden = false; $('titleOv').scrollTop = 0;
+  resize(); updatePill(); updateChrome();
+}
+let pausedFrom = null;
+function pause(){
+  if (S.mode !== 'race' && S.mode !== 'ready') return;
+  pausedFrom = S.mode; S.mode = 'pause';
+  const R = RACES[S.ri];
+  setShare($('sharePause'), `${GAME_NAME}の「${R.name}」を走っている(いま${rankOf(S.P)}位、残り${Math.max(0, Math.round(R.len - S.P.dist))}m)。鞭が長すぎて周りの馬まで速くなる`);
+  $('pauseOv').hidden = false; $('pauseOv').scrollTop = 0;
+  updateChrome();
+  requestAnimationFrame(fitBtns);
+}
+function resume(){ if (S.mode !== 'pause') return; S.mode = pausedFrom || 'race'; $('pauseOv').hidden = true; disarmAll(); initAudio(true); updateChrome(); }
+
+// 2回押しの確認(confirm() は claude.ai の公開ページで使えない)
+const confirms = [];
+function twoStep(btn, label, armLabel, action){
+  const c = { armed:false, timer:null, disarm(){ c.armed = false; clearTimeout(c.timer); btn.textContent = label; btn.classList.remove('danger'); fitBtns(); } };
+  btn.addEventListener('click', () => {
+    if (!c.armed){ disarmAll(); c.armed = true; btn.textContent = armLabel; btn.classList.add('danger'); c.timer = setTimeout(c.disarm, 3000); fitBtns(); return; }
+    c.disarm(); action();
+  });
+  confirms.push(c);
+}
+function disarmAll(){ confirms.forEach(c => c.armed && c.disarm()); }
+twoStep($('quitBtn'), '競走を中止してタイトルへ', 'もう一度押すとタイトルへ', backToTitle);
+twoStep($('siteBtn'), 'サイトのトップへ', 'もう一度押すとトップへ', () => { location.href = '/'; });
+$('resumeBtn').addEventListener('click', resume);
+$('pauseBtn').addEventListener('click', pause);
+$('startBtn').addEventListener('click', () => startRace(selRace));
+$('againBtn').addEventListener('click', () => startRace(S.ri));
+$('nextBtn').addEventListener('click', () => { if (S.ri < 2) startRace(S.ri + 1); });
+$('titleBtn').addEventListener('click', backToTitle);
+
+function updatePill(){
+  const sp = $('pillTxt');
+  if (S.mode === 'title') sp.innerHTML = '近いの鞭';
+  else if (S.mode === 'result') sp.innerHTML = `${RACES[S.ri].short} <b>${S.result.rank}着</b>`;
+  else {
+    const base = `${RACES[S.ri].short} <b>${rankOf(S.P)}位</b>`;
+    sp.style.fontSize = '';
+    sp.innerHTML = base + ` 残り${Math.max(0, Math.round(RACES[S.ri].len - S.P.dist))}m`;
+    if (sp.scrollWidth > $('pill').clientWidth) sp.innerHTML = base;
+  }
+  fitHUD();
+}
+function fitHUD(){
+  const sp = $('pillTxt'), box = $('pill');
+  sp.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(sp).fontSize) || 13, n = 0;
+  while (n++ < 8 && fs > 9 && (sp.scrollWidth > box.clientWidth || sp.scrollWidth > sp.clientWidth + 1)){ fs -= 1; sp.style.fontSize = fs + 'px'; }
+}
+function fitBtns(){
+  document.querySelectorAll('.rgrid>*, .pgrid>*, #bW, .ttl, .rank').forEach(b => {
+    b.style.fontSize = '';
+    if (!b.clientWidth) return;
+    let fs = parseFloat(getComputedStyle(b).fontSize) || 14, k = 0;
+    while (k++ < 20 && fs > 10 && b.scrollWidth > b.clientWidth + 1){ fs -= 1; b.style.fontSize = fs + 'px'; }
+  });
+}
+window.addEventListener('load', () => requestAnimationFrame(fitBtns));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitBtns));
+setInterval(() => { if (!$('titleOv').hidden || !$('resultOv').hidden || !$('pauseOv').hidden) fitBtns(); }, 1500);
+
+// ---------- 共有 ----------
+function shareHref(text){ return 'https://x.com/intent/post?text=' + encodeURIComponent(text + ' ' + HASHTAG) + '&url=' + encodeURIComponent(SHARE_URL); }
+function setShare(el, text){
+  el.href = shareHref(text);
+  if (matchMedia('(pointer: coarse)').matches){ el.removeAttribute('target'); el.removeAttribute('rel'); }
+}
+setShare($('shareTitle'), `${GAME_NAME}(チカイノムチ) — 鞭が長すぎて、振るうと周りの馬まで速くなってしまう競馬ゲーム`);
+
+// ---------- 操作 ----------
+function holdBtn(el, fn){
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('on'); fn(); });
+  ['pointerup','pointercancel','pointerleave'].forEach(ev => el.addEventListener(ev, () => el.classList.remove('on')));
+}
+holdBtn($('bW'), whip);
+holdBtn($('bL'), () => laneMove(-1));
+holdBtn($('bR'), () => laneMove(1));
+let tp = null;
+cv.addEventListener('pointerdown', e => { if (S.mode !== 'race' && S.mode !== 'ready') return; tp = { id:e.pointerId, x:e.clientX, y:e.clientY }; try{ cv.setPointerCapture(e.pointerId); }catch(_){} });
+cv.addEventListener('pointerup', e => {
+  if (!tp || tp.id !== e.pointerId) return;
+  const dx = e.clientX - tp.x, dy = e.clientY - tp.y; tp = null;
+  if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) laneMove(dx > 0 ? 1 : -1);
+  else if (Math.hypot(dx, dy) < 18) whip();
+});
+cv.addEventListener('pointercancel', () => { tp = null; });
+window.addEventListener('keydown', e => {
+  if (e.repeat && (e.code === 'Space' || e.code === 'Enter')) return;
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW'){ if (S.mode === 'race'){ e.preventDefault(); whip(); } }
+  else if (e.code === 'ArrowLeft' || e.code === 'KeyA'){ laneMove(-1); }
+  else if (e.code === 'ArrowRight' || e.code === 'KeyD'){ laneMove(1); }
+  else if (e.code === 'Escape' || e.code === 'KeyP'){ if (S.mode === 'pause') resume(); else pause(); }
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ pause(); stopBgm(); }
+  else { initAudio(false); }   // 戻ったときの BGM は、次に画面を押したときに鳴らし直す
+});
+
+// ---------- 音 ----------
+let AC = null, master = null, crowdG = null, noiseBuf = null;
+function initAudio(force){
+  if (AC && force){
+    const old = AC, oldMaster = master;   // 古いほうは音量を下げてから閉じる
+    try { oldMaster.gain.setTargetAtTime(0, old.currentTime, 0.01); } catch (e) {}
+    setTimeout(() => { try { old.close().catch(() => {}); } catch (e) {} }, 80);
+    AC = null;
+  } else if (AC){ if (AC.state === 'closed') AC = null; else { if (AC.state === 'suspended') AC.resume().catch(() => {}); return; } }
+  try{
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    AC = new C();
+    const sb = AC.createBufferSource(); sb.buffer = AC.createBuffer(1, 1, AC.sampleRate); sb.connect(AC.destination); sb.start(0);
+    if (AC.state === 'suspended') AC.resume().catch(() => {});
+    master = AC.createGain(); master.gain.value = .7;
+    const lim = AC.createDynamicsCompressor();   // 出力の最後にリミッター
+    lim.threshold.value = -12; lim.knee.value = 6; lim.ratio.value = 20; lim.attack.value = .002; lim.release.value = .2;
+    master.connect(lim); lim.connect(AC.destination);
+    noiseBuf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = .5;
+    crowdG = AC.createGain(); crowdG.gain.value = 0;
+    src.connect(bp); bp.connect(crowdG); crowdG.connect(master); src.start();
+  }catch(e){ AC = null; }
+}
+// 鳴らしてよいか(タイトル・一時停止・結果では鳴らさない)。音を作る一番下の関数すべての先頭で確かめる
+const can = () => !!AC && !!noiseBuf && soundOn && (S.mode === 'race' || S.mode === 'ready' || S.mode === 'finish');
+function noise(dur, type, freq, q, gain, t0){
+  if (!can()) return null;
+  const t = t0 || AC.currentTime;
+  const s = AC.createBufferSource(); s.buffer = noiseBuf; s.loop = true; s.playbackRate.value = rand(.9, 1.1);
+  const f = AC.createBiquadFilter(); f.type = type; f.frequency.value = freq; if (q) f.Q.value = q;
+  const g = AC.createGain();
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + Math.min(.004, dur * .3));   // 数ミリ秒かけて立ち上げる
+  g.gain.exponentialRampToValueAtTime(.0005, t + dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * .5); s.stop(t + dur + .05);
+  return f;
+}
+function tone(freq, dur, type, gain, t0, f2){
+  if (!can()) return;
+  const t = t0 || AC.currentTime;
+  const o = AC.createOscillator(); o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  const g = AC.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + .01); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .05);
+}
+// 種類ごとの最短間隔(秒)。時計は performance.now()(AudioContext を作り直すと currentTime が0に戻るため)
+const GAP = { hit:.05, crack:.08, whoosh:.1, thud:.06, beep:.3, gate:.5, fanfare:1, goal:1, goalLose:1, tired:.5 }, lastAt = {};
+function sfx(type, a){
+  if (!can()) return;
+  const now = performance.now() / 1000, gap = GAP[type] ?? .04;
+  if (lastAt[type] !== undefined && now - lastAt[type] < gap) return;
+  lastAt[type] = now;
+  const t = AC.currentTime;
+  try{
+    if (type === 'crack'){ noise(.06, 'highpass', 2600, 0, .8); tone(2000, .05, 'triangle', .06); }
+    else if (type === 'whoosh'){ const f = noise(.45, 'bandpass', 500, 1.2, .22); if (f) f.frequency.exponentialRampToValueAtTime(1800, t + .4); }
+    else if (type === 'hit'){ tone(rand(480, 620), .12, 'square', .06, t, 900); noise(.04, 'highpass', 2400, 0, .22); }
+    else if (type === 'thud'){ noise(.08, 'lowpass', 260, 0, .3 * (a || 1)); tone(rand(200, 240), .05, 'sine', .05 * (a || 1)); }
+    else if (type === 'beep'){ tone(660, .16, 'square', .08); }
+    else if (type === 'gate'){ tone(220, .3, 'square', .09); tone(233, .3, 'square', .09); noise(.25, 'bandpass', 1400, 2, .3); }
+    else if (type === 'fanfare'){ [523,659,784,1047,784,1047].forEach((f, i) => tone(f, i === 5 ? .5 : .16, 'triangle', .12, t + i * .14)); }
+    else if (type === 'goal'){ [523,659,784,1047].forEach(f => tone(f, 1.1, 'triangle', .1, t + .02)); tone(1568, .6, 'triangle', .04, t + .3); }
+    else if (type === 'goalLose'){ [392,330,262].forEach((f, i) => tone(f, .3, 'triangle', .1, t + i * .18)); }
+    else if (type === 'tired'){ tone(420, .5, 'triangle', .07, t, 180); }
+  }catch(e){}
+}
+
+// ---------- BGM(タイトル画面と結果画面だけ) ----------
+// オリジナルのギャロップ風の行進曲。ハ長調・132BPM・8小節のループ。三角波が主で、高い所を削った矩形波を少しだけ混ぜる
+const BGM_E8 = 60 / 132 / 2;   // 8分音符の長さ(秒)
+const midiF = m => 440 * Math.pow(2, (m - 69) / 12);
+// [MIDI番号(0は休み), 長さ(8分音符=1)]
+const BGM_MEL = [
+  [67,1],[72,1],[76,1],[79,1],[76,1],[72,1],[67,1],[72,1],
+  [76,1],[76,1],[77,1],[79,1],[81,2],[79,2],
+  [77,1],[74,1],[71,1],[74,1],[77,1],[74,1],[71,1],[67,1],
+  [69,1],[71,1],[72,1],[74,1],[76,2],[74,2],
+  [81,1],[77,1],[72,1],[77,1],[81,1],[77,1],[72,1],[69,1],
+  [79,1],[76,1],[72,1],[76,1],[79,2],[76,2],
+  [77,1],[76,1],[74,1],[72,1],[71,1],[72,1],[74,1],[71,1],
+  [72,2],[67,2],[72,4],
+];
+const BGM_PROG = [[48,52,55],[48,52,55],[43,47,50],[43,47,50],[41,45,48],[48,52,55],[43,47,50],[48,52,55]];   // C C G G F C G C
+const bgm = { on:false, g:null, t:0, mi:0, bt:0, bi:0 };
+const canBgm = () => !!AC && soundOn && (S.mode === 'title' || S.mode === 'result') && !document.hidden;
+function bnote(freq, t, dur, type, vol, cutoff){
+  if (!canBgm() || !bgm.on || !bgm.g) return;   // 鳴らしてよいかを、音を作る一番下の関数でも確かめる
+  const o = AC.createOscillator(); o.type = type; o.frequency.value = freq;
+  const g = AC.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + dur);
+  let last = o;
+  if (cutoff){ const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff; o.connect(f); last = f; }
+  last.connect(g); g.connect(bgm.g); o.start(t); o.stop(t + dur + .05);
+}
+function startBgm(){
+  if (bgm.on || !canBgm()) return;
+  bgm.g = AC.createGain(); bgm.g.gain.setValueAtTime(.0001, AC.currentTime); bgm.g.gain.setTargetAtTime(.12, AC.currentTime, .3);
+  bgm.g.connect(master);
+  bgm.on = true; bgm.t = bgm.bt = AC.currentTime + .1; bgm.mi = 0; bgm.bi = 0;
+}
+function stopBgm(){   // 予約済みの音ごと、すぐ(0.015秒で)消す
+  if (!bgm.on) return;
+  bgm.on = false;
+  const g = bgm.g; bgm.g = null;
+  try { const t = AC.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(.0001, t + .015); } catch (e) {}
+  setTimeout(() => { try { g.disconnect(); } catch (e) {} }, 80);
+}
+function bgmTick(){
+  if (!bgm.on) return;
+  if (!canBgm()){ stopBgm(); return; }
+  const ahead = AC.currentTime + .3;
+  while (bgm.t < ahead){
+    const [m, len] = BGM_MEL[bgm.mi], d = len * BGM_E8;
+    if (m){ bnote(midiF(m), bgm.t, d * .92, 'triangle', .5); bnote(midiF(m), bgm.t, d * .8, 'square', .07, 2000); }
+    bgm.t += d; bgm.mi = (bgm.mi + 1) % BGM_MEL.length;
+  }
+  while (bgm.bt < ahead){   // 4分音符ごと: 1・3拍目はベース、2・4拍目は軽い和音(ズン・チャッ)
+    const bar = Math.floor(bgm.bi / 4), beat = bgm.bi % 4, ch = BGM_PROG[bar];
+    if (beat % 2 === 0) bnote(midiF(ch[beat === 0 ? 0 : 2] - 12 + 12), bgm.bt, BGM_E8 * 1.6, 'triangle', .42);
+    else { bnote(midiF(ch[1] + 12), bgm.bt, BGM_E8 * .7, 'square', .06, 1400); bnote(midiF(ch[2] + 12), bgm.bt, BGM_E8 * .7, 'square', .06, 1400); }
+    bgm.bt += BGM_E8 * 2; bgm.bi = (bgm.bi + 1) % 32;
+  }
+}
+// ブラウザは、ページを開いただけでは音を鳴らさせないので、タイトル・結果画面でどこかを押したときに鳴らし始める
+document.addEventListener('pointerdown', e => {
+  if (!soundOn || !(S.mode === 'title' || S.mode === 'result')) return;
+  if (bgm.on && AC && AC.state === 'running') return;
+  if (e.target.closest && e.target.closest('#startBtn,#againBtn,#nextBtn,#sndBtn,#titleBtn')) return;   // レースを始める・音を切り替えるボタンは、それぞれの処理に任せる
+  stopBgm(); initAudio(true); startBgm();
+}, true);
+function audioFrame(dt){
+  if (!AC || !crowdG) return;
+  bgmTick();
+  let target = 0;
+  if (soundOn && (S.mode === 'race' || S.mode === 'finish') && S.P){
+    const k = clamp(S.P.dist / RACES[S.ri].len, 0, 1);
+    target = .025 + .22 * Math.max(0, (k - .55) / .45) ** 1.5 + (S.mode === 'finish' ? .12 : 0);
+  }
+  try{ crowdG.gain.setTargetAtTime(target, AC.currentTime, .25); }catch(e){}
+  if (S.mode === 'race'){
+    S.gall += dt;
+    const iv = 0.36 / Math.max(.6, (S.P.v || 1) / 16);
+    if (S.gall > iv / 3){ S.gall = 0; sfx('thud', rand(.6, 1)); }
+  }
+}
+function drawSndIcon(){
+  $('sndBtn').innerHTML = soundOn
+    ? '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fbf6e8"/><path d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" fill="none" stroke="#fbf6e8" stroke-width="1.8" stroke-linecap="round"/></svg>'
+    : '<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#a9b89a"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="#a9b89a" stroke-width="1.8" stroke-linecap="round"/></svg>';
+}
+$('sndBtn').addEventListener('click', () => {
+  soundOn = !soundOn; ls('sound', soundOn ? '1' : '0'); drawSndIcon();
+  if (soundOn){ stopBgm(); initAudio(true); startBgm(); } else { stopBgm(); }
+});
+drawSndIcon();
+
+// ---------- 描画 ----------
+let W = 0, H = 0, DPR = 1, CTRLH = 0;
+function resize(){
+  const r = $('game').getBoundingClientRect();
+  if (r.width < 1 || r.height < 1) return;
+  W = r.width; H = r.height; DPR = Math.min(2.5, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  CTRLH = $('ctrl').hidden ? 0 : $('ctrl').getBoundingClientRect().height;
+  fitHUD();
+}
+new ResizeObserver(resize).observe($('game'));
+window.addEventListener('resize', resize);
+
+function fitFont(weight, size, txt, maxW, fam){
+  ctx.font = `${weight} ${size}px ${fam || 'system-ui, sans-serif'}`;
+  const w = ctx.measureText(txt).width;
+  if (w > maxW && w > 0){ size = Math.max(6, size * maxW / w); ctx.font = `${weight} ${size}px ${fam || 'system-ui, sans-serif'}`; }
+  return size;
+}
+function ell(x, y, rx, ry, rot){ ctx.beginPath(); ctx.ellipse(x, y, Math.max(.1, rx), Math.max(.1, ry), rot || 0, 0, Math.PI * 2); }
+function shade(hex, a){
+  const n = parseInt(hex.slice(1), 16); let r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255;
+  if (a < 0){ r *= 1 + a; g *= 1 + a; b *= 1 + a; } else { r += (255 - r) * a; g += (255 - g) * a; b += (255 - b) * a; }
+  return '#' + [r, g, b].map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+}
+
+let sc = 20, ox = 0, anchorY = 0;
+const toSX = x => ox + x * sc;
+const toSY = y => anchorY - (y - S.camY) * sc;
+
+function render(){
+  if (W < 1 || H < 1) return;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const R = RACES[S.ri], n = R.n, L = R.len;
+  const TW = n * LANE_W + MARGIN * 2;
+  const playH = Math.max(60, H - CTRLH);
+  sc = Math.min(W / (TW + 5), Math.max(playH / 15, (H - CTRLH * .5) / 27));
+  ox = (W - TW * sc) / 2;
+  anchorY = Math.max(40, playH * .72);
+  if (S.P){ const tgt = S.P.dist; S.camY += (tgt - S.camY) * Math.min(1, .2); if (!isFinite(S.camY)) S.camY = tgt; }
+
+  const yTop = S.camY + (anchorY) / sc + 2, yBot = S.camY - (H - anchorY) / sc - 2;
+  // 外側(左は内馬場、右はスタンド側)
+  ctx.fillStyle = '#356b26'; ctx.fillRect(0, 0, W, H);
+  // 芝の刈り目
+  const band = 6;
+  for (let b = Math.floor(yBot / band); b * band < yTop; b++){
+    ctx.fillStyle = (b & 1) ? '#4f9437' : '#57a03d';
+    const y1 = toSY((b + 1) * band), y0 = toSY(b * band);
+    ctx.fillRect(ox, y1, TW * sc, y0 - y1 + 1);
+  }
+  // 内馬場の模様
+  for (let b = Math.floor(yBot / 9); b * 9 < yTop; b++){
+    ctx.fillStyle = (b & 1) ? '#2f6123' : '#336826';
+    const y1 = toSY((b + 1) * 9), y0 = toSY(b * 9);
+    ctx.fillRect(0, y1, ox, y0 - y1 + 1);
+  }
+  // スタンド側
+  const sx0 = ox + TW * sc;
+  ctx.fillStyle = '#b89a6a'; ctx.fillRect(sx0, 0, W - sx0, H);
+  const crowdX = sx0 + 1.3 * sc;
+  if (W - crowdX > 6){
+    const cw = Math.max(6, W - crowdX);
+    for (let b = Math.floor(yBot / 2.2); b * 2.2 < yTop; b++){
+      const y1 = toSY((b + 1) * 2.2), y0 = toSY(b * 2.2);
+      const hh = (b * 7919) % 5;
+      ctx.fillStyle = ['#c9473b','#3f6fb0','#e2b84a','#6c4fa0','#2f8a6a'][hh];
+      ctx.fillRect(crowdX, y1 + 2, cw, y0 - y1 - 4);
+      ctx.fillStyle = 'rgba(255,255,255,.18)';
+      ctx.fillRect(crowdX, y1 + 2, cw, Math.max(1, (y0 - y1) * .25));
+    }
+  }
+  // 柵
+  for (const rx of [0, TW]){
+    const X = toSX(rx);
+    ctx.fillStyle = '#f6f3ea'; ctx.fillRect(X - 2, 0, 4, H);
+    ctx.fillStyle = '#d9d4c6';
+    for (let p = Math.floor(yBot / 3); p * 3 < yTop; p++){ const Y = toSY(p * 3); ctx.fillRect(X - 3, Y - 2, 6, 4); }
+  }
+  // コースの目安線
+  ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 1;
+  ctx.setLineDash([6, 10]);
+  for (let l = 1; l < n; l++){ const X = toSX(MARGIN + LANE_W * l); ctx.beginPath(); ctx.moveTo(X, 0); ctx.lineTo(X, H); ctx.stroke(); }
+  ctx.setLineDash([]);
+  // 残り距離の標識
+  for (let m = 100; m < L; m += 100){
+    const y = L - m; if (y < yBot || y > yTop) continue;
+    const Y = toSY(y), X = toSX(TW);
+    ctx.fillStyle = '#f6f3ea'; ctx.fillRect(X - 1, Y - 1, 1.1 * sc, 3);
+    const txt = '残り' + m;
+    fitFont(800, 13, txt, Math.max(30, W - X - 6));
+    const tw = ctx.measureText(txt).width + 10;
+    const bx = Math.min(W - tw - 2, X + 4);
+    ctx.fillStyle = m <= 200 ? '#d83a34' : '#fbf6e8'; ctx.fillRect(bx, Y - 22, tw, 18);
+    ctx.fillStyle = m <= 200 ? '#fff' : '#2a2117'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + 5, Y - 13);
+  }
+  // ゴール
+  if (L > yBot && L < yTop + 3){
+    const Y = toSY(L), sq = Math.max(4, .5 * sc);
+    for (let i = 0; i * sq < TW * sc; i++) for (let j = 0; j < 2; j++){
+      ctx.fillStyle = (i + j) & 1 ? '#111' : '#fff';
+      ctx.fillRect(ox + i * sq, Y - sq * (j + 1), Math.min(sq, ox + TW * sc - (ox + i * sq)), sq);
+    }
+    const X = toSX(TW) + 4;
+    ctx.fillStyle = '#d83a34'; ctx.fillRect(X, Y - 26, Math.max(40, W - X - 4), 22);
+    ctx.fillStyle = '#fff'; fitFont(900, 14, 'GOAL', Math.max(20, W - X - 12)); ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('GOAL', X + 5, Y - 15);
+  }
+  // ゲート
+  if (yBot < 3){
+    const opened = S.mode !== 'title' && S.mode !== 'ready';
+    for (let l = 0; l <= n; l++){
+      const X = toSX(MARGIN + LANE_W * l - (l === 0 ? .2 : 0));
+      ctx.fillStyle = '#e8e2d0'; ctx.fillRect(X - 3, toSY(1.3), 6, (2.9) * sc);
+    }
+    ctx.fillStyle = '#c33b2e'; ctx.fillRect(ox + MARGIN * sc - 6, toSY(1.4), n * LANE_W * sc + 12, .35 * sc);
+    ctx.fillRect(ox + MARGIN * sc - 6, toSY(-1.3), n * LANE_W * sc + 12, .35 * sc);
+    if (!opened){
+      ctx.fillStyle = 'rgba(240,235,220,.85)';
+      for (let l = 0; l < n; l++){ const X = toSX(MARGIN + LANE_W * l); ctx.fillRect(X + 3, toSY(1.6), LANE_W * sc - 6, 4); }
+    }
+  }
+
+  // 鞭の届く範囲
+  const P = S.P;
+  if (P && (S.mode === 'race' || S.mode === 'ready' || S.mode === 'pause' || S.mode === 'title')){
+    const ins = [];
+    for (const h of S.horses){ if (h.isP) continue; const dx = h.x - P.x, dy = h.dist - P.dist; if (dx * dx + dy * dy <= (R.R + .5) ** 2) ins.push(h); }
+    const hot = ins.length > 0;
+    ctx.save();
+    ell(toSX(P.x), toSY(P.dist), R.R * sc, R.R * sc);
+    ctx.fillStyle = hot ? 'rgba(255,80,60,.10)' : 'rgba(255,255,255,.07)'; ctx.fill();
+    ctx.setLineDash([10, 8]); ctx.lineWidth = 2.5;
+    ctx.strokeStyle = hot ? 'rgba(255,90,60,.85)' : 'rgba(255,255,255,.6)'; ctx.stroke();
+    ctx.setLineDash([]);
+    for (const h of ins){ ell(toSX(h.x), toSY(h.dist), 1.05 * sc, 1.6 * sc); ctx.strokeStyle = 'rgba(255,70,50,.9)'; ctx.lineWidth = 3; ctx.stroke(); }
+    ctx.restore();
+  }
+
+  // 馬(画面の奥=前を先に)
+  const vis = S.horses.filter(h => h.dist > yBot - 3 && h.dist < yTop + 3).sort((a, b) => b.dist - a.dist);
+  for (const h of vis) drawHorse(h);
+  for (const h of vis) if (h.isP) drawPLabel(h);
+  // 自分の鞭
+  if (P){
+    if (P.wh) drawWhip(whipPts(P, P.wh, 30), true);
+    else if (S.mode !== 'result') drawWhip(trailPts(P), false);
+  }
+  // 吹き出し
+  for (const h of vis){ if (h.bub) drawBubble(toSX(h.x), toSY(h.dist) - 1.9 * sc, h.bub.txt, clamp(h.bub.t / .25, 0, 1)); }
+  // エフェクト
+  for (const f of S.fx){
+    const X = toSX(f.x), Y = toSY(f.y);
+    if (f.spark){
+      const k = f.t / f.life;
+      ctx.save(); ctx.translate(X, Y); ctx.strokeStyle = `rgba(255,240,170,${1 - k})`; ctx.lineWidth = 3;
+      for (let i = 0; i < 8; i++){ const a = i * Math.PI / 4; const r0 = (.2 + k * .6) * sc, r1 = (.6 + k * 1.1) * sc; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); ctx.stroke(); }
+      ctx.restore();
+    } else {
+      const k = f.t / f.life;
+      ctx.globalAlpha = 1 - k * k;
+      const sz = fitFont(900, f.big ? 26 : 15, f.txt, W - 20);
+      const hw = ctx.measureText(f.txt).width / 2 + 6;
+      const x = hw * 2 < W ? clamp(X, hw, W - hw) : W / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.55)'; ctx.strokeText(f.txt, x, Y - k * 30);
+      ctx.fillStyle = f.col; ctx.fillText(f.txt, x, Y - k * 30);
+      ctx.globalAlpha = 1;
+      void sz;
+    }
+  }
+  // 進み具合
+  if (S.mode !== 'title' && S.mode !== 'result'){
+    const bx = 14, bw = W - 28, by = 14;
+    ctx.fillStyle = 'rgba(10,18,6,.6)'; ctx.fillRect(bx - 6, by - 8, bw + 12, 16);
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(bx, by - 1, bw, 2);
+    ctx.fillStyle = '#d83a34'; ctx.fillRect(bx + bw - 3, by - 7, 3, 14);
+    const sorted = S.horses.slice().sort((a, b) => (a.isP ? 1 : 0) - (b.isP ? 1 : 0));
+    for (const h of sorted){
+      const X = bx + bw * clamp(h.dist / L, 0, 1);
+      ell(X, by, h.isP ? 6 : 4.5, h.isP ? 6 : 4.5);
+      ctx.fillStyle = h.isP ? PSILK[0] : h.cap; ctx.fill();
+      ctx.lineWidth = h.isP ? 2.5 : 1; ctx.strokeStyle = h.isP ? '#fff' : 'rgba(0,0,0,.5)'; ctx.stroke();
+    }
+  }
+  // カウントダウン
+  if (S.mode === 'ready' || (S.mode === 'pause' && pausedFrom === 'ready') || S.startShown > 0){
+    const txt = S.startShown > 0 ? 'スタート！' : String(Math.max(1, Math.ceil(S.ready)));
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    fitFont(400, S.startShown > 0 ? 54 : 90, txt, W - 30, '"Dela Gothic One", system-ui, sans-serif');
+    const Y = playH * .36;
+    ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(20,10,5,.7)'; ctx.strokeText(txt, W / 2, Y);
+    ctx.fillStyle = S.startShown > 0 ? '#ffcf3a' : '#fff'; ctx.fillText(txt, W / 2, Y);
+  }
+  if (S.mode === 'finish'){
+    const r = rankOf(S.P), txt = r === 1 ? '1着！' : r + '着…';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    fitFont(900, 72, txt, W - 30, '"Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif');
+    ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(20,10,5,.7)'; ctx.strokeText(txt, W / 2, playH * .34);
+    ctx.fillStyle = r === 1 ? '#ffcf3a' : '#fff'; ctx.fillText(txt, W / 2, playH * .34);
+  }
+}
+
+function trailPts(P){
+  const R = RACES[S.ri].R, pts = [], N = 30, t = S.t;
+  for (let i = 0; i <= N; i++){
+    const f = i / N;
+    const sway = Math.sin(t * 5 - f * 7) * .35 * f + Math.sin(t * 2.3 - f * 3) * .5 * f * f;
+    pts.push({ x: P.x + .3 + sway + f * .4, y: P.dist - .2 - R * .92 * f });
+  }
+  return pts;
+}
+function drawWhip(pts, active){
+  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const N = pts.length - 1;
+  for (let pass = 0; pass < 2; pass++){
+    for (let i = 0; i < N; i++){
+      const f = i / N;
+      ctx.beginPath(); ctx.moveTo(toSX(pts[i].x), toSY(pts[i].y)); ctx.lineTo(toSX(pts[i + 1].x), toSY(pts[i + 1].y));
+      const w = Math.max(1.2, (.16 - .12 * f) * sc);
+      if (pass === 0){ ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = w + 2; }
+      else { ctx.strokeStyle = f < .08 ? '#1d1209' : (i & 1 ? '#5a3418' : '#6d4220'); ctx.lineWidth = w; }
+      ctx.stroke();
+    }
+  }
+  const tip = pts[N], pre = pts[N - 1];
+  const a = Math.atan2(-(tip.y - pre.y), tip.x - pre.x);
+  ctx.translate(toSX(tip.x), toSY(tip.y)); ctx.rotate(a);
+  ctx.fillStyle = '#d83a34'; ctx.fillRect(0, -.12 * sc, .45 * sc, .24 * sc);
+  if (active){ ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(.45 * sc, -.05 * sc, .5 * sc, .1 * sc); }
+  ctx.restore();
+}
+function drawBubble(x, y, txt, a){
+  ctx.save(); ctx.globalAlpha = a;
+  const sz = fitFont(900, Math.max(11, Math.min(15, sc * .62)), txt, W * .6);
+  const w = ctx.measureText(txt).width + 14, h = sz + 10;
+  const bx = clamp(x - w / 2, 4, W - w - 4), by = y - h;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2a2117'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, w, h, 8) : ctx.rect(bx, by, w, h); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(clamp(x, bx + 8, bx + w - 8) - 5, by + h - 1); ctx.lineTo(clamp(x, bx + 8, bx + w - 8), by + h + 7); ctx.lineTo(clamp(x, bx + 8, bx + w - 8) + 5, by + h - 1); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#2a2117'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, bx + w / 2, by + h / 2 + 1);
+  ctx.restore();
+}
+function drawHorse(h){
+  const s = sc, X = toSX(h.x), Y = toSY(h.dist);
+  const g = h.ph, run = S.mode === 'title' || S.mode === 'ready' ? 0 : 1;
+  ctx.save(); ctx.translate(X, Y);
+  // 加速中の筋
+  if (h.boost > .8 && run){
+    const k = Math.min(1, (h.boost - .8) / 3);
+    ctx.strokeStyle = `rgba(255,${h.isP ? 220 : 170},80,${.35 + .4 * k})`; ctx.lineWidth = 2;
+    for (let i = -2; i <= 2; i++){ const lx = i * .22 * s, ly = 1.3 * s + Math.abs(i) * .1 * s; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx, ly + (1 + k * 2.2) * s * (1 - Math.abs(i) * .15)); ctx.stroke(); }
+  }
+  // 自分の印
+  if (h.isP){ ell(0, .1 * s, .85 * s, 1.55 * s); ctx.fillStyle = 'rgba(255,207,58,.28)'; ctx.fill(); ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 2.5; ctx.stroke(); }
+  // 影
+  ell(.18 * s, .25 * s, .42 * s, 1.25 * s); ctx.fillStyle = 'rgba(0,0,0,.22)'; ctx.fill();
+  // 脚
+  const sw = Math.sin(g) * .32 * run, sw2 = Math.sin(g + 1.2) * .32 * run;
+  ctx.fillStyle = shade(h.coat, -.35);
+  for (const [lx, ly] of [[-.22, -.62 + sw], [.22, -.62 - sw * .7], [-.2, .62 + sw2], [.2, .62 - sw2 * .7]]){ ell(lx * s, ly * s, .09 * s, .2 * s); ctx.fill(); }
+  // しっぽ
+  ctx.strokeStyle = shade(h.coat, -.45); ctx.lineWidth = Math.max(2, .13 * s); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, .95 * s); ctx.quadraticCurveTo(Math.sin(g * .5) * .25 * s, 1.3 * s, Math.sin(g * .5 + 1) * .2 * s, 1.6 * s); ctx.stroke();
+  // 体
+  ell(0, .05 * s, .33 * s, .98 * s); ctx.fillStyle = h.coat; ctx.fill();
+  ell(-.09 * s, -.05 * s, .12 * s, .7 * s); ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fill();
+  // 首と頭
+  const nb = Math.sin(g * 2) * .05 * run;
+  ell(0, (-1.0 + nb) * s, .15 * s, .42 * s); ctx.fillStyle = h.coat; ctx.fill();
+  ell(0, (-1.42 + nb) * s, .11 * s, .2 * s); ctx.fillStyle = shade(h.coat, -.12); ctx.fill();
+  ctx.fillStyle = shade(h.coat, -.5);
+  ell(-.08 * s, (-1.18 + nb) * s, .035 * s, .07 * s); ctx.fill(); ell(.08 * s, (-1.18 + nb) * s, .035 * s, .07 * s); ctx.fill();
+  ctx.fillRect(-.03 * s, (-1.2 + nb) * s, .06 * s, .5 * s);
+  // ゼッケン
+  ctx.fillStyle = h.isP ? '#fff' : h.cap; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1;
+  ctx.fillRect(-.36 * s, -.1 * s, .72 * s, .62 * s); ctx.strokeRect(-.36 * s, -.1 * s, .72 * s, .62 * s);
+  ctx.fillStyle = h.isP ? '#d83a34' : h.capInk; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `900 ${Math.max(8, .34 * s)}px system-ui, sans-serif`; ctx.fillText(String(h.no), 0, .3 * s);
+  // 騎手
+  const jb = Math.sin(g * 2) * .04 * run;
+  ctx.strokeStyle = h.silk[1]; ctx.lineWidth = Math.max(2, .1 * s);
+  ctx.beginPath(); ctx.moveTo(-.16 * s, -.32 * s); ctx.lineTo(-.1 * s, -.7 * s); ctx.moveTo(.16 * s, -.32 * s); ctx.lineTo(.1 * s, -.7 * s); ctx.stroke();
+  ell(0, (-.18 + jb) * s, .22 * s, .3 * s); ctx.fillStyle = h.silk[0]; ctx.fill();
+  ctx.fillStyle = h.silk[1]; ctx.fillRect(-.21 * s, (-.22 + jb) * s, .42 * s, .09 * s);
+  ell(0, (-.5 + jb) * s, .15 * s, .15 * s); ctx.fillStyle = h.isP ? PSILK[0] : h.cap; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 1; ctx.stroke();
+  // ライバルの短い鞭
+  if (h.selfWhip > 0){ const k = h.selfWhip / .3; ctx.strokeStyle = '#2a1a0c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(.2 * s, -.2 * s); ctx.lineTo((.2 + .6 * Math.cos(k * 3)) * s, (.1 + .6 * Math.sin(k * 3)) * s); ctx.stroke(); }
+  // 鞭が当たった光
+  if (h.flash > 0){ ell(0, 0, .9 * s, 1.5 * s); ctx.fillStyle = `rgba(255,240,150,${h.flash})`; ctx.fill(); }
+  // バテ
+  if (h.isP && h.tired){ ctx.fillStyle = '#9fdcff'; for (let i = 0; i < 3; i++){ const a = S.t * 3 + i * 2.1; ell((.55 * Math.cos(a)) * s, (-.6 + .3 * Math.sin(a)) * s, .07 * s, .12 * s); ctx.fill(); } }
+  ctx.restore();
+}
+function drawPLabel(h){
+  const X = toSX(h.x), Y = toSY(h.dist);
+  {
+    const txt = 'あなた';
+    fitFont(900, Math.max(11, Math.min(14, sc * .6)), txt, 100);
+    const tw = ctx.measureText(txt).width + 10, th = 18;
+    let tx = X + .7 * sc; if (tx + tw > W - 2) tx = X - .7 * sc - tw;
+    ctx.fillStyle = '#ffcf3a'; ctx.fillRect(tx, Y - th / 2, tw, th);
+    ctx.fillStyle = '#2a2117'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(txt, tx + 5, Y + 1);
+  }
+}
+
+function hudFrame(){
+  if (S.mode === 'race' || S.mode === 'ready' || S.mode === 'finish'){
+    const P = S.P, c = insideCount();
+    $('staBar').style.width = Math.round(P.sta) + '%';
+    $('sta').classList.toggle('low', P.sta < COST || P.tired);
+    $('bW').classList.toggle('tired', P.sta < COST || P.tired);
+    $('staLbl').textContent = P.tired ? 'バテ中' : 'スタミナ';
+    const m = $('maki'); const mt = '巻き込み ' + c + '頭';
+    if (m.textContent !== mt){ m.textContent = mt; m.classList.toggle('hot', c > 0); }
+    pillAcc++; if (pillAcc > 10){ pillAcc = 0; updatePill(); }
+  }
+}
+let pillAcc = 0;
+
+// ---------- ループ ----------
+let last = performance.now();
+function loop(now){
+  requestAnimationFrame(loop);
+  const dt = Math.min(.033, Math.max(0, (now - last) / 1000)); last = now;
+  if (W < 1 || H < 1){ resize(); return; }
+  try{
+        { if (S.mode !== 'pause') update(dt); }
+    audioFrame(dt); hudFrame(); render();
+  }catch(e){ console.error(e); }
+}
+
+
+buildRaceList(); previewRace(); resize(); updatePill(); updateChrome();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
