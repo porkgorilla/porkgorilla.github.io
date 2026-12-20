@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>山小屋シミュレーター | porkgorilla://</title>
-<meta name="claude:search" content="雪の山小屋で過ごす一人称視点の3Dシミュレーター。暖炉に薪をくべ、安楽椅子を揺らし、ホーローのマグでコーヒーを飲み、窓の外の雪と針葉樹を眺める。夜は遠くで狼が鳴き、窓を開けて猟銃を空へ撃てる。暖炉の火の明かりと丸太の壁のリアル寄りの見た目。山小屋、ログキャビン、焚き火、癒やし系、Three.js。">
+<meta name="claude:search" content="雪の山小屋で過ごす一人称視点の3Dシミュレーター。暖炉に薪をくべ、安楽椅子を揺らし、ホーローのマグでコーヒーを飲み、窓の外の雪と針葉樹を眺める。豆を挽いて湯を沸かし、コーヒーを淹れる。暖炉の火の明かりと丸太の壁のリアル寄りの見た目。山小屋、ログキャビン、焚き火、癒やし系、Three.js。">
 <meta name="description" content="雪の山小屋で、暖炉に薪をくべ、安楽椅子を揺らし、コーヒーを飲む3Dシミュレーター。">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- Google tag (gtag.js) -->
@@ -1199,7 +1199,7 @@ $('againBtn').addEventListener('click', () => startGame(G.ending ? undefined : t
 $('resTitleBtn').addEventListener('click', toTitle);
 $('menuBtn').addEventListener('click', openMenu);
 $('resumeBtn').addEventListener('click', closeMenu);
-$('sleepBtn').addEventListener('click', () => goSleep('nap'));
+$('sleepBtn').addEventListener('click', () => { if (G.dusk){ closeMenu(); return; } goSleep('nap'); });
 function toggleSound(){ SET.sound = !SET.sound; saveSet(); setSndUI(); if (SET.sound && G.mode === 'play') initAudio(false); }
 $('sndBtn').addEventListener('click', toggleSound); $('menuSnd').addEventListener('click', toggleSound);
 arm2($('toTitleBtn'), 'タイトルへ', toTitle);
