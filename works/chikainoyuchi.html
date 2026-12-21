@@ -33,7 +33,7 @@ html{height:100%;box-sizing:border-box}
 body{height:100%;margin:0;overflow:hidden;position:relative;background:transparent;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #app{display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:100%;width:100%;margin:0 auto;position:relative}
 /* PC(広い画面)でも、スマホの縦画面と同じ 9:16 の枠にする。スマホでは画面いっぱい */
-#app{width:min(100%, max(360px, 56.25vh))}   /* PCも 9:16 の縦長の枠(覚書4章: aspect-ratio は低い画面で細くなるので使わない) */
+@media (min-width:600px){#app{width:min(100%, max(360px, 56.25vh))}}   /* PCだけ 9:16 の縦長の枠(スマホは横いっぱい。覚書4章) */
 @media (min-width:600px){#app{box-shadow:0 0 0 1px #2a3846,0 0 40px rgba(0,0,0,.45)}}
 html{background:#0e151d radial-gradient(circle at 50% 30%,#1f2b38,#0e151d 70%) fixed}
 #app>*{min-width:0}
@@ -577,7 +577,7 @@ function applySound(){
 function toggleSound(){ soundOn = !soundOn; lsSet('sound', soundOn ? '1' : '0'); initAudio(); applySound(); }
 $('sndBtn').addEventListener('click', toggleSound);
 $('psSnd').addEventListener('click', toggleSound);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) initAudio(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden){ if (mode === 'intro' || mode === 'play' || mode === 'result') openPause(); } else initAudio(); });   // 別のタブに移ったら一時停止を開く
 
 /* ---------------- 共有 ---------------- */
 function shareHref(text){
