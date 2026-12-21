@@ -146,6 +146,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [山小屋シミュレーター](https://porkgorilla.com/works/yamagoya.html) | GAME | 雪の山小屋で、暖炉に薪をくべ、安楽椅子を揺らし、コーヒーを淹れて飲む3Dシミュレーター |
 | [近いの鞭](https://porkgorilla.com/works/chikainomuchi.html) | GAME | 鞭が長すぎて、振るうと周りの馬まで速くなってしまう競馬ゲーム |
 | [キコキコペーさん3](https://porkgorilla.com/works/kikokiko-pesan3.html) | GAME | 梨の精ペーさんとフルーツ頭のなかまたち5人が、自転車で5本のレーンを走り、障害物をジャンプでよけるローポリ3Dゲーム |
+| [情シス9課](https://porkgorilla.com/works/joshis9.html) | GAME | 後頭部にプラグを差して、目・口・鼻からサイバー攻撃。他社の情シスと撃ち合う |
 
 ## 構成
 
@@ -295,7 +296,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── shoboverse.html
     ├── yamagoya.html
     ├── chikainomuchi.html
-    └── kikokiko-pesan3.html
+    ├── kikokiko-pesan3.html
+    └── joshis9.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
