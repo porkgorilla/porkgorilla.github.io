@@ -149,6 +149,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [情シス9課](https://porkgorilla.com/works/joshis9.html) | GAME | 後頭部にプラグを差して、目・口・鼻からサイバー攻撃。他社の情シスと撃ち合う |
 | [近いの湯地](https://porkgorilla.com/works/chikainoyuchi.html) | GAME | 近所の温泉を5軒はしご。のぼせる寸前で上がるほどポイントが増える湯めぐりゲーム |
 | [パクパクパクチー](https://porkgorilla.com/works/pakupakupakuchi.html) | GAME | パクチーだけを、両手でひたすら食べる3Dゲーム |
+| [マルチバースの](https://porkgorilla.com/works/multiverseno.html) | GAME | 一文字で自分だけの地球「アース〇」をつくり、引っぱって放して、よその地球にぶつける勝ち抜きゲーム |
 
 ## 構成
 
@@ -301,7 +302,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── kikokiko-pesan3.html
     ├── joshis9.html
     ├── chikainoyuchi.html
-    └── pakupakupakuchi.html
+    ├── pakupakupakuchi.html
+    └── multiverseno.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
