@@ -383,12 +383,14 @@ const MOM_MAX = 40;
 function momPeriod(round){ return Math.max(0.55, 1.1 * Math.pow(0.9, round - 1)); }
 function foeMom(){ return 12 + Math.floor(Math.random() * 22); }
 function absorbStats(me, fb){ me.p += 3 + 0.07 * fb.p; me.s += 3 + 0.07 * fb.s; me.h += 3 + 0.07 * fb.h; }
+const BIG = ['万','億','兆','京','垓','秭','穣','溝','澗','正','載','極','恒河沙','阿僧祇','那由他','不可思議','無量大数'];
 function unit(v, u){
-  if (v >= 1e16) return Math.round(v / 1e16).toLocaleString('ja-JP') + '京' + u;
-  if (v >= 1e12) return (v / 1e12 < 10 ? (v / 1e12).toFixed(1) : Math.round(v / 1e12)) + '兆' + u;
-  if (v >= 1e8) return (v / 1e8 < 10 ? (v / 1e8).toFixed(1) : Math.round(v / 1e8)) + '億' + u;
-  if (v >= 1e4) return (v / 1e4 < 10 ? (v / 1e4).toFixed(1) : Math.round(v / 1e4)) + '万' + u;
-  return Math.round(v) + u;
+  if (!(v < 1e72)) return '数えきれない';
+  if (v < 1e4) return Math.round(v) + u;
+  let i = Math.min(BIG.length - 1, Math.floor(Math.log10(v) / 4) - 1), m = v / Math.pow(10, 4 * (i + 1));
+  if (m < 1 && i > 0){ i--; m *= 1e4; }
+  if (Math.round(m) >= 10000 && i < BIG.length - 1){ i++; m /= 1e4; }
+  return (m < 9.95 ? m.toFixed(1) : Math.round(m)) + BIG[i] + u;
 }
 function fmtPop(r){ return r <= 0 ? '0人' : unit(Math.pow(10, 5 + r * 0.055), '人'); }
 function fmtHero(r){ return r <= 0 ? '0人' : unit(Math.floor(Math.pow(10, r * 0.04)), '人'); }
@@ -417,6 +419,7 @@ if (!renderer){
   $('form').hidden = true; $('sndBtn').hidden = true;
   $('nogl').hidden = false;
   $('nogl').textContent = 'この環境では、3D表示(WebGL)が使えないため遊べません。Chrome の場合は、設定 → システム →「グラフィック アクセラレーションが使用可能な場合は使用する」をオンにして、Chrome を再起動してください。それでも動かないときは、Firefox など別のブラウザか、別の端末でお試しください。';
+  setShare($('tShare'), '一文字で地球をつくって、ぶつけるゲーム「' + GAME_NAME + '」');
   break main;
 }
 
