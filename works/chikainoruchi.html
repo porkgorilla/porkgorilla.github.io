@@ -274,7 +274,7 @@ function initAudio(force){
     bgmNext = AC.currentTime + .3;
   } catch (e) { AC = null; }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && playing()) initAudio(false); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) openPause(); });   // 別のタブに移ったら一時停止(BGMも止まる)。音は「つづける」で戻る
 function setSound(on){
   soundOn = on; lsSet(KEY_SND, on ? '1' : '0');
   if (master) master.gain.value = on ? .6 : 0;
