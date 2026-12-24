@@ -175,7 +175,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   .mbrief{min-height:0;margin-bottom:8px;padding:6px 10px}
   .prow{margin-bottom:4px}
   .prow .pd{min-height:0}
-  .stats{gap:3px 10px;margin:2px 0 8px}
+  .stats{gap:1px 10px;margin:2px 0 6px}
+  .prow .pd{line-height:1.3}
+  .asmH{margin-bottom:4px}
+  .buy{margin-top:3px}
 }
 @media (min-width:900px){
   #boostBtn{right:calc(50% - 300px)}
@@ -385,7 +388,9 @@ function webglOK(){
   try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl'))); }
   catch(e){ return false; }
 }
-const GL_OK = !!window.THREE && webglOK();
+const THREE_OK = !!window.THREE;   // false when the library could not be downloaded
+const GL_OK = THREE_OK && webglOK();
+const v3 = () => THREE_OK ? new THREE.Vector3() : null;
 
 /* ---------- audio ---------- */
 let AC = null, master = null, bgm = null;
@@ -431,7 +436,8 @@ const SFX = {
   shot(k){ if (!playAllowed()) return;
     if (k === 0 && canPlay('s0', 80)) { tone('sine', 300, 140, 0.14, 0.18); noise(0.08, 0.06, 'lowpass', 900); }
     if (k === 1 && canPlay('s1', 70)) { tone('square', 220, 160, 0.04, 0.05); }
-    if (k === 2 && canPlay('s2', 120)) { tone('sine', 120, 45, 0.35, 0.3); noise(0.18, 0.12, 'lowpass', 600); } },
+    if (k === 2 && canPlay('s2', 120)) { tone('sine', 120, 45, 0.35, 0.3); noise(0.18, 0.12, 'lowpass', 600); }
+    if (k === 3 && canPlay('s3', 120)) { tone('triangle', 260, 620, 0.2, 0.12); noise(0.2, 0.08, 'lowpass', 900); } },
   hit(){ if (playAllowed() && canPlay('hit', 45)) noise(0.05, 0.07, 'bandpass', 2200, 3); },
   shatter(){ if (playAllowed() && canPlay('sh', 60)) { noise(0.22, 0.16, 'bandpass', 3200, 2); tone('triangle', 1400, 700, 0.12, 0.06); } },
   ouch(){ if (playAllowed() && canPlay('ouch', 120)) { tone('sine', 200, 70, 0.3, 0.3); noise(0.25, 0.1, 'highpass', 1800); } },
@@ -562,7 +568,7 @@ function setSound(on){
 
 /* ---------- three ---------- */
 let renderer, scene, camera, softTex;
-const camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
+const camPos = v3(), camLook = v3();
 function makeSoftTex(){
   const n = 64, d = new Uint8Array(n * n * 4);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++){
@@ -1260,7 +1266,8 @@ function decay(dt){
     if (p.y < 0.05){ p.y = 0.05; p.vy *= -0.3; p.vx *= 0.6; p.vz *= 0.6; } if (p.life <= 0){ p.on = false; p.mesh.visible = false; } }
 }
 function hurt(e, d){
-  e.hp -= d; if (e.flash < -0.12) e.flash = 0.07;   // rapid fire must not keep it white SFX.hit();
+  e.hp -= d; if (e.flash < -0.12) e.flash = 0.07;   // rapid fire must not keep it white
+  SFX.hit();
   dmgText(d >= 1 ? d.toFixed(0) : d.toFixed(1), e.x, ey(e) + 0.7, e.z, true);
   if (e.hp <= 0) killEnemy(e, true);
 }
@@ -1342,7 +1349,7 @@ function dmgText(t, x, y, z, hit){
   const el = document.createElement('div'); el.className = 'dmg' + (hit ? ' hit' : ''); el.textContent = t; $('dmgs').appendChild(el);
   dmgList.push({ el, x, y, z, life: hit ? 0.5 : 0.9, max: hit ? 0.5 : 0.9 });
 }
-const tmpV = new THREE.Vector3();
+const tmpV = v3();
 function project(x, y, z){ tmpV.set(x, y, z).project(camera); return { x: (tmpV.x + 1) / 2 * W, y: (1 - tmpV.y) / 2 * H, z: tmpV.z }; }
 const markEls = [];
 
@@ -1514,7 +1521,7 @@ function drawRadar(dt){
   g.restore();
 }
 // the part of the mat the camera shows (ground-plane corners of the screen)
-const _ray = new THREE.Raycaster(), _pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), _hit = new THREE.Vector3(), _ndc = new THREE.Vector2();
+const _ray = THREE_OK ? new THREE.Raycaster() : null, _pl = THREE_OK ? new THREE.Plane(new THREE.Vector3(0, 1, 0), 0) : null, _hit = v3(), _ndc = THREE_OK ? new THREE.Vector2() : null;
 function viewRect(){
   let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
   for (const [nx, ny] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]){
@@ -1692,6 +1699,7 @@ function loop(ts){
   $('tempZone').style.left = pc(55) + '%'; $('tempZone').style.width = (pc(65) - pc(55)) + '%'; $('tempZl').style.left = pc(60) + '%'; })();
 setSound(soundOn);
 if (!GL_OK){
+  if (!THREE_OK) $('nogl').textContent = '3D表示に使う部品を読み込めなかったため遊べません。通信の状態を確かめて、ページを読み込み直してください。';
   $('nogl').hidden = false; $('goBtn').disabled = true; $('asmBtn').disabled = true; $('goBtn').style.opacity = .4; $('asmBtn').style.opacity = .4;
   show('title');
 } else {
