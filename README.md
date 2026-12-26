@@ -154,6 +154,7 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
 | [スカイツリ](https://porkgorilla.com/works/skytree.html) | GAME | クソデカいクリスマスツリーが、横向きに回りながらイブの大都市の上空を進む。プレゼントをばらまくほど街がにぎやかになる3Dゲーム＆シミュレーター |
 | [アーマードココア](https://porkgorilla.com/works/armoredcocoa.html) | GAME | マグカップのココアを機体に組み、卓上に攻めてくる冷気の軍団と戦う3Dアクション |
 | [君、至高、セイタ](https://porkgorilla.com/works/kimishikouseita.html) | GAME | 見得を切る役者セイタに、タイミングよく「君！」「至高！」「セイタ！」と掛け声をかける歌舞伎のリズムゲーム |
+| [アインズカタパルト](https://porkgorilla.com/works/einscatapult.html) | GAME | グリッチを踏んで、摩擦バグで空へかっ飛ぶゲーム |
 
 ## 構成
 
@@ -311,7 +312,8 @@ porkgorilla の実験場。ブラウザだけで動く小さな Web アプリを
     ├── chikainoruchi.html
     ├── skytree.html
     ├── armoredcocoa.html
-    └── kimishikouseita.html
+    ├── kimishikouseita.html
+    └── einscatapult.html
 ```
 
 `theme.css` / `site.js` / `favicon.svg` はルート直下に置き、読み込む作品ページからは絶対パス(`/theme.css` など)で指定します。404.html も GitHub Pages の仕様上ルート直下が必須です。
